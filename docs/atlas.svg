@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 245" preserveAspectRatio="xMaxYMid slice">
+<defs>
+<linearGradient id="sky"><stop stop-color="#20244d"/><stop offset=".55" stop-color="#49477b"/><stop offset="1" stop-color="#ba8291"/></linearGradient>
+<linearGradient id="ridge" x2=".8" y2="1"><stop stop-color="#d9b2b8"/><stop offset="1" stop-color="#79729f"/></linearGradient>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" fill="none" stroke="#e9e5b7" opacity=".07"/></pattern>
+<g id="fir"><path d="m0 0-8 14h5l-9 14h8l-12 18h32L4 28h8L3 14h5z" fill="#38355b"/></g>
+</defs>
+<rect width="1280" height="245" fill="url(#sky)"/><rect width="1280" height="245" fill="url(#grid)"/>
+<g stroke="#c5d5ae" fill="none" opacity=".21"><circle cx="962" cy="87" r="180"/><circle cx="962" cy="87" r="158"/><path d="m636 245 395-245m-322 0 431 245M573 87h675"/></g>
+<circle cx="972" cy="72" r="32" fill="#ffcea2"/><circle cx="972" cy="72" r="39" fill="none" stroke="#d8ce96" opacity=".55"/>
+<path d="m425 245 140-84 55 13 99-66 61 38 77-80 104 99 111-78 86 65 122-73v166z" fill="#a699b6"/>
+<path d="m595 245 162-116 27 15 72-80 114 116 97-94 99 81 114-69v147z" fill="url(#ridge)"/>
+<path d="m754 131 33 13 69-80-15 56-14-2-13 26-9-3-34 28zm287-15 26-30 52 44-38-17-9 11-6-14z" fill="#ffe5cf"/>
+<path d="m464 245 127-39 91 8 119-39 58 16 87-51 90 44 107-30 137 21v70z" fill="#756b99"/>
+<path d="m398 245 267-20 140-31 113 15 106-20 73 11 108-29 75 5v69z" fill="#4b4878"/>
+<g><use href="#fir" transform="translate(771 189) scale(.6)"/><use href="#fir" transform="translate(810 173) scale(.8)"/><use href="#fir" transform="translate(1182 144) scale(1.45)"/><use href="#fir" transform="translate(1211 161)"/><use href="#fir" transform="translate(1245 132) scale(1.8)"/></g>
+<path d="M962 245q-97-16-19-27t-17-16q-41-5 40-21" fill="none" stroke="#dbc596" stroke-width="2" stroke-dasharray="5 5"/>
+<g fill="#e5d5a9"><path d="m685 48 2-7 2 7 7 2-7 2-2 7-2-7-7-2zM1106 37l1-5 2 5 5 2-5 1-2 5-1-5-5-1z"/><circle cx="724" cy="55" r="1.5"/><circle cx="886" cy="26" r="1.5"/></g></svg>

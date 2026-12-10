@@ -1,0 +1,66 @@
+// Run with node server.cjs. Only the game assets below are served publicly.
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+const E = require("../docs/engine.js");
+const assets = new Map(Object.entries({"/":"index.html","/index.html":"index.html","/style.css":"style.css","/game.js":"game.js","/i18n.js":"i18n.js","/engine.js":"engine.js","/rooms.js":"rooms.js","/atlas.svg":"atlas.svg","/adventurers.webp":"adventurers.webp","/adventurers-party.webp":"adventurers-party.webp"}));
+const mime={html:"text/html",css:"text/css",js:"text/javascript",svg:"image/svg+xml",webp:"image/webp"};
+const rooms=new Map();
+assets.set("/online-api.js","online-api.js");
+assets.set("/profile.js","profile.js");
+assets.set("/battle.css","battle.css");
+const accountDir=process.env.CORNER_ACCOUNT_DIR || path.join(require("node:os").homedir(),".corner-quest","accounts");
+const accountFile=key=>path.join(accountDir,crypto.createHash("sha256").update(key).digest("hex")+".json");
+function readAccount(key){
+  try{return JSON.parse(fs.readFileSync(accountFile(key),"utf8"));}catch(e){if(e.code==="ENOENT")return null;throw e;}
+}
+const accountStore={
+  get:readAccount,
+  put(key,value,expected){
+    if((readAccount(key)?.etag??null)!==expected)return false;
+    fs.mkdirSync(accountDir,{recursive:true,mode:0o700});
+    const file=accountFile(key),temp=file+"."+crypto.randomUUID();
+    fs.writeFileSync(temp,JSON.stringify({etag:crypto.randomUUID(),value}),{mode:0o600});
+    fs.renameSync(temp,file);return true;
+  },
+  remove(key){fs.rmSync(accountFile(key),{force:true});}
+};
+const handle=require("./room-rules.cjs")(E);
+function fail(status,message){throw Object.assign(new Error(message),{status});}
+async function read(req){
+  if(!/^application\/json(?:;|$)/i.test(req.headers["content-type"]||""))fail(415,"請傳送 JSON。");
+  let size=0;const chunks=[];
+  for await(const chunk of req){size+=chunk.length;if(size>4096)fail(413,"資料太大。");chunks.push(chunk);}
+  try{const value=JSON.parse(Buffer.concat(chunks).toString());if(!value||typeof value!=="object"||Array.isArray(value))throw Error();return value;}catch{fail(400,"資料格式錯誤。");}
+}
+function startServer(port=4173,host="127.0.0.1"){
+  const server=http.createServer(async(req,res)=>{
+    const json=(code,value)=>{res.writeHead(code,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"});res.end(JSON.stringify(value));};
+    try{
+      const url=new URL(req.url,"http://localhost");
+      res.setHeader("X-Content-Type-Options","nosniff");res.setHeader("Referrer-Policy","no-referrer");
+      if(req.method==="GET"&&assets.has(url.pathname)){
+        const file=assets.get(url.pathname);res.writeHead(200,{"Content-Type":mime[file.split(".").pop()]+"; charset=utf-8","Cache-Control":"no-cache"});res.end(fs.readFileSync(path.join(__dirname,"../docs",file)));return;
+      }
+      if(url.pathname==="/api/config"&&req.method==="GET")return json(200,{publicOrigin:process.env.CORNER_PUBLIC_ORIGIN||""});
+      const account=/^\/api\/account\/(me|login|register|logout|history)$/.exec(url.pathname);
+      if(account){
+        const {accountRoute}=await import("./accounts.mjs");
+        const result=await accountRoute({op:account[1],method:req.method,origin:process.env.CORNER_PUBLIC_ORIGIN||"http://"+req.headers.host,requestOrigin:req.headers.origin,cookie:req.headers.cookie,ip:req.socket.remoteAddress,data:req.method==="POST"?await read(req):{}},accountStore);
+        if(result.cookie)res.setHeader("Set-Cookie",result.cookie);
+        return json(200,result.body);
+      }
+      const route=/^\/api\/rooms(?:\/([A-F0-9]{8})(?:\/(watch|join|start|action|leave|kick|team|rematch|chat|bot))?)?$/.exec(url.pathname);
+      if(!route)fail(404,"找不到頁面。");
+      const [,code,op]=route;
+      if(req.method!==(code&&(!op||op==="watch")?"GET":"POST"))fail(405,"不支援此操作。");
+      const data=req.method==="POST"?await read(req):{};
+      const response=handle(rooms,{code,op,data,authorization:req.headers.authorization,since:url.searchParams.get("since")});
+      json(response.status,response.data);
+    }catch(error){if(!res.headersSent)json(error.status||500,{error:error.status?error.message:"連線發生錯誤。"});else res.end();}
+  });
+  const timer=setInterval(()=>{for(const [code,r] of rooms)if(Date.now()-r.last>6*3600000)rooms.delete(code);},60000);timer.unref();server.on("close",()=>clearInterval(timer));return server.listen(port,host);
+}
+if(require.main===module)startServer(Number(process.env.PORT)||4173,process.env.HOST||"127.0.0.1");
+module.exports={startServer};

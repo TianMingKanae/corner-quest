@@ -1,0 +1,533 @@
+// Game text is localized on the viewer's device. Wire messages and saved games stay language-independent.
+(() => {
+  "use strict";
+  const catalog = `
+四隅探險 Corner Quest|Corner Quest|四隅の冒険 Corner Quest|코너 퀘스트
+四隅探險首頁|Corner Quest home|四隅の冒険 ホーム|코너 퀘스트 홈
+四隅探險|Corner Quest|四隅の冒険|코너 퀘스트
+深色模式|Dark mode|ダークモード|다크 모드
+戰場全圖|Battlefield map|戦場全図|전장 전체 지도
+放大棋盤|Zoom in|盤面を拡大|확대
+戰場概況|Battle overview|戦場の状況|전장 현황
+存活玩家|Survivors|生存者|생존자
+未翻卡牌|Covered cards|未公開のカード|미공개 카드
+我的動態|My updates|自分の履歴|내 활동
+其他玩家|Other players|他のプレイヤー|다른 플레이어
+尚無動態|No updates yet|履歴はまだありません|아직 활동이 없습니다
+我的狀態|My status|自分の状態|내 상태
+目前行動者|Current player|手番のプレイヤー|현재 플레이어
+小地圖|Minimap|ミニマップ|미니맵
+個人提示|Personal hints|個人ヒント|개인 안내
+戰場動態|Battle updates|戦況|전장 소식
+棋盤縮放|Board zoom|盤面の倍率|게임판 배율
+縮小棋盤|Zoom out|盤面を縮小|축소
+恢復預設大小|Reset zoom|標準サイズに戻す|기본 크기로 복원
+顯示全盤|Fit board|全体表示|전체 보기
+行動|Actions|行動|행동
+紀錄|Log|記録|기록
+選單|Menu|メニュー|메뉴
+對局工具|Match tools|対局ツール|대전 도구
+房間新訊息|New room message|ルームの新着メッセージ|새 방 메시지
+點選地圖或角色即可定位。|Select the map or a player to locate them.|地図かプレイヤーを選ぶと、その位置に移動します。|지도나 캐릭터를 누르면 해당 위치로 이동합니다.
+帳戶與對局紀錄|Account & match history|アカウントと対局履歴|계정 및 대전 기록
+訪客|Guest|ゲスト|게스트
+登入|Sign in|ログイン|로그인
+註冊帳號|Create account|アカウント登録|회원 가입
+登出|Sign out|ログアウト|로그아웃
+已登入。|Signed in.|ログインしました。|로그인했습니다.
+已登出。|Signed out.|ログアウトしました。|로그아웃했습니다.
+以訪客遊玩|Play as guest|ゲストで遊ぶ|게스트로 플레이
+帳號|Username|ユーザー名|사용자 이름
+密碼|Password|パスワード|비밀번호
+最近對局|Recent matches|最近の対局|최근 대전
+回合|Round|ラウンド|라운드
+線上對局|Online match|オンライン対局|온라인 대전
+進行中|In progress|対局中|진행 중
+已結束|Finished|終了|종료
+已離場|Left match|退出済み|퇴장
+平手|Draw|引き分け|무승부
+還沒有對局紀錄。|No matches yet.|対局履歴はまだありません。|아직 대전 기록이 없습니다.
+訪客紀錄保存在這台裝置。|Guest history is saved on this device.|ゲストの履歴はこの端末に保存されます。|게스트 기록은 이 기기에 저장됩니다.
+使用 3–32 個英文字母、數字或底線。|Use 3–32 letters, digits or underscores.|半角英数字またはアンダースコアを3～32文字使用してください。|영문, 숫자, 밑줄을 3~32자 사용하세요.
+密碼至少 10 個字元。|Use at least 10 characters.|パスワードは10文字以上です。|비밀번호는 10자 이상이어야 합니다.
+我已閱讀並同意隱私權政策|I have read and agree to the privacy policy|プライバシーポリシーを読み、同意します|개인정보 처리방침을 읽고 동의합니다
+隱私權政策|Privacy policy|プライバシーポリシー|개인정보 처리방침
+訪客的最近對局儲存在此瀏覽器。註冊後，伺服器會儲存帳號、加鹽雜湊的密碼、同意政策的時間與版本，以及最近 20 場對局摘要。|Guest history stays in this browser. For registered accounts, the server stores the username, salted password hash, policy consent time and version, and the latest 20 match summaries.|ゲストの履歴はこのブラウザに保存されます。登録すると、ユーザー名、ソルト付きパスワードハッシュ、同意日時と規約の版、直近20局の概要をサーバーに保存します。|게스트 기록은 이 브라우저에 저장됩니다. 가입 시 서버에 사용자 이름, 솔트를 사용한 비밀번호 해시, 동의 시각과 정책 버전, 최근 20경기의 요약을 저장합니다.
+登入使用必要的 Cookie，最多維持 30 天。對局摘要只供登入此帳號的人查閱。登出後，此裝置會回到訪客模式。|A necessary cookie keeps you signed in for up to 30 days. Only people signed into this account can view its match summaries. Signing out returns this device to guest mode.|ログインには最長30日間の必須Cookieを使用します。対局概要はこのアカウントでのみ閲覧できます。ログアウトするとゲストに戻ります。|필수 쿠키로 최대 30일간 로그인을 유지합니다. 이 계정에 로그인한 사람만 대전 요약을 볼 수 있습니다. 로그아웃하면 게스트로 돌아갑니다.
+登入時會短暫記錄嘗試次數以保護帳戶。請使用遊戲專用密碼，目前未提供密碼重設。|Sign-in attempts are counted temporarily to protect accounts. Use a game-specific password. Password reset is currently unavailable.|アカウントを保護するためログイン試行回数を一時的に記録します。ゲーム専用のパスワードを使用してください。現在、再設定には対応していません。|계정 보호를 위해 로그인 시도 횟수를 일시적으로 기록합니다. 게임 전용 비밀번호를 사용하세요. 현재 비밀번호 재설정은 지원하지 않습니다.
+請檢查帳號和密碼格式。|Check the username and password format.|ユーザー名とパスワードの形式を確認してください。|사용자 이름과 비밀번호 형식을 확인하세요.
+請確認密碼長度並同意隱私權政策。|Check the password length and accept the privacy policy.|パスワードの長さを確認し、プライバシーポリシーに同意してください。|비밀번호 길이를 확인하고 개인정보 처리방침에 동의하세요.
+此帳號已有人使用。|This username is taken.|このユーザー名は使用されています。|이미 사용 중인 이름입니다.
+帳號或密碼錯誤。|Incorrect username or password.|ユーザー名またはパスワードが違います。|사용자 이름 또는 비밀번호가 올바르지 않습니다.
+請重新登入。|Please sign in again.|もう一度ログインしてください。|다시 로그인하세요.
+帳戶已變更，請重新整理。|Account changed. Refresh the page.|アカウントが変わりました。再読み込みしてください。|계정이 변경되었습니다. 새로고침하세요.
+帳戶服務暫時無法連線。|Account service is unavailable.|アカウントサービスに接続できません。|계정 서비스에 연결할 수 없습니다.
+對局紀錄等待同步。|Match history is waiting to sync.|対局履歴の同期待ちです。|대전 기록 동기화 대기 중입니다.
+嘗試次數過多，請稍後再試。|Too many attempts. Try again later.|試行回数が多すぎます。しばらくしてからお試しください。|시도 횟수가 너무 많습니다. 나중에 다시 시도하세요.
+回首頁|Home|ホームへ|홈으로
+開啟音效|Enable sound|効果音をオン|효과음 켜기
+關閉音效|Mute sound|効果音をオフ|효과음 끄기
+遊戲指南|How to play|遊び方|게임 방법
+新對局|New game|新しい対局|새 게임
+從邊境出發，霧中相遇。|Set out from the edge. Meet in the mist.|辺境を発ち、霧の中で出会う。|변경에서 출발해 안개 속에서 만나요.
+帶著三顆心踏上棋盤。下一張牌，會是救命的藥水，還是一條被巨石封住的路？|Step onto the board with three hearts. Will the next card reveal a healing potion or a boulder blocking your path?|ハート3個で盤上へ。次の札は命を救う薬か、道をふさぐ大岩か？|하트 세 개로 모험을 시작하세요. 다음 카드는 생명의 물약일까요, 길을 막는 바위일까요?
+和朋友連線|Play online|オンラインで遊ぶ|온라인 플레이
+本機遊玩|Play locally|この端末で遊ぶ|로컬 플레이
+2–8 人參賽 · 回合制翻牌冒險|2–8 players · Turn-based card exploration|2〜8人 · ターン制のカード探索|2–8인 · 턴제 카드 탐험
+線上對局進行中，回合倒數會繼續。|Your online game is live. The turn clock keeps running.|オンライン対局中です。制限時間は進みます。|온라인 게임 중입니다. 턴 제한 시간은 계속 흐릅니다.
+繼續上次的對局 →|Resume game →|前の対局を再開 →|이전 게임 계속하기 →
+返回線上對局|Resume online game|オンライン対局に戻る|온라인 게임으로
+返回線上房間|Return to room|部屋に戻る|방으로 돌아가기
+冒險玩法|Game mechanics|冒険の仕組み|모험 안내
+探路翻牌|Explore the board|道を探る|카드 탐험
+每次踏出一格。石頭擋路時，試著用跳步越過它。|Move one square at a time. Use a leap to get over a rock.|一歩ずつ進もう。岩に阻まれたらジャンプで飛び越えよう。|한 번에 한 칸씩 이동하세요. 바위가 막으면 도약으로 넘을 수 있어요.
+把握射程|Know your range|射程を見極める|사거리 파악
+撿起武器，留意對手的裝備。每把武器都只有一次出手機會。|Collect weapons and watch your rivals’ gear. Each weapon strikes once.|武器を拾い、相手の装備を確認。武器は一度使うと消費される。|무기를 줍고 상대의 장비를 살펴보세요. 무기는 한 번 쓰면 사라집니다.
+穿越迷霧|Outrun the fog|霧を抜ける|안개 탈출
+虛線預告下一波霧區。趁霧靠近前，替自己留一條路。|Dashed outlines mark the next fog zone. Keep a route to safety.|破線は次に霧に包まれる場所。早めに逃げ道を確保しよう。|점선은 다음 안개 구역입니다. 미리 탈출 경로를 확보하세요.
+翻開迷霧中的卡片，與朋友爭奪最後一席。|Reveal the cards in the mist and battle your friends for survival.|霧の中の札をめくり、仲間と生き残りを競おう。|안개 속 카드를 뒤집으며 친구들과 생존을 겨루세요.
+線上房間|Online room|オンラインルーム|온라인 방
+聊天紀錄|Chat history|チャット履歴|채팅 기록
+離開房間|Leave room|退室する|방 나가기
+2–8 人 · 私人邀請|2–8 players · Invite only|2〜8人 · 招待制|2–8인 · 초대방
+冒險者|Adventurers|冒険者|모험가
+玩家狀態|Player status|プレイヤーの状態|플레이어 상태
+我的背包|My pack|自分の持ち物|내 가방
+查看玩家背包|Choose a player's pack|持ち物を見る相手を選択|플레이어 가방 선택
+定位棋子|Center on pawn|駒の位置へ|말 위치 보기
+按住拖曳地圖，輕點格子行動|Drag to pan · Tap a square to act|ドラッグで盤面移動・マスをタップして行動|드래그로 지도 이동 · 칸을 눌러 행동
+開啟背包|Open pack|持ち物を開く|가방 열기
+裝備|Equip|装備する|장착
+使用|Use|使う|사용
+查看背包|View pack|持ち物を見る|가방 보기
+背包|Pack|持ち物|가방
+遊戲棋盤|Game board|ゲーム盤|게임판
+迷霧之地|The Mistlands|霧の大地|안개의 땅
+回合倒數|Turn timer|残り時間|턴 타이머
+揭曉剩餘卡牌|Reveal remaining cards|残りの札を公開|남은 카드 공개
+冒險棋盤|Adventure board|冒険の盤面|모험 게임판
+未探索|Unexplored|未探索|미탐험
+可移動|Move here|移動可能|이동 가능
+可攻擊|Attackable|攻撃可能|공격 가능
+你的行動|Your actions|あなたの行動|내 행동
+每回合擇一|One per turn|毎ターン1回|턴마다 하나
+結束回合|End turn|ターン終了|턴 종료
+方向鍵移動 · A 攻擊 · B 炸彈 · Esc 取消|Arrows: move · A: attack · B: bomb · Esc: cancel|矢印：移動 · A：攻撃 · B：爆弾 · Esc：解除|방향키: 이동 · A: 공격 · B: 폭탄 · Esc: 취소
+冒險紀錄|Adventure log|冒険記録|모험 기록
+關閉|Close|閉じる|닫기
+玩家暱稱|Nickname|ニックネーム|닉네임
+輸入暱稱|Enter a nickname|名前を入力|닉네임 입력
+地圖外形|Map shape|マップの形|지도 모양
+依參賽人數|Match player count|人数に合わせる|참가 인원에 맞춤
+長方形|Rectangle|長方形|직사각형
+五邊形|Pentagon|五角形|오각형
+六邊形|Hexagon|六角形|육각형
+七邊形|Heptagon|七角形|칠각형
+立體探險|Cube expedition|キューブ探検|큐브 탐험
+拖曳旋轉|Drag to rotate|ドラッグで回転|드래그하여 회전
+前|Front|前|앞
+右|Right|右|오른쪽
+後|Back|後|뒤
+左|Left|左|왼쪽
+頂|Top|上|위
+底|Bottom|下|아래
+八邊形|Octagon|八角形|팔각형
+依參賽人數自動調整大小|Size the board for the players|人数に応じて広さを自動調整|참가 인원에 따라 크기 자동 조정
+棋盤寬度|Board width|盤面の幅|게임판 너비
+棋盤高度|Board height|盤面の高さ|게임판 높이
+建立房間|Create room|部屋を作る|방 만들기
+已有朋友的房間代碼？|Have a friend's room code?|部屋のコードをお持ちですか？|친구의 방 코드가 있나요?
+8 碼房間代碼|8-character room code|8桁のルームコード|8자리 방 코드
+加入房間|Join room|参加する|방 참가
+觀戰|Spectate|観戦する|관전
+房間代碼|Room code|ルームコード|방 코드
+邀請連結|Invite link|招待リンク|초대 링크
+複製邀請連結|Copy invite link|招待リンクをコピー|초대 링크 복사
+團隊對戰|Team battle|チーム戦|팀 대전
+隊伍|Team|チーム|팀
+＋ 加入電腦|＋ Add bot|＋ CPUを追加|＋ 봇 추가
+移除一位電腦|Remove a bot|CPUを1人削除|봇 한 명 제거
+開始對局|Start game|対局開始|게임 시작
+返回等待室|Return to lobby|待機室へ|대기실로
+房內對話|Room conversation|ルーム内の会話|방 대화
+和大家說點什麼…|Message the room…|メッセージを入力…|메시지 입력…
+聊天訊息|Chat message|チャットメッセージ|채팅 메시지
+送出|Send|送信|전송
+遊戲模式|Game mode|ゲームモード|게임 모드
+單人冒險|Solo adventure|一人で冒険|혼자 모험
+你與電腦玩家|You and bots|あなたとCPU|나와 봇
+好友同樂|Pass and play|みんなで遊ぶ|함께 플레이
+2–8 人共用一台裝置|2–8 on one device|1台で2〜8人|한 기기로 2–8인
+參賽人數|Participants|参加人数|참가 인원
+真人玩家|Human players|人間プレイヤー|사람 플레이어
+加上電腦|Additional bots|追加するCPU|추가할 봇
+每位玩家以 3 格生命與 1 瓶藥水空手出發，武器和炸彈須翻牌取得。|Start with 3 HP and a potion. Find weapons and bombs by flipping cards.|HP3と薬1個で出発。武器と爆弾は札をめくって入手しよう。|체력 3과 물약 1개로 시작합니다. 카드를 뒤집어 무기와 폭탄을 얻으세요.
+新對局會取代目前進度；遊戲會自動儲存在此瀏覽器。|A new game replaces your current local game. Progress is saved in this browser.|新しい対局は現在の進行状況を上書きします。このブラウザに自動保存されます。|새 게임은 기존 진행 상황을 대체합니다. 이 브라우저에 자동 저장됩니다.
+返回|Back|戻る|뒤로
+查看上次對局結果|View last game result|前回の対局結果を見る|지난 게임 결과 보기
+查看線上對局結果|View online game result|オンライン対局の結果を見る|온라인 게임 결과 보기
+開始冒險|Start adventure|冒険を始める|모험 시작
+分成兩至四隊。隊友免受友方武器和炸彈傷害，投彈者仍會受傷。最後仍有人存活的隊伍獲勝。|Form 2–4 teams. Allies are immune to friendly attacks and bombs. Your own bomb can still hurt you. The last team standing wins.|2〜4チームで対戦。味方の攻撃や爆弾は仲間に当たらず、投げた本人は爆風を受けます。最後まで生き残ったチームが勝利。|2–4개 팀으로 대전합니다. 아군 공격과 폭탄은 팀원에게 피해를 주지 않지만 투척자는 다칠 수 있습니다. 마지막까지 생존한 팀이 승리합니다.
+輪流行動|Taking turns|行動順|턴 진행
+玩家從不同的角落出發。每回合選擇移動、攻擊、使用道具或跳過；最後存活的玩家獲勝。|Start on different edges. Each turn, move, attack, use an item or pass. In a free-for-all the last survivor wins.|別々の端から出発。毎ターン移動・攻撃・道具・パスを選びます。個人戦は最後の生存者が勝利します。|서로 다른 가장자리에서 시작합니다. 매 턴 이동, 공격, 아이템 사용 또는 턴 종료를 선택하세요. 개인전은 마지막 생존자가 승리합니다.
+翻牌探索|Exploration|札の探索|카드 탐험
+每張蓋牌都有武器、補品、道具或石頭。點擊上下左右相鄰一格，翻牌並移入。翻到石頭時留在原地，仍消耗本回合。不可斜走，也不能走進其他玩家的格子。|Step onto an adjacent square to reveal a weapon, supply, item or rock. A rock ends your turn without moving. No diagonal moves or occupied destinations.|上下左右の隣の札に進み、武器・補給・道具・岩を公開します。岩ならその場でターン終了。斜め移動と他の人がいるマスへの移動はできません。|상하좌우 인접한 칸으로 가서 무기, 보급품, 도구 또는 바위를 공개하세요. 바위라면 제자리에서 턴이 끝납니다. 대각선이나 다른 플레이어가 있는 칸으로는 갈 수 없습니다.
+武器與射程|Weapons and range|武器と射程|무기와 사거리
+每把武器命中一次即消耗，同款可累積。選錯目標不消耗武器或回合。所有武器都按上下左右的最短步數計算距離。射程內的任一對手都能打到，石頭與其他玩家不會擋住攻擊。|A hit spends one weapon. Duplicates stack. An invalid target costs nothing. Count range in horizontal and vertical steps; rocks and players do not block attacks.|命中すると武器を1個消費。同種は所持数に加算。無効な標的なら消費なし。距離は縦横の歩数で数え、岩や人は射線を遮りません。|명중하면 무기 하나를 소모합니다. 같은 무기는 누적되며 잘못 고른 표적에는 소모되지 않습니다. 사거리는 상하좌우 걸음 수로 계산하며 바위와 사람은 공격을 막지 않습니다.
+補給與爆破|Supplies and blasts|補給と爆破|보급과 폭파
+藥水回復 2 血，醫療包補滿；生命果實直接增加 1 格血量（最多 8 格），護盾擋 2 點傷害。每顆炸彈只能投擲一次。可投至距離 3 格內，炸開目標及上下左右的石頭、翻開卡片，並造成 2 點傷害，自己也會受傷。偵察卷軸翻開自身 2 格內的卡片。|Potions restore 2 HP; kits heal fully. Fruit adds one maximum HP (up to 8); shields absorb 2 damage. Throw a single-use bomb up to 3 squares: the target and four neighbors reveal, rocks break and the blast deals 2 damage, including to you. A scout scroll reveals cards within 2 steps.|薬はHP2、救急箱は全回復。果実は最大HPを1増やし上限8、盾は2ダメージを防ぎます。爆弾は使い切りで射程3。中心と上下左右の岩を壊し、札を公開して2ダメージ。自分も巻き込まれます。偵察の巻物は2マス以内を公開します。|물약은 체력 2를, 구급상자는 전부 회복합니다. 열매는 최대 체력을 1 늘리며 상한은 8입니다. 방패는 피해 2를 막습니다. 일회용 폭탄은 3칸까지 던져 중심과 상하좌우의 바위를 깨고 카드를 공개하며 자신을 포함해 피해 2를 줍니다. 정찰 두루마리는 2칸 이내를 공개합니다.
+傳送與跳步|Teleport and leap|転移とジャンプ|순간이동과 도약
+傳送可抵達 4 格內已翻開、無人無物的空地。跳步可往上下左右跳整整 2 格，中間的牌與石頭保持原狀。若落點是蓋牌，只翻開落點；翻到石頭會留在原地。兩種道具每次消耗一個與一回合。|Teleport to a revealed, empty square within 4 steps. Leap exactly 2 squares in a straight line over the middle card or rock. Reveal only the destination; landing on a hidden rock leaves you in place. Each use costs one item and one turn.|転移は4マス以内の公開済みの空き地へ。ジャンプは縦横にちょうど2マス、途中は飛び越えます。着地先だけ公開し、岩ならその場に留まります。各1個と1ターンを消費します。|순간이동은 4칸 이내의 공개된 빈칸으로 갑니다. 도약은 상하좌우 정확히 2칸을 뛰며 중간 카드는 건드리지 않습니다. 착지점만 공개하고 바위면 제자리에 남습니다. 둘 다 아이템 하나와 한 턴을 씁니다.
+霧區與回合時間|Fog and turn time|霧と制限時間|안개와 제한 시간
+新局的最終安全區隨機落在可到達的地點。每次只縮一側一格，虛線預告下一批霧區，並按繞過石頭的步數預留時間。每輪開始時，圈外玩家直接失去 1 血。最終安全區不再縮小，20 輪後仍未分勝負則平手。每回合有 5 秒準備與 30 秒行動，可提前出手，逾時自動換人。|The final zone is randomly chosen on reachable ground. One edge shrinks at a time. Dashed tiles warn you, with time to walk around rocks. Outside players lose 1 HP each round. The final zone lasts 20 rounds before a draw. Each turn allows 5 seconds to prepare and 30 to act. Act early or pass on timeout.|到達可能な場所に最終安全地帯を抽選。片側ずつ1マス縮小し、破線で予告します。岩を回り込む時間も確保。各ラウンドの開始時、圏外はHPを1失います。最終地帯で20ラウンド経過すると引き分け。各ターンは準備5秒と行動30秒。早めに行動でき、時間切れはパス。|도달 가능한 곳에 최종 안전 구역이 정해집니다. 한 번에 한쪽이 한 칸 줄며 점선으로 예고하고 바위를 돌아갈 시간을 줍니다. 매 라운드 시작 시 구역 밖은 체력 1을 잃습니다. 최종 구역에서 20라운드가 지나면 무승부입니다. 준비 5초와 행동 30초가 주어지며 일찍 행동할 수 있고 시간 초과 시 턴이 넘어갑니다.
+空手時|Starting unarmed|素手のとき|맨손일 때
+點背包裡的武器，再點射程內的對手攻擊。地圖與生還玩家手中的武器和炸彈全部用盡時，以平手結束。|Select a weapon in your pack, then an opponent in range. If the board and all survivors run out of weapons and bombs, the match is a draw.|バッグの武器を選び、射程内の相手を押すと攻撃します。盤上と生存者の武器・爆弾がすべて尽きると引き分けです。|가방에서 무기를 고른 뒤 사거리 안의 상대를 눌러 공격하세요. 게임판과 생존자의 무기와 폭탄이 모두 떨어지면 무승부입니다.
+生命已滿|Full health|HP満タン|체력 최대
+取消施法，改走一步|Cancel and walk|解除して歩く|취소하고 걷기
+取消選取|Cancel selection|選択を解除|선택 취소
+武器圖鑑|Weapon guide|武器図鑑|무기 도감
+補給與奇遇|Supplies and encounters|補給と遭遇|보급과 조우
+懂了，出發！|Got it!|了解、出発！|알겠어요!
+查看剩餘卡牌|Inspect remaining cards|残りの札を見る|남은 카드 보기
+再來一局|Play again|もう一戦|다시 하기
+製作者：陳昱翰|Created by 陳昱翰|制作者：陳昱翰|제작: 陳昱翰
+版本|Version|バージョン|버전
+鐵劍|Iron sword|鉄の剣|철검
+獵人長弓|Hunter's bow|狩人の長弓|사냥꾼의 장궁
+長矛|Spear|長槍|장창
+戰斧|Battle axe|戦斧|전투 도끼
+手弩|Hand crossbow|手弩|손쇠뇌
+星辰法杖|Star staff|星の杖|별의 지팡이
+十字飛鏢|Throwing star|手裏剣|표창
+迴旋刃|Returning blade|回転刃|회전 칼날
+破甲錘|Armor breaker|鎧砕き|갑옷 분쇄 망치
+火焰短杖|Fire wand|炎の短杖|화염 단봉
+攻城重弩|Siege crossbow|攻城弩|공성 쇠뇌
+哨兵長弓|Sentry bow|番兵の長弓|파수꾼의 장궁
+傳送|Teleport|転移|순간이동
+跳步|Leap|ジャンプ|도약
+石頭|Rock|岩|바위
+空地|Empty square|空き地|빈칸
+生命藥水|Healing potion|回復薬|회복 물약
+醫療包|Medkit|救急箱|구급상자
+生命果實|Life fruit|命の果実|생명의 열매
+炸彈|Bomb|爆弾|폭탄
+護盾|Shield|盾|방패
+偵察卷軸|Scout scroll|偵察の巻物|정찰 두루마리
+尖刺陷阱|Spike trap|棘の罠|가시 함정
+傳送到 4 格內已翻開、無人無物的空地|Warp to a revealed empty square within 4 steps|4マス以内の公開済みの空き地へ転移|4칸 이내의 공개된 빈칸으로 이동
+向上下左右跳兩格，可越過石頭，只翻落點|Jump 2 squares in a straight line, over rocks; reveal only the destination|縦横に2マス跳び、岩を越えて着地先だけ公開|상하좌우 2칸 도약, 바위를 넘고 착지점만 공개
+回復 2 格生命|Restore 2 HP|HPを2回復|체력 2 회복
+回復全部生命|Restore all HP|HPを全回復|체력 전체 회복
+生命上限 +1，並回復 1 血|Gain 1 max HP and heal 1 HP|最大HP＋1、HPを1回復|최대 체력 +1, 체력 1 회복
+每顆投一次，射程 3 格，十字範圍傷害 2|Single use · Range 3 · Cross-shaped blast for 2 damage|使い切り・射程3・十字に2ダメージ|일회용 · 사거리 3 · 십자 범위 피해 2
+立即獲得 2 點護甲|Gain 2 armor immediately|防御を即座に2獲得|즉시 방어력 2 획득
+翻開周圍 2 格卡片|Reveal cards within 2 steps|2マス以内の札を公開|2칸 이내 카드 공개
+踩中損失 1 血|Lose 1 HP when stepped on|踏むとHPを1失う|밟으면 체력 1 감소
+弓箭|Bow|弓|활
+劍|Sword|剣|검
+藥水|Potion|薬|물약
+醫療|Heal|治療|치료
+偵察|Scout|偵察|정찰
+苔原旅人|Tundra Traveler|ツンドラの旅人|툰드라 여행자
+落日遊俠|Sunset Rogue|夕日の遊侠|노을의 방랑자
+暮色術士|Dusk Mage|黄昏の術師|황혼의 마법사
+晴空獵手|Sky Hunter|青空の狩人|하늘 사냥꾼
+赤岩衛士|Redrock Guardian|赤岩の衛士|붉은바위 수호자
+銀霜先知|Frost Oracle|銀霜の予言者|서리 예언자
+琥珀行商|Amber Merchant|琥珀の行商人|호박빛 상인
+夜影斥候|Night Scout|夜影の斥候|밤그림자 정찰병
+房主|Host|部屋主|방장
+電腦|CPU|CPU|봇
+旅人|Traveler|旅人|여행자
+你|You|あなた|나
+（你）| (you)|（あなた）| (나)
+隊伍 {0}|Team {0}|チーム{0}|{0}팀
+空手|Unarmed|素手|맨손
+翻牌拾取武器後才能攻擊|Find a weapon to attack|武器を拾うと攻撃できます|무기를 주워야 공격할 수 있습니다
+傷害|Damage|ダメージ|피해
+射程 {0} 格|Range {0}|射程{0}マス|사거리 {0}칸
+穿甲|Armor piercing|防御貫通|방어 관통
+每把用一次|Single use|使い切り|일회용
+切換武器|Switch weapon|武器を切り替え|무기 변경
+全部武器|All weapons|全武器|전체 무기
+跟隨回合|Follow current turn|手番に合わせる|현재 턴 따라가기
+{0}的背包|{0}’s pack|{0}の持ち物|{0}의 가방
+{0} 件|{0} items|{0}個|{0}개
+裝備中|Equipped|装備中|장착 중
+背包是空的，翻開卡牌尋找裝備。|Your pack is empty. Explore to find gear.|持ち物は空です。札をめくって装備を探そう。|가방이 비었어요. 카드를 뒤집어 장비를 찾으세요.
+目前生命|Current HP|現在のHP|현재 체력
+目前護甲|Current armor|現在の防御|현재 방어력
+背包現有 {0} 件|Now in pack: {0}|所持数：{0}|현재 보유: {0}개
+已裝備|Equipped|装備済み|장착 완료
+立即生效|Applied now|即時発動|즉시 적용
+收入背包|Added to pack|持ち物に追加|가방에 추가
+準備 {0} 秒|Ready: {0}s|準備 {0}秒|준비 {0}초
+行動 {0} 秒|Act: {0}s|行動 {0}秒|행동 {0}초
+顯示對局原貌|Show original board|対局時の盤面に戻す|원래 게임판 보기
+{0} 位真人|{0} human|人間 {0}人|사람 {0}명
+{0} 位電腦|{0} CPU|CPU {0}人|봇 {0}명
+你 vs.|You vs.|あなた vs.|나 vs.
+同機對局|Local match|同じ端末で対局|로컬 대전
+{0} 人|{0} players|{0}人|{0}명
+觀戰中|Spectating|観戦中|관전 중
+行動中|Active|行動中|행동 중
+已淘汰|Eliminated|脱落|탈락
+第 {0} 回合|Round {0}|ラウンド{0}|라운드 {0}
+第 {0} 輪縮圈|Fog closes on round {0}|第{0}ラウンドに縮小|{0}라운드에 축소
+尚有 {0} 輪|{0} rounds left|あと{0}ラウンド|{0}라운드 남음
+虛線格將進入霧區|Dashed squares will fill with fog|破線のマスが霧に入ります|점선 칸에 안개가 들어옵니다
+最終安全區|Final safe zone|最終安全地帯|최종 안전 구역
+第 {0} 輪仍未分勝負則平手|Draw if undecided by round {0}|第{0}ラウンドで未決着なら引き分け|{0}라운드까지 미결이면 무승부
+{0}，剩餘 {1}，{2}|{0}, {1} left. {2}|{0}、残り{1}。{2}|{0}, 남은 수량 {1}. {2}
+傷害 {0} / 射程 {1} 格|Damage {0} / Range {1}|ダメージ{0} / 射程{1}マス|피해 {0} / 사거리 {1}칸
+未探索卡片|Unexplored card|未探索の札|미탐험 카드
+射程內|Within range|射程内|사거리 안
+{0} 格生命|{0} HP|HP {0}|체력 {0}
+已探索|Explored|探索済み|탐험 완료
+玩家|Player|プレイヤー|플레이어
+冒險已告一段落|Adventure complete|冒険終了|모험 종료
+輪到你了，做出你的選擇。|Your turn. Choose an action.|あなたの番です。行動を選んでください。|내 차례입니다. 행동을 선택하세요.
+正在思考下一步…|Choosing a move…|次の行動を考えています…|다음 행동을 고르는 중…
+移動|Move|移動|이동
+攻擊|Attack|攻撃|공격
+選擇橘色目標。|Select an orange target.|オレンジの標的を選択。|주황색 표적을 선택하세요.
+點擊 3 格內的位置投擲。十字爆炸也會傷到自己！|Choose a square within 3 steps. The blast can hurt you!|3マス以内を指定。自分も爆風を受けます！|3칸 이내의 칸을 선택하세요. 폭발로 자신도 다칠 수 있어요!
+點擊藍色相鄰格，翻開卡片並移動。|Choose an adjacent blue square to reveal it and move.|隣の青いマスを選んで札をめくり、移動します。|인접한 파란 칸을 눌러 카드를 뒤집고 이동하세요.
+剩餘|Remaining|残り|남음
+對局結束。點擊「新對局」，展開下一場冒險。|Game over. Choose New game to start another adventure.|対局終了。「新しい対局」で次の冒険へ。|게임 종료. 새 게임을 눌러 다음 모험을 시작하세요.
+{0} 正在行動，稍等一下。|{0} is taking a turn.|{0}が行動中です。|{0}의 차례입니다.
+{0} 正在行動。|{0} is taking a turn.|{0}が行動中です。|{0}의 차례입니다.
+你已被淘汰。正在觀看 {0} 的行動。|Eliminated. Watching {0}.|脱落しました。{0}の行動を観戦中。|탈락했습니다. {0}의 행동을 관전합니다.
+點選藍色落點使用{0}。|Select a blue destination to use {0}.|青い着地点を選んで{0}を使用。|파란 착지점을 눌러 {0} 사용.
+目前沒有合法落點，請切換行動。|No valid destination. Choose another action.|移動先がありません。別の行動を選んでください。|이동할 곳이 없습니다. 다른 행동을 선택하세요.
+炸彈已準備好。選擇投擲中心，注意十字形爆炸範圍。|Bomb ready. Choose the center of the cross-shaped blast.|爆弾を準備。十字の爆風の中心を選んでください。|폭탄 준비 완료. 십자 폭발의 중심을 선택하세요.
+對手在射程內！點擊橘色格子發動攻擊。|Enemy in range! Select an orange square to attack.|敵が射程内！オレンジのマスを選んで攻撃。|적이 사거리 안에 있습니다! 주황색 칸을 눌러 공격하세요.
+目前沒有可攻擊的對手。先探索，或切換射程更遠的武器。|No enemy in range. Explore or equip a longer-range weapon.|射程内に敵がいません。探索するか射程の長い武器に変更しましょう。|공격할 적이 없습니다. 탐험하거나 더 긴 사거리의 무기로 바꾸세요.
+輪到玩家 {0}。|Player {0}'s turn.|プレイヤー{0}の番。|플레이어 {0}의 차례.
+點擊相鄰的藍色格子，翻牌並移動。|Choose an adjacent blue square to reveal it and move.|隣の青いマスを選んで札をめくり、移動します。|인접한 파란 칸을 눌러 카드를 뒤집고 이동하세요.
+{0}，最後的贏家。|{0} wins!|{0}の勝利！|{0} 승리!
+本局平手。|Draw.|引き分け。|무승부.
+探索 {0} 張卡片，歷經 {1} 回合。|{0} cards explored in {1} rounds.|{1}ラウンドで{0}枚を探索。|{1}라운드 동안 카드 {0}장을 탐험했습니다.
+玩家 {0} 以 {1} 格生命贏得勝利。|Player {0} wins with {1} HP.|プレイヤー{0}がHP{1}で勝利。|플레이어 {0}이 체력 {1}로 승리했습니다.
+查看結算|View result|結果を見る|결과 보기
+請點選射程內的對手。|Select an enemy in range.|射程内の敵を選んでください。|사거리 안의 적을 선택하세요.
+新的冒險開始了。祝你好運！|Adventure begins. Good luck!|冒険開始。幸運を！|모험 시작. 행운을 빌어요!
+{0} 位冒險者已抵達。翻開第一張卡吧！|{0} adventurers have arrived. Reveal the first card!|冒険者{0}人が到着。最初の札をめくろう！|모험가 {0}명이 도착했습니다. 첫 카드를 뒤집으세요!
+{0} 的護盾吸收 {1} 點傷害。|{0}'s shield absorbed {1} damage.|{0}の盾が{1}ダメージを吸収。|{0}의 방패가 피해 {1}을 흡수했습니다.
+{0} 已被淘汰。|{0} was eliminated.|{0}が脱落。|{0} 탈락.
+{0} 找到了{1}！|{0} found {1}!|{0}が{1}を発見！|{0}: {1} 발견!
+{0} 吃下生命果實，生命 {1}。|{0} ate a life fruit. HP: {1}.|{0}が命の果実を食べた。HP {1}。|{0}이 생명의 열매를 먹었습니다. 체력 {1}.
+{0} 獲得護盾，目前護甲 {1}。|{0} gained a shield. Armor: {1}.|{0}が盾を獲得。現在の防御は{1}。|{0}이 방패를 얻었습니다. 현재 방어력 {1}.
+{0} 踩中陷阱，受到 1 點傷害。|{0} stepped on a trap and lost 1 HP.|{0}が罠を踏み1ダメージ。|{0}이 함정을 밟아 피해 1을 받았습니다.
+{0} 拾取了{1}。|{0} picked up {1}.|{0}が{1}を拾った。|{0}: {1} 획득.
+最終安全區維持了 20 輪，本局平手。|Twenty rounds in the final zone. Draw.|最終地帯で20ラウンド経過。引き分け。|최종 구역에서 20라운드 경과. 무승부.
+安全區縮小了！|The safe zone has shrunk!|安全地帯が縮小！|안전 구역이 줄었습니다!
+{0} 在霧區失去 1 血。|{0} lost 1 HP in the fog.|{0}が霧でHPを1失った。|{0}이 안개 속에서 체력 1을 잃었습니다.
+{0} 在霧區被淘汰。|{0} was lost in the fog.|{0}が霧の中で脱落。|{0}이 안개 속에서 탈락했습니다.
+{0} 獲勝！|{0} wins!|{0}の勝利！|{0} 승리!
+霧區吞沒最後的玩家，本局平手。|The fog took the last survivors. Draw.|最後の生存者が霧にのまれ、引き分け。|마지막 생존자가 안개에 휩쓸려 무승부입니다.
+武器與炸彈已耗盡，本局平手。|No weapons or bombs remain. Draw.|武器と爆弾が尽き、引き分け。|무기와 폭탄 소진. 무승부.
+最後的爆炸讓所有人同歸於盡。|No one survived the final blast.|最後の爆発で全員が脱落。|마지막 폭발로 전원이 탈락했습니다.
+對局已結束，開始新的冒險吧。|Game over. Start a new adventure.|対局は終了しました。新しい冒険を始めましょう。|게임이 끝났습니다. 새 모험을 시작하세요.
+還沒有這把武器。|You don't have that weapon.|その武器を持っていません。|그 무기를 보유하지 않았습니다.
+已裝備{0}|Equipped: {0}|{0}を装備|장착: {0}
+背包裡沒有這個道具。|That item isn't in your pack.|その道具は持っていません。|가방에 그 아이템이 없습니다.
+背包裡沒有{0}。|You don't have {0}.|{0}を持っていません。|{0}: 보유하지 않았습니다.
+每次只能移動到上下左右相鄰的一格。|Move one square horizontally or vertically.|上下左右の隣の1マスに移動してください。|상하좌우 인접한 한 칸으로만 이동하세요.
+落點已有玩家。|That square is occupied.|移動先には人がいます。|다른 플레이어가 있는 칸입니다.
+石頭上無法落腳。|You can't stand on a rock.|岩の上には立てません。|바위 위에는 설 수 없습니다.
+{0} 使用{1}，選擇 {2}。|{0} used {1} at {2}.|{0}が{2}で{1}を使用。|{0}: {2}에서 {1} 사용.
+翻到了石頭！留在原地，本回合結束。|A rock! Stay put and end your turn.|岩だ！その場でターン終了。|바위 발견! 제자리에서 턴 종료.
+{0} 翻到石頭，去路被擋住了。|{0} uncovered a blocking rock.|{0}の行く手を岩がふさいだ。|바위가 {0}의 길을 막았습니다.
+跳了兩格。|Jumped two squares.|2マス跳んだ。|두 칸 도약했습니다.
+已傳送到空地。|Teleported to empty ground.|空き地に転移。|빈칸으로 순간이동했습니다.
+翻開了一張卡片。|Revealed a card.|札を1枚公開。|카드 한 장을 공개했습니다.
+前進一格。|Moved one square.|1マス前進。|한 칸 이동했습니다.
+發現{0}！|Found {0}!|{0}を発見！|{0} 발견!
+{0} 移動至 {1}。|{0} moved to {1}.|{0}が{1}へ移動。|{0}: {1}로 이동.
+目前空手，先翻牌拾取武器。|Unarmed. Find a weapon first.|素手です。まず武器を拾いましょう。|맨손입니다. 먼저 무기를 주우세요.
+請選擇射程內的存活對手。|Choose a living enemy in range.|射程内の生存している敵を選んでください。|사거리 안의 생존한 적을 선택하세요.
+{0}命中！造成 {1} 點傷害。|{0} hit for {1} damage!|{0}が命中！{1}ダメージ。|{0} 명중! 피해 {1}.
+{0} 以{1}攻擊{2}，造成 {3} 點傷害。|{0} hit {2} with {1} for {3} damage.|{0}が{1}で{2}を攻撃。{3}ダメージ。|{0}: {1}로 {2} 공격, 피해 {3}.
+已消耗一把{0}。|Used one {0}.|{0}を1個消費。|{0} 하나 소모.
+目前生命已滿，不需要補血。|HP is already full.|HPはすでに満タンです。|체력이 이미 가득 찼습니다.
+回復了 {0} 格生命。|Recovered {0} HP.|HPを{0}回復。|체력 {0} 회복.
+{0} 使用{1}，{2}|{0} used {1}. {2}|{0}が{1}を使用。{2}|{0}: {1} 사용. {2}
+偵察卷軸揭開了 {0} 張卡。|Scout scroll revealed {0} cards.|偵察の巻物で{0}枚を公開。|정찰 두루마리로 카드 {0}장 공개.
+炸彈只能投到 3 格以內的位置。|Throw the bomb within 3 steps.|爆弾は3マス以内に投げてください。|폭탄은 3칸 이내에 던지세요.
+{0} 投出炸彈，炸開 {1} 塊石頭！|{0} threw a bomb and broke {1} rocks!|{0}の爆弾が岩を{1}個破壊！|{0}의 폭탄으로 바위 {1}개 파괴!
+{0} 被爆炸波及，受到 2 點傷害。|{0} took 2 blast damage.|{0}が爆風で2ダメージ。|{0}이 폭발 피해 2를 받았습니다.
+轟！炸開 {0} 塊石頭。|Boom! {0} rocks destroyed.|ドン！岩を{0}個破壊。|펑! 바위 {0}개 파괴.
+休息一下，等待下一次機會。|Passed this turn.|今回はパス。|이번 턴을 넘겼습니다.
+{0} 結束回合。|{0} ended their turn.|{0}がターンを終了。|{0}: 턴 종료.
+無效的行動。|Invalid action.|無効な行動です。|유효하지 않은 행동입니다.
+{0} 已斷線離房。|{0} disconnected and left.|{0}が切断により退室。|{0}의 연결이 끊겨 퇴장했습니다.
+{0} 被房主移出對局。|The host removed {0}.|部屋主が{0}を退出させました。|방장이 {0}을 내보냈습니다.
+{0} 離開了對局。|{0} left the match.|{0}が対局を退出。|{0}이 대전에서 나갔습니다.
+上一回合已結束，請確認新的行動者。|The turn has ended. Check whose turn it is.|前のターンは終了しました。手番を確認してください。|이전 턴이 끝났습니다. 현재 차례를 확인하세요.
+只有房主可以移出玩家。|Only the host can remove players.|退出操作は部屋主のみ可能です。|방장만 플레이어를 내보낼 수 있습니다.
+只有房主可以設定隊伍。|Only the host can assign teams.|チーム設定は部屋主のみ可能です。|방장만 팀을 설정할 수 있습니다.
+只有房主可在開局前調整電腦玩家。|Only the host can change bots before a game.|開始前のCPU変更は部屋主のみ可能です。|게임 전에 방장만 봇을 변경할 수 있습니다.
+回合已變更，請再試一次。|The turn changed. Try again.|手番が変わりました。再試行してください。|차례가 바뀌었습니다. 다시 시도하세요.
+回合時間到，自動跳過。|Time expired. Turn passed.|時間切れでパス。|시간 초과로 턴이 넘어갑니다.
+至少需要兩隊。|Assign players to at least two teams.|2チーム以上に分けてください。|최소 두 팀으로 나누세요.
+你已離開房間或已被移出。|You left or were removed from the room.|退室したか、部屋主に退出させられました。|방을 나갔거나 방장이 내보냈습니다.
+沒有電腦玩家。|There are no bots.|CPUがいません。|봇이 없습니다.
+房間已滿，請稍後再試。|Rooms are full. Try later.|部屋が満員です。後でもう一度。|방이 가득 찼습니다. 잠시 후 다시 시도하세요.
+房間已關閉。|Room closed.|部屋は閉じられました。|방이 닫혔습니다.
+房間已關閉或代碼錯誤。|Room closed or incorrect code.|部屋が閉じられたか、コードが違います。|방이 닫혔거나 코드가 잘못되었습니다.
+房間最多八人。|Up to eight players per room.|1部屋に最大8人です。|방당 최대 8명입니다.
+缺少行動。|Action missing.|行動が指定されていません。|행동이 지정되지 않았습니다.
+訊息限 1–240 字。|Messages must have 1–240 characters.|メッセージは1〜240文字です。|메시지는 1–240자여야 합니다.
+這位玩家已離房或無法移出。|This player left or cannot be removed.|この人は退室済みか、退出させられません。|이미 퇴장했거나 내보낼 수 없습니다.
+隊伍名單已變更，請重試。|Roster changed. Try again.|名簿が変わりました。再試行してください。|명단이 변경되었습니다. 다시 시도하세요.
+對局已開始或房間已滿，可選擇「觀戰」觀看對局。|Game in progress or room full. Choose Spectate to watch.|対局中または満員です。「観戦する」で見られます。|게임 중이거나 만석입니다. 관전을 선택하세요.
+需要房主及至少兩位玩家。|The host and two or more participants are required.|部屋主と2人以上の参加者が必要です。|방장과 최소 2명의 참가자가 필요합니다.
+請稍等一下再送出。|Wait a moment before sending again.|少し待ってから送信してください。|잠시 후 다시 보내세요.
+請等本局結束後由房主操作。|The host can do that after the match.|対局後に部屋主が操作できます。|대전 종료 후 방장이 진행할 수 있습니다.
+{0} / 8 席|{0} / 8 seats|{0} / 8席|{0} / 8명
+將「{0}」移出房間？|Remove {0} from the room?|{0}を退出させますか？|{0}을 방에서 내보낼까요?
+已複製邀請連結|Invite link copied|招待リンクをコピーしました|초대 링크 복사 완료
+本局已結束|Match finished|対局終了|대전 종료
+正在嘗試重新連線。|Reconnecting…|再接続中…|재연결 중…
+此入口只供離線遊玩，請使用線上遊戲網址。|Use the online game site to join rooms.|オンラインのゲームサイトから参加してください。|온라인 게임 사이트에서 참가하세요.
+我的房間|My room|自分の部屋|내 방
+玩家已就緒，可以開局。|Players ready. You can start.|準備完了。開始できます。|준비 완료. 게임을 시작할 수 있습니다.
+移出|Remove|退出させる|내보내기
+連線中斷，正在重連…|Disconnected. Reconnecting…|切断されました。再接続中…|연결 끊김. 재연결 중…
+連線暫時失敗|Connection failed temporarily|一時的に接続できません|일시적으로 연결할 수 없습니다
+等候房主開始對局。|Waiting for the host to start.|部屋主の開始を待っています。|방장이 시작하기를 기다리는 중입니다.
+等候朋友加入，兩人即可出發。|Waiting for friends. Two players can start.|参加者を待っています。2人から開始できます。|친구를 기다리는 중입니다. 2명부터 시작할 수 있어요.
+對局進行中|Match in progress|対局中|대전 진행 중
+請輸入 8 碼房間代碼。|Enter an 8-character room code.|8桁のルームコードを入力してください。|8자리 방 코드를 입력하세요.
+還沒有訊息。|No messages yet.|まだメッセージはありません。|아직 메시지가 없습니다.
+離開會退出這場對局，確定離開？|Leave this match and give up your seat?|対局から退出しますか？|대전에서 나가시겠어요?
+離開觀戰|Stop spectating|観戦を終了|관전 종료
+不支援此操作。|Unsupported operation.|未対応の操作です。|지원하지 않는 작업입니다.
+找不到頁面。|Page not found.|ページが見つかりません。|페이지를 찾을 수 없습니다.
+連線發生錯誤。|Connection error.|接続エラーです。|연결 오류입니다.
+資料太大。|Request too large.|データが大きすぎます。|데이터가 너무 큽니다.
+資料格式錯誤。|Invalid data format.|データの形式が違います。|데이터 형식 오류입니다.
+請傳送 JSON。|JSON required.|JSONが必要です。|JSON이 필요합니다.
+EXPLORING…|EXPLORING…|探索中…|탐험 중…
+YOUR TURN|YOUR TURN|あなたの番|내 차례
+ADVENTURE COMPLETE|ADVENTURE COMPLETE|冒険終了|모험 종료
+安全區完整 · 第 8 輪首次縮圈|Safe zone intact · First shrink on round 8|安全地帯は全域 · 第8ラウンドに初縮小|안전 구역 유지 · 8라운드에 첫 축소
+全圖濃霧|Fog across the board|全域が霧|전체 안개
+下次縮圈：第 {0} 輪|Next shrink: round {0}|次の縮小は第{0}ラウンド|다음 축소: {0}라운드
+圈外每輪扣 1 血|Lose 1 HP per round outside|圏外は毎ラウンドHP−1|구역 밖은 라운드마다 체력 1 감소
+第 {0} 輪全圖起霧|Fog covers the board in round {0}|第{0}ラウンドに全域が霧|{0}라운드에 전체 안개
+{0} 成為最後的冒險者！|{0} is the last survivor!|{0}が最後の生存者！|{0}이 최후의 생존자입니다!
+房間正更新，請再試一次。|Room is updating. Try again.|更新中です。再試行してください。|방을 갱신 중입니다. 다시 시도하세요.
+房間服務暫時無法連線。|Room service is temporarily unavailable.|ルームサービスに接続できません。|일시적으로 방 서비스에 연결할 수 없습니다.
+缺少資料。|Missing request data.|データがありません。|요청 데이터가 없습니다.
+THE BLADE|THE BLADE|剣|검
+THE ADVENTURE ENDS|THE ADVENTURE ENDS|冒険の結末|모험의 끝
+CORNER QUEST|CORNER QUEST|コーナークエスト|코너 퀘스트
+`;
+  const exact=new Map(), patterns=[];
+  const escapeRegex=value=>value.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  for(const row of catalog.trim().split("\n")){
+    const [key,...values]=row.trim().split("|");
+    if(values.length!==3)throw Error("Invalid translation: "+key);
+    if(/\{\d\}/.test(key)){
+      const expression=key.split(/\{\d\}/).map(escapeRegex).join("(.+?)");
+      patterns.push({multi:/[。！].+/.test(key)||key.includes("，剩餘"),regex:new RegExp("^"+expression+"$"),values,weight:key.replace(/\{\d\}/g,"").length});
+    }else exact.set(key,values);
+  }
+  patterns.sort((a,b)=>b.weight-a.weight);
+  const pieces=new RegExp([...exact.keys()].filter(k=>/[\u3400-\u9fff]/.test(k)).sort((a,b)=>b.length-a.length).map(escapeRegex).join("|"),"g");
+  const languages=["en","ja","ko"];
+  const control=document.getElementById("language"), memo=new Map();
+  let locale="zh-Hant",names=[];
+  try{const stored=localStorage.getItem("cq-language");if(languages.includes(stored))locale=stored;}catch{}
+  function localize(raw,level=0){
+    const s=raw.trim().replace(/\s+/g," "),i=languages.indexOf(locale);
+    if(i<0 || !s)return raw;
+    if(exact.has(s))return exact.get(s)[i];
+    if(!/[\u3400-\u9fff]/.test(s)||level>8)return s;
+    const matchTemplate=multi=>{
+      for(const rule of patterns){
+        if(rule.multi!==multi)continue;
+        const m=rule.regex.exec(s);
+        if(m)return rule.values[i].replace(/\{(\d)\}/g,(_,n)=>localize(m[Number(n)+1],level+1));
+      }
+    };
+    const compound=matchTemplate(true);
+    if(compound)return compound;
+    for(const separator of [" · ",/(?<=[。！])\s*(?=.)/u]){
+      const parts=s.split(separator);
+      if(parts.length>1)return parts.map(v=>localize(v,level+1)).join(typeof separator==="string"?separator:" ");
+    }
+    const phrase=matchTemplate(false);
+    if(phrase)return phrase;
+    if(s.includes("，"))return s.split("，").map(v=>localize(v,level+1)).join(locale==="en"?", ":"、");
+    return s.replace(pieces,k=>exact.get(k)[i]);
+  }
+  function t(source,protect=false){
+    if(locale==="zh-Hant" || !source.trim())return source;
+    const cacheKey=(protect?"1":"0")+source;
+    if(memo.has(cacheKey))return memo.get(cacheKey);
+    let text=source;
+    if(protect)names.forEach((name,i)=>{text=text.replaceAll(name,"\uE000"+i+"\uE001");});
+    let result=localize(text);
+    if(protect)result=result.replace(/\uE000(\d+)\uE001/g,(mark,i)=>names[i]??mark);
+    result=source.match(/^\s*/)[0]+result+source.match(/\s*$/)[0];
+    if(memo.size>6000)memo.clear();memo.set(cacheKey,result);return result;
+  }
+  const storedNodes=new WeakMap();
+  function apply(node,field,value,write,protect){
+    let fields=storedNodes.get(node);
+    const old=fields?.get(field),source=old && old.output===value?old.source:value;
+    const output=t(source,protect);
+    if(output!==value)write(output);
+    if(output!==source||old){
+      if(!fields){fields=new Map();storedNodes.set(node,fields);}
+      fields.set(field,{source,output});
+    }
+  }
+  const skip='script,style,svg,#language,#room-language,#setup-language,#room-code,#chat-history p,#chat-notices button';
+  const namesIn='.player-name,.current-person,.log-entry,#room-members li,#pack-owner,#pack-title,#hint,#winner-title,#winner-text,#result-summary,#loot-notice,#toast,.tile,#room-error';
+  const attrs=["title","aria-label","placeholder"];
+  function visit(node){
+    if(node.nodeType===Node.TEXT_NODE){
+      const p=node.parentElement;
+      if(p&&!p.closest(skip)&&node.data.trim())
+        apply(node,"text",node.data,v=>node.data=v,!!p.closest(namesIn));
+    }else if(node.nodeType===Node.ELEMENT_NODE && !node.closest(skip)){
+      for(const key of attrs)if(node.hasAttribute(key))apply(node,key,node.getAttribute(key),v=>node.setAttribute(key,v),!!node.closest(namesIn));
+      for(const child of node.childNodes)visit(child);
+    }
+  }
+  function selectLanguage(){
+    memo.clear();document.documentElement.lang=locale;
+    for(const picker of document.querySelectorAll("#language,#room-language,#setup-language"))picker.value=locale;
+    visit(document.documentElement);
+  }
+  control.onchange=()=>{
+    locale=control.value;
+    try{localStorage.setItem("cq-language",locale);}catch{}
+    selectLanguage();
+  };
+  window.CQLang={t,names(values){
+    const next=[...new Set(values.filter(Boolean))].sort((a,b)=>b.length-a.length);
+    if(JSON.stringify(names)!==JSON.stringify(next)){names=next;memo.clear();}
+  }};
+  for(const id of ["room-language","setup-language"]){
+    const picker=control.cloneNode(true);picker.id=id;
+    document.getElementById(id+"-slot").append(picker);
+    picker.onchange=()=>{control.value=picker.value;control.onchange();};
+  }
+  selectLanguage();
+  new MutationObserver(changes=>{
+    if(locale==="zh-Hant")return;
+    for(const change of changes){
+      if(change.type==="childList"){for(const node of change.addedNodes)visit(node);}
+      else if(change.type==="attributes"){
+        const n=change.target,key=change.attributeName;
+        if(n.hasAttribute(key)&&!n.closest(skip))apply(n,key,n.getAttribute(key),v=>n.setAttribute(key,v),!!n.closest(namesIn));
+      }else visit(change.target);
+    }
+  }).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
+})();

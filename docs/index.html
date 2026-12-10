@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ece9df" />
+    <script>
+      (() => {
+        const key = "corner-quest-theme";
+        const system = window.matchMedia("(prefers-color-scheme: dark)");
+        let choice;
+        try { choice = localStorage.getItem(key); } catch {}
+        function applyTheme() {
+          const dark = choice === "dark" || (choice !== "light" && system.matches);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          document.querySelector('meta[name="theme-color"]').content = dark ? "#191822" : "#ece9df";
+          document.getElementById("theme-toggle")?.setAttribute("aria-pressed", String(dark));
+        }
+        applyTheme();
+        system.addEventListener("change", applyTheme);
+        window.addEventListener("storage", event => {
+          if (event.key === key || event.key === null) { choice = event.newValue; applyTheme(); }
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+          applyTheme();
+          document.getElementById("theme-toggle").onclick = () => {
+            choice = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(key, choice); } catch {}
+            applyTheme();
+          };
+        });
+      })();
+    </script>
+    <title>四隅探險 Corner Quest</title>
+    <link rel="stylesheet" href="style.css?v=feeds1" />
+    <link rel="stylesheet" href="battle.css?v=v100" />
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#362f40"></head>
+  <body class="at-home">
+    <div class="app-shell">
+      <header class="header">
+        <a class="brand" href="#" aria-label="四隅探險首頁"
+          ><span class="brand-mark">✣</span
+          ><span>CORNER<span class="brand-bottom">QUEST</span></span></a
+        >
+
+        <nav><select id="language" aria-label="Language / 語言"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
+          <button id="theme-toggle" type="button" aria-pressed="false"><span aria-hidden="true">☾</span> 深色模式</button>
+          <button class="home-link" data-home id="back-home" type="button">回首頁</button>
+          <button
+            class="icon-button"
+            id="sound-button"
+            aria-label="開啟音效"
+            title="開啟音效"
+          ></button
+          ><button class="text-button" id="help-button">
+            遊戲指南 <span>↗</span></button
+          ><button class="dark-button" id="new-button">
+            新對局 <span>＋</span>
+          </button>
+        </nav>
+      </header>
+      <main id="landing" aria-labelledby="home-title">
+        <section class="book-cover">
+          <div class="cover-copy"><p class="cover-kicker" lang="en">Corner Quest</p>
+            <h1 id="home-title">四隅探險</h1>
+            <p class="cover-lead">從邊境出發，霧中相遇。</p>
+            <p class="cover-desc">帶著三顆心踏上棋盤。下一張牌，會是救命的藥水，還是一條被巨石封住的路？</p>
+            <div class="cover-actions"><button id="home-online">和朋友連線</button><button id="home-local">本機遊玩</button></div>
+            <p class="cover-meta">2–8 人參賽 · 回合制翻牌冒險</p><p id="home-match-note" class="cover-meta" hidden>線上對局進行中，回合倒數會繼續。</p>
+            <button id="home-resume" hidden>繼續上次的對局 →</button>
+            <div class="journal-entry"><button type="button" id="profile-open" class="home-link">帳戶與對局紀錄</button> <span id="profile-badge">訪客</span></div>
+          </div>
+          <div class="cover-deck" aria-hidden="true"><div class="print-card print-bow"><i data-art="bow"></i><b>弓箭</b></div><div class="print-card print-potion"><i data-art="potion"></i><b>藥水</b></div><div class="print-card print-sword"><small>THE BLADE</small><i data-art="sword"></i><b>劍</b></div></div>
+        </section>
+        <section class="field-notes" aria-label="冒險玩法">
+          <article><i data-art="compass"></i><div><h2>探路翻牌</h2><p>每次踏出一格。石頭擋路時，試著用跳步越過它。</p></div></article>
+          <article><i data-art="bow"></i><div><h2>把握射程</h2><p>撿起武器，留意對手的裝備。每把武器都只有一次出手機會。</p></div></article>
+          <article><i data-art="teleport"></i><div><h2>穿越迷霧</h2><p>虛線預告下一波霧區。趁霧靠近前，替自己留一條路。</p></div></article>
+        </section>
+      </main>
+      <main id="play-screen" hidden>
+        <section id="pack" class="pack battle-drawer" popover="auto" aria-labelledby="pack-title">
+          <div class="pack-heading"><span id="pack-emblem" aria-hidden="true"></span><h2 id="pack-title">我的背包</h2><span id="pack-count"></span><select id="pack-owner" aria-label="查看玩家背包" hidden></select><button type="button" class="pack-close" popovertarget="pack" popovertargetaction="hide" aria-label="關閉">×</button></div>
+          <div id="pack-cards" class="pack-cards"></div>
+        </section>
+        <section id="overview" popover aria-labelledby="overview-title">
+          <div class="atlas-head"><h2 id="overview-title">戰場全圖</h2><button type="button" class="home-link" popovertarget="overview" popovertargetaction="hide">返回</button></div>
+          <p>點選地圖或角色即可定位。</p><canvas id="overview-map" aria-hidden="true"></canvas><div id="overview-roster"></div>
+        </section>
+        <div class="battle-stage">
+          <section class="arena-panel" aria-label="遊戲棋盤">
+            <header class="battle-bar">
+              <button type="button" class="battle-home" data-home aria-label="回首頁"><span aria-hidden="true">✣</span> <b>Corner Quest</b></button>
+              <span id="board-size"></span>
+              <span id="active-name"></span><span id="round-label"></span><strong id="turn-clock" role="timer" aria-label="回合倒數"></strong>
+              <div class="board-scale" role="group" aria-label="棋盤縮放">
+                <button type="button" id="zoom-out" aria-label="縮小棋盤" title="縮小棋盤">−</button>
+                <button type="button" id="zoom-reset" aria-label="恢復預設大小" title="恢復預設大小">100%</button>
+                <button type="button" id="zoom-in" aria-label="放大棋盤" title="放大棋盤">＋</button>
+              </div>
+            </header>
+            <div id="postgame-bar" class="match-results" hidden>
+              <button type="button" class="home-link" data-home>回首頁</button>
+              <button type="button" class="home-link" data-postgame-leave hidden>離開房間</button>
+              <button id="reveal-cards" class="pass-button">揭曉剩餘卡牌</button>
+              <button id="result-summary" class="pass-button"></button>
+            </div>
+            <div id="target-bar" hidden><strong id="target-name"></strong><button type="button" id="cancel-target">取消施法，改走一步</button></div>
+            <div class="table-desk">
+              <aside class="table-left"><section class="desk-box"><h2 id="own-title">我的狀態</h2><div id="own-status"></div></section>
+                <section class="desk-box"><h2>小地圖</h2><button type="button" id="mini-open" popovertarget="overview" aria-label="戰場全圖"><canvas id="mini-canvas"></canvas></button></section><section class="desk-box field-summary"><h2>戰場概況</h2><dl><dt>存活玩家</dt><dd id="alive-total"></dd><dt>未翻卡牌</dt><dd id="covered-total"></dd></dl><div id="desk-storm"></div></section></aside>
+            <div class="board-surround"><nav id="cube-controls" hidden aria-label="立體視角"><span>拖曳旋轉</span><button type="button" data-face="0">前</button><button type="button" data-face="1">右</button><button type="button" data-face="2">後</button><button type="button" data-face="3">左</button><button type="button" data-face="4">頂</button><button type="button" data-face="5">底</button></nav><div class="board-sheet">
+              <div
+                id="column-labels"
+                class="column-labels"
+                aria-hidden="true"
+              ></div>
+              <div class="board-row">
+                <div
+                  id="row-labels"
+                  class="row-labels"
+                  aria-hidden="true"
+                ></div>
+                <div
+                  id="board"
+                  class="board"
+                  role="group"
+                  aria-label="冒險棋盤"
+                ></div>
+              </div>
+            </div>
+            </div>
+            <div id="pawn-status" role="tooltip" hidden></div>
+              <aside class="table-right"><section class="desk-box desk-notes">            <div class="battle-hint"><div id="hint" class="hint" role="status"></div></div>
+<section class="feed-group"><h2>我的動態</h2><ol id="my-feedback"></ol></section><section class="feed-group"><h2>其他玩家</h2><ol id="desk-events"></ol></section></section><div id="desk-chat"></div></aside>
+            </div>
+          </section>
+          <button id="players-shortcut" class="edge-handle" type="button" aria-controls="players-drawer" aria-expanded="false"><i data-art="people"></i><span>玩家狀態</span></button>
+          <nav class="battle-rail" aria-label="對局工具">
+            <button id="pass-button" type="button"><span>結束回合</span></button>
+            <button id="pack-shortcut" class="edge-handle" type="button" aria-controls="pack" aria-expanded="false"><span id="pack-shortcut-icon"></span>背包 <b id="pack-total"></b></button>
+            <div class="rail-tools"><button type="button" popovertarget="log-drawer"><i data-art="scan"></i><span>紀錄</span></button><button type="button" popovertarget="menu-drawer"><i data-art="compass"></i><span>選單</span></button></div>
+          </nav>
+          <section id="players-drawer" class="battle-drawer" popover aria-labelledby="players-drawer-title"><div class="drawer-head"><h2 id="players-drawer-title">玩家狀態</h2><button type="button" class="home-link" popovertarget="players-drawer" popovertargetaction="hide">返回</button></div><div id="session-label" class="session-label"></div><section id="players" class="players" aria-label="玩家狀態"></section></section>
+          <section id="log-drawer" class="battle-drawer" popover aria-labelledby="log-drawer-title"><div class="drawer-head"><h2 id="log-drawer-title">紀錄</h2><button type="button" class="home-link" popovertarget="log-drawer" popovertargetaction="hide">返回</button></div>
+            <div id="match-chat"></div><div id="storm-note" class="storm-note"></div>
+            <div class="board-footer"><div class="legend"><span><i class="legend-box covered"></i>未探索</span><span><i class="legend-box walkable"></i>可移動</span><span><i class="legend-box target"></i>可攻擊</span></div><span id="exploration"></span></div>
+            <section class="log-panel"><div class="section-heading">冒險紀錄</div><div id="log" class="log" aria-live="polite" aria-relevant="additions"></div></section>
+          </section>
+          <section id="menu-drawer" class="battle-drawer" popover aria-labelledby="menu-drawer-title"><div class="drawer-head"><h2 id="menu-drawer-title">選單</h2><button type="button" class="home-link" popovertarget="menu-drawer" popovertargetaction="hide">返回</button></div>
+            <div id="match-settings"></div><div class="menu-actions">
+              <button type="button" id="online-button" class="home-link">線上房間</button><button type="button" id="match-chat-link" class="home-link" hidden>聊天紀錄</button><button type="button" id="match-leave" class="home-link" hidden>離開房間</button>
+              <button type="button" id="map-shortcut" class="home-link">戰場全圖</button><button type="button" id="center-pawn" class="home-link">定位棋子</button>
+            </div><span id="network-note" role="status"></span><div id="match-credits"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div id="loot-notice" aria-live="polite" aria-atomic="true"></div>
+    <div id="chat-notices" popover="manual" aria-live="polite" aria-relevant="additions"></div><div id="toast" class="toast" role="status"></div>
+    <dialog id="room-dialog"><div class="room-head"><button type="button" class="home-link dialog-back" id="room-close">返回</button><h2>線上房間</h2><span id="room-language-slot"></span></div>
+<div id="room-entry"><label class="field-label">玩家暱稱<input id="room-name" maxlength="16" autocomplete="nickname" placeholder="輸入暱稱"></label>
+<label class="field-label">地圖外形<select id="room-shape"><option value="auto">依參賽人數</option><option value="4">長方形</option><option value="5">五邊形</option><option value="6">六邊形</option><option value="7">七邊形</option><option value="8">八邊形</option><option value="9">立體探險</option></select></label><label class="map-size-choice"><input id="room-auto-size" type="checkbox" checked> 依參賽人數自動調整大小</label><div class="room-config"><label>棋盤寬度<input id="room-width" type="number" min="6" max="26" value="16"></label><label>棋盤高度<input id="room-height" type="number" min="6" max="22" value="12"></label></div>
+<button id="room-create" class="dark-button full-button">建立房間</button>
+<label class="field-label">已有朋友的房間代碼？<input id="join-code" maxlength="8" autocomplete="off" placeholder="8 碼房間代碼"></label><button id="room-join" class="pass-button">加入房間</button><button id="room-watch" class="pass-button">觀戰</button></div>
+<div id="room-lobby" hidden><p>房間代碼 <strong id="room-code"></strong></p><p id="room-map"></p><label class="field-label">邀請連結<input id="room-invite" readonly></label><button id="room-copy" class="pass-button">複製邀請連結</button><label id="team-switch" class="map-size-choice"><input type="checkbox" id="room-teams"> 團隊對戰</label><ol id="room-members"></ol><div id="bot-controls" hidden><button id="bot-add" class="pass-button">＋ 加入電腦</button><button id="bot-remove" class="text-button">移除一位電腦</button></div><div id="lobby-chat"></div><p id="room-status" role="status"></p><button id="room-start" class="dark-button">開始對局</button><button id="room-rematch" class="dark-button" hidden>返回等待室</button><button id="room-leave" class="text-button">離開房間</button></div><p id="room-error" role="alert"></p></dialog>
+<section id="party-chat" class="chat-panel" hidden><div class="section-heading">聊天紀錄 <small>房內對話</small></div><div class="chat-history" id="chat-history" role="log" aria-live="polite"></div><form id="chat-form"><input id="chat-input" maxlength="240" autocomplete="off" placeholder="和大家說點什麼…" aria-label="聊天訊息"><button class="dark-button" type="submit">送出</button></form></section>
+<dialog id="setup-dialog">
+      <form id="setup-form">
+        <div class="setup-title"><button type="button" class="home-link dialog-back" id="cancel-setup">返回</button><h2>新對局</h2><span id="setup-language-slot"></span></div>
+        <label class="field-label">遊戲模式</label>
+        <div class="mode-options">
+          <label
+            ><input type="radio" name="gameMode" value="solo" checked /><span
+              ><b>單人冒險</b><small>你與電腦玩家</small></span
+            ></label
+          ><label
+            ><input type="radio" name="gameMode" value="local" /><span
+              ><b>好友同樂</b><small>2–8 人共用一台裝置</small></span
+            ></label
+          >
+        </div>
+        <label class="field-label"><span id="count-caption">參賽人數</span> <select id="local-count"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><label id="same-device-bots" class="field-label" hidden>加上電腦 <select id="local-bots"><option>0</option></select></label><label class="field-label">地圖外形<select id="local-shape"><option value="auto">依參賽人數</option><option value="4">長方形</option><option value="5">五邊形</option><option value="6">六邊形</option><option value="7">七邊形</option><option value="8">八邊形</option><option value="9">立體探險</option></select></label><label class="map-size-choice"><input id="local-auto-size" type="checkbox" checked> 依參賽人數自動調整大小</label><div class="size-inputs">
+          <label
+            >棋盤寬度 <output id="width-output">16</output
+            ><input
+              id="width-input"
+              type="range"
+              min="6"
+              max="26"
+              value="16" /></label
+          ><label
+            >棋盤高度 <output id="height-output">12</output
+            ><input id="height-input" type="range" min="6" max="22" value="12"
+          /></label>
+        </div>
+        <label class="map-size-choice"><input id="local-teams" type="checkbox"> 團隊對戰</label><div id="local-teams-list" class="team-list" hidden></div>
+        <div class="setup-note">
+          每位玩家以 3 格生命與 1 瓶藥水空手出發，武器和炸彈須翻牌取得。<br />新對局會取代目前進度；遊戲會自動儲存在此瀏覽器。
+        </div>
+        <div class="dialog-buttons">
+          <button class="dark-button" type="submit">
+            開始冒險 <span>↗</span>
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="help-dialog">
+      <div class="setup-title"><button type="button" class="home-link dialog-back" id="close-help">返回</button><h2>遊戲指南</h2></div>
+      <div class="rules"><p><b>團隊對戰</b>分成兩至四隊。隊友免受友方武器和炸彈傷害，投彈者仍會受傷。最後仍有人存活的隊伍獲勝。</p>
+        <p>
+          <b>01 / 輪流行動</b
+          >玩家從不同的角落出發。每回合選擇移動、攻擊、使用道具或跳過；最後存活的玩家獲勝。
+        </p>
+        <p>
+          <b>02 / 翻牌探索</b
+          >每張蓋牌都有武器、補品、道具或石頭。點擊上下左右相鄰一格，翻牌並移入。翻到石頭時留在原地，仍消耗本回合。不可斜走，也不能走進其他玩家的格子。
+        </p>
+        <p>
+          <b>03 / 武器與射程</b
+          >每把武器命中一次即消耗，同款可累積。選錯目標不消耗武器或回合。所有武器都按上下左右的最短步數計算距離。射程內的任一對手都能打到，石頭與其他玩家不會擋住攻擊。
+        </p>
+        <p>
+          <b>04 / 補給與爆破</b>藥水回復 2 血，醫療包補滿；生命果實直接增加 1
+          格血量（最多 8 格），護盾擋 2 點傷害。每顆炸彈只能投擲一次。可投至距離
+          3 格內，炸開目標及上下左右的石頭、翻開卡片，並造成 2
+          點傷害，自己也會受傷。偵察卷軸翻開自身 2 格內的卡片。
+        </p>
+        <p>
+          <b>05 / 傳送與跳步</b>傳送可抵達 4
+          格內已翻開、無人無物的空地。跳步可往上下左右跳整整 2
+          格，中間的牌與石頭保持原狀。若落點是蓋牌，只翻開落點；翻到石頭會留在原地。兩種道具每次消耗一個與一回合。
+        </p>
+        <p>
+          <b>06 / 霧區與回合時間</b>新局的最終安全區隨機落在可到達的地點。每次只縮一側一格，虛線預告下一批霧區，並按繞過石頭的步數預留時間。每輪開始時，圈外玩家直接失去 1 血。最終安全區不再縮小，20 輪後仍未分勝負則平手。每回合有 5 秒準備與 30 秒行動，可提前出手，逾時自動換人。</p><p><b>07 / 空手時</b
+          >點背包裡的武器，再點射程內的對手攻擊。地圖與生還玩家手中的武器和炸彈全部用盡時，以平手結束。
+        </p>
+      </div>
+      <h3>武器圖鑑</h3><div id="item-guide" class="item-guide"></div>
+      <h3>補給與奇遇</h3><div id="supply-guide" class="item-guide"></div>
+    </dialog>
+    <dialog id="winner-dialog">
+      <div class="winner-art">✦</div>
+      <div class="dialog-eyebrow">THE ADVENTURE ENDS</div>
+      <h2 id="winner-title"></h2>
+      <p id="winner-text"></p>
+      <div class="result-exits">
+        <button type="button" class="home-link" data-home>回首頁</button>
+        <button type="button" class="home-link" data-postgame-leave hidden>離開房間</button>
+      </div>
+      <div class="dialog-buttons">
+        <button class="text-button" id="close-result">關閉</button><button class="text-button" id="review-button">查看剩餘卡牌</button
+        ><button class="dark-button" id="again-button">
+          再來一局 <span>↗</span>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="profile-dialog" aria-labelledby="profile-title">
+      <div class="setup-title"><button class="home-link dialog-back" id="profile-back" type="button">返回</button><h2 id="profile-title">帳戶與對局紀錄</h2></div>
+      <div id="account-status"></div>
+      <div id="auth-options"><button class="pass-button" id="show-login">登入</button> <button class="home-link" id="show-register">註冊帳號</button> <button class="text-button" id="guest-play">以訪客遊玩</button></div>
+      <form id="account-form" hidden><label class="field-label">帳號<input id="account-name" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_]{3,32}" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+        <small>使用 3–32 個英文字母、數字或底線。</small>
+        <label class="field-label">密碼<input type="password" required id="account-password" maxlength="128" autocomplete="current-password"></label>
+        <div id="register-terms" hidden><small>密碼至少 10 個字元。</small><label><input type="checkbox" id="accept-policy"> 我已閱讀並同意隱私權政策</label></div>
+        <button type="submit" class="dark-button" id="auth-submit">登入</button>
+      </form>
+      <button class="text-button" id="sign-out" hidden>登出</button>
+      <p id="account-message" role="status"></p>
+      <h3>最近對局</h3><ol id="match-history"></ol>
+      <details id="privacy-policy"><summary>隱私權政策</summary><p>訪客的最近對局儲存在此瀏覽器。註冊後，伺服器會儲存帳號、加鹽雜湊的密碼、同意政策的時間與版本，以及最近 20 場對局摘要。</p><p>登入使用必要的 Cookie，最多維持 30 天。對局摘要只供登入此帳號的人查閱。登出後，此裝置會回到訪客模式。</p><p>登入時會短暫記錄嘗試次數以保護帳戶。請使用遊戲專用密碼，目前未提供密碼重設。</p></details>
+    </dialog>
+    <footer class="game-credits">製作者：陳昱翰 · 版本 1.0.0</footer>
+    <script src="i18n.js?v=v100"></script>
+    <script src="online-api.js?v=v100"></script>
+    <script src="engine.js?v=v100"></script>
+    <script src="rooms.js?v=feeds1"></script>
+    <script src="profile.js?v=journal1"></script>
+    <script src="game.js?v=v100"></script>
+  <script src="install.js"></script></body>
+</html>

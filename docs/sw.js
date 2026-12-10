@@ -1,0 +1,11 @@
+const cacheName="cq-pages-1.0.0";
+const shell=["./","index.html","game.js","engine.js","rooms.js","profile.js","online-api.js","i18n.js","battle.css","style.css","atlas.svg","adventurers.webp","adventurers-party.webp","manifest.webmanifest","install.js","icon-192.png","icon-512.png"];
+self.addEventListener("install",event=>event.waitUntil(caches.open(cacheName).then(c=>c.addAll(shell))));
+self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("cq-pages-")&&k!==cacheName).map(k=>caches.delete(k))))));
+self.addEventListener("fetch",event=>{
+  const req=event.request,u=new URL(req.url);
+  if(req.method!=="GET"||!u.href.startsWith(self.registration.scope))return;
+  const relative=u.pathname.slice(new URL(self.registration.scope).pathname.length);
+  if(relative && !shell.includes(relative))return;
+  event.respondWith(fetch(req).catch(async()=>{const c=await caches.open(cacheName);return await c.match(relative||"./",{ignoreSearch:true})||Response.error();}));
+});
