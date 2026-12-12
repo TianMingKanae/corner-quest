@@ -100,7 +100,8 @@
           "'": "&#39;",
         })[c],
     );
-  const portrait = id => `<div class="avatar portrait portrait-${id}" aria-hidden="true"></div>`;
+  let portraits=[];
+  const portrait = id => `<div class="avatar portrait portrait-${portraits[id]}" aria-hidden="true"></div>`;
   let state,
     mode = "move",
     selectedWeapon = null,
@@ -391,6 +392,8 @@
     document.body.classList.toggle("thinking", !isHuman && !state.over);
     const online = state.mode === "online";
     if(online ? rooms.playing&&!rooms.watching : hasLocalGame&&!rooms.active&&home.hidden)recordMatch();
+    portraits=window.CQWardrobe.roster(state.players,!online);
+    $("style-result").hidden=online && rooms.watching;
     drawOverview();
     renderInitiative();
     const roster = online ? state.players.filter(p=>rooms.members.some(m=>m.seat===p.id)) : state.players;
@@ -458,7 +461,7 @@
           classes += recent.effect === "bomb" ? " boom" : " recent";
         const label = `${String.fromCharCode(65 + t.x)}${t.y + 1}，${q ? `${q.name}${q.team!=null?"，"+E.teamLabel(q.team):""}，${q.hp} 格生命` : covered ? "未探索卡片" : (E.WEAPONS[t.type] || E.ITEMS[t.type]).name}${movable ? "，可移動" : ""}${target ? "，可攻擊" : inRange ? "，射程內" : ""}`;
         const content = q
-          ? `<span class="portrait portrait-${q.id}" aria-hidden="true"></span><span class="pawn-number" data-number="${q.id+1}">P${q.id + 1}${q.team!=null?"·"+String.fromCharCode(65+q.team):""}</span>`
+          ? `<span class="portrait portrait-${portraits[q.id]}" aria-hidden="true"></span><span class="pawn-number" data-number="${q.id+1}">P${q.id + 1}${q.team!=null?"·"+String.fromCharCode(65+q.team):""}</span>`
           : covered
             ? svg("cardback", "card-symbol")
             : t.type === "empty"
@@ -479,6 +482,10 @@
       if(focus!==lastCubeFocus){faceCamera(cubeFace(viewer),true);lastCubeFocus=focus;}
     }else{lastCubeFocus=null;board.innerHTML=tileMarkup.join("");}
     const own=rooms.watching?p:online?state.players[rooms.seat]:state.mode==="solo"?state.players[0]:p;
+    const illustration=$("own-illustration");
+    const focus=own && portraits[own.id];
+    illustration.hidden=focus==null || rooms.watching || state.mode==="local" || (online && rooms.seat!==own?.id);
+    if(!illustration.hidden)window.CQWardrobe.illustrate(illustration,focus);
     const card=own && $("players").querySelector(`[data-seat="${own.id}"]`);
     $("own-status").replaceChildren(...(card?[card.cloneNode(true)]:[]));
     $("own-title").textContent=rooms.watching||state.mode==="local"?"目前行動者":"我的狀態";
@@ -570,7 +577,7 @@
       !home.hidden || rooms.active || state.mode==="online" || state.over ||
       humanTurn() ||
       $("setup-dialog").open ||
-      $("help-dialog").open || $("deck-dialog").open
+      $("help-dialog").open || $("deck-dialog").open || $("wardrobe").open
     )
       return;
     const token = gameToken;
@@ -936,6 +943,8 @@
   $("close-help").addEventListener("click", () => $("help-dialog").close());
   $("help-dialog").addEventListener("close", scheduleAI);
   $("deck-dialog").addEventListener("close", scheduleAI);
+  $("wardrobe").addEventListener("close",scheduleAI);
+  window.addEventListener("cq-look",()=>{if(home.hidden && state.mode!=="online")render();});
   $("item-guide").innerHTML = Object.entries(E.WEAPONS)
     .map(
       ([key, w]) =>

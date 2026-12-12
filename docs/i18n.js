@@ -151,6 +151,47 @@
 困難|Hard|難しい|어려움|Difícil
 簡單|Easy|やさしい|쉬움|Fácil
 一般|Normal|ふつう|보통|Normal
+放大插畫|Enlarge artwork|イラストを拡大|일러스트 확대|Ampliar ilustración
+造型衣櫥|Wardrobe|衣装室|옷장|Vestuario
+選擇造型|Choose outfit|衣装を選ぶ|의상 선택|Elegir atuendo
+選擇角色|Choose character|キャラを選ぶ|캐릭터 선택|Elegir personaje
+輕旅裝|Light travel|旅の軽装|여행복|Viaje ligero
+女僕裝|Maid|メイド服|메이드복|Doncella
+兔女郎|Bunny|バニーガール|바니걸|Conejita
+居家內衣|Loungewear|ルームウェア|홈웨어|Ropa de casa
+蕾絲內衣|Lace lingerie|レースランジェリー|레이스 란제리|Lencería de encaje
+造型全數解鎖|All outfits unlocked|全衣装を解放|모든 의상 해금|Todo desbloqueado
+下一套造型|Next outfit|次の衣装|다음 의상|Próximo atuendo
+新造型已解鎖|New outfit unlocked|新しい衣装を解放|새 의상 해금|Nuevo atuendo desbloqueado
+菲|Faye|フェイ|페이|Faye
+賽琳|Selene|セレーネ|셀레네|Selene
+諾拉|Nora|ノラ|노라|Nora
+凜|Rin|リン|린|Rin
+林地遊俠|Forest Ranger|森の狩人|숲의 순찰자|Exploradora del bosque
+月影魔女|Lunar Witch|月影の魔女|달그림자 마녀|Bruja lunar
+飛艇商人|Airship Trader|飛空艇の商人|비행선 상인|Mercader aérea
+夜櫻斥候|Night Scout|夜桜の斥候|밤벚꽃 정찰병|Exploradora nocturna
+楓谷瀑布|Maple Falls|紅葉の滝|단풍 폭포|Cascada de Arce
+月映星塔|Lunar Spire|月映の塔|달빛 첨탑|Torre Lunar
+金帆商港|Golden Harbor|黄金の港|황금 항구|Puerto Dorado
+櫻燈古城|Sakura Keep|桜灯の城|벚꽃 성|Castillo Sakura
+冒險裝|Adventurer|冒険服|모험복|Exploración
+夏日尊爵|Summer Prestige|夏のプレステージ|여름 프레스티지|Verano de lujo
+解鎖進度|Unlock progress|解放状況|해금 진행도|Progreso
+完成對局即可累積，勝負與平手都算。觀戰和中途離場不計。|Wins, losses and draws count. Watching or leaving early does not.|勝敗や引き分けにかかわらず、最後まで遊ぶと加算されます。観戦と途中退出は対象外です。|승패와 무승부에 관계없이 끝까지 플레이하면 집계됩니다. 관전과 중도 퇴장은 제외됩니다.|Se cuentan victorias, derrotas y empates. Observar o salir antes de tiempo no cuenta.
+套用造型|Equip|着替える|착용|Equipar
+已穿戴|Equipped|着用中|착용 중|En uso
+依座位分配|Use seat defaults|席順に戻す|좌석순으로 초기화|Según asiento
+再完成 {0} 場解鎖|Finish {0} more to unlock|あと{0}戦で解放|{0}판 더 완료하면 해금|Faltan {0} partidas
+潮汐領航員|Tide Navigator|潮の航海士|조류 항해사|Navegante de las mareas
+銀霜魔導士|Frost Mage|銀霜の魔導士|은빛 서리 마도사|Maga de la escarcha
+赤砂尋寶家|Dune Seeker|赤砂の探宝家|붉은 사막 탐험가|Cazatesoros del desierto
+飛空艇船長|Airship Captain|飛空艇の船長|비공정 선장|Capitana del cielo
+澪|Mio|ミオ|미오|Mio
+露娜|Luna|ルナ|루나|Luna
+蕾雅|Rhea|レイア|레아|Rea
+艾莉絲|Iris|アイリス|아이리스|Iris
+為保留造型解鎖進度，訪客的瀏覽器或已登入帳號的伺服器會另存最多 48 個已完成對局的識別碼。|To preserve outfit progress, up to 48 completed match IDs are kept in the browser for guests or on the server for signed-in accounts.|衣装の解放状況を保つため、完了した対局のIDを最大48件までゲストはブラウザー、ログイン中はサーバーに保存します。|의상 해금 진행도를 유지하기 위해 완료한 경기 ID를 최대 48개까지 게스트는 브라우저에, 로그인 계정은 서버에 저장합니다.|Para conservar los atuendos, se guardan hasta 48 identificadores de partidas completadas en el navegador de los invitados o en el servidor de las cuentas registradas.
 牌背風格|Card backs|カードの裏面|카드 뒷면|Dorsos
 首頁插畫|Cover art|表紙イラスト|표지 그림|Portadas
 暫停輪播|Pause slideshow|スライドを停止|슬라이드 정지|Pausar carrusel
@@ -482,6 +523,7 @@ CORNER QUEST|CORNER QUEST|コーナークエスト|코너 퀘스트|CORNER QUEST
         if(m){
           let template=rule.values[i];
           if(locale==="es"){
+            if(template==="Faltan {0} partidas" && m[1]==="1")template="Falta {0} partida";
             const forms={objetos:"objeto",personas:"persona",bots:"bot",jugadores:"jugador",rondas:"ronda",cartas:"carta",rocas:"roca"};
             template=template.replace(/\{(\d)\} (objetos|personas|bots|jugadores|rondas|cartas|rocas)\b/g,
               (text,n,word)=>m[Number(n)+1]==="1"?"{"+n+"} "+forms[word]:text)

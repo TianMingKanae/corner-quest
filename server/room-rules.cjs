@@ -2,7 +2,8 @@
 function roomRules(E,seatRng=Math.random,rlAction) {
   const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>v.toString(16).padStart(2,"0")).join("");
   const json=(status,data)=>({status,data});
-const member=(name,now)=>({id:randomHex(10),seen:now,name:String(name||"旅人").trim().slice(0,16)||"旅人",token:randomHex(24),left:false});
+const validLook=value=>Number.isInteger(value)&&value>=0&&value<56?value:null;
+const member=(name,now,look)=>({look:validLook(look),id:randomHex(10),seen:now,name:String(name||"旅人").trim().slice(0,16)||"旅人",token:randomHex(24),left:false});
 function fail(status,message){throw Object.assign(new Error(message),{status});}
 function armClock(room,now){
   const g=room.game;
@@ -57,13 +58,13 @@ function nextTeam(room){
 }
 function snapshot(room,me){
   const {code,game,revision,seats}=room;
-  return {code,revision,teams:!!room.teams,deadline:room.deadline||null,serverNow:Date.now(),chat:me ? (room.chat||[]).slice(-10) : [],seat:seats.indexOf(me),host:!!me && room.host===me,phase:game?"playing":"lobby",members:seats.map((p,seat)=>({id:p.id,seat,team:p.team??(seat%2),name:p.name,left:p.left,host:p===room.host,bot:!!p.bot,strategy:p.strategy})).filter(p=>!p.left),...roomSize(room),autoSize:!!room.autoSize,shape:room.shape||"auto",
+  return {code,revision,teams:!!room.teams,deadline:room.deadline||null,serverNow:Date.now(),chat:me ? (room.chat||[]).slice(-10) : [],seat:seats.indexOf(me),host:!!me && room.host===me,phase:game?"playing":"lobby",members:seats.map((p,seat)=>({id:p.id,seat,team:p.team??(seat%2),name:p.name,left:p.left,host:p===room.host,bot:!!p.bot,strategy:p.strategy,look:p.look})).filter(p=>!p.left),...roomSize(room),autoSize:!!room.autoSize,shape:room.shape||"auto",
     game:game?{...game,matchId:game.matchId||code,tiles:game.tiles.map(t=>game.over||t.revealed?t:{x:t.x,y:t.y,revealed:false,type:"covered"})}:null};
 }
   return function handle(rooms,{code,op,data,authorization,since,now=Date.now()}){
       if(!code){
         if(rooms.size>=256)fail(503,"房間已滿，請稍後再試。");
-        const me=member(data.name,now);let key;do{key=randomHex(4).toUpperCase();}while(rooms.has(key));
+        const me=member(data.name,now,data.look);let key;do{key=randomHex(4).toUpperCase();}while(rooms.has(key));
         const room={code:key,teams:data.teams===true,autoSize:data.autoSize===true||(data.width==null&&data.height==null),shape:Object.hasOwn(E.SHAPES,data.shape)?Number(data.shape):"auto",seats:[me],host:me,width:Math.max(6,Math.min(E.BOARD.maxWidth,parseInt(data.width)||16)),height:Math.max(6,Math.min(E.BOARD.maxHeight,parseInt(data.height)||12)),revision:0,last:Date.now(),game:null};
         rooms.set(key,room);return json(201,{...snapshot(room,me),token:me.token});
       }
@@ -76,7 +77,7 @@ function snapshot(room,me){
       }
       if(op==="join"){
         if(room.game||room.seats.length>=E.MAX_PLAYERS)fail(409,"對局已開始或房間已滿，可選擇「觀戰」觀看對局。");
-        const me=member(data.name,now);me.team=nextTeam(room);room.seats.push(me);room.revision++;room.last=Date.now();return json(200,{...snapshot(room,me),token:me.token});
+        const me=member(data.name,now,data.look);me.team=nextTeam(room);room.seats.push(me);room.revision++;room.last=Date.now();return json(200,{...snapshot(room,me),token:me.token});
       }
       const me=room.seats.find(p=>!p.left&&!p.bot&&authorization==="Bearer "+p.token);
       if(!me)return json(403,{error:"你已離開房間或已被移出。"});
@@ -92,6 +93,9 @@ function snapshot(room,me){
         (room.chat??=[]).push({id:room.revision+1,name:me.name,sender:me.id,text:data.text.trim(),at:now});
         room.chat=room.chat.slice(-10);
 
+      }else if(op==="look"){
+        me.look=validLook(data.look);
+        if(room.game)room.game.players[room.seats.indexOf(me)].look=me.look;
       }else if(op==="bot"){
         if(room.game||room.host!==me)fail(403,"只有房主可在開局前調整電腦玩家。");
         if(data.remove){
@@ -120,7 +124,7 @@ function snapshot(room,me){
         E.randomizeMatch(room.game,seatRng);
         room.game.players.forEach((p,i)=>{
           const seat=room.seats[i];
-          p.name=seat.name;p.bot=!!seat.bot;p.rl=!!seat.rl;if(p.bot)p.strategy=seat.strategy??(p.rl?"rl":"classic");
+          p.name=seat.name;p.look=seat.look;p.bot=!!seat.bot;p.rl=!!seat.rl;if(p.bot)p.strategy=seat.strategy??(p.rl?"rl":"classic");
           if(room.teams)p.team=seat.team??i%2;
         });
         armClock(room,now);

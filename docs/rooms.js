@@ -80,10 +80,11 @@ window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot}){
     window.CQLang.names(room.members.filter(m=>!m.bot).map(m=>m.name));
     $("team-switch").hidden=!room.host||!!room.game;
     $("room-teams").checked=!!room.teams;
+    const portraits=window.CQWardrobe.roster(room.members);
     $("room-members").replaceChildren(...room.members.map(m=>{
       const li=document.createElement("li");li.textContent=m.name+(m.seat===room.seat?"（你）":"");
       const face=document.createElement("span");
-      face.className="portrait portrait-"+m.seat;face.setAttribute("aria-hidden","true");li.prepend(face);
+      face.className="portrait portrait-"+portraits[m.seat];face.setAttribute("aria-hidden","true");li.prepend(face);
       if(m.bot && m.strategy){
         const tag=document.createElement("b");tag.className="difficulty";
         tag.textContent=window.CQArt.level(m.strategy);li.append(tag);
@@ -114,7 +115,7 @@ window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot}){
     if(was?.game && room.game && was.game.matchId===room.game.matchId &&
        was.game.steps===room.game.steps && was.game.turn===room.game.turn &&
        was.game.over===room.game.over && was.members.length===room.members.length &&
-       was.game.players.every((p,i)=>p.weapon===room.game.players[i].weapon) &&
+       was.game.players.every((p,i)=>p.weapon===room.game.players[i].weapon && p.look===room.game.players[i].look) &&
        was.chat?.at(-1)?.id!==messages.at(-1)?.id)return;
     onChange(room, !!room.game && !was?.game, !!was?.game && !was.game.over && !!room.game?.over);
   }
@@ -133,6 +134,12 @@ window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot}){
       if(!data.unchanged)present(data);$("network-note").textContent="";error("");
     }catch(e){if(session!==ref)return;if([403,404,410].includes(e.status)){reset();notify(e.message);}else{$("network-note").textContent="連線中斷，正在重連…";error("正在嘗試重新連線。");}}finally{polling=false;}
   }
+  let pendingLook=false;
+  function sendLook(){
+    if(!session || session.watch || !room)return;
+    if(busy){pendingLook=true;return;}
+    command("look",{look:window.CQWardrobe.equipped});
+  }
   async function command(op,data={}){
     if(busy)return;busy=true;error("");dialog.setAttribute("aria-busy","true");
     const code=$("join-code").value.trim().toUpperCase();
@@ -147,7 +154,10 @@ window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot}){
       if(next.result?.loot)onLoot(next.result.loot);
       else if(next.result && (op!=="action" || !next.result.effect || next.result.effect==="equip"))notify(next.result.message);
       return true;
-    }catch(e){error(e.message);if(!dialog.open)notify(e.message);}finally{busy=false;dialog.removeAttribute("aria-busy");}
+    }catch(e){error(e.message);if(!dialog.open)notify(e.message);}finally{
+      busy=false;dialog.removeAttribute("aria-busy");
+      if(pendingLook){pendingLook=false;sendLook();}
+    }
   }
   $("online-button").onclick=async()=>{
     if(location.protocol==="file:"||["localhost","127.0.0.1"].includes(location.hostname)){
@@ -175,8 +185,9 @@ window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot}){
     }
   }
   $("room-auto-size").onchange=syncRoomSize;$("room-shape").onchange=syncRoomSize;syncRoomSize();
-  $("room-create").onclick=()=>command("create",{autoSize:$("room-auto-size").checked,name:$("room-name").value||"旅人 1",width:$("room-width").value,height:$("room-height").value,shape:$("room-shape").value});
-  $("room-join").onclick=()=>command("join",{name:$("room-name").value||"旅人"});
+  $("room-create").onclick=()=>command("create",{look:window.CQWardrobe.equipped,autoSize:$("room-auto-size").checked,name:$("room-name").value||"旅人 1",width:$("room-width").value,height:$("room-height").value,shape:$("room-shape").value});
+  $("room-join").onclick=()=>command("join",{look:window.CQWardrobe.equipped,name:$("room-name").value||"旅人"});
+  window.addEventListener("cq-look",sendLook);
   $("bot-add").onclick=()=>command("bot",{strategy:$("room-strategy").value});
   $("bot-remove").onclick=()=>command("bot",{remove:true});
   $("chat-form").onsubmit=async event=>{event.preventDefault();const input=$("chat-input"),text=input.value;if(text.trim()&&await command("chat",{text})&&input.value===text)input.value="";};

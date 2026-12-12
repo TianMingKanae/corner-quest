@@ -17,6 +17,19 @@ function checkRecent(row){
     Number.isInteger(row.players) && row.players>=2 && row.players<=8 &&
     ["playing","ended","draw","left"].includes(row.status) && typeof row.winner==="string" && row.winner.length<=80;
 }
+// Prior versions stored the journal as a bare array. Keep enough distinct
+// finished ids to award all outfits even after the recent list rolls off.
+function readJournal(value){
+  const history=Array.isArray(value)?value:(value?.history||[]);
+  const earned=new Set(value?.earned||[]);
+  for(const match of history){
+    if(match.status==="ended" || match.status==="draw")earned.add(match.id);
+  }
+  return {history,earned:[...earned].slice(0,48)};
+}
+function publicJournal({history,earned}){
+  return {history,completed:earned.length};
+}
 export async function accountRoute({op,method,origin,requestOrigin,cookie,data,ip},store){
   const secure=origin.startsWith("https:")?"; Secure":"";
   const cookieName=secure?"__Host-cq-session":"cq-session";
@@ -57,7 +70,7 @@ export async function accountRoute({op,method,origin,requestOrigin,cookie,data,i
     const token=random(32);
     if(!await store.put("sessions/"+await digest(token),{owner:name,until:now+month},null))accountError(503,"請稍後再試。");
     if(sessionKey)await store.remove(sessionKey);
-    return reply({name,history:(await store.get("journals/"+name))?.value||[]},sessionCookie(token,month/1000));
+    return reply({name,...publicJournal(readJournal((await store.get("journals/"+name))?.value))},sessionCookie(token,month/1000));
   }
   if(op==="logout"){
     if(sessionKey)await store.remove(sessionKey);
@@ -68,17 +81,20 @@ export async function accountRoute({op,method,origin,requestOrigin,cookie,data,i
     accountError(401,"請重新登入。");
   }
   const journalKey="journals/"+owner;
-  if(op==="me")return reply({name:owner,history:(await store.get(journalKey))?.value||[]});
+  if(op==="me")return reply({name:owner,...publicJournal(readJournal((await store.get(journalKey))?.value))});
   if(op!=="history")accountError(404,"找不到頁面。");
   if(data.owner!==owner)accountError(409,"帳戶已變更，請重新整理。");
   const row=data.match;
   if(!checkRecent(row))accountError(400,"資料格式錯誤。");
   for(let i=0;i<6;i++){
-    const record=await store.get(journalKey),list=record?.value||[],previous=list.find(m=>m.id===row.id);
-    if(previous && (previous.round>row.round || (previous.status!=="playing" && row.status==="playing")))return reply({history:list});
+    const record=await store.get(journalKey);
+    const journal=readJournal(record?.value),list=journal.history;
+    const previous=list.find(m=>m.id===row.id);
+    if(previous && (previous.round>row.round || previous.status!=="playing"))return reply(publicJournal(journal));
     const entry={id:row.id,mode:row.mode,round:row.round,players:row.players,status:row.status,winner:row.winner,at:now};
     const history=[entry,...list.filter(m=>m.id!==row.id)].slice(0,20);
-    if(await store.put(journalKey,history,record?.etag??null))return reply({history});
+    const next=readJournal({history,earned:journal.earned});
+    if(await store.put(journalKey,next,record?.etag??null))return reply(publicJournal(next));
   }
   accountError(409,"請稍後再試。");
 }

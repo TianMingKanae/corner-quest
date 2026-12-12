@@ -30,6 +30,7 @@
   }
   function identity(data){
     name=data.name||null;history=name?data.history:readGuest();ready=true;form.hidden=true;form.reset();paint();
+    window.CQWardrobe.update(name,history,data.completed);
   }
   async function sync(){
     if(!name||sending)return;
@@ -40,6 +41,7 @@
         const data=await api("history",{owner,match:row});
         if(owner!==name)break;
         history=data.history;
+        window.CQWardrobe.update(name,history,data.completed);
         if(pending.get(id)===row)pending.delete(id);
         paint();
       }
@@ -52,8 +54,11 @@
     if(key===lastSeen)return;
     lastSeen=key;
     if(name){pending.set(row.id,row);sync();return;}
-    history=[{...row,at:Date.now()},...readGuest().filter(m=>m.id!==row.id)].slice(0,20);
+    const recent=readGuest(),previous=recent.find(m=>m.id===row.id);
+    if(previous && (previous.status!=="playing" || previous.round>row.round))return;
+    history=[{...row,at:Date.now()},...recent.filter(m=>m.id!==row.id)].slice(0,20);
     try{localStorage.setItem(guestKey,JSON.stringify(history));}catch{}
+    window.CQWardrobe.update(null,history);
     paint();
   }
   window.matchJournal={record};
@@ -62,6 +67,11 @@
     if(latest)record(latest);
   }
   const initial=initialize();
+  window.addEventListener("storage",event=>{
+    if(!name && ready && event.key===guestKey){
+      history=readGuest();window.CQWardrobe.update(null,history);paint();
+    }
+  });
   $("profile-open").onclick=async()=>{
     dialog.showModal();await initial;
     if(!name){history=readGuest();paint();}

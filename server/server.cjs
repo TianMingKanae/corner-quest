@@ -10,7 +10,9 @@ const rooms=new Map();
 assets.set("/online-api.js","online-api.js");
 assets.set("/profile.js","profile.js");
 assets.set("/battle.css","battle.css");
-for(const file of ["arena.js","league-model.js","collection.js","collection.css","skylands.webp","relics.webp","northstar.webp","decks.webp","aurora.webp","sunset.webp","quest-dusk.webp","compass-back.webp","policy.js","rl-model.js"])assets.set("/"+file,file);
+const outfitFiles=["voyage","breeze","prestige","maid","bunny","lounge","lace"].flatMap(tier=>
+  ["mio","luna","rhea","iris","faye","selene","nora","rin"].map(hero=>hero+"-"+tier+".webp"));
+for(const file of ["wardrobe.js",...outfitFiles,"crew.webp","arena.js","league-model.js","collection.js","collection.css","skylands.webp","relics.webp","northstar.webp","decks.webp","aurora.webp","sunset.webp","quest-dusk.webp","compass-back.webp","policy.js","rl-model.js"])assets.set("/"+file,file);
 const accountDir=process.env.CORNER_ACCOUNT_DIR || path.join(require("node:os").homedir(),".corner-quest","accounts");
 const accountFile=key=>path.join(accountDir,crypto.createHash("sha256").update(key).digest("hex")+".json");
 function readAccount(key){
@@ -56,7 +58,7 @@ function startServer(port=4173,host="127.0.0.1"){
         if(result.cookie)res.setHeader("Set-Cookie",result.cookie);
         return json(200,result.body);
       }
-      const route=/^\/api\/rooms(?:\/([A-F0-9]{8})(?:\/(watch|join|start|action|leave|kick|team|rematch|chat|bot))?)?$/.exec(url.pathname);
+      const route=/^\/api\/rooms(?:\/([A-F0-9]{8})(?:\/(watch|join|start|action|leave|kick|team|rematch|chat|bot|look))?)?$/.exec(url.pathname);
       if(!route)fail(404,"找不到頁面。");
       const [,code,op]=route;
       if(req.method!==(code&&(!op||op==="watch")?"GET":"POST"))fail(405,"不支援此操作。");

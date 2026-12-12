@@ -96,3 +96,23 @@ test("multiplayer draws separate permutations for spawns and initiative",()=>{
   E.advanceTurn(copy);assert.equal(copy.turn,0);E.advanceTurn(copy);assert.equal(copy.turn,3);
   E.advanceTurn(copy);assert.equal(copy.turn,2);assert.equal(copy.round,2);
 });
+
+test("outfit updates keep seat identity, turn, health and inventory unchanged",()=>{
+  const rooms=new Map(),now=1000000;
+  const run=(code,op,data={},token)=>handle(rooms,{code,op,data,authorization:"Bearer "+token,now}).data;
+  const host=run(null,null,{name:"host",look:7}),code=host.code;
+  const guest=run(code,"join",{name:"guest",look:999});
+  assert.equal(guest.members[0].look,7);
+  assert.equal(guest.members[1].look,null);
+  run(code,"look",{look:12},guest.token);
+  const start=run(code,"start",{},host.token);
+  assert.deepEqual(start.game.players.map(p=>p.look),[7,12]);
+  const before=structuredClone(start.game);
+  const changed=run(code,"look",{look:55},host.token);
+  before.players[0].look=55;
+  assert.deepEqual(changed.game,before);
+  assert.equal(changed.deadline,start.deadline);
+  assert.equal(run(code,null,{},guest.token).members[0].look,55);
+  assert.equal(handle(rooms,{code,op:"look",data:{look:2},authorization:"Bearer invalid",now}).status,403);
+  assert.equal(rooms.get(code).game.players[0].look,55);
+});

@@ -93,6 +93,11 @@
   for(const modal of document.querySelectorAll("dialog"))visible.observe(modal,{attributes:true,attributeFilter:["open"]});
   const locale=new MutationObserver(()=>{ $("scene-title").textContent=markers[scene].getAttribute("aria-label"); });
   for(const marker of markers)locale.observe(marker,{attributes:true,attributeFilter:["aria-label"]});
+  window.addEventListener("cq-scene",event=>{
+    const index=event.detail;
+    if(!markers[index])return;
+    select(index);write("cq-scene",index);
+  });
   select(scene);
   playback();
 })();
