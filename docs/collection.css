@@ -23,10 +23,10 @@ html .book-cover {background:#12172f;box-shadow:0 2px #d5a666,0 18px 28px #130d3
 .panorama,.panorama i,.panorama::after {position:absolute;inset:0}
 .panorama i {background:var(--scene) 75% top/cover no-repeat;opacity:0;transition:opacity 1.25s}
 .panorama i.current {opacity:1}
-.panorama i:nth-child(1){--scene:url(mio-voyage.webp)}
-.panorama i:nth-child(2){--scene:url(luna-voyage.webp)}
-.panorama i:nth-child(3){--scene:url(rhea-voyage.webp)}
-.panorama i:nth-child(4){--scene:url(iris-voyage.webp)}
+.panorama i:nth-child(1){--scene:url(mio-voyage.webp?v=cel1)}
+.panorama i:nth-child(2){--scene:url(luna-voyage.webp?v=cel1)}
+.panorama i:nth-child(3){--scene:url(rhea-voyage.webp?v=cel1)}
+.panorama i:nth-child(4){--scene:url(iris-voyage.webp?v=cel1)}
 .panorama::after {content:"";background:linear-gradient(90deg,#08132deb 0%,#101a3bc2 33%,#101a3b89 45%,transparent 67%),linear-gradient(transparent 80%,#0b112a63)}
 html .book-cover::after {display:none}
 .book-cover .cover-kicker {display:flex;align-items:center;gap:12px;color:#ffd999}
@@ -289,7 +289,7 @@ html:is([lang=en],[lang=es]) .book-cover h1 {letter-spacing:.015em;font-size:cla
 
 /* The portrait atlas shares the exact face art used by the covers. */
 .crew-face,:is(#play-screen,#room-members) .portrait {
-  background:#162344 var(--faces,url(crew.webp)) var(--portrait-x,0%) var(--portrait-y,0%)/var(--cols,800%) var(--rows,700%) no-repeat;
+  background:#162344 var(--faces,url(crew.webp?v=cel1)) var(--portrait-x,0%) var(--portrait-y,0%)/var(--cols,800%) var(--rows,700%) no-repeat;
 }
 :is(.portrait-0,.portrait-8,.portrait-16,.portrait-24,.portrait-32,.portrait-40,.portrait-48){--portrait-x:0.00000%}
 :is(.portrait-1,.portrait-9,.portrait-17,.portrait-25,.portrait-33,.portrait-41,.portrait-49){--portrait-x:14.28571%}
@@ -447,10 +447,10 @@ html:is([lang=en],[lang=es]) .book-cover h1 {letter-spacing:.015em;font-size:cla
 #style-result[hidden] {display:none}
 @media (max-width:760px) {#wardrobe .outfit-actions .lock {width:13px;flex-shrink:0}}
 /* Character portraits and timed reactions share the same square frame. */
-:is(.portrait-56,.portrait-60,.portrait-64,.portrait-68,.portrait-72,.portrait-76,.portrait-80){--faces:url(encore.webp);--cols:400%;--portrait-x:0.00000%}
-:is(.portrait-57,.portrait-61,.portrait-65,.portrait-69,.portrait-73,.portrait-77,.portrait-81){--faces:url(encore.webp);--cols:400%;--portrait-x:33.33333%}
-:is(.portrait-58,.portrait-62,.portrait-66,.portrait-70,.portrait-74,.portrait-78,.portrait-82){--faces:url(encore.webp);--cols:400%;--portrait-x:66.66667%}
-:is(.portrait-59,.portrait-63,.portrait-67,.portrait-71,.portrait-75,.portrait-79,.portrait-83){--faces:url(encore.webp);--cols:400%;--portrait-x:100.00000%}
+:is(.portrait-56,.portrait-60,.portrait-64,.portrait-68,.portrait-72,.portrait-76,.portrait-80){--faces:url(encore.webp?v=cel1);--cols:400%;--portrait-x:0.00000%}
+:is(.portrait-57,.portrait-61,.portrait-65,.portrait-69,.portrait-73,.portrait-77,.portrait-81){--faces:url(encore.webp?v=cel1);--cols:400%;--portrait-x:33.33333%}
+:is(.portrait-58,.portrait-62,.portrait-66,.portrait-70,.portrait-74,.portrait-78,.portrait-82){--faces:url(encore.webp?v=cel1);--cols:400%;--portrait-x:66.66667%}
+:is(.portrait-59,.portrait-63,.portrait-67,.portrait-71,.portrait-75,.portrait-79,.portrait-83){--faces:url(encore.webp?v=cel1);--cols:400%;--portrait-x:100.00000%}
 :is(.portrait-56,.portrait-57,.portrait-58,.portrait-59){--portrait-y:0.00000%;--frame:transparent}
 :is(.portrait-60,.portrait-61,.portrait-62,.portrait-63){--portrait-y:16.66667%;--frame:#6edecb}
 :is(.portrait-64,.portrait-65,.portrait-66,.portrait-67){--portrait-y:33.33333%;--frame:#ffd575}
@@ -475,7 +475,7 @@ html:is([lang=en],[lang=es]) .book-cover h1 {letter-spacing:.015em;font-size:cla
 .mood-win {--reaction-x:66.66667%}
 .mood-loss {--reaction-x:100%}
 .crew-face.reaction,:is(#play-screen,#room-members) .portrait.reaction {
-  background:#192444 url(reactions.webp) var(--reaction-x) var(--reaction-y)/400% 1200% no-repeat;
+  background:#192444 url(reactions.webp?v=cel1) var(--reaction-x) var(--reaction-y)/400% 1200% no-repeat;
 }
 #style-filters {display:flex;align-items:center;gap:6px;padding-right:36px}
 #style-filters button {flex:1;border:1px solid #a2bbdd64;background:#172846;color:#cde1fc;border-radius:20px;padding:7px 3px}
@@ -550,18 +550,18 @@ html #winner-dialog .winner-art {width:50px;height:50px;margin:0 auto 10px}
   #wardrobe #expression-row button {font-size:9px}
 }
 /* Dancers are a separate 4 by 3 atlas, sharing the reaction portraits. */
-.portrait-84{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:0%;--frame:#ffc565}
-.portrait-85{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:0%;--frame:#ffc565}
-.portrait-86{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:0%;--frame:#ffc565}
-.portrait-87{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:0%;--frame:#ffc565}
-.portrait-88{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:50%;--frame:#ffc565}
-.portrait-89{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:50%;--frame:#ffc565}
-.portrait-90{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:50%;--frame:#ffc565}
-.portrait-91{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:50%;--frame:#ffc565}
-.portrait-92{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:100%;--frame:#ffc565}
-.portrait-93{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:100%;--frame:#ffc565}
-.portrait-94{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:100%;--frame:#ffc565}
-.portrait-95{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:100%;--frame:#ffc565}
+.portrait-84{--faces:url(dancers.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:0%;--frame:#ffc565}
+.portrait-85{--faces:url(dancers.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:0%;--frame:#ffc565}
+.portrait-86{--faces:url(dancers.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:0%;--frame:#ffc565}
+.portrait-87{--faces:url(dancers.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:0%;--frame:#ffc565}
+.portrait-88{--faces:url(dancers.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:50%;--frame:#ffc565}
+.portrait-89{--faces:url(dancers.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:50%;--frame:#ffc565}
+.portrait-90{--faces:url(dancers.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:50%;--frame:#ffc565}
+.portrait-91{--faces:url(dancers.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:50%;--frame:#ffc565}
+.portrait-92{--faces:url(dancers.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:100%;--frame:#ffc565}
+.portrait-93{--faces:url(dancers.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:100%;--frame:#ffc565}
+.portrait-94{--faces:url(dancers.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:100%;--frame:#ffc565}
+.portrait-95{--faces:url(dancers.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:100%;--frame:#ffc565}
 #wardrobe #outfit-dance {border-color:#daa45191;background:linear-gradient(110deg,#62346199,#42265680);color:#ffe2a4}
 #wardrobe #outfit-dance[aria-pressed=true] {background:linear-gradient(115deg,#763469,#9b5336);border-color:#ffdd84}
 #wardrobe #outfit-dance.is-next {border:1px dashed #fcd487}
@@ -577,19 +577,19 @@ html #winner-dialog .winner-art {width:50px;height:50px;margin:0 auto 10px}
 #wardrobe #veil-toggle[aria-pressed=true] {color:#522749;background:linear-gradient(120deg,#fff0ce,#fac46b)}
 #wardrobe #veil-toggle svg {flex:none}
 #outfit-art[data-artwork$="-veil.webp"] {background-position:center top}
-:is(#play-screen,#room-members) .portrait.veiled.reaction,.crew-face.veiled.reaction {background-image:url(veiled-reactions.webp)}
-.portrait-96{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:0%;--frame:#edabf9}
-.portrait-97{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:0%;--frame:#edabf9}
-.portrait-98{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:0%;--frame:#edabf9}
-.portrait-99{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:0%;--frame:#edabf9}
-.portrait-100{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:50%;--frame:#edabf9}
-.portrait-101{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:50%;--frame:#edabf9}
-.portrait-102{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:50%;--frame:#edabf9}
-.portrait-103{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:50%;--frame:#edabf9}
-.portrait-104{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:100%;--frame:#edabf9}
-.portrait-105{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:100%;--frame:#edabf9}
-.portrait-106{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:100%;--frame:#edabf9}
-.portrait-107{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:100%;--frame:#edabf9}
+:is(#play-screen,#room-members) .portrait.veiled.reaction,.crew-face.veiled.reaction {background-image:url(veiled-reactions.webp?v=cel1)}
+.portrait-96{--faces:url(veiled.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:0%;--frame:#edabf9}
+.portrait-97{--faces:url(veiled.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:0%;--frame:#edabf9}
+.portrait-98{--faces:url(veiled.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:0%;--frame:#edabf9}
+.portrait-99{--faces:url(veiled.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:0%;--frame:#edabf9}
+.portrait-100{--faces:url(veiled.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:50%;--frame:#edabf9}
+.portrait-101{--faces:url(veiled.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:50%;--frame:#edabf9}
+.portrait-102{--faces:url(veiled.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:50%;--frame:#edabf9}
+.portrait-103{--faces:url(veiled.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:50%;--frame:#edabf9}
+.portrait-104{--faces:url(veiled.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:100%;--frame:#edabf9}
+.portrait-105{--faces:url(veiled.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:100%;--frame:#edabf9}
+.portrait-106{--faces:url(veiled.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:100%;--frame:#edabf9}
+.portrait-107{--faces:url(veiled.webp?v=cel1);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:100%;--frame:#edabf9}
 @media(max-width:760px){
   #wardrobe #veil-toggle {left:10px;top:38px;padding:5px 8px;font-size:12px;gap:4px}
   #wardrobe #veil-toggle svg {width:17px;height:17px}
@@ -678,7 +678,7 @@ html #winner-dialog .winner-art {width:50px;height:50px;margin:0 auto 10px}
 #cast-grid b {position:absolute;top:3px;right:3px;width:24px;height:24px;line-height:24px;border-radius:50%;background:#ffe3a7;color:#2d213b;box-shadow:0 1px 5px #100917b0}
 #cast-grid b:empty{display:none}
 #story-roster{grid-template-columns:repeat(16,minmax(0,1fr));margin:17px 0;gap:8px}
-#story-roster button{width:100%;background-image:var(--faces,url(crew.webp));padding:0;border-radius:50%;opacity:.72;box-shadow:none}
+#story-roster button{width:100%;background-image:var(--faces,url(crew.webp?v=cel1));padding:0;border-radius:50%;opacity:.72;box-shadow:none}
 #story-roster button:is([aria-pressed=true],:hover){opacity:1;box-shadow:0 0 0 2px #ffd684,0 0 14px #ffc76b55}
 .story-spread{display:grid;grid-template-columns:.92fr 1.18fr;border-radius:12px;overflow:hidden}
 #story-art {position:relative;isolation:isolate;display:flex;align-items:flex-end;background-position:89% top;background-size:cover;min-height:350px}

@@ -1752,7 +1752,7 @@ body{background:linear-gradient(150deg,#eeedf6,#faf4eb 64%,#eee9f1)}
 .at-home #new-button { display:none }
 .at-home {min-height:100vh;background-color:#f4efe6;background-image:radial-gradient(#9d866127 .8px,transparent .9px);background-size:6px 6px}
 #landing {max-width:1280px;margin:clamp(14px,2vw,30px) auto}
-.book-cover {position:relative;isolation:isolate;display:grid;grid-template-columns:1.08fr 1fr;align-items:center;min-height:450px;padding:clamp(32px,5vw,78px);overflow:hidden;border-radius:14px;color:#fff1d6;background:linear-gradient(90deg,#16132bd9 0%,#2019379e 31%,transparent 62%),url(mio-voyage.webp) 60% center/cover;box-shadow:0 7px 0 #c4ac89,0 14px 32px #372a4223}
+.book-cover {position:relative;isolation:isolate;display:grid;grid-template-columns:1.08fr 1fr;align-items:center;min-height:450px;padding:clamp(32px,5vw,78px);overflow:hidden;border-radius:14px;color:#fff1d6;background:linear-gradient(90deg,#16132bd9 0%,#2019379e 31%,transparent 62%),url(mio-voyage.webp?v=cel1) 60% center/cover;box-shadow:0 7px 0 #c4ac89,0 14px 32px #372a4223}
 .book-cover::before {content:"";position:absolute;inset:10px;pointer-events:none;border:1px solid #f2d29e75;border-radius:7px}
 .cover-copy {z-index:2}
 .cover-kicker {font-family:Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#f4c889}
@@ -2003,7 +2003,7 @@ html[data-theme=dark] #overview {background:#282631;color:#f2e3cf}
 }
 @media(max-width:760px){
   .book-cover {display:block;padding:clamp(184px,52vw,320px) 19px 27px;background:#221d39}
-  .book-cover::after {content:"";position:absolute;inset:0 0 auto;height:clamp(242px,69vw,420px);background:linear-gradient(transparent 52%,#221d39),url(mio-voyage.webp) 96% center/cover;z-index:-1}
+  .book-cover::after {content:"";position:absolute;inset:0 0 auto;height:clamp(242px,69vw,420px);background:linear-gradient(transparent 52%,#221d39),url(mio-voyage.webp?v=cel1) 96% center/cover;z-index:-1}
   .cover-copy {position:relative}
   .book-cover h1 {font-size:clamp(36px,11vw,62px)}
   .cover-lead {margin-top:10px}

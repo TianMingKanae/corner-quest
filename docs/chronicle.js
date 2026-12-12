@@ -99,7 +99,7 @@
     const locked=required[index]>earned;
     const file=wardrobe.artwork(wardrobe.costume(id));
     const stage=$("story-art");
-    stage.style.backgroundImage="url("+file+")";
+    stage.style.backgroundImage="url("+wardrobe.artUrl(file)+")";
     stage.classList.toggle("poster",!/-(voyage|breeze|prestige)\.webp$/.test(file));
     $("story-name").textContent=lead.name;
     $("story-origin").textContent=lead.region;

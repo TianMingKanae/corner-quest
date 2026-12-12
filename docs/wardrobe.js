@@ -77,6 +77,8 @@
   const moods=["idle","loot","hurt","win","loss"];
   const valid=n=>Number.isInteger(n) && n>=0 && n<looks.length;
   const eligible=(n,completed)=>valid(n) && completed>=goals[unveiled(n)];
+  // Keep saved IDs and filenames stable while refreshing cached illustrations.
+  const artUrl=file=>file+"?v=cel1";
   function artwork(index){
     const tier=tiers[tierOf(index)];
     return leads[idOf(index)].file+"-"+(coveredLook(index)?"veil":tier.file)+".webp";
@@ -170,8 +172,8 @@
     if(node.dataset.artwork===file)return;
     node.dataset.artwork=file;
     node.classList.toggle("fashion",tier>=3);
-    node.style.setProperty("--scene","url("+file+")");
-    node.style.setProperty("--landscape","url("+lead.file+"-voyage.webp)");
+    node.style.setProperty("--scene","url("+artUrl(file)+")");
+    node.style.setProperty("--landscape","url("+artUrl(lead.file+"-voyage.webp")+")");
   }
   function drawHome(){
     slides.forEach((el,i)=>illustrate(el,home.outfits[i]));
@@ -329,7 +331,7 @@
   $("outfit-zoom").onclick=()=>{
     if(mood!=="idle"){preview("idle");return;}
     if(!allowed(selected))return;
-    image.src=$("outfit-art").dataset.artwork;
+    image.src=artUrl($("outfit-art").dataset.artwork);
     image.alt=$("outfit-name").textContent+" · "+$("outfit-label").textContent;
     viewer.showModal();
   };
@@ -381,6 +383,6 @@
   };
   window.CQWardrobe={update,roster,illustrate,faceClass,leads,get equipped(){return look;},
     get count(){return count;},get selected(){return idOf(selected);},
-    costume:i=>home.outfits[i],artwork};
+    costume:i=>home.outfits[i],artwork,artUrl};
   drawHome();
 })();
