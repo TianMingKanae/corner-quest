@@ -1,0 +1,287 @@
+/* Sky atlas — shared art direction for the cover, table and field guide. */
+:root {
+  --navy:#101b34; --gilt:#eac489; --brass:#aa7944; --surface:#fff9ec;
+  --panel-ink:#283350; --border:#c7a36f; --wash:#fff9efed; --ghost:#3445740c;
+}
+:root[data-theme=dark] {
+  --surface:#202a42; --panel-ink:#f6eddc; --border:#71648a; --wash:#172039ed; --ghost:#95beff12;
+}
+html body.at-home {
+  background:linear-gradient(#faf1e6ee,#f4eadce8),url(skylands.webp) center/cover fixed;
+}
+html[data-theme=dark] body.at-home {
+  background:linear-gradient(#091329df,#11152cdc),url(skylands.webp) center/cover fixed;
+}
+.header .brand-mark,.battle-home>span {
+  display:inline-block;width:46px;aspect-ratio:1;height:auto;background:url(northstar.webp) center/cover;
+  border-radius:50%;font-size:0;box-shadow:0 0 0 1px #dca64e,0 3px 6px #11192e54;transform:none;
+}
+#play-screen .battle-home>span {width:25px;flex:none;font-size:0}
+.header nav {gap:clamp(6px,1.15vw,18px)}
+html .book-cover {background:#12172f;box-shadow:0 2px #d5a666,0 18px 28px #130d3433}
+.book-cover::before {z-index:1;border-color:#f4d49490}
+.panorama,.panorama i,.panorama::after {position:absolute;inset:0}
+.panorama i {background:var(--scene) 70% center/cover no-repeat;opacity:0;transition:opacity 1.25s}
+.panorama i.current {opacity:1}
+.panorama i:nth-child(1){--scene:url(quest-dusk.webp)}
+.panorama i:nth-child(2){--scene:url(aurora.webp)}
+.panorama i:nth-child(3){--scene:url(sunset.webp)}
+.panorama i:nth-child(4){--scene:url(skylands.webp)}
+.panorama::after {content:"";background:linear-gradient(90deg,#0b112bde 0%,#191832af 30%,transparent 64%),linear-gradient(transparent 80%,#0b112a63)}
+html .book-cover::after {display:none}
+.book-cover .cover-kicker {display:flex;align-items:center;gap:12px;color:#ffd999}
+.book-cover .cover-kicker::after {content:"";width:56px;height:1px;background:linear-gradient(90deg,#ecbd6f,transparent)}
+.book-cover .cover-actions button {border-radius:9px;letter-spacing:.04em;transition:transform .18s,box-shadow .18s}
+.book-cover .cover-actions button:hover {box-shadow:0 4px 20px #e8b14b47}
+html .journal-entry .home-link {background:transparent;color:#ffdfab;border:0;border-bottom:1px solid #e7bc7477;border-radius:0;padding:5px 0}
+.journal-entry {gap:14px}
+.scene-bar {position:absolute;z-index:3;right:24px;bottom:24px;display:flex;align-items:center;padding:3px 7px 3px 14px;gap:1px;background:#0b142dc9;color:#ffedcb;border:1px solid #efc68390;border-radius:28px;backdrop-filter:blur(9px)}
+#scene-title {font:600 13px/1.35 system-ui;margin-right:8px;letter-spacing:.045em}
+.scene-bar button {border:none;background:none;width:28px;height:32px;display:grid;place-items:center;cursor:pointer;color:inherit;padding:0}
+.scene-bar [data-slide]::before {content:"";height:8px;width:8px;transform:rotate(45deg);border:1px solid #f1d4a6;border-radius:1px}
+.scene-bar [data-slide][aria-pressed=true]::before {background:#ffda90;box-shadow:0 0 9px #f9b961b0}
+.scene-bar button:hover,.scene-bar button:focus-visible {background:#ffffff28;border-radius:14px}
+#cycle-scene {font:700 14px system-ui;padding-left:4px}
+html .field-notes {gap:13px;border:none;margin:22px 0}
+html .field-notes article {border:1px solid var(--border);background:var(--wash);align-items:center;border-radius:12px;box-shadow:0 4px 16px #1710240a;padding:18px}
+.field-notes article [data-art] {padding:0;flex:none;box-shadow:0 0 0 2px #dda75d,0 4px 15px #18305530;width:55px;height:55px;border-radius:14px;transform:rotate(-4deg);overflow:hidden}
+html .field-notes h2 {color:var(--panel-ink)}
+/* All art is an indexed atlas. Item names remain real, localizable text. */
+.relic {display:inline-block;vertical-align:middle;width:100%;height:auto;max-height:100%;aspect-ratio:1;flex:none;background:#0d1023 url(relics.webp) no-repeat;background-size:500% 500%;border-radius:inherit;pointer-events:none}
+#appearance {display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+:root,[data-back="0"] {--back:url(northstar.webp) center/100% 100%}
+[data-deck="1"],[data-back="1"] {--back:url(decks.webp) left top/200% 200%}
+[data-deck="2"],[data-back="2"] {--back:url(decks.webp) right top/200% 200%}
+[data-deck="3"],[data-back="3"] {--back:url(decks.webp) left bottom/200% 200%}
+[data-deck="4"],[data-back="4"] {--back:url(decks.webp) right bottom/200% 200%}
+[data-deck="5"],[data-back="5"] {--back:url(compass-back.webp) center/100% 100%}
+.back-sample {display:inline-block;width:23px;aspect-ratio:1;border-radius:4px;box-shadow:0 0 0 1px #ad874d;background:#131b31 var(--back) no-repeat}
+#deck-dialog {width:min(530px,94vw)}
+.deck-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:3px}
+.deck-gallery button {position:relative;border-radius:12px;border:1px solid var(--border);padding:10px;color:inherit;background:var(--ghost);cursor:pointer;font:600 14px system-ui}
+.deck-gallery .back-sample {display:block;width:100%;border-radius:7px;margin:0 auto 9px;box-shadow:0 3px 0 #16193855}
+.deck-gallery button[aria-pressed=true] {outline:2px solid #ce903e;outline-offset:1px;background:#e7aa512e}
+.deck-gallery button[aria-pressed=true]::after {content:"✓";position:absolute;right:3px;top:3px;padding:2px 6px;border-radius:50%;color:#332438;background:#ffde92;border:1px solid #926a41}
+.deck-gallery button:hover .back-sample {filter:brightness(1.18)}
+.deck-footer {display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:15px}
+.deck-footer p {margin:0;font-size:14px}
+.deck-footer button {flex:none}
+@media(max-width:760px){
+  .panorama {bottom:auto;height:clamp(242px,69vw,420px)}
+  .panorama i {background-position:96% center}
+  .panorama::after {background:linear-gradient(transparent 49%,#12172f)}
+  .scene-bar {bottom:auto;top:17px;right:17px;padding:1px 4px 1px 10px}
+  .scene-bar button {width:26px;height:29px}
+  #scene-title {font-size:11px;margin-right:3px}
+  .book-cover .cover-kicker {justify-content:center}
+  .book-cover .cover-kicker::after {display:none}
+  .field-notes article [data-art] {width:45px;height:45px}
+  html .field-notes article {padding:13px}
+  .header .brand-mark {width:34px}
+  .deck-gallery {gap:7px}
+  .deck-gallery button {font-size:12px;padding:6px}
+}
+@media(prefers-reduced-motion:reduce){.panorama i {transition:none}}
+
+/* The journal and lobby use the same illustrated chapter headings. */
+html dialog:is(#room-dialog,#setup-dialog,#deck-dialog,#help-dialog,#profile-dialog,#winner-dialog) {
+  background:linear-gradient(125deg,var(--ghost),transparent 45%),var(--surface);color:var(--panel-ink);
+  border:1px solid var(--border);border-radius:17px;box-shadow:0 25px 90px #05092177,0 0 0 4px #fbd89020;
+  padding:clamp(15px,2.1vw,26px);max-height:94dvh;scrollbar-width:thin;
+}
+html dialog::backdrop {background:#060b26a6;backdrop-filter:blur(6px)}
+dialog :is(.setup-title,.room-head):has(.dialog-back) {
+  border-radius:10px;color:#fff4dc;background:linear-gradient(90deg,#08112be8,#0d163141),url(skylands.webp) center 32%/cover;
+  padding:14px;min-height:76px;margin-bottom:18px;border:1px solid #a68353;
+}
+dialog :is(.setup-title,.room-head) h2 {color:#fff1ca;text-shadow:0 2px 5px #0a1337;font-family:Georgia,"Noto Serif TC",serif}
+dialog #setup-language,dialog #room-language,dialog :is(.setup-title,.room-head) .dialog-back {
+  color:#fff3d8;border:1px solid #f6d8a591;background-color:#14203bcc;min-height:35px;
+}
+:is(#room-language,#setup-language) option {color:#f9f4e9;background:#1b2742}
+html dialog .dark-button,html #party-chat .dark-button {
+  background:linear-gradient(143deg,#354d78,#192849);color:#fff1ce;border:1px solid #bd965c;box-shadow:inset 0 1px #ffffff22,0 3px 8px #1d1c322b;border-radius:8px;
+}
+html dialog .dark-button:hover {filter:brightness(1.17)}
+dialog .mode-options label,dialog .setup-note,#match-history li,#privacy-policy {border-radius:10px;background:var(--ghost)}
+dialog .mode-options label:has(:checked) {background:linear-gradient(130deg,#ffd27a33,#daa05121);border-color:#c08b43;box-shadow:inset 0 0 0 1px #c18f5266}
+dialog :is(input,select) {accent-color:#c3904b}
+dialog .strategy-choice {background:linear-gradient(120deg,#19284b,#284567);border-color:#dab571;color:#fff2cf;gap:7px}
+dialog .strategy-choice select {margin-left:auto;width:auto;min-width:min(145px,42%);border:1px solid #efbf7477;color:#fff;background-color:#0c1636a1;cursor:pointer}
+.rank-gems {display:flex;gap:5px;padding-inline:4px}
+.rank-gems b {width:9px;height:9px;transform:rotate(45deg);background:#1d2847;border:1px solid #cbad78}
+.rank-gems .lit {background:linear-gradient(130deg,#fffac5,#e99b34);box-shadow:0 0 8px #f7cb9380}
+#room-code {display:inline-block;background:#1a2949;color:#ffde9e;letter-spacing:.18em;font:700 1.35em Georgia;padding:6px 13px;border-radius:7px;border:1px solid #e8bc79}
+#room-members {list-style:none;padding-left:0;display:grid;gap:4px}
+#room-members li {display:flex;align-items:center;flex-wrap:wrap;gap:7px;background:var(--ghost);border:1px solid #b8996740;border-radius:8px;padding:5px 9px;overflow-wrap:anywhere}
+#room-members .portrait {width:32px;height:32px;flex:none;display:block;border:1px solid #c9a262;border-radius:50%}
+.difficulty,.host-tag {background:#253e5a;color:#ffe8ae;font:600 12px/1.3 system-ui;padding:3px 6px;border-radius:5px}
+#chat-history p {padding:5px 8px;border-radius:3px 9px 9px;background:var(--ghost);margin:4px 0;overflow-wrap:anywhere}
+#party-chat,.chat-panel {border-radius:10px;border:1px solid var(--border);background:var(--wash);color:var(--panel-ink)}
+#chat-notices button {background:linear-gradient(120deg,#182842,#264869);border:1px solid #efc786;color:#fff2da;box-shadow:0 7px 23px #10132c55}
+#party-chat .section-heading {color:var(--panel-ink)}
+#match-history li {padding:8px 12px;margin:5px 0}
+#privacy-policy {padding:12px}
+#privacy-policy summary {cursor:pointer}
+html #winner-dialog {text-align:center;background:linear-gradient(180deg,#0c142534,var(--surface) 52%),url(skylands.webp) top center/auto 55% no-repeat,var(--surface)}
+#winner-dialog .winner-art {width:90px;height:90px;display:grid;align-items:center;padding:4px;margin:5px auto 24px;border-radius:50%;box-shadow:0 0 0 2px #ffde92,0 4px 30px #fdc57791;background:#0d1023}
+#winner-dialog .dialog-eyebrow {display:inline-block;color:#ffe9ad;background:#162642;border-radius:30px;font:600 12px Georgia;padding:6px 12px}
+#winner-title {color:var(--panel-ink);overflow-wrap:anywhere}
+.guide-item .relic {width:47px;border-radius:9px;box-shadow:0 0 0 1px var(--border)}
+html .guide-item {display:flex;align-items:center;background:var(--ghost);border:1px solid #bb985364;gap:10px;border-radius:10px}
+.guide-item span {min-width:0}
+@media(max-width:540px){
+  dialog :is(.setup-title,.room-head):has(.dialog-back) {padding:9px 7px;gap:7px;min-height:61px;margin-bottom:12px}
+  dialog :is(.setup-title,.room-head) .dialog-back {font-size:13px;padding:5px 6px}
+  dialog :is(.setup-title,.room-head) h2 {font-size:18px}
+  dialog :is(#setup-language,#room-language){font-size:13px;width:110px;padding-left:6px}
+  .rank-gems {gap:4px}
+  .rank-gems b {width:7px;height:7px}
+  dialog .strategy-choice {padding:8px;font-size:14px}
+  dialog .strategy-choice select {padding:6px 14px 6px 7px}
+}
+@media(max-width:380px){.rank-gems {display:none}}
+/* Table, drawers and loot. */
+#play-screen .battle-bar,#play-screen .battle-rail,#play-screen #initiative {
+  background:linear-gradient(105deg,#0e1933,#263758 54%,#101933);color:#ffefd1;border-color:#b3935f;
+}
+#play-screen #initiative {background:linear-gradient(90deg,#0e1934e8,#1e304aca,#0e1934e8),url(aurora.webp) center 27%/cover}
+#initiative button {background:#101c38c9;border-color:#8a98ad75}
+#initiative button[aria-current=true] {background:#715539;border-color:#ffd387}
+html #play-screen .table-desk {background:linear-gradient(#10152d38,#111a375e),url(skylands.webp) center/cover}
+html #play-screen .table-desk .board-surround {background:linear-gradient(160deg,#152041e6,#0b132ae8);border:1px solid #c3a270;box-shadow:inset 0 0 30px #04091799,0 4px 10px #0c102a44}
+html .table-desk .board-sheet::before {background:#0b142f;border-color:#ac8b5a}
+#play-screen .desk-box {background:var(--wash);border:1px solid var(--border);border-radius:11px;color:var(--panel-ink);box-shadow:0 4px 14px #0c153229;backdrop-filter:blur(9px)}
+#play-screen .desk-box h2 {display:flex;align-items:center;gap:6px;font-family:"Noto Serif TC",Georgia,serif;font-weight:800}
+.desk-box h2::before {content:"";display:block;flex:none;width:7px;height:7px;transform:rotate(45deg);background:#c49756;box-shadow:inset 2px 2px #ebcd91}
+.desk-box h2::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,#b288526b,transparent)}
+.desk-box .battle-hint {background:#6281bc19;border-left:3px solid #c3914d}
+#mini-open {background:#101f38;overflow:hidden;border:1px solid #ba925e;padding:3px}
+#play-screen #board .tile.covered:not(.move-option,.weapon-range,.bomb-range,.storm-tile) {
+  background:linear-gradient(#0a163459,#0a153751),#101326 var(--back) no-repeat;
+  border-color:#b5996c8c;box-shadow:0 2px #02091d;
+}
+#play-screen #board .tile.covered.move-option:not(.bomb-range) {background:linear-gradient(#429beb9c,#326ab492),#171e37 var(--back) no-repeat;outline:2px solid #a6f5ff;outline-offset:-2px;box-shadow:inset 0 0 12px #51d5ffab,0 0 7px #5fd7ff85}
+#board .tile.covered.move-option .card-symbol {display:none}
+#play-screen #board .move-option .tile-indicator {background:#fcffff;box-shadow:0 0 0 1px #206aae;right:9%;bottom:9%;width:17%;height:auto;aspect-ratio:1}
+#play-screen #board .tile.move-option:hover {filter:brightness(1.35)}
+#play-screen #board .tile.attack-option {outline:3px solid #ff582b;outline-offset:-3px;box-shadow:0 0 10px #ff724e}
+#board .tile .relic {position:absolute;inset:5%;width:90%;height:90%;border-radius:12%}
+#play-screen #board :is(.tile.item,.tile.rock):not(.storm-tile,.move-option,.weapon-range,.bomb-range){background:#0d1023;border:1px solid #e3c587}
+#board .tile.rock .relic {filter:grayscale(.4);opacity:.88}
+#play-screen #board .tile.is-current {outline:2px solid #fff2a4;outline-offset:0;box-shadow:0 0 12px #ffd36f;z-index:2}
+.arsenal>span .relic {width:23px;height:23px;border-radius:5px}
+html #play-screen #pack .pack-card i,.loot-card i,.loot-flight {background:#0d1023;border-radius:9px;overflow:hidden;border:1px solid #dfb26e}
+html #play-screen #pack .pack-card i {width:43px;height:43px;flex:none}
+#pack-emblem,#pack-shortcut-icon,.rail-tools [data-art=scan] {display:inline-flex;border-radius:6px;align-items:center;width:26px;height:26px}
+#pack-emblem {width:32px;height:32px}
+#play-screen #pack-shortcut {background:#20385a;border-color:#e0b672}
+html #loot-notice .loot-card {background:linear-gradient(100deg,#0a152fee,#172443dc),url(skylands.webp) center/cover;border-color:#eac47d;box-shadow:0 8px 24px #11163866,0 0 20px #f8ce8844}
+html #loot-notice .loot-card i {height:60px;width:60px}
+#play-screen .battle-drawer[popover],#overview {border-color:#b1966b;box-shadow:0 8px 28px #0a102652;backdrop-filter:blur(19px)}
+#play-screen .battle-drawer .drawer-head,.pack-heading,.atlas-head {border-bottom:1px solid #b6925866;padding-bottom:8px}
+#play-screen .player-card {border-radius:9px}
+#play-screen #pack .pack-card:not(:disabled):hover {outline:2px solid #daa457;box-shadow:0 3px 8px #121e372b}
+@media(max-width:540px){
+  html #play-screen #pack .pack-card i {width:35px;height:35px}
+  #play-screen .battle-home>span {width:18px}
+  #play-screen .desk-box h2 {gap:4px}
+}
+
+html[data-theme=light] dialog :is(.guide-item,.deck-footer p,.rules p,.mode-options small,.setup-note,.field-label) {color:#3a4761}
+html[data-theme=light] .rules b {color:#885735}
+#help-dialog .rules {max-height:none;overflow:visible}
+#help-dialog :is(.rules p,.guide-item) {font-size:13px;line-height:1.6}
+#help-dialog .rules b {font-size:15px}
+#help-dialog .item-guide {grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr))}
+#help-dialog .setup-title {position:sticky;top:0;z-index:1}
+#play-screen #initiative button[aria-current=step] {border-color:#ecc782;background:linear-gradient(130deg,#825936,#553c39)}
+#play-screen .table-desk .board-surround.cube-view {
+  background:radial-gradient(ellipse,#0e153d40,#09102baf),linear-gradient(#0d214947,#15243999),url(aurora.webp) 20% center/cover;
+  perspective:none;
+}
+.cube-view .board-sheet {--edge:calc(min(55cqw,49cqh)*var(--scale,1));margin-bottom:6cqh}
+.cube-view .cube-face {border:2px solid #e5be7d;background:#151930;box-shadow:inset 0 0 0 2px #5a432f;gap:clamp(1px,.35vmin,3px);padding:3px}
+.cube-view .cube-face .tile {border-radius:8%}
+#play-screen #cube-controls:not([hidden]) {
+  width:max-content;max-width:98%;gap:4px;padding:5px;bottom:9px;box-sizing:border-box;background:#0c162de3;
+  border:1px solid #c69e62;backdrop-filter:blur(10px);box-shadow:0 5px 14px #09112875;
+}
+#cube-controls>span {color:#f7d7a0}
+#cube-controls [data-face],#cube-controls #cube-focus {
+  min-width:0;position:relative;display:grid;place-items:center;gap:3px;
+  width:clamp(40px,7cqw,72px);height:48px;padding:4px;border:1px solid #7281a24d;
+  background:#263758;color:#f8f5ef;font-size:12px;border-radius:6px;touch-action:manipulation;
+}
+#cube-controls [data-face] {grid-template-rows:1fr 17px}
+#cube-controls [data-face][aria-pressed=true] {border-color:#ffd187;background:#6c5036;color:#fff3c0}
+#cube-controls [data-face]:hover,#cube-controls #cube-focus:hover {filter:brightness(1.25)}
+#cube-controls #cube-focus {font-size:24px;color:#ffe2a2;width:38px}
+#cube-controls small {display:flex;justify-content:center;min-width:0;max-width:100%;gap:1px;align-items:center;flex-wrap:wrap;line-height:1}
+#cube-controls small b {color:white;font:700 11px/15px system-ui;width:15px;height:15px;text-align:center;background:var(--pin);border-radius:50%;text-shadow:0 1px 2px #0008}
+#cube-controls small .mine {box-shadow:0 0 0 1px #ffe29a}
+#cube-controls small:has(b:nth-child(3)) {gap:0}
+#cube-controls small:has(b:nth-child(3)) b {border-radius:2px;width:10px}
+#cube-controls small:has(b:nth-child(4)) {display:grid;grid-template-columns:repeat(4,1fr)}
+#cube-controls small:has(b:nth-child(4)) b {font:700 9px/10px system-ui;width:8px;height:10px}
+#cube-controls small:empty::before {content:"–";color:#98a9c4}
+#cube-controls .reachable::before {content:"";position:absolute;right:2px;top:2px;width:7px;height:7px;border-radius:50%;background:#5adfff;box-shadow:0 0 6px #68c5ff}
+#cube-controls .hostile.reachable::before {background:#ff604e;box-shadow:0 0 6px #f66756}
+@media(prefers-reduced-motion:no-preference) {
+  .cube-view:not(.rotating) .board-sheet .board {transition:transform .38s cubic-bezier(.2,.76,.3,1)}
+}
+@container (max-width:550px){
+  #cube-controls>span {display:none}
+  #play-screen #cube-controls:not([hidden]) {width:98%;gap:2px;bottom:4px}
+  #cube-controls [data-face] {flex:1;width:auto;padding-inline:0;font-size:clamp(9px,2.9cqw,12px)}
+  #cube-controls #cube-focus {width:30px}
+}
+@container (max-height:390px){
+  .cube-view .board-sheet {--edge:calc(min(54cqw,43cqh)*var(--scale,1));margin-bottom:12cqh}
+  #cube-controls [data-face],#cube-controls #cube-focus {height:36px;gap:0;padding:1px}
+  #play-screen #cube-controls:not([hidden]) {bottom:3px;padding:2px}
+}
+@container (max-height:220px){
+  .cube-view .board-sheet {margin-right:16cqw;margin-bottom:0}
+  #play-screen #cube-controls:not([hidden]) {width:104px;inset:50% 5px auto auto;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #cube-controls>span {display:none}
+  #cube-controls [data-face],#cube-controls #cube-focus {width:100%;font-size:10px}
+  #cube-controls #cube-focus {grid-column:1/-1;height:20px}
+}
+
+#room-lobby #bot-controls:not([hidden]) {display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#bot-controls #room-strategy-choice {grid-column:1/-1;min-width:0;margin:6px 0 1px}
+#room-lobby #bot-controls button {padding:8px;font:600 13px/1.35 system-ui;white-space:normal;margin:0;text-align:center}
+#room-lobby #bot-remove {border-radius:8px;border:1px solid var(--border)}
+html[data-theme=light] dialog :is(p,small,.rules b) {color:#43506b}
+html dialog#winner-dialog {background:linear-gradient(180deg,#0c142534,var(--surface) 48%),url(skylands.webp) top center/auto 55% no-repeat,var(--surface)}
+html:is([lang=en],[lang=es]) .cover-kicker {display:none}
+html:is([lang=en],[lang=es]) .book-cover h1 {letter-spacing:.015em;font-size:clamp(42px,5vw,80px)}
+@media(max-width:760px){
+  html:is([lang=en],[lang=es]) .book-cover h1 {font-size:clamp(30px,9vw,56px)}
+  html:not([lang=zh-Hant]) .header nav {justify-content:center}
+  html:not([lang=zh-Hant]) .header {flex-wrap:wrap;justify-content:center;gap:8px}
+  html:not([lang=zh-Hant]) .header nav :is(#appearance,#theme-toggle,#language) {padding:5px 6px;font-size:12px;width:auto}
+}
+@media(max-width:420px){
+  .deck-gallery span {overflow-wrap:anywhere}
+  html:not([lang=zh-Hant]) .rank-gems {display:none}
+  html:not([lang=zh-Hant]) dialog .strategy-choice select {min-width:111px}
+}
+.cube-view.straight .board-sheet {scale:1.3}
+@media(prefers-reduced-motion:no-preference){
+  .cube-view .board-sheet {transition:scale .28s ease-out}
+}
+
+
+.rail-tools [data-art=compass] {width:24px;height:24px;border-radius:50%}
+@media(max-width:460px){
+  #play-screen .rail-tools i {display:none}
+  #play-screen .battle-rail {gap:3px;padding-inline:4px}
+  #play-screen .battle-rail #pack-shortcut {padding-inline:5px;gap:3px}
+  #play-screen .battle-rail #pack-shortcut-icon {width:21px;height:21px}
+}
+@media(max-width:360px){
+  #play-screen .battle-rail #pack-shortcut-icon {display:none}
+  #play-screen .battle-rail button {font-size:11px;padding-inline:3px}
+}

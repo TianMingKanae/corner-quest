@@ -57,7 +57,7 @@ function nextTeam(room){
 }
 function snapshot(room,me){
   const {code,game,revision,seats}=room;
-  return {code,revision,teams:!!room.teams,deadline:room.deadline||null,serverNow:Date.now(),chat:me ? (room.chat||[]).slice(-10) : [],seat:seats.indexOf(me),host:!!me && room.host===me,phase:game?"playing":"lobby",members:seats.map((p,seat)=>({id:p.id,seat,team:p.team??(seat%2),name:p.name,left:p.left,host:p===room.host,bot:!!p.bot})).filter(p=>!p.left),...roomSize(room),autoSize:!!room.autoSize,shape:room.shape||"auto",
+  return {code,revision,teams:!!room.teams,deadline:room.deadline||null,serverNow:Date.now(),chat:me ? (room.chat||[]).slice(-10) : [],seat:seats.indexOf(me),host:!!me && room.host===me,phase:game?"playing":"lobby",members:seats.map((p,seat)=>({id:p.id,seat,team:p.team??(seat%2),name:p.name,left:p.left,host:p===room.host,bot:!!p.bot,strategy:p.strategy})).filter(p=>!p.left),...roomSize(room),autoSize:!!room.autoSize,shape:room.shape||"auto",
     game:game?{...game,matchId:game.matchId||code,tiles:game.tiles.map(t=>game.over||t.revealed?t:{x:t.x,y:t.y,revealed:false,type:"covered"})}:null};
 }
   return function handle(rooms,{code,op,data,authorization,since,now=Date.now()}){
@@ -99,9 +99,10 @@ function snapshot(room,me){
           if(i<0)fail(400,"沒有電腦玩家。");room.seats.splice(i,1);
         }else{
           if(room.seats.length>=E.MAX_PLAYERS)fail(409,"房間最多八人。");
-          const rl=data.strategy==="rl" && typeof rlAction==="function";
+          const rl=["easy","normal","hard","expert","rl"].includes(data.strategy) && typeof rlAction==="function";
+          const strategy=rl?data.strategy:"classic";
           const number=1+room.seats.filter(p=>p.bot).length;
-          room.seats.push({team:nextTeam(room),name:(rl?"RL ":"電腦 ")+number,left:false,bot:true,rl});
+          room.seats.push({team:nextTeam(room),name:(rl?"RL ":"電腦 ")+number,left:false,bot:true,rl,strategy});
         }
       }else if(op==="team"){
         if(room.game||room.host!==me)fail(403,"只有房主可以設定隊伍。");
@@ -119,7 +120,7 @@ function snapshot(room,me){
         E.randomizeMatch(room.game,seatRng);
         room.game.players.forEach((p,i)=>{
           const seat=room.seats[i];
-          p.name=seat.name;p.bot=!!seat.bot;p.rl=!!seat.rl;
+          p.name=seat.name;p.bot=!!seat.bot;p.rl=!!seat.rl;if(p.bot)p.strategy=seat.strategy??(p.rl?"rl":"classic");
           if(room.teams)p.team=seat.team??i%2;
         });
         armClock(room,now);

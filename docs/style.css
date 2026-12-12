@@ -1783,15 +1783,15 @@ body{background:linear-gradient(150deg,#eeedf6,#faf4eb 64%,#eee9f1)}
   box-shadow:inset 3px 0 var(--player),0 2px 4px #3422390d;
 }
 #play-screen .player-card.active {border-color:var(--player);box-shadow:inset 4px 0 var(--player),0 2px 0 color-mix(in srgb,var(--player) 45%,transparent)}
-#play-screen .portrait {
+:is(#play-screen,#room-members) .portrait {
   width:clamp(42px,4.7vw,68px);height:auto;aspect-ratio:1;display:block;
   background:#c7ae81 url(adventurers.webp) 0 0/200% 200% no-repeat;
   border:2px solid #f4e3bb;border-radius:10px 10px 40% 40%;
   box-shadow:0 0 0 1px #987e59,0 2px 4px #30243a26;
 }
-#play-screen .portrait-1 {background-position:100% 0}
-#play-screen .portrait-2 {background-position:0 100%}
-#play-screen .portrait-3 {background-position:100% 100%}
+:is(#play-screen,#room-members) .portrait-1 {background-position:100% 0}
+:is(#play-screen,#room-members) .portrait-2 {background-position:0 100%}
+:is(#play-screen,#room-members) .portrait-3 {background-position:100% 100%}
 .player-meta {min-width:0}.player-name {overflow-wrap:anywhere}
 .arsenal span {display:inline-flex;align-items:center;gap:3px}.arsenal svg {width:12px;height:12px}
 .arena-panel {border:1px solid #b59b79;box-shadow:0 4px 0 #d8c7ae,0 8px 22px #34253612}
@@ -1868,10 +1868,10 @@ body:not(.at-home) .game-credits {padding-bottom:64px}
 @media(max-width:520px){.header nav {gap:8px;flex-wrap:wrap;justify-content:flex-end}.header .home-link {padding:7px 8px;font-size:13px}}
 
 .board-void {pointer-events:none;aspect-ratio:1}
-#play-screen :is(.portrait-4,.portrait-5,.portrait-6,.portrait-7) {background-image:url(adventurers-party.webp)}
-#play-screen .portrait-5 {background-position:100% 0}
-#play-screen .portrait-6 {background-position:0 100%}
-#play-screen .portrait-7 {background-position:100% 100%}
+:is(#play-screen,#room-members) :is(.portrait-4,.portrait-5,.portrait-6,.portrait-7) {background-image:url(adventurers-party.webp)}
+:is(#play-screen,#room-members) .portrait-5 {background-position:100% 0}
+:is(#play-screen,#room-members) .portrait-6 {background-position:0 100%}
+:is(#play-screen,#room-members) .portrait-7 {background-position:100% 100%}
 #local-shape,#room-shape {margin-top:6px;padding:8px;border:1px solid #cbbca6;border-radius:6px;background:#fffaf2;color:var(--ink)}
 
 .map-size-choice {display:flex;align-items:center;gap:7px;margin:12px 0;color:#55475a;font-size:14px}

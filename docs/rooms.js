@@ -82,6 +82,12 @@ window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot}){
     $("room-teams").checked=!!room.teams;
     $("room-members").replaceChildren(...room.members.map(m=>{
       const li=document.createElement("li");li.textContent=m.name+(m.seat===room.seat?"（你）":"");
+      const face=document.createElement("span");
+      face.className="portrait portrait-"+m.seat;face.setAttribute("aria-hidden","true");li.prepend(face);
+      if(m.bot && m.strategy){
+        const tag=document.createElement("b");tag.className="difficulty";
+        tag.textContent=window.CQArt.level(m.strategy);li.append(tag);
+      }
       if(room.teams){
         if(room.host&&!room.game){
           const select=document.createElement("select");select.setAttribute("aria-label","隊伍");

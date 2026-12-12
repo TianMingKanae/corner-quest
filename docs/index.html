@@ -32,8 +32,9 @@
       })();
     </script>
     <title>四隅探險 Corner Quest</title>
-    <link rel="stylesheet" href="style.css?v=exp1" />
-    <link rel="stylesheet" href="battle.css?v=exp1" />
+    <link rel="stylesheet" href="style.css?v=sky2" />
+    <link rel="stylesheet" href="battle.css?v=sky2" />
+    <link rel="stylesheet" href="collection.css?v=sky2" />
   <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#362f40"></head>
   <body class="at-home">
     <div class="app-shell">
@@ -43,7 +44,8 @@
           ><span>CORNER<span class="brand-bottom">QUEST</span></span></a
         >
 
-        <nav><select id="language" aria-label="Language / 語言"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
+        <nav><select id="language" aria-label="Language / 語言"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="es">Español</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
+          <button class="home-link" id="appearance" type="button" aria-haspopup="dialog"><i class="back-sample"></i>牌背風格</button>
           <button id="theme-toggle" type="button" aria-pressed="false"><span aria-hidden="true">☾</span> 深色模式</button>
           <button class="home-link" data-home id="back-home" type="button">回首頁</button>
           <button
@@ -61,6 +63,11 @@
       </header>
       <main id="landing" aria-labelledby="home-title">
         <section class="book-cover">
+          <div class="panorama" aria-hidden="true"><i class="current"></i><i></i><i></i><i></i></div>
+          <div class="scene-bar" role="group" aria-label="首頁插畫">
+            <span id="scene-title">暮光群島</span><button type="button" aria-label="暮光群島" aria-pressed="true" data-slide="0"></button><button type="button" aria-label="極光雪境" aria-pressed="false" data-slide="1"></button><button type="button" aria-label="流金沙海" aria-pressed="false" data-slide="2"></button><button type="button" aria-label="雲上王城" aria-pressed="false" data-slide="3"></button>
+            <button type="button" id="cycle-scene" aria-label="暫停輪播">Ⅱ</button>
+          </div>
           <div class="cover-copy"><p class="cover-kicker" lang="en">Corner Quest</p>
             <h1 id="home-title">四隅探險</h1>
             <p class="cover-lead">從邊境出發，霧中相遇。</p>
@@ -110,7 +117,7 @@
             <div class="table-desk">
               <aside class="table-left"><section class="desk-box"><h2 id="own-title">我的狀態</h2><div id="own-status"></div></section>
                 <section class="desk-box"><h2>小地圖</h2><button type="button" id="mini-open" popovertarget="overview" aria-label="戰場全圖"><canvas id="mini-canvas"></canvas></button></section><section class="desk-box field-summary"><h2>戰場概況</h2><dl><dt>存活玩家</dt><dd id="alive-total"></dd><dt>未翻卡牌</dt><dd id="covered-total"></dd></dl><div id="desk-storm"></div></section></aside>
-            <div class="board-surround"><nav id="cube-controls" hidden aria-label="立體視角"><span>拖曳旋轉</span><button type="button" data-face="0">前</button><button type="button" data-face="1">右</button><button type="button" data-face="2">後</button><button type="button" data-face="3">左</button><button type="button" data-face="4">頂</button><button type="button" data-face="5">底</button></nav><div class="board-sheet">
+            <div class="board-surround"><nav id="cube-controls" hidden aria-label="立體視角"><span>拖曳旋轉</span><button type="button" data-face="0">前</button><button type="button" data-face="1">右</button><button type="button" data-face="2">後</button><button type="button" data-face="3">左</button><button type="button" data-face="4">頂</button><button type="button" data-face="5">底</button><button type="button" id="cube-focus" aria-label="回到角色視角" title="回到角色視角">◎</button></nav><div class="board-sheet">
               <div
                 id="column-labels"
                 class="column-labels"
@@ -164,9 +171,14 @@
 <label class="field-label">地圖外形<select id="room-shape"><option value="auto">依參賽人數</option><option value="4">長方形</option><option value="5">五邊形</option><option value="6">六邊形</option><option value="7">七邊形</option><option value="8">八邊形</option><option value="9">立體探險</option></select></label><label class="map-size-choice"><input id="room-auto-size" type="checkbox" checked> 依參賽人數自動調整大小</label><div class="room-config"><label>棋盤寬度<input id="room-width" type="number" min="6" max="26" value="16"></label><label>棋盤高度<input id="room-height" type="number" min="6" max="22" value="12"></label></div>
 <button id="room-create" class="dark-button full-button">建立房間</button>
 <label class="field-label">已有朋友的房間代碼？<input id="join-code" maxlength="8" autocomplete="off" placeholder="8 碼房間代碼"></label><button id="room-join" class="pass-button">加入房間</button><button id="room-watch" class="pass-button">觀戰</button></div>
-<div id="room-lobby" hidden><p>房間代碼 <strong id="room-code"></strong></p><p id="room-map"></p><label class="field-label">邀請連結<input id="room-invite" readonly></label><button id="room-copy" class="pass-button">複製邀請連結</button><label id="team-switch" class="map-size-choice"><input type="checkbox" id="room-teams"> 團隊對戰</label><ol id="room-members"></ol><div id="bot-controls" hidden><label class="strategy-choice" id="room-strategy-choice"><span>電腦策略</span><select id="room-strategy"><option value="classic">經典電腦</option><option value="rl">強化學習 RL</option></select></label><button id="bot-add" class="pass-button">＋ 加入電腦</button><button id="bot-remove" class="text-button">移除一位電腦</button></div><div id="lobby-chat"></div><p id="room-status" role="status"></p><button id="room-start" class="dark-button">開始對局</button><button id="room-rematch" class="dark-button" hidden>返回等待室</button><button id="room-leave" class="text-button">離開房間</button></div><p id="room-error" role="alert"></p></dialog>
+<div id="room-lobby" hidden><p>房間代碼 <strong id="room-code"></strong></p><p id="room-map"></p><label class="field-label">邀請連結<input id="room-invite" readonly></label><button id="room-copy" class="pass-button">複製邀請連結</button><label id="team-switch" class="map-size-choice"><input type="checkbox" id="room-teams"> 團隊對戰</label><ol id="room-members"></ol><div id="bot-controls" hidden><label class="strategy-choice" id="room-strategy-choice"><span>電腦難度</span><i class="rank-gems" aria-hidden="true"><b></b><b></b><b></b><b></b></i><select id="room-strategy"><option value="easy">簡單</option><option selected value="normal">一般</option><option value="hard">困難</option><option value="expert">非常困難</option></select></label><button id="bot-add" class="pass-button">＋ 加入電腦</button><button id="bot-remove" class="text-button">移除一位電腦</button></div><div id="lobby-chat"></div><p id="room-status" role="status"></p><button id="room-start" class="dark-button">開始對局</button><button id="room-rematch" class="dark-button" hidden>返回等待室</button><button id="room-leave" class="text-button">離開房間</button></div><p id="room-error" role="alert"></p></dialog>
 <section id="party-chat" class="chat-panel" hidden><div class="section-heading">聊天紀錄 <small>房內對話</small></div><div class="chat-history" id="chat-history" role="log" aria-live="polite"></div><form id="chat-form"><input id="chat-input" maxlength="240" autocomplete="off" placeholder="和大家說點什麼…" aria-label="聊天訊息"><button class="dark-button" type="submit">送出</button></form></section>
-<dialog id="setup-dialog">
+<dialog id="deck-dialog" aria-labelledby="deck-title">
+      <div class="setup-title"><button class="home-link dialog-back" id="deck-close" type="button">返回</button><h2 id="deck-title">牌背風格</h2></div>
+      <div class="deck-gallery"><button type="button" data-back="0" aria-pressed="false"><i class="back-sample" aria-hidden="true"></i><span>碧海星盤</span></button><button type="button" data-back="1" aria-pressed="false"><i class="back-sample" aria-hidden="true"></i><span>櫻之鳥居</span></button><button type="button" data-back="2" aria-pressed="false"><i class="back-sample" aria-hidden="true"></i><span>翡翠森林</span></button><button type="button" data-back="3" aria-pressed="false"><i class="back-sample" aria-hidden="true"></i><span>銀月百合</span></button><button type="button" data-back="4" aria-pressed="false"><i class="back-sample" aria-hidden="true"></i><span>像素橘貓</span></button><button type="button" data-back="5" aria-pressed="false"><i class="back-sample" aria-hidden="true"></i><span>暮光羅盤</span></button></div>
+      <div class="deck-footer"><p>點選即套用，只會更改這台裝置的牌背。</p><button class="dark-button" type="button" id="deck-done">完成</button></div>
+    </dialog>
+    <dialog id="setup-dialog">
       <form id="setup-form">
         <div class="setup-title"><button type="button" class="home-link dialog-back" id="cancel-setup">返回</button><h2>新對局</h2><span id="setup-language-slot"></span></div>
         <label class="field-label">遊戲模式</label>
@@ -181,7 +193,7 @@
             ></label
           >
         </div>
-        <label class="field-label"><span id="count-caption">參賽人數</span> <select id="local-count"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><label id="same-device-bots" class="field-label" hidden>加上電腦 <select id="local-bots"><option>0</option></select></label><label class="strategy-choice" id="local-strategy-choice"><span>電腦策略</span><select id="local-strategy"><option value="classic">經典電腦</option><option value="rl">強化學習 RL</option></select></label><label class="field-label">地圖外形<select id="local-shape"><option value="auto">依參賽人數</option><option value="4">長方形</option><option value="5">五邊形</option><option value="6">六邊形</option><option value="7">七邊形</option><option value="8">八邊形</option><option value="9">立體探險</option></select></label><label class="map-size-choice"><input id="local-auto-size" type="checkbox" checked> 依參賽人數自動調整大小</label><div class="size-inputs">
+        <label class="field-label"><span id="count-caption">參賽人數</span> <select id="local-count"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><label id="same-device-bots" class="field-label" hidden>加上電腦 <select id="local-bots"><option>0</option></select></label><label class="strategy-choice" id="local-strategy-choice"><span>電腦難度</span><i class="rank-gems" aria-hidden="true"><b></b><b></b><b></b><b></b></i><select id="local-strategy"><option value="easy">簡單</option><option selected value="normal">一般</option><option value="hard">困難</option><option value="expert">非常困難</option></select></label><label class="field-label">地圖外形<select id="local-shape"><option value="auto">依參賽人數</option><option value="4">長方形</option><option value="5">五邊形</option><option value="6">六邊形</option><option value="7">七邊形</option><option value="8">八邊形</option><option value="9">立體探險</option></select></label><label class="map-size-choice"><input id="local-auto-size" type="checkbox" checked> 依參賽人數自動調整大小</label><div class="size-inputs">
           <label
             >棋盤寬度 <output id="width-output">16</output
             ><input
@@ -208,7 +220,7 @@
     </dialog>
     <dialog id="help-dialog">
       <div class="setup-title"><button type="button" class="home-link dialog-back" id="close-help">返回</button><h2>遊戲指南</h2></div>
-      <div class="rules"><p><b>團隊對戰</b>分成兩至四隊。隊友免受友方武器和炸彈傷害，投彈者仍會受傷。最後仍有人存活的隊伍獲勝。</p>
+      <div class="rules"><p><b>立體探險</b>拖曳方塊，或按下方六個面切換視角。數字代表玩家，藍點標示可移動的面，紅點標示可攻擊的面。按 ◎ 回到角色視角。移動與射程都能跨面。</p><p><b>團隊對戰</b>分成兩至四隊。隊友免受友方武器和炸彈傷害，投彈者仍會受傷。最後仍有人存活的隊伍獲勝。</p>
         <p>
           <b>01 / 輪流行動</b
           >玩家從不同的角落出發。每回合選擇移動、攻擊、使用道具或跳過；最後存活的玩家獲勝。
@@ -241,7 +253,7 @@
       <h3>補給與奇遇</h3><div id="supply-guide" class="item-guide"></div>
     </dialog>
     <dialog id="winner-dialog">
-      <div class="winner-art">✦</div>
+      <div class="winner-art" data-art="trophy"></div>
       <div class="dialog-eyebrow">THE ADVENTURE ENDS</div>
       <h2 id="winner-title"></h2>
       <p id="winner-text"></p>
@@ -272,13 +284,16 @@
       <details id="privacy-policy"><summary>隱私權政策</summary><p>訪客的最近對局儲存在此瀏覽器。註冊後，伺服器會儲存帳號、加鹽雜湊的密碼、同意政策的時間與版本，以及最近 20 場對局摘要。</p><p>登入使用必要的 Cookie，最多維持 30 天。對局摘要只供登入此帳號的人查閱。登出後，此裝置會回到訪客模式。</p><p>登入時會短暫記錄嘗試次數以保護帳戶。請使用遊戲專用密碼，目前未提供密碼重設。</p></details>
     </dialog>
     <footer class="game-credits">製作者：陳昱翰 · 版本 1.0.0</footer>
-    <script src="i18n.js?v=exp1"></script>
-    <script src="online-api.js?v=exp1"></script>
-    <script src="engine.js?v=exp1"></script>
-    <script src="policy.js?v=exp1"></script>
-    <script src="rl-model.js?v=exp1"></script>
-    <script src="rooms.js?v=exp1"></script>
-    <script src="profile.js?v=exp1"></script>
-    <script src="game.js?v=exp1"></script>
+    <script src="i18n.js?v=sky2"></script>
+    <script src="online-api.js?v=sky2"></script>
+    <script src="engine.js?v=sky2"></script>
+    <script src="policy.js?v=sky2"></script>
+    <script src="rl-model.js?v=sky2"></script>
+    <script src="arena.js?v=sky2"></script>
+    <script src="league-model.js?v=sky2"></script>
+    <script src="collection.js?v=sky2"></script>
+    <script src="rooms.js?v=sky2"></script>
+    <script src="profile.js?v=sky2"></script>
+    <script src="game.js?v=sky2"></script>
   <script src="install.js"></script></body>
 </html>

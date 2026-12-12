@@ -87,6 +87,7 @@
   };
   const svg = (name, cls = "") =>
     `<svg viewBox="0 0 24 24" class="${cls}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.compass}</svg>`;
+  const {relic}=window.CQArt;
   const escape = (value) =>
     String(value).replace(
       /[&<>"']/g,
@@ -233,7 +234,7 @@
   function arsenal(p){
     const counts=new Map();
     for(const key of p.weapons)counts.set(key,(counts.get(key)||0)+1);
-    return '<div class="arsenal" aria-label="全部武器">'+(counts.size?[...counts].map(([key,n])=>'<span '+(p.weapon===key?'class="equipped"':'')+'>'+svg(E.WEAPONS[key].icon)+E.WEAPONS[key].name+' ×'+n+'</span>').join(''):'空手')+'</div>';
+    return '<div class="arsenal" aria-label="全部武器">'+(counts.size?[...counts].map(([key,n])=>'<span '+(p.weapon===key?'class="equipped"':'')+'>'+relic(key)+E.WEAPONS[key].name+' ×'+n+'</span>').join(''):'空手')+'</div>';
   }
   const bagButton = $("pack-shortcut");
   const edgePanels=[
@@ -281,7 +282,7 @@
     closeHoverPanel();edge.panel.showPopover();hoverPanel=edge.panel;
   });
   document.documentElement.addEventListener("pointerleave",()=>{previousEdge=null;queueHoverClose();});
-  $("pack-emblem").innerHTML = $("pack-shortcut-icon").innerHTML = svg("pack");
+  $("pack-emblem").innerHTML = $("pack-shortcut-icon").innerHTML = relic("pack");
   $("pack-owner").onchange = () => renderPack(E.current(state));
   function renderPack(active){
     const select = $("pack-owner");
@@ -304,7 +305,7 @@
       const mine = owner.id===active.id && humanTurn();
       const fullHp=!weapon && ["potion","medkit"].includes(key) && owner.hp===owner.maxHp;
       const canUse=mine && !fullHp;
-      return `<button type="button" class="pack-card ${weapon?"arm":"supply"}" data-gear="${key}" ${canUse?"":"disabled"}><i>${svg(item.icon)}</i><span class="gear-detail"><b>${item.name}</b> <strong>×${n}</strong><small>${detail}</small></span>${fullHp?"<em>生命已滿</em>":""}</button>`;
+      return `<button type="button" class="pack-card ${weapon?"arm":"supply"}" data-gear="${key}" ${canUse?"":"disabled"}><i>${relic(key)}</i><span class="gear-detail"><b>${item.name}</b> <strong>×${n}</strong><small>${detail}</small></span>${fullHp?"<em>生命已滿</em>":""}</button>`;
     }).join("") || '<p class="pack-empty">背包是空的，翻開卡牌尋找裝備。</p>';
   }
   function showLoot({key,player}){
@@ -314,7 +315,7 @@
     const detail=instant ? (key==="heart"?"目前生命 "+owner.hp+" / "+owner.maxHp:"目前護甲 "+owner.armor) : "背包現有 "+count+" 件"+(weapon?" · 已裝備":"");
 
     const notice=$("loot-notice");
-    notice.innerHTML=`<div class="loot-card"><i>${svg(item.icon)}</i><div><small>${escape(owner.name)} · ${instant?"立即生效":"收入背包"}</small><b>${item.name}</b><span>${detail}</span></div></div>`;
+    notice.innerHTML=`<div class="loot-card"><i>${relic(key)}</i><div><small>${escape(owner.name)} · ${instant?"立即生效":"收入背包"}</small><b>${item.name}</b><span>${detail}</span></div></div>`;
     clearTimeout(lootTimer);
     lootTimer=setTimeout(()=>notice.replaceChildren(),2900);
     if(!instant && !matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -403,7 +404,7 @@
     $("players").innerHTML = roster
       .map(
         (q) =>
-          `<article data-seat="${q.id}" class="player-card ${q.id === state.turn && !state.over ? "active" : ""} ${!q.alive ? "dead" : ""}" style="--player:${q.color}">${portrait(q.id)}<div class="player-meta"><div class="player-name">${escape(q.name)} ${q.team!=null?`<b class="team-tag team-${q.team}">${E.teamLabel(q.team)}</b>`:""} ${online && rooms.members.some(m=>m.host && m.seat===q.id)?'<span class="host-tag">房主</span>':""} <small>${q.rl?"RL":q.bot?"電腦":state.mode==="online"&&q.id===rooms.seat?"你":state.mode === "solo" ? (q.id === 0 ? "你" : "AI") : `P${q.id + 1}`}</small></div>${hearts(q,true)}<small class="player-loc">P${q.id+1} · ${String.fromCharCode(65+q.x)}${q.y+1}</small>${arsenal(q)}</div><span class="player-number">0${q.id + 1}</span>${q.id === state.turn && !state.over ? '<span class="turn-badge">行動中</span>' : ""}${!q.alive ? '<span class="turn-badge">已淘汰</span>' : ""}</article>`,
+          `<article data-seat="${q.id}" class="player-card ${q.id === state.turn && !state.over ? "active" : ""} ${!q.alive ? "dead" : ""}" style="--player:${q.color}">${portrait(q.id)}<div class="player-meta"><div class="player-name">${escape(q.name)} ${q.team!=null?`<b class="team-tag team-${q.team}">${E.teamLabel(q.team)}</b>`:""} ${online && rooms.members.some(m=>m.host && m.seat===q.id)?'<span class="host-tag">房主</span>':""} <small>${q.bot && q.strategy?window.CQArt.level(q.strategy):q.rl?"RL":q.bot?"電腦":state.mode==="online"&&q.id===rooms.seat?"你":state.mode === "solo" ? (q.id === 0 ? "你" : "AI") : `P${q.id + 1}`}</small></div>${hearts(q,true)}<small class="player-loc">P${q.id+1} · ${String.fromCharCode(65+q.x)}${q.y+1}</small>${arsenal(q)}</div><span class="player-number">0${q.id + 1}</span>${q.id === state.turn && !state.over ? '<span class="turn-badge">行動中</span>' : ""}${!q.alive ? '<span class="turn-badge">已淘汰</span>' : ""}</article>`,
       )
       .join("");
     $("board-size").textContent = `${E.SHAPES[state.sides||4]} · ${state.sides===9?state.width/3:state.width} × ${state.sides===9?state.width/3:state.height}`;
@@ -462,7 +463,7 @@
             ? svg("cardback", "card-symbol")
             : t.type === "empty"
               ? '<span class="floor-mark">·</span>'
-              : svg((E.WEAPONS[t.type] || E.ITEMS[t.type]).icon);
+              : relic(t.type);
         return `<button class="${classes}" data-x="${t.x}" data-y="${t.y}" aria-label="${escape(label)}" ${q ? `data-player="${q.id}" style="--player:${q.color}"` : `title="${escape(label)}"`} ${!q && !isHuman && !(state.over&&revealRemaining) ? "disabled" : ""}>${content}${movable ? '<span class="tile-indicator"></span>' : ""}</button>`;
       });
     const cube=state.sides===9,board=$("board");
@@ -474,6 +475,7 @@
       board.innerHTML=faces.map((cells,i)=>`<div class="cube-face face-${i}">${cells.join("")}</div>`).join("");
       const viewer=rooms.watching?p:online?(state.players[rooms.seat]||p):state.mode==="solo"?state.players[0]:p;
       const focus=viewer.id+"-"+cubeFace(viewer);
+      updateFaceButtons(viewer);
       if(focus!==lastCubeFocus){faceCamera(cubeFace(viewer),true);lastCubeFocus=focus;}
     }else{lastCubeFocus=null;board.innerHTML=tileMarkup.join("");}
     const own=rooms.watching?p:online?state.players[rooms.seat]:state.mode==="solo"?state.players[0]:p;
@@ -568,15 +570,13 @@
       !home.hidden || rooms.active || state.mode==="online" || state.over ||
       humanTurn() ||
       $("setup-dialog").open ||
-      $("help-dialog").open
+      $("help-dialog").open || $("deck-dialog").open
     )
       return;
     const token = gameToken;
     timer = setTimeout(() => {
       if (token !== gameToken) return;
-      const a = E.current(state).rl
-        ? window.CQPolicy.choose(E,state,window.CQModel.weights)
-        : E.aiAction(state);
+      const a = window.CQArena.play(E,window.CQPolicy,window.CQModel,window.CQLeague,state);
       perform(a, true);
     }, 750);
   }
@@ -590,12 +590,51 @@
     const n=state.width/3;
     return Math.floor(point.x/n)+3*Math.floor(point.y/n);
   }
+  const faceButtons=[...document.querySelectorAll("#cube-controls [data-face]")];
+  let activeFace=-1;
+  function updateFaceButtons(viewer){
+    const focus=viewer.alive?viewer:E.current(state);
+    $("cube-focus").onclick=()=>faceCamera(cubeFace(focus),true);
+    for(const [index,button] of faceButtons.entries()){
+      const face=$("board").querySelector(".face-"+index);
+      const targets=face.querySelectorAll(mode==="attack"?".attack-option":mode==="bomb"?".bomb-range":".move-option");
+      button.classList.toggle("reachable",targets.length>0);
+      button.classList.toggle("hostile",mode==="attack"||mode==="bomb");
+      const occupants=state.players.filter(q=>q.alive&&cubeFace(q)===index);
+      const pins=document.createElement("small");
+      for(const q of occupants){
+        const pin=document.createElement("b");
+        pin.style.setProperty("--pin",q.color);
+        pin.textContent=String(q.id+1);
+        if(q.id===focus.id)pin.className="mine";
+        pins.append(pin);
+      }
+      button.querySelector("small")?.remove();
+      button.append(pins);
+      button.title=[...occupants.map(q=>"P"+(q.id+1)+" · "+q.name),
+        targets.length?window.CQLang.t("可選格數")+" "+targets.length:""].filter(Boolean).join(" / ");
+    }
+    markFront();
+  }
+  function markFront(){
+    const x=pitch*Math.PI/180,y=yaw*Math.PI/180;
+    const front=Math.cos(x)*Math.cos(y),right=-Math.cos(x)*Math.sin(y),top=-Math.sin(x);
+    const angles=[front,right,-front,-right,top,-top];
+    const mostVisible=angles.indexOf(Math.max(...angles));
+    if(mostVisible===activeFace)return;
+    activeFace=mostVisible;
+    faceButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===activeFace)));
+  }
   function rotateCube(){
+    markFront();
     $("board").style.setProperty("--pitch",pitch+"deg");
     $("board").style.setProperty("--yaw",yaw+"deg");
   }
   function faceCamera(face,angled=false){
+    viewport.classList.toggle("straight",!angled);
+    const oldYaw=yaw;
     pitch=[0,0,0,0,-90,90][face];yaw=[0,-90,180,90,0,0][face];
+    yaw+=360*Math.round((oldYaw-yaw)/360);
     if(angled){pitch+=pitch<0?14:-14;yaw-=17;}
     rotateCube();
   }
@@ -604,6 +643,7 @@
   };
   viewport.addEventListener("pointerdown",e=>{
     if(state.sides!==9||!e.isPrimary||e.button!==0||e.target.closest("#cube-controls"))return;
+    viewport.classList.add("rotating");
     blockClick=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,pitch,yaw};
   });
   window.addEventListener("pointermove",e=>{
@@ -611,9 +651,14 @@
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!blockClick&&Math.hypot(dx,dy)<5)return;
     if(!blockClick){viewport.setPointerCapture(e.pointerId);hidePawnStatus();}
+    viewport.classList.remove("straight");
     blockClick=true;yaw=drag.yaw+dx*.55;pitch=Math.max(-90,Math.min(90,drag.pitch-dy*.55));rotateCube();
   });
-  function endRotation(e){if(drag?.id===e.pointerId)drag=null;}
+  function endRotation(e){
+    if(drag?.id!==e.pointerId)return;
+    viewport.classList.remove("rotating");
+    drag=null;
+  }
   window.addEventListener("pointerup",endRotation);window.addEventListener("pointercancel",endRotation);
   viewport.addEventListener("click",e=>{
     if(blockClick&&!e.target.closest("#cube-controls")){e.stopImmediatePropagation();e.preventDefault();blockClick=false;}
@@ -641,11 +686,18 @@
     if(inspectedPlayer===tile.dataset.player)return;
     hidePawnStatus();inspectedPlayer=tile.dataset.player;refreshPawnStatus();
   }
+  $("board").addEventListener("transitionend",event=>{
+    if(event.target===$("board") && state.sides===9 && inspectedPlayer!==null)refreshPawnStatus();
+  });
   $("board").addEventListener("pointerover",event=>{
     if(event.pointerType!=="touch" && !event.buttons)inspectPawn(event.target.closest("[data-player]"));
   });
   $("board").addEventListener("pointerleave",event=>{if(event.pointerType!=="touch")hidePawnStatus();});
   $("board").addEventListener("focusin",event=>{
+    if(state.sides===9 && event.target.matches(".tile:focus-visible")){
+      const face=cubeFace({x:Number(event.target.dataset.x),y:Number(event.target.dataset.y)});
+      if(activeFace!==face)faceCamera(face);
+    }
     if(event.target.matches("[data-player]:focus-visible"))inspectPawn(event.target);
   });
   $("board").addEventListener("focusout",hidePawnStatus);
@@ -682,8 +734,13 @@
     const ctx=map.getContext("2d"),bounds=E.zone(state);
     for(const t of state.tiles){
       if(t.type==="void")continue;
-      ctx.fillStyle=E.zoneDistance(bounds,t,state)?"#6d587a":t.revealed?"#bcaa88":"#776c65";
+      ctx.fillStyle=E.zoneDistance(bounds,t,state)?"#82516a":!t.revealed?"#34466c":t.type==="rock"?"#687586":t.type==="empty"?"#dcbf93":"#6bddd0";
       ctx.fillRect(t.x*cell,t.y*cell,cell-2,cell-2);
+    }
+    if(state.sides===9){
+      const size=state.width/3*cell;
+      ctx.strokeStyle="#ffdb8f";ctx.lineWidth=4;
+      for(let i=0;i<6;i++)ctx.strokeRect(i%3*size+2,Math.floor(i/3)*size+2,size-4,size-4);
     }
     const roster=$("overview-roster");roster.replaceChildren();
     for(const p of state.players){
@@ -855,10 +912,11 @@
     );
     if(same)E.randomizeMatch(state);
     if(teams)state.players.forEach((p,i)=>p.team=teams[i]);
-    const trained=$("local-strategy").value==="rl";
+    const strategy=$("local-strategy").value;
     state.players.forEach(p=>{
       p.bot=same?p.id>=humans:p.id!==0;
-      p.rl=p.bot && trained;
+      p.rl=p.bot && strategy!=="classic";
+      if(p.bot)p.strategy=strategy;
     });
     mode = "move";
     recent = null;
@@ -877,15 +935,16 @@
   });
   $("close-help").addEventListener("click", () => $("help-dialog").close());
   $("help-dialog").addEventListener("close", scheduleAI);
+  $("deck-dialog").addEventListener("close", scheduleAI);
   $("item-guide").innerHTML = Object.entries(E.WEAPONS)
     .map(
-      ([, w]) =>
-        `<div class="guide-item">${svg(w.icon)}<span>${w.name}<br>傷害 ${w.damage} / ${E.rangeLabel(w)}</span></div>`,
+      ([key, w]) =>
+        `<div class="guide-item">${relic(key)}<span>${w.name}<br>傷害 ${w.damage} / ${E.rangeLabel(w)}</span></div>`,
     )
     .join("");
-  $("supply-guide").innerHTML = Object.values(E.ITEMS)
-    .filter(item => item.desc)
-    .map(item => `<div class="guide-item">${svg(item.icon)}<span><b>${item.name}</b><br>${item.desc}</span></div>`)
+  $("supply-guide").innerHTML = Object.entries(E.ITEMS)
+    .filter(([,item]) => item.desc)
+    .map(([key,item]) => `<div class="guide-item">${relic(key)}<span><b>${item.name}</b><br>${item.desc}</span></div>`)
     .join("");
   $("review-button").onclick=()=>{$("winner-dialog").close();revealRemaining=true;render();};
   $("reveal-cards").onclick=()=>{revealRemaining=!revealRemaining;render();};
@@ -926,7 +985,7 @@
       cancelTarget();
     }
   });
-  for (const art of document.querySelectorAll("[data-art]")) art.innerHTML = svg(art.dataset.art);
+  for (const art of document.querySelectorAll("[data-art]")) art.innerHTML = relic(art.dataset.art) || svg(art.dataset.art);
   $("home-local").onclick = openSetup;
   $("home-resume").onclick = () => {
     showScreen(true);

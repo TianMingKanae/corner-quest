@@ -1,0 +1,1033 @@
+{
+  "seed": 41000000,
+  "maps": 96,
+  "ranking": [
+    {
+      "key": "league",
+      "points": 1675.5,
+      "games": 2304,
+      "score": 0.7272
+    },
+    {
+      "key": "survival",
+      "points": 1646.5,
+      "games": 2304,
+      "score": 0.7146
+    },
+    {
+      "key": "duel",
+      "points": 1526.5,
+      "games": 2304,
+      "score": 0.6625
+    },
+    {
+      "key": "adept",
+      "points": 1478,
+      "games": 2304,
+      "score": 0.6415
+    },
+    {
+      "key": "duel1024",
+      "points": 1455.5,
+      "games": 2304,
+      "score": 0.6317
+    },
+    {
+      "key": "rl",
+      "points": 1392,
+      "games": 2304,
+      "score": 0.6042
+    },
+    {
+      "key": "ranger",
+      "points": 1183.5,
+      "games": 2304,
+      "score": 0.5137
+    },
+    {
+      "key": "scout",
+      "points": 1047,
+      "games": 2304,
+      "score": 0.4544
+    },
+    {
+      "key": "duel64",
+      "points": 974,
+      "games": 2304,
+      "score": 0.4227
+    },
+    {
+      "key": "traveler",
+      "points": 849,
+      "games": 2304,
+      "score": 0.3685
+    },
+    {
+      "key": "classic",
+      "points": 787,
+      "games": 2304,
+      "score": 0.3416
+    },
+    {
+      "key": "duel256",
+      "points": 674.5,
+      "games": 2304,
+      "score": 0.2928
+    },
+    {
+      "key": "novice",
+      "points": 287,
+      "games": 2304,
+      "score": 0.1246
+    }
+  ],
+  "pairs": [
+    {
+      "key": "classic",
+      "vs": "rl",
+      "count": 2,
+      "games": 192,
+      "wins": 46,
+      "draws": 0,
+      "losses": 146
+    },
+    {
+      "key": "classic",
+      "vs": "duel64",
+      "count": 2,
+      "games": 192,
+      "wins": 69,
+      "draws": 0,
+      "losses": 123
+    },
+    {
+      "key": "classic",
+      "vs": "duel256",
+      "count": 2,
+      "games": 192,
+      "wins": 87,
+      "draws": 0,
+      "losses": 105
+    },
+    {
+      "key": "classic",
+      "vs": "duel1024",
+      "count": 2,
+      "games": 192,
+      "wins": 52,
+      "draws": 0,
+      "losses": 140
+    },
+    {
+      "key": "classic",
+      "vs": "duel",
+      "count": 2,
+      "games": 192,
+      "wins": 43,
+      "draws": 0,
+      "losses": 149
+    },
+    {
+      "key": "classic",
+      "vs": "league",
+      "count": 2,
+      "games": 192,
+      "wins": 42,
+      "draws": 1,
+      "losses": 149
+    },
+    {
+      "key": "classic",
+      "vs": "survival",
+      "count": 2,
+      "games": 192,
+      "wins": 39,
+      "draws": 0,
+      "losses": 153
+    },
+    {
+      "key": "classic",
+      "vs": "novice",
+      "count": 2,
+      "games": 192,
+      "wins": 135,
+      "draws": 0,
+      "losses": 57
+    },
+    {
+      "key": "classic",
+      "vs": "scout",
+      "count": 2,
+      "games": 192,
+      "wins": 71,
+      "draws": 0,
+      "losses": 121
+    },
+    {
+      "key": "classic",
+      "vs": "ranger",
+      "count": 2,
+      "games": 192,
+      "wins": 66,
+      "draws": 0,
+      "losses": 126
+    },
+    {
+      "key": "classic",
+      "vs": "traveler",
+      "count": 2,
+      "games": 192,
+      "wins": 88,
+      "draws": 1,
+      "losses": 103
+    },
+    {
+      "key": "classic",
+      "vs": "adept",
+      "count": 2,
+      "games": 192,
+      "wins": 48,
+      "draws": 0,
+      "losses": 144
+    },
+    {
+      "key": "rl",
+      "vs": "duel64",
+      "count": 2,
+      "games": 192,
+      "wins": 128,
+      "draws": 2,
+      "losses": 62
+    },
+    {
+      "key": "rl",
+      "vs": "duel256",
+      "count": 2,
+      "games": 192,
+      "wins": 154,
+      "draws": 1,
+      "losses": 37
+    },
+    {
+      "key": "rl",
+      "vs": "duel1024",
+      "count": 2,
+      "games": 192,
+      "wins": 91,
+      "draws": 1,
+      "losses": 100
+    },
+    {
+      "key": "rl",
+      "vs": "duel",
+      "count": 2,
+      "games": 192,
+      "wins": 91,
+      "draws": 1,
+      "losses": 100
+    },
+    {
+      "key": "rl",
+      "vs": "league",
+      "count": 2,
+      "games": 192,
+      "wins": 75,
+      "draws": 1,
+      "losses": 116
+    },
+    {
+      "key": "rl",
+      "vs": "survival",
+      "count": 2,
+      "games": 192,
+      "wins": 86,
+      "draws": 3,
+      "losses": 103
+    },
+    {
+      "key": "rl",
+      "vs": "novice",
+      "count": 2,
+      "games": 192,
+      "wins": 169,
+      "draws": 0,
+      "losses": 23
+    },
+    {
+      "key": "rl",
+      "vs": "scout",
+      "count": 2,
+      "games": 192,
+      "wins": 118,
+      "draws": 1,
+      "losses": 73
+    },
+    {
+      "key": "rl",
+      "vs": "ranger",
+      "count": 2,
+      "games": 192,
+      "wins": 109,
+      "draws": 1,
+      "losses": 82
+    },
+    {
+      "key": "rl",
+      "vs": "traveler",
+      "count": 2,
+      "games": 192,
+      "wins": 133,
+      "draws": 0,
+      "losses": 59
+    },
+    {
+      "key": "rl",
+      "vs": "adept",
+      "count": 2,
+      "games": 192,
+      "wins": 86,
+      "draws": 1,
+      "losses": 105
+    },
+    {
+      "key": "duel64",
+      "vs": "duel256",
+      "count": 2,
+      "games": 192,
+      "wins": 118,
+      "draws": 3,
+      "losses": 71
+    },
+    {
+      "key": "duel64",
+      "vs": "duel1024",
+      "count": 2,
+      "games": 192,
+      "wins": 46,
+      "draws": 1,
+      "losses": 145
+    },
+    {
+      "key": "duel64",
+      "vs": "duel",
+      "count": 2,
+      "games": 192,
+      "wins": 54,
+      "draws": 1,
+      "losses": 137
+    },
+    {
+      "key": "duel64",
+      "vs": "league",
+      "count": 2,
+      "games": 192,
+      "wins": 26,
+      "draws": 2,
+      "losses": 164
+    },
+    {
+      "key": "duel64",
+      "vs": "survival",
+      "count": 2,
+      "games": 192,
+      "wins": 34,
+      "draws": 0,
+      "losses": 158
+    },
+    {
+      "key": "duel64",
+      "vs": "novice",
+      "count": 2,
+      "games": 192,
+      "wins": 169,
+      "draws": 0,
+      "losses": 23
+    },
+    {
+      "key": "duel64",
+      "vs": "scout",
+      "count": 2,
+      "games": 192,
+      "wins": 90,
+      "draws": 1,
+      "losses": 101
+    },
+    {
+      "key": "duel64",
+      "vs": "ranger",
+      "count": 2,
+      "games": 192,
+      "wins": 78,
+      "draws": 1,
+      "losses": 113
+    },
+    {
+      "key": "duel64",
+      "vs": "traveler",
+      "count": 2,
+      "games": 192,
+      "wins": 110,
+      "draws": 0,
+      "losses": 82
+    },
+    {
+      "key": "duel64",
+      "vs": "adept",
+      "count": 2,
+      "games": 192,
+      "wins": 58,
+      "draws": 1,
+      "losses": 133
+    },
+    {
+      "key": "duel256",
+      "vs": "duel1024",
+      "count": 2,
+      "games": 192,
+      "wins": 33,
+      "draws": 0,
+      "losses": 159
+    },
+    {
+      "key": "duel256",
+      "vs": "duel",
+      "count": 2,
+      "games": 192,
+      "wins": 23,
+      "draws": 1,
+      "losses": 168
+    },
+    {
+      "key": "duel256",
+      "vs": "league",
+      "count": 2,
+      "games": 192,
+      "wins": 21,
+      "draws": 0,
+      "losses": 171
+    },
+    {
+      "key": "duel256",
+      "vs": "survival",
+      "count": 2,
+      "games": 192,
+      "wins": 25,
+      "draws": 1,
+      "losses": 166
+    },
+    {
+      "key": "duel256",
+      "vs": "novice",
+      "count": 2,
+      "games": 192,
+      "wins": 140,
+      "draws": 0,
+      "losses": 52
+    },
+    {
+      "key": "duel256",
+      "vs": "scout",
+      "count": 2,
+      "games": 192,
+      "wins": 52,
+      "draws": 0,
+      "losses": 140
+    },
+    {
+      "key": "duel256",
+      "vs": "ranger",
+      "count": 2,
+      "games": 192,
+      "wins": 53,
+      "draws": 2,
+      "losses": 137
+    },
+    {
+      "key": "duel256",
+      "vs": "traveler",
+      "count": 2,
+      "games": 192,
+      "wins": 71,
+      "draws": 1,
+      "losses": 120
+    },
+    {
+      "key": "duel256",
+      "vs": "adept",
+      "count": 2,
+      "games": 192,
+      "wins": 38,
+      "draws": 2,
+      "losses": 152
+    },
+    {
+      "key": "duel1024",
+      "vs": "duel",
+      "count": 2,
+      "games": 192,
+      "wins": 94,
+      "draws": 2,
+      "losses": 96
+    },
+    {
+      "key": "duel1024",
+      "vs": "league",
+      "count": 2,
+      "games": 192,
+      "wins": 70,
+      "draws": 3,
+      "losses": 119
+    },
+    {
+      "key": "duel1024",
+      "vs": "survival",
+      "count": 2,
+      "games": 192,
+      "wins": 65,
+      "draws": 1,
+      "losses": 126
+    },
+    {
+      "key": "duel1024",
+      "vs": "novice",
+      "count": 2,
+      "games": 192,
+      "wins": 183,
+      "draws": 0,
+      "losses": 9
+    },
+    {
+      "key": "duel1024",
+      "vs": "scout",
+      "count": 2,
+      "games": 192,
+      "wins": 130,
+      "draws": 1,
+      "losses": 61
+    },
+    {
+      "key": "duel1024",
+      "vs": "ranger",
+      "count": 2,
+      "games": 192,
+      "wins": 117,
+      "draws": 2,
+      "losses": 73
+    },
+    {
+      "key": "duel1024",
+      "vs": "traveler",
+      "count": 2,
+      "games": 192,
+      "wins": 151,
+      "draws": 0,
+      "losses": 41
+    },
+    {
+      "key": "duel1024",
+      "vs": "adept",
+      "count": 2,
+      "games": 192,
+      "wins": 95,
+      "draws": 2,
+      "losses": 95
+    },
+    {
+      "key": "duel",
+      "vs": "league",
+      "count": 2,
+      "games": 192,
+      "wins": 84,
+      "draws": 0,
+      "losses": 108
+    },
+    {
+      "key": "duel",
+      "vs": "survival",
+      "count": 2,
+      "games": 192,
+      "wins": 71,
+      "draws": 1,
+      "losses": 120
+    },
+    {
+      "key": "duel",
+      "vs": "novice",
+      "count": 2,
+      "games": 192,
+      "wins": 185,
+      "draws": 0,
+      "losses": 7
+    },
+    {
+      "key": "duel",
+      "vs": "scout",
+      "count": 2,
+      "games": 192,
+      "wins": 142,
+      "draws": 1,
+      "losses": 49
+    },
+    {
+      "key": "duel",
+      "vs": "ranger",
+      "count": 2,
+      "games": 192,
+      "wins": 134,
+      "draws": 4,
+      "losses": 54
+    },
+    {
+      "key": "duel",
+      "vs": "traveler",
+      "count": 2,
+      "games": 192,
+      "wins": 159,
+      "draws": 0,
+      "losses": 33
+    },
+    {
+      "key": "duel",
+      "vs": "adept",
+      "count": 2,
+      "games": 192,
+      "wins": 95,
+      "draws": 2,
+      "losses": 95
+    },
+    {
+      "key": "league",
+      "vs": "survival",
+      "count": 2,
+      "games": 192,
+      "wins": 104,
+      "draws": 2,
+      "losses": 86
+    },
+    {
+      "key": "league",
+      "vs": "novice",
+      "count": 2,
+      "games": 192,
+      "wins": 181,
+      "draws": 0,
+      "losses": 11
+    },
+    {
+      "key": "league",
+      "vs": "scout",
+      "count": 2,
+      "games": 192,
+      "wins": 140,
+      "draws": 0,
+      "losses": 52
+    },
+    {
+      "key": "league",
+      "vs": "ranger",
+      "count": 2,
+      "games": 192,
+      "wins": 140,
+      "draws": 0,
+      "losses": 52
+    },
+    {
+      "key": "league",
+      "vs": "traveler",
+      "count": 2,
+      "games": 192,
+      "wins": 163,
+      "draws": 1,
+      "losses": 28
+    },
+    {
+      "key": "league",
+      "vs": "adept",
+      "count": 2,
+      "games": 192,
+      "wins": 114,
+      "draws": 3,
+      "losses": 75
+    },
+    {
+      "key": "survival",
+      "vs": "novice",
+      "count": 2,
+      "games": 192,
+      "wins": 182,
+      "draws": 0,
+      "losses": 10
+    },
+    {
+      "key": "survival",
+      "vs": "scout",
+      "count": 2,
+      "games": 192,
+      "wins": 143,
+      "draws": 0,
+      "losses": 49
+    },
+    {
+      "key": "survival",
+      "vs": "ranger",
+      "count": 2,
+      "games": 192,
+      "wins": 137,
+      "draws": 1,
+      "losses": 54
+    },
+    {
+      "key": "survival",
+      "vs": "traveler",
+      "count": 2,
+      "games": 192,
+      "wins": 157,
+      "draws": 0,
+      "losses": 35
+    },
+    {
+      "key": "survival",
+      "vs": "adept",
+      "count": 2,
+      "games": 192,
+      "wins": 111,
+      "draws": 0,
+      "losses": 81
+    },
+    {
+      "key": "novice",
+      "vs": "scout",
+      "count": 2,
+      "games": 192,
+      "wins": 27,
+      "draws": 0,
+      "losses": 165
+    },
+    {
+      "key": "novice",
+      "vs": "ranger",
+      "count": 2,
+      "games": 192,
+      "wins": 21,
+      "draws": 0,
+      "losses": 171
+    },
+    {
+      "key": "novice",
+      "vs": "traveler",
+      "count": 2,
+      "games": 192,
+      "wins": 36,
+      "draws": 0,
+      "losses": 156
+    },
+    {
+      "key": "novice",
+      "vs": "adept",
+      "count": 2,
+      "games": 192,
+      "wins": 11,
+      "draws": 0,
+      "losses": 181
+    },
+    {
+      "key": "scout",
+      "vs": "ranger",
+      "count": 2,
+      "games": 192,
+      "wins": 77,
+      "draws": 0,
+      "losses": 115
+    },
+    {
+      "key": "scout",
+      "vs": "traveler",
+      "count": 2,
+      "games": 192,
+      "wins": 114,
+      "draws": 0,
+      "losses": 78
+    },
+    {
+      "key": "scout",
+      "vs": "adept",
+      "count": 2,
+      "games": 192,
+      "wins": 43,
+      "draws": 0,
+      "losses": 149
+    },
+    {
+      "key": "ranger",
+      "vs": "traveler",
+      "count": 2,
+      "games": 192,
+      "wins": 130,
+      "draws": 0,
+      "losses": 62
+    },
+    {
+      "key": "ranger",
+      "vs": "adept",
+      "count": 2,
+      "games": 192,
+      "wins": 71,
+      "draws": 0,
+      "losses": 121
+    },
+    {
+      "key": "traveler",
+      "vs": "adept",
+      "count": 2,
+      "games": 192,
+      "wins": 50,
+      "draws": 1,
+      "losses": 141
+    }
+  ],
+  "group": [
+    {
+      "key": "rl",
+      "vs": "classic",
+      "count": 2,
+      "games": 72,
+      "wins": 49,
+      "draws": 0,
+      "losses": 23
+    },
+    {
+      "key": "rl",
+      "vs": "classic",
+      "count": 4,
+      "games": 144,
+      "wins": 73,
+      "draws": 0,
+      "losses": 71
+    },
+    {
+      "key": "rl",
+      "vs": "classic",
+      "count": 8,
+      "games": 288,
+      "wins": 93,
+      "draws": 0,
+      "losses": 195
+    },
+    {
+      "key": "duel",
+      "vs": "classic",
+      "count": 2,
+      "games": 72,
+      "wins": 60,
+      "draws": 0,
+      "losses": 12
+    },
+    {
+      "key": "duel",
+      "vs": "classic",
+      "count": 4,
+      "games": 144,
+      "wins": 82,
+      "draws": 0,
+      "losses": 62
+    },
+    {
+      "key": "duel",
+      "vs": "classic",
+      "count": 8,
+      "games": 288,
+      "wins": 116,
+      "draws": 0,
+      "losses": 172
+    },
+    {
+      "key": "league",
+      "vs": "classic",
+      "count": 2,
+      "games": 72,
+      "wins": 54,
+      "draws": 0,
+      "losses": 18
+    },
+    {
+      "key": "league",
+      "vs": "classic",
+      "count": 4,
+      "games": 144,
+      "wins": 99,
+      "draws": 0,
+      "losses": 45
+    },
+    {
+      "key": "league",
+      "vs": "classic",
+      "count": 8,
+      "games": 288,
+      "wins": 139,
+      "draws": 0,
+      "losses": 149
+    },
+    {
+      "key": "survival",
+      "vs": "classic",
+      "count": 2,
+      "games": 72,
+      "wins": 52,
+      "draws": 0,
+      "losses": 20
+    },
+    {
+      "key": "survival",
+      "vs": "classic",
+      "count": 4,
+      "games": 144,
+      "wins": 96,
+      "draws": 0,
+      "losses": 48
+    },
+    {
+      "key": "survival",
+      "vs": "classic",
+      "count": 8,
+      "games": 288,
+      "wins": 134,
+      "draws": 0,
+      "losses": 154
+    },
+    {
+      "key": "novice",
+      "vs": "classic",
+      "count": 2,
+      "games": 72,
+      "wins": 20,
+      "draws": 1,
+      "losses": 51
+    },
+    {
+      "key": "novice",
+      "vs": "classic",
+      "count": 4,
+      "games": 144,
+      "wins": 36,
+      "draws": 0,
+      "losses": 108
+    },
+    {
+      "key": "novice",
+      "vs": "classic",
+      "count": 8,
+      "games": 288,
+      "wins": 30,
+      "draws": 0,
+      "losses": 258
+    },
+    {
+      "key": "scout",
+      "vs": "classic",
+      "count": 2,
+      "games": 72,
+      "wins": 48,
+      "draws": 0,
+      "losses": 24
+    },
+    {
+      "key": "scout",
+      "vs": "classic",
+      "count": 4,
+      "games": 144,
+      "wins": 78,
+      "draws": 0,
+      "losses": 66
+    },
+    {
+      "key": "scout",
+      "vs": "classic",
+      "count": 8,
+      "games": 288,
+      "wins": 76,
+      "draws": 0,
+      "losses": 212
+    },
+    {
+      "key": "ranger",
+      "vs": "classic",
+      "count": 2,
+      "games": 72,
+      "wins": 48,
+      "draws": 0,
+      "losses": 24
+    },
+    {
+      "key": "ranger",
+      "vs": "classic",
+      "count": 4,
+      "games": 144,
+      "wins": 86,
+      "draws": 0,
+      "losses": 58
+    },
+    {
+      "key": "ranger",
+      "vs": "classic",
+      "count": 8,
+      "games": 288,
+      "wins": 90,
+      "draws": 0,
+      "losses": 198
+    },
+    {
+      "key": "traveler",
+      "vs": "classic",
+      "count": 2,
+      "games": 72,
+      "wins": 44,
+      "draws": 0,
+      "losses": 28
+    },
+    {
+      "key": "traveler",
+      "vs": "classic",
+      "count": 4,
+      "games": 144,
+      "wins": 74,
+      "draws": 0,
+      "losses": 70
+    },
+    {
+      "key": "traveler",
+      "vs": "classic",
+      "count": 8,
+      "games": 288,
+      "wins": 82,
+      "draws": 0,
+      "losses": 206
+    },
+    {
+      "key": "adept",
+      "vs": "classic",
+      "count": 2,
+      "games": 72,
+      "wins": 54,
+      "draws": 0,
+      "losses": 18
+    },
+    {
+      "key": "adept",
+      "vs": "classic",
+      "count": 4,
+      "games": 144,
+      "wins": 78,
+      "draws": 0,
+      "losses": 66
+    },
+    {
+      "key": "adept",
+      "vs": "classic",
+      "count": 8,
+      "games": 288,
+      "wins": 110,
+      "draws": 0,
+      "losses": 178
+    }
+  ]
+}

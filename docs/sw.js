@@ -1,5 +1,5 @@
-const cacheName="cq-pages-1.0.0-rl1";
-const shell=["./","index.html","game.js","engine.js","policy.js","rl-model.js","quest-dusk.webp","compass-back.webp","rooms.js","profile.js","online-api.js","i18n.js","battle.css","style.css","atlas.svg","adventurers.webp","adventurers-party.webp","manifest.webmanifest","install.js","icon-192.png","icon-512.png"];
+const cacheName="cq-pages-1.0.0-sky2";
+const shell=["./","index.html","game.js","engine.js","policy.js","rl-model.js","arena.js","league-model.js","collection.js","collection.css","skylands.webp","relics.webp","northstar.webp","decks.webp","aurora.webp","sunset.webp","quest-dusk.webp","compass-back.webp","rooms.js","profile.js","online-api.js","i18n.js","battle.css","style.css","atlas.svg","adventurers.webp","adventurers-party.webp","manifest.webmanifest","install.js","icon-192.png","icon-512.png"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(cacheName).then(c=>c.addAll(shell))));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("cq-pages-")&&k!==cacheName).map(k=>caches.delete(k))))));
 self.addEventListener("fetch",event=>{

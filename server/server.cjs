@@ -10,7 +10,7 @@ const rooms=new Map();
 assets.set("/online-api.js","online-api.js");
 assets.set("/profile.js","profile.js");
 assets.set("/battle.css","battle.css");
-for(const file of ["quest-dusk.webp","compass-back.webp","policy.js","rl-model.js"])assets.set("/"+file,file);
+for(const file of ["arena.js","league-model.js","collection.js","collection.css","skylands.webp","relics.webp","northstar.webp","decks.webp","aurora.webp","sunset.webp","quest-dusk.webp","compass-back.webp","policy.js","rl-model.js"])assets.set("/"+file,file);
 const accountDir=process.env.CORNER_ACCOUNT_DIR || path.join(require("node:os").homedir(),".corner-quest","accounts");
 const accountFile=key=>path.join(accountDir,crypto.createHash("sha256").update(key).digest("hex")+".json");
 function readAccount(key){
@@ -29,7 +29,9 @@ const accountStore={
 };
 const policy=require("../docs/policy.js");
 const model=require("../docs/rl-model.js");
-const handle=require("./room-rules.cjs")(E,Math.random,s=>policy.choose(E,s,model.weights));
+const arena=require("../docs/arena.js");
+const league=require("../docs/league-model.js");
+const handle=require("./room-rules.cjs")(E,Math.random,s=>arena.play(E,policy,model,league,s));
 function fail(status,message){throw Object.assign(new Error(message),{status});}
 async function read(req){
   if(!/^application\/json(?:;|$)/i.test(req.headers["content-type"]||""))fail(415,"請傳送 JSON。");
