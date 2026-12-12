@@ -1,0 +1,56 @@
+[
+  {
+    "players": 2,
+    "trained": true,
+    "games": 240,
+    "wins": 180,
+    "draws": 0,
+    "losses": 60,
+    "rounds": 4404
+  },
+  {
+    "players": 2,
+    "trained": false,
+    "games": 240,
+    "wins": 11,
+    "draws": 0,
+    "losses": 229,
+    "rounds": 3623
+  },
+  {
+    "players": 4,
+    "trained": true,
+    "games": 480,
+    "wins": 259,
+    "draws": 1,
+    "losses": 220,
+    "rounds": 13239
+  },
+  {
+    "players": 4,
+    "trained": false,
+    "games": 480,
+    "wins": 18,
+    "draws": 0,
+    "losses": 462,
+    "rounds": 12843
+  },
+  {
+    "players": 8,
+    "trained": true,
+    "games": 960,
+    "wins": 329,
+    "draws": 1,
+    "losses": 630,
+    "rounds": 42257
+  },
+  {
+    "players": 8,
+    "trained": false,
+    "games": 960,
+    "wins": 8,
+    "draws": 0,
+    "losses": 952,
+    "rounds": 39376
+  }
+]

@@ -2,7 +2,9 @@
 window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot}){
   const $=id=>document.getElementById(id),dialog=$("room-dialog");
   let skew=0;
-  let session=null,room=null,busy=false,polling=false,origin=window.CQNetwork.publicGame.slice(0,-1);
+  const localServer=["localhost","127.0.0.1","[::1]"].includes(location.hostname);
+  let session=null,room=null,busy=false,polling=false;
+  let origin=localServer?location.origin:window.CQNetwork.publicGame.slice(0,-1);
   const codeInUrl=new URLSearchParams(location.search).get("room")?.toUpperCase();
   const key="corner-room-session";
   try{session=JSON.parse(sessionStorage.getItem(key));if(codeInUrl&&session?.code!==codeInUrl)session=null;}catch{}
@@ -102,6 +104,12 @@ window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot}){
     $("online-button").textContent="我的房間";
     if(room.game&&!was?.game&&dialog.open)dialog.close();
     if(!room.game && !session?.atHome)open();
+    // A chat-only revision should not replace the grid while the user aims.
+    if(was?.game && room.game && was.game.matchId===room.game.matchId &&
+       was.game.steps===room.game.steps && was.game.turn===room.game.turn &&
+       was.game.over===room.game.over && was.members.length===room.members.length &&
+       was.game.players.every((p,i)=>p.weapon===room.game.players[i].weapon) &&
+       was.chat?.at(-1)?.id!==messages.at(-1)?.id)return;
     onChange(room, !!room.game && !was?.game, !!was?.game && !was.game.over && !!room.game?.over);
   }
   async function request(path,body,auth=session){
@@ -163,7 +171,8 @@ window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot}){
   $("room-auto-size").onchange=syncRoomSize;$("room-shape").onchange=syncRoomSize;syncRoomSize();
   $("room-create").onclick=()=>command("create",{autoSize:$("room-auto-size").checked,name:$("room-name").value||"旅人 1",width:$("room-width").value,height:$("room-height").value,shape:$("room-shape").value});
   $("room-join").onclick=()=>command("join",{name:$("room-name").value||"旅人"});
-  $("bot-add").onclick=()=>command("bot");$("bot-remove").onclick=()=>command("bot",{remove:true});
+  $("bot-add").onclick=()=>command("bot",{strategy:$("room-strategy").value});
+  $("bot-remove").onclick=()=>command("bot",{remove:true});
   $("chat-form").onsubmit=async event=>{event.preventDefault();const input=$("chat-input"),text=input.value;if(text.trim()&&await command("chat",{text})&&input.value===text)input.value="";};
   $("room-teams").onchange=()=>command("team",{enabled:$("room-teams").checked});
   $("room-start").onclick=()=>command("start");$("room-rematch").onclick=()=>command("rematch");
@@ -178,7 +187,10 @@ window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot}){
   $("room-close").onclick=backFromRoom;
   dialog.addEventListener("cancel",event=>{event.preventDefault();backFromRoom();});
   if(codeInUrl){$("join-code").value=codeInUrl;if(!session)open();}
-  if(location.protocol!=="file:")window.CQNetwork.request("/api/config").then(r=>r.json()).then(d=>{if(d.publicOrigin){origin=(location.hostname==="127.0.0.1"||location.hostname==="localhost")?d.publicOrigin:window.CQNetwork.publicGame.slice(0,-1);if(room)$("room-invite").value=origin+"/?room="+room.code;}}).catch(()=>{});
+  if(localServer)window.CQNetwork.request("/api/config").then(r=>r.json()).then(d=>{
+    if(d.publicOrigin)origin=d.publicOrigin.replace(/\/$/,"");
+    if(room)$("room-invite").value=origin+"/?room="+room.code;
+  }).catch(()=>{});
   setInterval(refresh,1100);setTimeout(refresh,0);
-  return {open,setAtHome,get atHome(){return !!session?.atHome;},get members(){return room?.members||[];},get watching(){return !!session?.watch;},act:a=>command("action",{action:a,revision:room?.revision,step:room?.game?.steps}),get remaining(){return (room?.deadline||0)-Date.now()-skew;},get seat(){return room?.seat??-1;},get active(){return !!session;},get playing(){return !!room?.game;}};
+  return {open,setAtHome,get atHome(){return !!session?.atHome;},get members(){return room?.members||[];},get watching(){return !!session?.watch;},act:a=>command("action",{action:a,revision:room?.revision,step:room?.game?.steps,matchId:room?.game?.matchId}),get remaining(){return (room?.deadline||0)-Date.now()-skew;},get seat(){return room?.seat??-1;},get active(){return !!session;},get playing(){return !!room?.game;}};
 };

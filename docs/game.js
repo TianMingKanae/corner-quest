@@ -100,7 +100,6 @@
         })[c],
     );
   const portrait = id => `<div class="avatar portrait portrait-${id}" aria-hidden="true"></div>`;
-  const avatars = ["pawn","rogue","mage","ranger","guardian","oracle","merchant","scout"];
   let state,
     mode = "move",
     selectedWeapon = null,
@@ -146,7 +145,8 @@
     onChange(room, started, finished){
       clearTimeout(timer);
       if(!room.game){syncHomeActions();if($("winner-dialog").open)$("winner-dialog").close();render();return;}
-      if(state.mode!=="online"||state.steps!==room.game.steps)mode="move";
+      if(state.matchId!==room.game.matchId || state.turn!==room.game.turn ||
+         state.steps!==room.game.steps || room.game.over)mode="move";
       if(!rooms.atHome && (started || state.mode!=="online"))showScreen(true);
       state=room.game;syncHomeActions();render();if(finished)announceResult();
     },
@@ -349,6 +349,36 @@
     window.matchJournal.record({id:state.matchId,mode:state.mode,players:state.players.length,round:state.round,
       status:status||(state.over?(winner?"ended":"draw"):"playing"),winner:winner?E.victory(winner):""});
   }
+  function renderInitiative(){
+    const bar=$("initiative");
+    bar.hidden=state.over;
+    if(state.over)return;
+    const order=state.turnOrder || state.players.map(p=>p.id);
+    const start=order.indexOf(state.turn);
+    const upcoming=order.slice(start).concat(order.slice(0,start));
+    const buttons=upcoming.map(id=>state.players[id]).filter(p=>p.alive).map(p=>{
+      const button=document.createElement("button");
+      button.type="button";
+      button.style.setProperty("--player",p.color);
+      button.title="P"+(p.id+1)+" · "+p.name+" · "+p.hp+"/"+p.maxHp;
+      button.setAttribute("aria-label",button.title);
+      if(p.id===state.turn)button.setAttribute("aria-current","step");
+      const label=document.createElement("span");
+      label.textContent="P"+(p.id+1);
+      const health=document.createElement("small");
+      health.textContent="♥ "+p.hp+(p.armor?" ◇ "+p.armor:"");
+      button.innerHTML=portrait(p.id);
+      button.append(label,health);
+      button.onclick=()=>{
+        locate(p.x,p.y);
+        inspectPawn($("board").querySelector('[data-player="'+p.id+'"]'));
+      };
+      return button;
+    });
+    const heading=document.createElement("b");
+    heading.textContent="行動順序";
+    bar.replaceChildren(heading,...buttons);
+  }
   function render() {
     if(!state.over)revealRemaining=false;
     $("reveal-cards").hidden=!state.over;
@@ -361,6 +391,7 @@
     const online = state.mode === "online";
     if(online ? rooms.playing&&!rooms.watching : hasLocalGame&&!rooms.active&&home.hidden)recordMatch();
     drawOverview();
+    renderInitiative();
     const roster = online ? state.players.filter(p=>rooms.members.some(m=>m.seat===p.id)) : state.players;
     $("session-label").innerHTML =
       `${svg("people")} ${state.mode==="online"?"線上房間 · "+roster.filter(p=>!p.bot).length+" 位真人 · "+roster.filter(p=>p.bot).length+" 位電腦":state.mode==="solo"?"單人冒險 · 你 vs. "+(state.players.length-1)+" AI":"同機對局 · "+state.players.length+" 人"}`;
@@ -372,7 +403,7 @@
     $("players").innerHTML = roster
       .map(
         (q) =>
-          `<article data-seat="${q.id}" class="player-card ${q.id === state.turn && !state.over ? "active" : ""} ${!q.alive ? "dead" : ""}" style="--player:${q.color}">${portrait(q.id)}<div class="player-meta"><div class="player-name">${escape(q.name)} ${q.team!=null?`<b class="team-tag team-${q.team}">${E.teamLabel(q.team)}</b>`:""} ${online && rooms.members.some(m=>m.host && m.seat===q.id)?'<span class="host-tag">房主</span>':""} <small>${q.bot?"電腦":state.mode==="online"&&q.id===rooms.seat?"你":state.mode === "solo" ? (q.id === 0 ? "你" : "AI") : `P${q.id + 1}`}</small></div>${hearts(q,true)}<small class="player-loc">P${q.id+1} · ${String.fromCharCode(65+q.x)}${q.y+1}</small>${arsenal(q)}</div><span class="player-number">0${q.id + 1}</span>${q.id === state.turn && !state.over ? '<span class="turn-badge">行動中</span>' : ""}${!q.alive ? '<span class="turn-badge">已淘汰</span>' : ""}</article>`,
+          `<article data-seat="${q.id}" class="player-card ${q.id === state.turn && !state.over ? "active" : ""} ${!q.alive ? "dead" : ""}" style="--player:${q.color}">${portrait(q.id)}<div class="player-meta"><div class="player-name">${escape(q.name)} ${q.team!=null?`<b class="team-tag team-${q.team}">${E.teamLabel(q.team)}</b>`:""} ${online && rooms.members.some(m=>m.host && m.seat===q.id)?'<span class="host-tag">房主</span>':""} <small>${q.rl?"RL":q.bot?"電腦":state.mode==="online"&&q.id===rooms.seat?"你":state.mode === "solo" ? (q.id === 0 ? "你" : "AI") : `P${q.id + 1}`}</small></div>${hearts(q,true)}<small class="player-loc">P${q.id+1} · ${String.fromCharCode(65+q.x)}${q.y+1}</small>${arsenal(q)}</div><span class="player-number">0${q.id + 1}</span>${q.id === state.turn && !state.over ? '<span class="turn-badge">行動中</span>' : ""}${!q.alive ? '<span class="turn-badge">已淘汰</span>' : ""}</article>`,
       )
       .join("");
     $("board-size").textContent = `${E.SHAPES[state.sides||4]} · ${state.sides===9?state.width/3:state.width} × ${state.sides===9?state.width/3:state.height}`;
@@ -380,17 +411,20 @@
     $("active-name").textContent="P"+(p.id+1)+" · "+p.name;
     $("round-label").textContent =
       `第 ${String(state.round).padStart(2, "0")} 回合`;
-    $("column-labels").style.gridTemplateColumns = `repeat(${state.width},1fr)`;
+    const vertical=portraitLayout.matches && state.width>state.height && state.sides!==9;
+    const columns=vertical?state.height:state.width, rows=vertical?state.width:state.height;
+    viewport.classList.toggle("vertical-map",vertical);
+    $("column-labels").style.gridTemplateColumns = `repeat(${columns},1fr)`;
     $("column-labels").innerHTML = Array.from(
-      { length: state.width },
-      (_, i) => `<span>${String.fromCharCode(65 + i)}</span>`,
+      { length: columns },
+      (_, i) => `<span>${vertical?i+1:String.fromCharCode(65+i)}</span>`,
     ).join("");
-    $("row-labels").style.gridTemplateRows = `repeat(${state.height},1fr)`;
+    $("row-labels").style.gridTemplateRows = `repeat(${rows},1fr)`;
     $("row-labels").innerHTML = Array.from(
-      { length: state.height },
-      (_, i) => `<span>${i + 1}</span>`,
+      { length: rows },
+      (_, i) => `<span>${vertical?String.fromCharCode(65+i):i+1}</span>`,
     ).join("");
-    $("board").style.gridTemplateColumns = `repeat(${state.width},1fr)`;
+    $("board").style.gridTemplateColumns = `repeat(${columns},minmax(0,1fr))`;
     const bounds=E.zone(state),nextShrink=state.round<8?8:8+4*(Math.floor((state.round-8)/4)+1);
     const final=bounds.left===Math.floor((state.width-1)/2)&&bounds.top===Math.floor((state.height-1)/2);
     $("storm-note").textContent=state.round<8?"安全區完整 · 第 8 輪首次縮圈":(bounds.right<0?"全圖濃霧":final?"最終安全區 · 第 "+nextShrink+" 輪全圖起霧":"下次縮圈：第 "+nextShrink+" 輪")+" · 圈外每輪扣 1 血";
@@ -423,7 +457,7 @@
           classes += recent.effect === "bomb" ? " boom" : " recent";
         const label = `${String.fromCharCode(65 + t.x)}${t.y + 1}，${q ? `${q.name}${q.team!=null?"，"+E.teamLabel(q.team):""}，${q.hp} 格生命` : covered ? "未探索卡片" : (E.WEAPONS[t.type] || E.ITEMS[t.type]).name}${movable ? "，可移動" : ""}${target ? "，可攻擊" : inRange ? "，射程內" : ""}`;
         const content = q
-          ? `${svg(avatars[q.id], "pawn")}<span class="pawn-number" data-number="${q.id+1}">P${q.id + 1}${q.team!=null?"·"+String.fromCharCode(65+q.team):""}</span>`
+          ? `<span class="portrait portrait-${q.id}" aria-hidden="true"></span><span class="pawn-number" data-number="${q.id+1}">P${q.id + 1}${q.team!=null?"·"+String.fromCharCode(65+q.team):""}</span>`
           : covered
             ? svg("cardback", "card-symbol")
             : t.type === "empty"
@@ -446,8 +480,8 @@
     const card=own && $("players").querySelector(`[data-seat="${own.id}"]`);
     $("own-status").replaceChildren(...(card?[card.cloneNode(true)]:[]));
     $("own-title").textContent=rooms.watching||state.mode==="local"?"目前行動者":"我的狀態";
-    viewport.style.setProperty("--columns", state.width);
-    viewport.style.setProperty("--rows",state.height);
+    viewport.style.setProperty("--columns",columns);
+    viewport.style.setProperty("--rows",rows);
     if(inspectedPlayer!==null)refreshPawnStatus();
     const cards = state.tiles.filter(t=>t.type!=="void");
     const revealed = cards.filter(t=>t.revealed).length;
@@ -540,11 +574,15 @@
     const token = gameToken;
     timer = setTimeout(() => {
       if (token !== gameToken) return;
-      const a = E.aiAction(state);
+      const a = E.current(state).rl
+        ? window.CQPolicy.choose(E,state,window.CQModel.weights)
+        : E.aiAction(state);
       perform(a, true);
     }, 750);
   }
   const viewport=document.querySelector(".board-surround");
+  const portraitLayout=matchMedia("(max-width:700px) and (orientation:portrait)");
+  portraitLayout.addEventListener("change",()=>{if(home.hidden)render();});
   let zoom=100, inspectedPlayer=null;
 
   let pitch=-17,yaw=-23,drag=null,blockClick=false,lastCubeFocus=null;
@@ -634,7 +672,7 @@
     const tile=$("board").querySelector(`[data-x="${x}"][data-y="${y}"]`);
     if(!tile)return;
     if(state.sides===9)faceCamera(cubeFace({x,y}));
-    $("overview").hidePopover();viewport.scrollIntoView({block:"nearest"});
+    if($("overview").matches(":popover-open"))$("overview").hidePopover();
 
     tile.animate([{outline:"3px solid #ffd87b",outlineOffset:"-3px"},{outline:"0 solid transparent"}],{duration:900});
   }
@@ -750,6 +788,7 @@
     const auto=$("local-auto-size").checked;
     const humanCount=Number($("local-count").value);
     const count=humanCount+($("same-device-bots").hidden?0:Number($("local-bots").value));
+    $("local-strategy-choice").hidden=!$("same-device-bots").hidden && count===humanCount;
     const size=E.recommendedSize(count,$("local-shape").value);
     for(const axis of ["width","height"]){
       const input=$(axis+"-input");input.disabled=auto;
@@ -816,7 +855,11 @@
     );
     if(same)E.randomizeMatch(state);
     if(teams)state.players.forEach((p,i)=>p.team=teams[i]);
-    if(same)state.players.forEach(p=>{p.bot=p.id>=humans;});
+    const trained=$("local-strategy").value==="rl";
+    state.players.forEach(p=>{
+      p.bot=same?p.id>=humans:p.id!==0;
+      p.rl=p.bot && trained;
+    });
     mode = "move";
     recent = null;
     hasLocalGame = true;
@@ -864,7 +907,7 @@
     if (dirs[e.key]) {
       e.preventDefault();
       const p = E.current(state),
-        [dx, dy] = dirs[e.key];
+        [dx, dy] = viewport.classList.contains("vertical-map")?dirs[e.key].reverse():dirs[e.key];
       if (mode === "jump")
         perform({
           type: "item",

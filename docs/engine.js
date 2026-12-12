@@ -558,7 +558,7 @@
         if(s.round>=8){
           const bounds=zone(s),previous=zone(s,s.round-1);
           if(s.stormPlan && s.round>=s.stormPlan.at(-1).round+20){s.over=true;s.winner=null;log(s,"最終安全區維持了 20 輪，本局平手。");return;}
-          if(["left","right","top","bottom"].some(k=>bounds[k]!==previous[k]))log(s,"安全區縮小了！","danger");
+          if(["left","right","top","bottom","radius"].some(k=>bounds[k]!==previous[k]))log(s,"安全區縮小了！","danger");
           for(const p of s.players)if(p.alive&&zoneDistance(bounds,p,s)){
             p.hp=Math.max(0,p.hp-1);p.alive=p.hp>0;
             log(s,p.name+(p.alive?" 在霧區失去 1 血。":" 在霧區被淘汰。"),"danger",p.id);
@@ -958,7 +958,7 @@
               (k) => Number.isInteger(p.items[k]) && p.items[k] >= 0,
             ),
         ) &&
-        (!s.turnOrder || (s.turnOrder.length===s.players.length && s.players.every(p=>s.turnOrder.includes(p.id)))) &&
+        (s.turnOrder==null || (Array.isArray(s.turnOrder) && s.turnOrder.length===s.players.length && s.players.every(p=>s.turnOrder.includes(p.id)))) &&
         Number.isInteger(s.turn) &&
         s.turn >= 0 &&
         s.turn < s.players.length &&

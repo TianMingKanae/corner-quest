@@ -10,6 +10,7 @@ const rooms=new Map();
 assets.set("/online-api.js","online-api.js");
 assets.set("/profile.js","profile.js");
 assets.set("/battle.css","battle.css");
+for(const file of ["quest-dusk.webp","compass-back.webp","policy.js","rl-model.js"])assets.set("/"+file,file);
 const accountDir=process.env.CORNER_ACCOUNT_DIR || path.join(require("node:os").homedir(),".corner-quest","accounts");
 const accountFile=key=>path.join(accountDir,crypto.createHash("sha256").update(key).digest("hex")+".json");
 function readAccount(key){
@@ -26,7 +27,9 @@ const accountStore={
   },
   remove(key){fs.rmSync(accountFile(key),{force:true});}
 };
-const handle=require("./room-rules.cjs")(E);
+const policy=require("../docs/policy.js");
+const model=require("../docs/rl-model.js");
+const handle=require("./room-rules.cjs")(E,Math.random,s=>policy.choose(E,s,model.weights));
 function fail(status,message){throw Object.assign(new Error(message),{status});}
 async function read(req){
   if(!/^application\/json(?:;|$)/i.test(req.headers["content-type"]||""))fail(415,"請傳送 JSON。");

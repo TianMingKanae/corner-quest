@@ -1,5 +1,5 @@
 // Request handlers are shared by the local server and the hosted Worker.
-function roomRules(E,seatRng=Math.random) {
+function roomRules(E,seatRng=Math.random,rlAction) {
   const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>v.toString(16).padStart(2,"0")).join("");
   const json=(status,data)=>({status,data});
 const member=(name,now)=>({id:randomHex(10),seen:now,name:String(name||"旅人").trim().slice(0,16)||"旅人",token:randomHex(24),left:false});
@@ -14,7 +14,7 @@ function tick(room,now){
   if(!room.deadline){armClock(room,now);room.revision++;return true;}
   if(now<room.deadline)return false;
   const actor=g.turn,round=g.round,bot=room.seats[actor].bot;
-  const a=bot?E.aiAction(g):{type:"pass"};
+  const a=bot?(g.players[actor].rl ? rlAction(g) : E.aiAction(g)):{type:"pass"};
   const result=E.action(g,a);
   if(!result.ok)E.action(g,{type:"pass"});
   if(!bot){g.logs.unshift({text:g.players[actor].name+" · 回合時間到，自動跳過。",playerId:actor,at:now,round,kind:"normal"});g.logs=g.logs.slice(0,70);}
@@ -99,7 +99,9 @@ function snapshot(room,me){
           if(i<0)fail(400,"沒有電腦玩家。");room.seats.splice(i,1);
         }else{
           if(room.seats.length>=E.MAX_PLAYERS)fail(409,"房間最多八人。");
-          room.seats.push({team:nextTeam(room),name:"電腦 "+(1+room.seats.filter(p=>p.bot).length),left:false,bot:true});
+          const rl=data.strategy==="rl" && typeof rlAction==="function";
+          const number=1+room.seats.filter(p=>p.bot).length;
+          room.seats.push({team:nextTeam(room),name:(rl?"RL ":"電腦 ")+number,left:false,bot:true,rl});
         }
       }else if(op==="team"){
         if(room.game||room.host!==me)fail(403,"只有房主可以設定隊伍。");
@@ -115,10 +117,17 @@ function snapshot(room,me){
         room.game=E.createGame(size.width,size.height,"online",Math.random,room.seats.length,room.shape);
         room.game.matchId=randomHex(16);
         E.randomizeMatch(room.game,seatRng);
-        room.game.players.forEach((p,i)=>{p.name=room.seats[i].name;p.bot=!!room.seats[i].bot;if(room.teams)p.team=room.seats[i].team??i%2;});armClock(room,now);
+        room.game.players.forEach((p,i)=>{
+          const seat=room.seats[i];
+          p.name=seat.name;p.bot=!!seat.bot;p.rl=!!seat.rl;
+          if(room.teams)p.team=seat.team??i%2;
+        });
+        armClock(room,now);
       }else if(op==="action"){
         const g=room.game;
-        if(!g||g.over||room.seats[g.turn]!==me||(data.step==null?data.revision!==room.revision:data.step!==g.steps))fail(409,"回合已變更，請再試一次。");
+        if(!g || g.over || room.seats[g.turn]!==me ||
+           (data.matchId!=null && data.matchId!==g.matchId) ||
+           (data.step==null?data.revision!==room.revision:data.step!==g.steps))fail(409,"回合已變更，請再試一次。");
         const a=data.action;if(!a||typeof a!=="object")fail(400,"缺少行動。");
         result=E.action(g,a);if(!result.ok)fail(400,result.message);if(a.type!=="equip")armClock(room,now);
       }else if(op==="leave"){

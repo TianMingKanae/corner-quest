@@ -143,6 +143,10 @@
 房間代碼|Room code|ルームコード|방 코드
 邀請連結|Invite link|招待リンク|초대 링크
 複製邀請連結|Copy invite link|招待リンクをコピー|초대 링크 복사
+電腦策略|Bot strategy|CPUの戦略|봇 전략
+經典電腦|Classic|従来型CPU|기본 봇
+強化學習 RL|Trained RL agent|強化学習 RL|강화 학습 RL
+行動順序|Turn order|行動順|행동 순서
 團隊對戰|Team battle|チーム戦|팀 대전
 隊伍|Team|チーム|팀
 ＋ 加入電腦|＋ Add bot|＋ CPUを追加|＋ 봇 추가

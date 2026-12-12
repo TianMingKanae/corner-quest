@@ -176,7 +176,13 @@ html[data-theme=dark] .board-sheet::before {background:#342f365e;border-color:#b
 #mini-open {display:block;width:100%;border:0;padding:0;background:#382f3c;border-radius:5px}
 #mini-canvas {display:block;max-width:100%;width:auto;height:auto;max-height:22dvh;margin:auto}
 .table-desk .board-surround {min-width:0;padding:4px;overflow:clip;align-self:stretch;border-radius:9px}
-.table-desk .board-sheet {--grid:calc((100cqw - var(--axis) - 12px)*var(--scale,1));--grid-height:calc((100cqh - var(--top) - 12px)*var(--scale,1))}
+.table-desk .board-sheet {
+  --available-width:calc(100cqw - var(--axis) - 12px);
+  --available-height:calc(100cqh - var(--top) - 12px);
+  --grid:calc(min(var(--available-width),var(--available-height)*var(--columns)/var(--rows)*1.32)*var(--scale,1));
+  --grid-height:calc(min(var(--available-height),var(--available-width)*var(--rows)/var(--columns)*1.24)*var(--scale,1));
+}
+.vertical-map .board {grid-auto-flow:column}
 .desk-notes .battle-hint {justify-content:flex-start;flex-wrap:wrap}.desk-notes .hint {padding:0;justify-content:flex-start;text-align:left;min-height:0}
 #my-feedback {font-size:13px;margin:6px 0}#my-feedback:empty{display:none}
 #desk-events .log-entry {padding:4px 0}
@@ -221,3 +227,60 @@ html[data-theme=dark] .desk-box {background:#302b36;color:#ede2d0;border-color:#
 #target-bar:not([hidden]) {display:flex;flex:none;align-items:center;justify-content:center;gap:1rem;padding:3px 8px;background:#403649;color:#fff3df;border-bottom:1px solid #ae9369;font-size:14px}
 #cancel-target {padding:5px 14px;min-height:34px;border-radius:6px;border:1px solid #dfbf83;background:#f6deb0;color:#33283a;font-weight:700;cursor:pointer}
 #cancel-target:focus-visible {outline:2px solid white;outline-offset:2px}
+
+/* Public turn sequence and board tokens */
+#play-screen {--hud:#29223d;--trim:#b69864}
+#initiative:not([hidden]) {display:flex;flex:none;align-items:center;justify-content:center;gap:clamp(4px,.55vw,10px);padding:5px 8px;background:linear-gradient(100deg,#28213c,#463454,#28213c);color:#fae3b8;border-bottom:1px solid #bda073}
+#initiative b {margin-right:6px;font-size:13px;letter-spacing:.06em}
+#initiative button {display:flex;align-items:center;gap:5px;min-width:0;min-height:36px;padding:3px 9px 3px 5px;border:1px solid #c9b39e50;border-radius:18px;background:#211c3366;color:#ffefcf;font:600 13px system-ui}
+#initiative button[aria-current],#initiative button:hover {border-color:#ffda8d;background:#705443;box-shadow:inset 0 0 0 1px #ffd47448}
+#initiative small {color:#ffbdba;font:600 12px system-ui}
+#play-screen #initiative .portrait {width:26px;height:26px;border:1px solid #f1deb6;border-radius:50%;flex:none}
+#play-screen .tile .portrait {width:auto;height:auto;max-width:96%;max-height:96%;position:absolute;inset:3%;margin:auto;aspect-ratio:1;border-radius:20%;border:1px solid #ffe1a3;box-shadow:0 0 0 2px var(--player);pointer-events:none}
+#play-screen .tile.player-tile {background:var(--player);overflow:visible}
+#play-screen .tile.is-current {outline:2px solid #ffc75a;outline-offset:1px;box-shadow:0 0 12px #ffad25}
+#play-screen .tile.attack-option {outline:3px solid #ff683c;outline-offset:-1px}
+#play-screen .pawn-number {font-size:clamp(9px,.85vw,13px);background:#241c36ed;border:1px solid #e0b87b;pointer-events:none}
+.table-desk {background:radial-gradient(ellipse at top,#ead9c6,#d4c1ad)}
+.table-desk .board-surround {background:#262039;box-shadow:inset 0 0 24px #0c091f88;border:1px solid #ad8c65}
+.table-desk .board-sheet::before {background:#211e31;border-color:#a68864}
+.table-desk .column-labels,.table-desk .row-labels {color:#f1d5ad}
+.table-desk .tile.covered:not(.move-option):not(.weapon-range):not(.bomb-range):not(.storm-tile) {
+  background:#352048 url(compass-back.webp) center/100% 100% no-repeat;border-color:#947249;box-shadow:0 1px 1px #171329
+}
+.table-desk .tile.covered:not(.move-option,.weapon-range,.bomb-range,.storm-tile) .card-symbol,
+.table-desk .tile.covered::after,.table-desk .tile.covered:not(.move-option,.weapon-range,.bomb-range,.storm-tile)::before {display:none}
+.table-desk .tile.upcoming-storm {outline:2px dashed #ff92ae;outline-offset:-3px}
+.table-desk .tile.storm-tile {outline:1px solid #c78db4;outline-offset:-2px}
+.table-desk .tile.move-option {outline:2px solid #8fe3ff;outline-offset:-2px}
+.table-desk .tile.move-option .tile-indicator {background:#376cbd;border:1px solid white}
+.desk-box {border-color:#b39675;box-shadow:0 2px 3px #39253618}
+.desk-box h2 {letter-spacing:.04em}
+.desk-notes .battle-hint {padding:8px;background:#9472a415;border-radius:6px}
+.desk-notes .battle-hint .hint {font-size:14px;line-height:1.5;color:inherit}
+.table-left {overflow:auto}
+@media(max-width:900px){
+  #initiative b {display:none}
+  #initiative button {padding:3px;gap:2px}
+  #initiative small {display:none}
+  #play-screen #initiative .portrait {width:22px;height:22px}
+  #initiative {gap:3px}
+  #initiative button span {font-size:11px;padding-right:4px}
+  .desk-notes .battle-hint {padding:2px}
+  .desk-notes .battle-hint .hint {font-size:12px}
+}
+@media(max-width:540px){
+  #initiative:not([hidden]) {gap:4px;padding:4px}
+  #initiative button {position:relative;min-height:30px;padding:2px;border-radius:50%}
+  #initiative button span {position:absolute;right:-3px;bottom:-3px;font-size:9px;background:#292239;color:#fff1cf;border-radius:3px;padding:0 2px}
+  #play-screen .pawn-number {font-size:0}
+  #play-screen .tile .portrait {inset:0;border-radius:15%}
+}
+@media(max-height:500px){
+  #initiative:not([hidden]) {display:none}
+}
+@media(max-width:760px){.at-home .journal-entry {justify-content:center}}
+@media(prefers-reduced-motion:no-preference){
+  .tile.recent .portrait {animation:arrive .32s ease-out}
+  @keyframes arrive {from{transform:scale(.75);filter:brightness(1.5)}to{transform:scale(1)}}
+}
