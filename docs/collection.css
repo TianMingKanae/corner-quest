@@ -289,7 +289,7 @@ html:is([lang=en],[lang=es]) .book-cover h1 {letter-spacing:.015em;font-size:cla
 
 /* The portrait atlas shares the exact face art used by the covers. */
 .crew-face,:is(#play-screen,#room-members) .portrait {
-  background:#162344 var(--faces,url(crew.webp)) var(--portrait-x,0%) var(--portrait-y,0%)/var(--cols,800%) 700% no-repeat;
+  background:#162344 var(--faces,url(crew.webp)) var(--portrait-x,0%) var(--portrait-y,0%)/var(--cols,800%) var(--rows,700%) no-repeat;
 }
 :is(.portrait-0,.portrait-8,.portrait-16,.portrait-24,.portrait-32,.portrait-40,.portrait-48){--portrait-x:0.00000%}
 :is(.portrait-1,.portrait-9,.portrait-17,.portrait-25,.portrait-33,.portrait-41,.portrait-49){--portrait-x:14.28571%}
@@ -440,7 +440,6 @@ html:is([lang=en],[lang=es]) .book-cover h1 {letter-spacing:.015em;font-size:cla
 #outfit-view button {position:absolute;right:10px;top:10px;width:36px;height:36px;border:1px solid #ead4b1aa;background:#14213ce0;color:white;border-radius:50%;cursor:pointer;font-size:23px}
 #outfit-view::backdrop {background:#050c20dc}
 #wardrobe .outfit-actions small {color:inherit;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-#outfit-actions button:first-child {grid-column:1/-1}
 #wardrobe #outfit-actions button:disabled {opacity:1;color:#d2dff2}
 #wardrobe #outfit-actions button.is-next {color:#ffdb9c}
 #wardrobe .outfit-caption small {color:#ffe2a4;text-shadow:0 1px 3px #071433,0 1px 9px #071433}
@@ -550,3 +549,178 @@ html #winner-dialog .winner-art {width:50px;height:50px;margin:0 auto 10px}
   #wardrobe #outfit-roster button {font-size:10px}
   #wardrobe #expression-row button {font-size:9px}
 }
+/* Dancers are a separate 4 by 3 atlas, sharing the reaction portraits. */
+.portrait-84{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:0%;--frame:#ffc565}
+.portrait-85{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:0%;--frame:#ffc565}
+.portrait-86{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:0%;--frame:#ffc565}
+.portrait-87{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:0%;--frame:#ffc565}
+.portrait-88{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:50%;--frame:#ffc565}
+.portrait-89{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:50%;--frame:#ffc565}
+.portrait-90{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:50%;--frame:#ffc565}
+.portrait-91{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:50%;--frame:#ffc565}
+.portrait-92{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:100%;--frame:#ffc565}
+.portrait-93{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:100%;--frame:#ffc565}
+.portrait-94{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:100%;--frame:#ffc565}
+.portrait-95{--faces:url(dancers.webp);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:100%;--frame:#ffc565}
+#wardrobe #outfit-dance {border-color:#daa45191;background:linear-gradient(110deg,#62346199,#42265680);color:#ffe2a4}
+#wardrobe #outfit-dance[aria-pressed=true] {background:linear-gradient(115deg,#763469,#9b5336);border-color:#ffdd84}
+#wardrobe #outfit-dance.is-next {border:1px dashed #fcd487}
+#outfit-art[data-artwork$="-dance.webp"] {background-position:center top}
+
+#wardrobe #veil-toggle {
+  display:flex;align-items:center;gap:6px;position:absolute;left:20px;top:60px;z-index:3;
+  padding:9px 13px 9px 10px;border-radius:22px;color:#fff2c6;font-size:13px;
+  border:1px solid #e9bb77;background:linear-gradient(130deg,#512c55ed,#172038ed);
+  box-shadow:0 2px 10px #040b22a6;backdrop-filter:blur(8px)
+}
+#wardrobe #veil-toggle[hidden] {display:none}
+#wardrobe #veil-toggle[aria-pressed=true] {color:#522749;background:linear-gradient(120deg,#fff0ce,#fac46b)}
+#wardrobe #veil-toggle svg {flex:none}
+#outfit-art[data-artwork$="-veil.webp"] {background-position:center top}
+:is(#play-screen,#room-members) .portrait.veiled.reaction,.crew-face.veiled.reaction {background-image:url(veiled-reactions.webp)}
+.portrait-96{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:0%;--frame:#edabf9}
+.portrait-97{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:0%;--frame:#edabf9}
+.portrait-98{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:0%;--frame:#edabf9}
+.portrait-99{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:0%;--frame:#edabf9}
+.portrait-100{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:50%;--frame:#edabf9}
+.portrait-101{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:50%;--frame:#edabf9}
+.portrait-102{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:50%;--frame:#edabf9}
+.portrait-103{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:50%;--frame:#edabf9}
+.portrait-104{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:0.00000%;--portrait-y:100%;--frame:#edabf9}
+.portrait-105{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:33.33333%;--portrait-y:100%;--frame:#edabf9}
+.portrait-106{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:66.66667%;--portrait-y:100%;--frame:#edabf9}
+.portrait-107{--faces:url(veiled.webp);--cols:400%;--rows:300%;--portrait-x:100.00000%;--portrait-y:100%;--frame:#edabf9}
+@media(max-width:760px){
+  #wardrobe #veil-toggle {left:10px;top:38px;padding:5px 8px;font-size:12px;gap:4px}
+  #wardrobe #veil-toggle svg {width:17px;height:17px}
+}
+
+/* Home cast and the port chronicle */
+.portrait-108{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:0.00000%;--portrait-y:0%;--frame:#94daf5}
+.portrait-109{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:33.33333%;--portrait-y:0%;--frame:#94daf5}
+.portrait-110{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:66.66667%;--portrait-y:0%;--frame:#94daf5}
+.portrait-111{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:100.00000%;--portrait-y:0%;--frame:#94daf5}
+.portrait-112{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:0.00000%;--portrait-y:12.5%;--frame:#9eefce}
+.portrait-113{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:33.33333%;--portrait-y:12.5%;--frame:#9eefce}
+.portrait-114{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:66.66667%;--portrait-y:12.5%;--frame:#9eefce}
+.portrait-115{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:100.00000%;--portrait-y:12.5%;--frame:#9eefce}
+.portrait-116{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:0.00000%;--portrait-y:25%;--frame:#ffcd80}
+.portrait-117{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:33.33333%;--portrait-y:25%;--frame:#ffcd80}
+.portrait-118{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:66.66667%;--portrait-y:25%;--frame:#ffcd80}
+.portrait-119{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:100.00000%;--portrait-y:25%;--frame:#ffcd80}
+.portrait-120{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:0.00000%;--portrait-y:37.5%;--frame:#aebfff}
+.portrait-121{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:33.33333%;--portrait-y:37.5%;--frame:#aebfff}
+.portrait-122{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:66.66667%;--portrait-y:37.5%;--frame:#aebfff}
+.portrait-123{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:100.00000%;--portrait-y:37.5%;--frame:#aebfff}
+.portrait-124{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:0.00000%;--portrait-y:50%;--frame:#d991f0}
+.portrait-125{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:33.33333%;--portrait-y:50%;--frame:#d991f0}
+.portrait-126{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:66.66667%;--portrait-y:50%;--frame:#d991f0}
+.portrait-127{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:100.00000%;--portrait-y:50%;--frame:#d991f0}
+.portrait-128{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:0.00000%;--portrait-y:62.5%;--frame:#e2bb8c}
+.portrait-129{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:33.33333%;--portrait-y:62.5%;--frame:#e2bb8c}
+.portrait-130{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:66.66667%;--portrait-y:62.5%;--frame:#e2bb8c}
+.portrait-131{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:100.00000%;--portrait-y:62.5%;--frame:#e2bb8c}
+.portrait-132{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:0.00000%;--portrait-y:75%;--frame:#fab2ac}
+.portrait-133{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:33.33333%;--portrait-y:75%;--frame:#fab2ac}
+.portrait-134{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:66.66667%;--portrait-y:75%;--frame:#fab2ac}
+.portrait-135{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:100.00000%;--portrait-y:75%;--frame:#fab2ac}
+.portrait-136{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:0.00000%;--portrait-y:87.5%;--frame:#ffcf78}
+.portrait-137{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:33.33333%;--portrait-y:87.5%;--frame:#ffcf78}
+.portrait-138{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:66.66667%;--portrait-y:87.5%;--frame:#ffcf78}
+.portrait-139{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:100.00000%;--portrait-y:87.5%;--frame:#ffcf78}
+.portrait-140{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:0.00000%;--portrait-y:100%;--frame:#edabf9}
+.portrait-141{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:33.33333%;--portrait-y:100%;--frame:#edabf9}
+.portrait-142{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:66.66667%;--portrait-y:100%;--frame:#edabf9}
+.portrait-143{--faces:url(cast4.webp);--cols:400%;--rows:900%;--portrait-x:100.00000%;--portrait-y:100%;--frame:#edabf9}
+.hero-12{--reaction-y:0.00000%}
+.hero-13{--reaction-y:33.33333%}
+.hero-14{--reaction-y:66.66667%}
+.hero-15{--reaction-y:100.00000%}
+:is(#play-screen,#room-members) .portrait.reaction:is(.hero-12,.hero-13,.hero-14,.hero-15),
+.crew-face.reaction:is(.hero-12,.hero-13,.hero-14,.hero-15){background-image:url(new-reactions.webp);background-size:400% 400%}
+:is(#play-screen,#room-members) .portrait.veiled.reaction:is(.hero-12,.hero-13,.hero-14,.hero-15),
+.crew-face.veiled.reaction:is(.hero-12,.hero-13,.hero-14,.hero-15){background-image:url(new-veiled.webp)}
+.scene-bar button[hidden],.panorama i[hidden]{display:none}
+#cycle-scene{order:10}
+#cast-total {font:600 12px system-ui;color:#ffdb92}
+#wardrobe .outfit-body {gap:9px}
+#outfit-roster {grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+#wardrobe #outfit-roster button{font-size:11px;letter-spacing:0;padding:3px 2px;gap:3px}
+#outfit-roster small {font-size:9px;padding:0 2px}
+#wardrobe #outfit-roster button span{line-height:1.25}
+#wardrobe #style-filters button {font-size:12px;min-width:0;overflow-wrap:anywhere}
+#wardrobe .outfit-tools {display:flex;align-items:center;gap:14px;border-top:1px solid #839fbd44;padding-top:7px}
+#wardrobe .outfit-tools button {padding:4px 0;color:#86defa;border:0;background:none;font-size:13px}
+#wardrobe #outfit-lineup {margin-left:auto;color:#ffda8d}
+#wardrobe .outfit-footer {display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px}
+#wardrobe .outfit-footer button{padding:10px 4px;min-width:0;height:100%;font-size:13px;overflow-wrap:anywhere}
+#outfit-save {border:1px solid #9bc5dc98;color:#ccf2ff;background:#255076;border-radius:8px}
+#outfit-save:disabled{opacity:.7}
+#wardrobe #outfit-art.fashion {background-position:center top}
+.cq-book {padding:clamp(14px,2.1vw,28px);border:1px solid #e3c58d;border-radius:19px;max-width:94vw;max-height:94dvh;overflow:auto;box-sizing:border-box;
+  color:#f7f5f0;width:min(840px,94vw);background:radial-gradient(ellipse at 91% 0,#2a4771,transparent 60%),linear-gradient(120deg,#0d1931,#192940);box-shadow:0 22px 80px #040a23ae,0 0 0 4px #ba9e7733}
+.cq-book::backdrop {background:#050d23b8;backdrop-filter:blur(7px)}
+.cq-book :is(header,footer){display:flex;align-items:center;gap:12px}
+.cq-book footer{margin-top:18px;font:500 14px/1.4 system-ui;color:#dfebff}
+.cq-book header h2{margin:0;letter-spacing:.04em;color:#ffebbf;font:700 clamp(20px,2vw,29px)/1.2 Georgia,"Noto Serif TC",serif}
+.cq-book strong{font:600 14px system-ui;color:#ffce81;white-space:nowrap}
+.cq-book button{background-color:#11223d;border:1px solid #7593ba88;color:#eff6ff;border-radius:10px;cursor:pointer;font:600 14px/1.35 system-ui;padding:9px 12px}
+.cq-book button:focus-visible {outline:2px solid #91dffb;outline-offset:2px}
+.cq-book button:is([aria-pressed=true],:hover){border-color:#ffe1a4;background-color:#3d4161;color:#ffe9bd}
+.cq-book header button{flex:none;width:34px;height:34px;display:grid;place-content:center;margin-left:auto;font-size:21px;border-radius:50%}
+.cq-book button.primary {color:#25213a;background:linear-gradient(#ffe5a8,#efac55);margin-left:auto;border:1px solid #ffe7ae}
+.cq-book button:disabled{opacity:.5;cursor:default}
+#cast-help{margin:12px 0 18px;font:500 15px/1.55 system-ui;color:#c7dfff}
+#cast-grid,#story-roster{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px}
+#cast-grid button{position:relative;display:grid;gap:8px;padding:5px 5px 9px;align-content:start;overflow-wrap:anywhere;justify-items:center}
+#cast-grid button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #fcd682;background:linear-gradient(#345677,#543839)}
+#cast-grid .crew-face{width:100%;border-radius:7px;box-shadow:none}
+#cast-grid b {position:absolute;top:3px;right:3px;width:24px;height:24px;line-height:24px;border-radius:50%;background:#ffe3a7;color:#2d213b;box-shadow:0 1px 5px #100917b0}
+#cast-grid b:empty{display:none}
+#story-roster{grid-template-columns:repeat(16,minmax(0,1fr));margin:17px 0;gap:8px}
+#story-roster button{width:100%;background-image:var(--faces,url(crew.webp));padding:0;border-radius:50%;opacity:.72;box-shadow:none}
+#story-roster button:is([aria-pressed=true],:hover){opacity:1;box-shadow:0 0 0 2px #ffd684,0 0 14px #ffc76b55}
+.story-spread{display:grid;grid-template-columns:.92fr 1.18fr;border-radius:12px;overflow:hidden}
+#story-art {position:relative;isolation:isolate;display:flex;align-items:flex-end;background-position:89% top;background-size:cover;min-height:350px}
+#story-art.poster{background-position:center top}
+#story-art:before {content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,#091634e8);z-index:-1}
+#story-art div{padding:22px;text-shadow:0 2px 8px #060b15;color:#fff}
+#story-art h3{margin:3px 0;font:800 34px/1.3 Georgia,"Noto Serif TC",serif;color:#fff8e9}
+#story-art small{color:#ffdfa6;letter-spacing:.15em}
+.story-spread article{padding:22px;color:#332943;background:linear-gradient(120deg,#fff3dd,#f5e1be);display:flex;flex-direction:column;gap:18px}
+#story-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#story-tabs button,#story-links button{padding:6px 3px;background:none;color:#604569;border:1px solid #93693855;border-radius:7px}
+#story-tabs button:is([aria-pressed=true],:hover),#story-links button:hover{color:#fff1cb;background:#483754;border-color:#734039}
+#story-tabs button small{display:block;font-size:11px}
+#story-content h3 {margin:0 0 8px;color:#552744;font:700 23px/1.3 Georgia,"Noto Serif TC",serif}
+#story-content p{margin:0;font:500 17px/1.9 Georgia,"Noto Serif TC",serif;color:#382539}
+#story-links {display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:auto;font:600 13px/1.4 system-ui;color:#80664f}
+#story-links button {padding:5px 11px}
+@media(max-width:760px){
+  #wardrobe #outfit-roster button {font-size:10px;gap:3px;padding:2px 1px}
+  #outfit-roster small {display:none}
+  #outfit-roster {gap:3px}
+  #outfit-roster .crew-face {width:100%}
+  #wardrobe .outfit-body {gap:7px}
+  #wardrobe .outfit-tools {padding-top:3px}
+  #wardrobe .outfit-footer button{font-size:12px}
+  #wardrobe #style-filters button {font-size:11px}
+  #cast-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  #cast-grid button{font-size:12px;gap:5px;padding:4px}
+  #cast-grid .crew-face{max-width:76px}
+  #cast-grid b{width:19px;height:19px;font-size:11px;line-height:19px}
+  #story-roster{grid-template-columns:repeat(8,minmax(0,1fr));margin:12px 0;gap:7px}
+  #story-roster button{max-width:46px;justify-self:center}
+  .story-spread{grid-template-columns:1fr}
+  #story-art {min-height:clamp(122px,41vw,225px);background-position:75% top}
+  #story-art.poster{background-position:center 10%}
+  #story-art div{padding:13px}
+  #story-art h3{font-size:25px}
+  .story-spread article{padding:14px;gap:12px}
+  #story-content p{font-size:16px;line-height:1.75}
+  #story-content h3{font-size:20px}
+  .cq-book footer{margin-top:12px;gap:6px}
+  .cq-book button.primary{padding:8px 10px}
+}
+#story-result {padding:5px 12px;margin:0 auto 9px;font-size:14px}
+#style-result[hidden]+#story-result,#story-result[hidden]{display:none}

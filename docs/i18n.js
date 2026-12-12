@@ -152,6 +152,9 @@
 簡單|Easy|やさしい|쉬움|Fácil
 一般|Normal|ふつう|보통|Normal
 放大插畫|Enlarge artwork|イラストを拡大|일러스트 확대|Ampliar ilustración
+戴面紗|Wear veil|ベールを着ける|베일 쓰기|Poner velo
+摘面紗|Remove veil|ベールを外す|베일 벗기|Quitar velo
+星砂舞姬|Star Dancer|星砂の舞姫|별모래 무희|Bailarina estelar
 薔薇宮廷|Rose Court|薔薇の宮廷|장미 궁전|Corte de Rosas
 黑曜瀑灣|Obsidian Bay|黒曜の入江|흑요 만|Bahía Obsidiana
 花鏡溫室|Glass Garden|花鏡の温室|꽃의 온실|Jardín de Cristal
@@ -161,7 +164,7 @@
 花園調香師|Garden Perfumer|花園の調香師|정원의 조향사|Perfumista del jardín
 月湖豎琴師|Moonlake Harpist|月湖のハープ奏者|달빛 호수의 하프 연주자|Arpista del lago
 角色風格|Character style|タイプ|캐릭터 스타일|Estilo de personaje
-全員|All|全員|전체|Todas
+全員|All|全員|전체|Todos
 大姊姊系|Mature|お姉さん系|언니 스타일|Maduras
 清純系|Sweet|清楚系|청순 스타일|Dulces
 表情預覽|Expressions|表情を見る|표정 미리보기|Expresiones
@@ -174,6 +177,48 @@
 艾絲翠|Astra|アストラ|아스트라|Astra
 花奈|Hana|ハナ|하나|Hana
 雪音|Yukine|ユキネ|유키네|Yukine
+克萊兒|Claire|クレア|클레어|Clara
+凱爾|Kael|カエル|카엘|Kael
+路西安|Lucien|リュシアン|루시안|Lucien
+雷真|Raijin|ライジン|라이진|Raijin
+星圖研究生|Graduate Astronomer|星図研究の大学院生|천문학 대학원생|Astrónoma de posgrado
+鐘樓學院|Belfry Academy|鐘楼学院|종탑 학원|Academia del Reloj
+赤帆艦長|Red Sail Captain|赤帆の艦長|붉은 돛의 함장|Capitán Escarlata
+赤帆船塢|Red Sail Docks|赤帆の船着場|붉은 돛 부두|Astillero Escarlata
+白夜醫師|Midnight Sun Physician|白夜の医師|백야의 의사|Médico del sol nocturno
+白夜行館|Midnight Sun Lodge|白夜の館|백야 별장|Villa del Sol
+雷鳴拳師|Thunder Champion|雷鳴の拳士|천둥 권투사|Campeón del trueno
+雷鳴競技場|Thunder Arena|雷鳴の闘技場|천둥 경기장|Arena del Trueno
+夏日競泳|Summer swim|夏の競泳水着|여름 수영복|Natación de verano
+管家裝|Butler|執事服|집사복|Mayordomo
+兔耳魔術師|Rabbit magician|うさ耳の奇術師|토끼 마술사|Mago de galera
+居家服|At home|部屋着|홈웨어|Ropa cómoda
+晚宴禮服|Gala|正装|파티복|De gala
+星砂舞者|Star Dancer|星砂の踊り手|별모래 무용수|Bailarín estelar
+傲嬌系|Tsundere|ツンデレ|츤데레|Tsundere
+男角|Men|男性|남성|Hombres
+首頁角色|Home cast|ホームの仲間|홈 캐릭터|Portadas
+首頁名單|Home lineup|ホームの設定|홈 명단|Editar portadas
+未在首頁名單|Add to lineup|ホームに追加|홈에 추가|Añadir a portadas
+解鎖故事|New chapter|物語解放|새 이야기|Nuevo capítulo
+角色故事|Stories|物語|인물 이야기|Historias
+儲存造型|Save outfit|衣装を保存|의상 저장|Guardar atuendo
+已儲存|Saved|保存済み|저장됨|Guardado
+出戰中|Equipped|出撃中|출전 중|En uso
+套用並出戰|Save & equip|保存して出撃|저장 후 출전|Guardar y equipar
+清空重選|Clear selection|選択解除|선택 취소|Borrar selección
+儲存名單|Save lineup|決定|명단 저장|Guardar selección
+名單已滿，請先取消一位。|Eight selected. Deselect one to make room.|上限です。誰か一人を外してください。|가득 찼어요. 한 명을 먼저 해제하세요.|Ya hay ocho. Desmarca a alguien primero.
+依點選順序輪播，最多八位。|Pick up to eight in slideshow order.|選んだ順に表示します。最大8人。|선택한 순서로 표시합니다. 최대 8명까지 가능해요.|Elige hasta ocho en el orden que prefieras.
+請至少選一位。|Pick at least one character.|一人以上選んでください。|한 명 이상 선택하세요.|Elige al menos un personaje.
+第十三聲鐘|The Thirteenth Chime|十三度目の鐘|열세 번째 종소리|La decimotercera campanada
+交會人物|Other voices|交わる物語|이어진 인물|Otras voces
+累計完成對局|Matches finished|完走した対局|완료한 경기|Partidas terminadas
+下一章|Next chapter|次の章|다음 장|Siguiente
+回到序章|First chapter|最初へ|첫 장으로|Volver al inicio
+歸航|Homecoming|帰港|귀항|Regreso
+終章|Finale|終章|종장|Epílogo
+章節未解鎖|Chapter locked|未解放|잠긴 장|Capítulo bloqueado
 造型衣櫥|Wardrobe|衣装室|옷장|Vestuario
 選擇造型|Choose outfit|衣装を選ぶ|의상 선택|Elegir atuendo
 選擇角色|Choose character|キャラを選ぶ|캐릭터 선택|Elegir personaje
@@ -589,7 +634,7 @@ CORNER QUEST|CORNER QUEST|コーナークエスト|코너 퀘스트|CORNER QUEST
       fields.set(field,{source,output});
     }
   }
-  const skip='script,style,svg,#language,#room-language,#setup-language,#room-code,#chat-history p,#chat-notices button';
+  const skip='script,style,svg,#language,#room-language,#setup-language,#room-code,#chat-history p,#chat-notices button,[data-story-text]';
   const namesIn='.player-name,.current-person,.log-entry,#room-members li,#pack-owner,#pack-title,#hint,#winner-title,#winner-text,#result-summary,#loot-notice,#toast,.tile,#room-error';
   const attrs=["title","aria-label","placeholder"];
   function visit(node){

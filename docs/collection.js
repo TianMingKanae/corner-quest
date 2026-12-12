@@ -51,11 +51,11 @@
   let scene=Number(read("cq-scene"))||0;
   if(!markers[scene])scene=0;
   let paused=reduced.matches||read("cq-cycle")==="off";
-  let timer;
+  let timer,order=markers.map((_,i)=>i);
   function schedule(){
     clearTimeout(timer);
-    if(paused||home.hidden||document.hidden||document.querySelector("dialog[open]"))return;
-    timer=setTimeout(()=>select((scene+1)%slides.length),6000);
+    if(order.length<2||paused||home.hidden||document.hidden||document.querySelector("dialog[open]"))return;
+    timer=setTimeout(()=>select(order[(order.indexOf(scene)+1)%order.length]),6000);
   }
   function select(index){
     scene=index;
@@ -95,9 +95,20 @@
   for(const marker of markers)locale.observe(marker,{attributes:true,attributeFilter:["aria-label"]});
   window.addEventListener("cq-scene",event=>{
     const index=event.detail;
-    if(!markers[index])return;
+    if(!order.includes(index))return;
     select(index);write("cq-scene",index);
   });
+  window.CQScenes={update(ids){
+    if(order.join()===ids.join())return;
+    order=ids.slice();
+    markers.forEach((marker,i)=>{
+      const position=order.indexOf(i);
+      marker.hidden=slides[i].hidden=position<0;
+      marker.style.order=position;
+    });
+    toggle.hidden=order.length===1;
+    select(order.includes(scene)?scene:order[0]);
+  },get current(){return scene;}};
   select(scene);
   playback();
 })();

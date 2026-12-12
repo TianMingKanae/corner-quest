@@ -15,31 +15,96 @@
     {file:"vera",name:"薇拉",role:"緋紅舞會主人",region:"薔薇宮廷",style:"mature"},
     {file:"astra",name:"艾絲翠",role:"砂海女王",region:"黑曜瀑灣",style:"mature"},
     {file:"hana",name:"花奈",role:"花園調香師",region:"花鏡溫室",style:"gentle"},
-    {file:"yuki",name:"雪音",role:"月湖豎琴師",region:"睡蓮水殿",style:"gentle"}
+    {file:"yuki",name:"雪音",role:"月湖豎琴師",region:"睡蓮水殿",style:"gentle"},
+    {"file":"claire","name":"克萊兒","role":"星圖研究生","region":"鐘樓學院","style":"proud"},
+    {"file":"kael","name":"凱爾","role":"赤帆艦長","region":"赤帆船塢","style":"men"},
+    {"file":"lucien","name":"路西安","role":"白夜醫師","region":"白夜行館","style":"men"},
+    {"file":"rajin","name":"雷真","role":"雷鳴拳師","region":"雷鳴競技場","style":"men"}
   ];
   const tiers=[
-    {file:"voyage",name:"冒險裝",goals:[0,0,0,0,0,0,0,0,0,0,0,0]},
-    {file:"breeze",name:"輕旅裝",goals:[1,2,4,5,7,8,9,11,1,3,2,4]},
-    {file:"prestige",name:"夏日尊爵",goals:[3,6,10,15,12,14,16,18,5,8,7,10]},
-    {file:"maid",name:"女僕裝",goals:[13,17,19,20,21,22,23,24,13,15,17,19]},
-    {file:"bunny",name:"兔女郎",goals:[25,26,27,28,29,30,31,32,25,27,29,31]},
-    {file:"lounge",name:"居家內衣",goals:[33,34,35,36,37,38,39,40,33,35,37,39]},
-    {file:"lace",name:"蕾絲內衣",goals:[41,42,43,44,45,46,47,48,41,43,45,47]}
+    {file:"voyage",name:"冒險裝",goals:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+    {file:"breeze",name:"輕旅裝",goals:[1,2,4,5,7,8,9,11,1,3,2,4,2,3,5,6]},
+    {file:"prestige",name:"夏日尊爵",goals:[3,6,10,15,12,14,16,18,5,8,7,10,6,8,10,12]},
+    {file:"maid",name:"女僕裝",goals:[13,17,19,20,21,22,23,24,13,15,17,19,14,16,18,20]},
+    {file:"bunny",name:"兔女郎",goals:[25,26,27,28,29,30,31,32,25,27,29,31,25,27,29,31]},
+    {file:"lounge",name:"居家內衣",goals:[33,34,35,36,37,38,39,40,33,35,37,39,34,35,36,38]},
+    {file:"lace",name:"蕾絲內衣",goals:[41,42,43,44,45,46,47,48,41,43,45,47,42,44,46,48]},
+    {file:"dance",name:"星砂舞姬",goals:[34,35,36,37,38,39,40,41,42,32,43,33,32,34,37,40]}
   ];
-  // Look IDs 0..55 were shipped as seven rows of eight. Append four
-  // characters per tier without changing a single saved or network ID.
-  const indexOfLook=(hero,tier)=>hero<8?tier*8+hero:56+tier*4+hero-8;
-  const idOf=look=>look<56?look%8:8+(look-56)%4;
-  const tierOf=look=>look<56?Math.floor(look/8):Math.floor((look-56)/4);
-  const goals=Array.from({length:leads.length*tiers.length},(_,i)=>tiers[tierOf(i)].goals[idOf(i)]);
+  // IDs are persisted on devices and sent with room snapshots. Existing
+  // ranges are immutable, so append new collections after the last range.
+  const looks=[],ids=tiers.map(()=>[]);
+  function register(firstHero,lastHero,firstTier,lastTier){
+    for(let tier=firstTier;tier<lastTier;tier++){
+      for(let hero=firstHero;hero<lastHero;hero++){
+        ids[tier][hero]=looks.length;
+        looks.push({hero,tier,goal:tiers[tier].goals[hero]});
+      }
+    }
+  }
+  register(0,8,0,7);      // 0..55
+  register(8,12,0,7);     // 56..83
+  register(0,12,7,8);     // 84..95
+  const indexOfLook=(hero,tier)=>ids[tier][hero];
+  // Veils are a visual variant of the same unlocked dancer costume.
+  const veilStart=looks.length;
+  const veils=[];
+  function registerVeils(first,end){
+    for(let hero=first;hero<end;hero++){
+      const plain=indexOfLook(hero,7);
+      veils[hero]=looks.length;
+      looks.push({...looks[plain],plain});
+    }
+  }
+  registerVeils(0,12);   // 96..107
+  register(12,16,0,8);   // 108..139
+  registerVeils(12,16);  // 140..143
+  const coveredLook=look=>looks[look]?.plain!=null;
+  const unveiled=look=>looks[look]?.plain??look;
+  function tierName(id,tier){
+    if(id===12 && tier===2)return "夏日競泳";
+    if(id>=12 && tier===4)return "兔耳魔術師";
+    if(id>=12 && tier===5)return "居家服";
+    if(id>=12 && tier===6)return "晚宴禮服";
+    if(id>=13 && tier===3)return "管家裝";
+    if(id>=13 && tier===7)return "星砂舞者";
+    return tiers[tier].name;
+  }
+  const idOf=look=>looks[unveiled(look)].hero,tierOf=look=>looks[unveiled(look)].tier;
+  const goals=looks.map(look=>look.goal);
   const cap=Math.max(...goals);
-  const atGoal=goal=>goals.flatMap((g,i)=>g===goal?[i]:[]);
+  const atGoal=goal=>goals.flatMap((g,i)=>g===goal&&!coveredLook(i)?[i]:[]);
   const moods=["idle","loot","hurt","win","loss"];
+  const valid=n=>Number.isInteger(n) && n>=0 && n<looks.length;
+  const eligible=(n,completed)=>valid(n) && completed>=goals[unveiled(n)];
+  function artwork(index){
+    const tier=tiers[tierOf(index)];
+    return leads[idOf(index)].file+"-"+(coveredLook(index)?"veil":tier.file)+".webp";
+  }
+  if(typeof module!=="undefined" && module.exports){
+    module.exports={leads,tiers,goals,cap,idOf,tierOf,indexOfLook,eligible,artwork,faceClass,atGoal,veilStart,veils,readHome};
+    return;
+  }
+  function readHome(data,battle,completed){
+    const saved=leads.map((_,i)=>{
+      const key=data?.outfits?.[i];
+      if(eligible(key,completed)&&idOf(key)===i)return key;
+      return eligible(battle,completed)&&idOf(battle)===i?battle:indexOfLook(i,0);
+    });
+    const order=[...new Set(Array.isArray(data?.order)?data.order:[])]
+      .filter(i=>Number.isInteger(i)&&i>=0&&i<leads.length).slice(0,8);
+    const fixed=order.length>0&&data.fixed===true;
+    if(!order.length){
+      for(let i=0;i<8;i++)order.push(i);
+      if(eligible(battle,completed)&&!order.includes(idOf(battle)))order[7]=idOf(battle);
+    }
+    return {outfits:saved,order,fixed};
+  }
   const filters=[...document.querySelectorAll("[data-style-filter]")];
   const expressions=[...document.querySelectorAll("#expression-row button")];
   let filter="all",mood="idle";
   function faceClass(look,type="idle"){
-    return "portrait-"+look+(type==="idle"?"":" reaction hero-"+idOf(look)+" mood-"+type);
+    return "portrait-"+look+(coveredLook(look)?" veiled":"")+(type==="idle"?"":" reaction hero-"+idOf(look)+" mood-"+type);
   }
   function preview(type){
     mood=type;
@@ -55,8 +120,8 @@
   const dialog=$("wardrobe"),slides=[...document.querySelectorAll(".panorama i")];
   const rosterBox=$("outfit-roster"),apply=$("outfit-apply");
   let count=0,owner,look=null,selected=0,newUnlock=-1;
-  const valid=n=>Number.isInteger(n) && n>=0 && n<goals.length;
-  const allowed=n=>valid(n) && count>=goals[n];
+  let home=readHome(null,null,0),draft=[];
+  const allowed=n=>eligible(n,count);
   function get(key,fallback=null){
     try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}
   }
@@ -99,9 +164,9 @@
     return bySeat;
   }
   function illustrate(node,index){
-    if(!allowed(index) || (tierOf(index)>0 && index!==look && node.id!=="outfit-art"))index=valid(index)?indexOfLook(idOf(index),0):0;
+    if(!allowed(index) || (tierOf(index)>0 && index!==look && node.id!=="outfit-art" && !slides.includes(node)))index=valid(index)?indexOfLook(idOf(index),0):0;
     const lead=leads[idOf(index)],tier=tierOf(index);
-    const file=lead.file+"-"+tiers[tier].file+".webp";
+    const file=artwork(index);
     if(node.dataset.artwork===file)return;
     node.dataset.artwork=file;
     node.classList.toggle("fashion",tier>=3);
@@ -109,35 +174,44 @@
     node.style.setProperty("--landscape","url("+lead.file+"-voyage.webp)");
   }
   function drawHome(){
-    slides.forEach((el,i)=>illustrate(el,look!==null && idOf(look)===i?look:indexOfLook(i,0)));
+    slides.forEach((el,i)=>illustrate(el,home.outfits[i]));
+    window.CQScenes.update(home.order);
+    $("cast-total").textContent=home.order.length+"/8";
+    $("home-cast").disabled=$("home-stories").disabled=owner===undefined;
     $("wardrobe-open").querySelector("i").className="crew-face portrait-"+(look??0);
     $("outfit-count").textContent=count+"/"+cap;
     const batch=atGoal(newUnlock>=0?count:Math.min(count+1,cap));
     const reward=batch[0];
     $("style-result").querySelector("i").className="crew-face portrait-"+indexOfLook(idOf(reward),0);
     $("result-outfit").textContent=count===cap?"造型全數解鎖":newUnlock>=0?"新造型已解鎖":"下一套造型";
-    $("result-goal").textContent=batch.map(key=>window.CQLang.t(leads[idOf(key)].name)+" · "+window.CQLang.t(tiers[tierOf(key)].name)).join("  /  ")+"  ("+count+" / "+goals[reward]+")";
+    $("result-goal").textContent=batch.map(key=>window.CQLang.t(leads[idOf(key)].name)+" · "+window.CQLang.t(tierName(idOf(key),tierOf(key)))).join("  /  ")+"  ("+count+" / "+goals[reward]+")";
     $("style-result").classList.toggle("earned",newUnlock>=0);
+    window.CQChronicle?.showReward(newUnlock>=0?count:0);
   }
   function update(name,history,completed){
     const identity=name?"user-"+name:"guest",previous=count,priorLook=look;
-    count=name?Math.max(0,Math.min(cap,Number(completed)||0)):guestCount(history);
-    if(identity!==owner){
+    const changed=identity!==owner;
+    count=name?Math.max(0,Math.min(cap,Math.trunc(Number(completed)||0))):guestCount(history);
+    if(changed){
       if($("outfit-view").open)$("outfit-view").close();
       owner=identity;newUnlock=-1;
       const saved=get("cq-look-"+identity);
       look=allowed(saved)?saved:null;
+      home=readHome(get("cq-home-"+identity),look,count);
+      if($("cast-dialog").open)$("cast-dialog").close();
+      if($("chronicle").open)$("chronicle").close();
       if(dialog.open){filter="all";mood="idle";selected=look??0;}
     }else if(count>previous){
-      newUnlock=goals.indexOf(count);
+      newUnlock=atGoal(count).at(-1)??-1;
     }else if(history[0]?.status==="playing" || count<previous){
       newUnlock=-1;
     }
     if(!allowed(look))look=null;
+    if(count<previous)home=readHome(home,look,count);
     drawHome();
     if(dialog.open)draw();
     if(priorLook!==look){
-      if(look!==null)window.dispatchEvent(new CustomEvent("cq-scene",{detail:idOf(look)}));
+      if(look!==null&&!home.fixed)window.dispatchEvent(new CustomEvent("cq-scene",{detail:idOf(look)}));
       window.dispatchEvent(new Event("cq-look"));
     }
   }
@@ -148,39 +222,58 @@
     $("outfit-region").textContent=lead.region;
     $("outfit-name").textContent=lead.name;
     $("outfit-role").textContent=lead.role;
-    $("outfit-label").textContent=tiers[tier].name;
+    $("outfit-label").textContent=tierName(id,tier);
+    const covered=coveredLook(selected);
+    $("veil-toggle").hidden=tiers[tier].file!=="dance";
+    $("veil-toggle").setAttribute("aria-pressed",String(covered));
+    $("veil-toggle").querySelector("span").textContent=covered?"摘面紗":"戴面紗";
     preview(mood);
     filters.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.styleFilter===filter)));
     badges.forEach((b,i)=>{
       b.hidden=filter!=="all" && leads[i].style!==filter;
       b.setAttribute("aria-pressed",String(i===id));
       b.classList.toggle("is-equipped",look!==null && idOf(look)===i);
+      b.querySelector("i").className="crew-face portrait-"+home.outfits[i];
       b.querySelector("small").textContent=tiers.filter(t=>count>=t.goals[i]).length+"/"+tiers.length;
     });
-    const next=tiers.find(t=>t.goals[id]>count);
+    const progress=tiers.slice().sort((a,b)=>a.goals[id]-b.goals[id]);
+    const next=progress.find(t=>t.goals[id]>count);
     choices.forEach((b,i)=>{
       const target=tiers[i].goals[id];
       b.disabled=target>count;
+      b.querySelector("span").textContent=tierName(id,i);
       b.setAttribute("aria-pressed",String(tier===i));
       b.querySelector("small").textContent=b.disabled?target:i===tier?"✓":"";
       b.classList.toggle("is-next",next===tiers[i]);
     });
-    const goal=(next??tiers.at(-1)).goals[id];
+    const goal=(next??progress.at(-1)).goals[id];
     $("outfit-message").textContent=next?"再完成 "+(goal-count)+" 場解鎖":"造型全數解鎖";
-    $("outfit-next").textContent=next?.name||"";
+    $("outfit-next").textContent=next?tierName(id,tiers.indexOf(next)):"";
     $("outfit-tally").textContent=Math.min(count,goal)+" / "+goal;
     $("outfit-bar").max=goal;
     $("outfit-bar").value=Math.min(count,goal);
-    apply.disabled=owner===undefined || look===selected;
-    apply.textContent=look===selected?"已穿戴":"套用造型";
+    const active=look===selected && home.outfits[id]===selected;
+    apply.disabled=owner===undefined || active;
+    apply.textContent=active?"出戰中":"套用並出戰";
+    $("outfit-save").disabled=owner===undefined||home.outfits[id]===selected;
+    $("outfit-save").textContent=home.outfits[id]===selected?"已儲存":"儲存造型";
+    $("outfit-lineup").textContent=home.order.includes(id)?"首頁名單":"未在首頁名單";
     $("outfit-reset").disabled=look===null;
+  }
+  function saveOutfit(index){
+    const hero=idOf(index);
+    home.outfits[hero]=index;
+    if(!home.fixed&&!home.order.includes(hero))home.order=[hero,...home.order].slice(0,8);
+    put("cq-home-"+owner,home);
+    drawHome();
+    window.dispatchEvent(new CustomEvent("cq-scene",{detail:hero}));
   }
   function equip(index){
     if(owner===undefined || (index!==null && !allowed(index)))return;
     look=index;
     put("cq-look-"+owner,look);
-    drawHome();
-    if(look!==null)window.dispatchEvent(new CustomEvent("cq-scene",{detail:idOf(look)}));
+    if(look!==null)saveOutfit(look);
+    else drawHome();
     dialog.close();
     window.dispatchEvent(new Event("cq-look"));
   }
@@ -188,7 +281,7 @@
     const button=document.createElement("button");
     button.type="button";
     button.innerHTML='<i aria-hidden="true" class="crew-face portrait-'+indexOfLook(i,0)+'"></i><span>'+lead.name+'</span><small></small>';
-    button.onclick=()=>{selected=look!==null && idOf(look)===i?look:indexOfLook(i,0);draw();};
+    button.onclick=()=>{selected=home.outfits[i];draw();};
     rosterBox.append(button);
     return button;
   });
@@ -197,14 +290,15 @@
     b.id="outfit-"+(i===0?"normal":i===2?"special":tier.file);
     b.querySelector("span").textContent=tier.name;
     b.onclick=()=>{if(!b.disabled){selected=indexOfLook(idOf(selected),i);mood="idle";draw();}};
-    $("outfit-actions").append(b);
+    if(tier.file==="dance")$("outfit-lounge").before(b);
+    else $("outfit-actions").append(b);
     return b;
   });
   for(const b of filters)b.onclick=()=>{
     filter=b.dataset.styleFilter;
     if(filter!=="all" && filter!==leads[idOf(selected)].style){
       const first=leads.findIndex(lead=>lead.style===filter);
-      selected=indexOfLook(first,0);
+      selected=home.outfits[first];
     }
     draw();
   };
@@ -215,11 +309,16 @@
       filter="all";mood="idle";
       const target=goals.indexOf(count+1);
       const current=slides.findIndex(el=>el.classList.contains("current"));
-      selected=fromResult && allowed(newUnlock)?newUnlock:fromResult && target>=0?indexOfLook(idOf(target),0):look??indexOfLook(Math.max(current,0),0);
+      selected=fromResult && allowed(newUnlock)?newUnlock:fromResult && target>=0?indexOfLook(idOf(target),0):button.id==="wardrobe-open"?home.outfits[Math.max(current,0)]:look??home.outfits[Math.max(current,0)];
       draw();dialog.showModal();
       badges[idOf(selected)].focus({preventScroll:true});
     };
   }
+  $("veil-toggle").onclick=()=>{
+    if(!allowed(selected) || tiers[tierOf(selected)].file!=="dance")return;
+    selected=coveredLook(selected)?unveiled(selected):veils[idOf(selected)];
+    draw();
+  };
   const viewer=$("outfit-view"),image=viewer.querySelector("img");
   $("outfit-zoom").onclick=()=>{
     if(mood!=="idle"){preview("idle");return;}
@@ -233,6 +332,49 @@
   $("wardrobe-close").onclick=()=>dialog.close();
   apply.onclick=()=>equip(selected);
   $("outfit-reset").onclick=()=>equip(null);
-  window.CQWardrobe={update,roster,illustrate,faceClass,get equipped(){return look;}};
+  $("outfit-save").onclick=()=>{if(allowed(selected)){saveOutfit(selected);draw();}};
+  const picker=$("cast-dialog");
+  const cast=leads.map((lead,i)=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.innerHTML='<i class="crew-face" aria-hidden="true"></i><span>'+lead.name+'</span><b></b>';
+    b.onclick=()=>{
+      const at=draft.indexOf(i);
+      if(at>=0)draft.splice(at,1);
+      else if(draft.length<8)draft.push(i);
+      else {$("cast-help").textContent="名單已滿，請先取消一位。";return;}
+      renderCast();
+    };
+    $("cast-grid").append(b);
+    return b;
+  });
+  function renderCast(){
+    cast.forEach((b,i)=>{
+      const pos=draft.indexOf(i);
+      b.setAttribute("aria-pressed",String(pos>=0));
+      b.querySelector("i").className="crew-face portrait-"+home.outfits[i];
+      b.querySelector("b").textContent=pos>=0?pos+1:"";
+    });
+    $("cast-help").textContent=draft.length?"依點選順序輪播，最多八位。":"請至少選一位。";
+    $("cast-size").textContent=draft.length+" / 8";
+    $("cast-save").disabled=!draft.length;
+  }
+  $("home-cast").onclick=$("outfit-lineup").onclick=()=>{
+    draft=home.order.slice();renderCast();picker.showModal();
+  };
+  $("cast-clear").onclick=()=>{draft=[];renderCast();};
+  $("cast-close").onclick=()=>picker.close();
+  $("cast-save").onclick=()=>{
+    if(owner===undefined||!draft.length||draft.length>8)return;
+    home.order=draft.slice();home.fixed=true;
+    put("cq-home-"+owner,home);
+    drawHome();
+    window.dispatchEvent(new CustomEvent("cq-scene",{detail:home.order[0]}));
+    picker.close();
+    if(dialog.open)draw();
+  };
+  window.CQWardrobe={update,roster,illustrate,faceClass,leads,get equipped(){return look;},
+    get count(){return count;},get selected(){return idOf(selected);},
+    costume:i=>home.outfits[i],artwork};
   drawHome();
 })();

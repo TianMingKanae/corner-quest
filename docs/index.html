@@ -32,9 +32,9 @@
       })();
     </script>
     <title>四隅探險 Corner Quest</title>
-    <link rel="stylesheet" href="style.css?v=expressions1" />
-    <link rel="stylesheet" href="battle.css?v=expressions1" />
-    <link rel="stylesheet" href="collection.css?v=expressions1" />
+    <link rel="stylesheet" href="style.css?v=chronicle1" />
+    <link rel="stylesheet" href="battle.css?v=chronicle1" />
+    <link rel="stylesheet" href="collection.css?v=chronicle1" />
   <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#362f40"></head>
   <body class="at-home">
     <div class="app-shell">
@@ -63,9 +63,9 @@
       </header>
       <main id="landing" aria-labelledby="home-title">
         <section class="book-cover">
-          <div class="panorama" aria-hidden="true"><i class="current"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="panorama" aria-hidden="true"><i class="current"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i></div>
           <div class="scene-bar" role="group" aria-label="首頁插畫">
-            <span id="scene-title">暮光群島</span><button type="button" aria-label="暮光群島" aria-pressed="true" data-slide="0"></button><button type="button" aria-label="極光雪境" aria-pressed="false" data-slide="1"></button><button type="button" aria-label="流金沙海" aria-pressed="false" data-slide="2"></button><button type="button" aria-label="雲上王城" aria-pressed="false" data-slide="3"></button><button type="button" aria-label="楓谷瀑布" aria-pressed="false" data-slide="4"></button><button type="button" aria-label="月映星塔" aria-pressed="false" data-slide="5"></button><button type="button" aria-label="金帆商港" aria-pressed="false" data-slide="6"></button><button type="button" aria-label="櫻燈古城" aria-pressed="false" data-slide="7"></button><button type="button" aria-label="薔薇宮廷" aria-pressed="false" data-slide="8"></button><button type="button" aria-label="黑曜瀑灣" aria-pressed="false" data-slide="9"></button><button type="button" aria-label="花鏡溫室" aria-pressed="false" data-slide="10"></button><button type="button" aria-label="睡蓮水殿" aria-pressed="false" data-slide="11"></button>
+            <span id="scene-title">暮光群島</span><button type="button" aria-label="暮光群島" aria-pressed="true" data-slide="0"></button><button type="button" aria-label="極光雪境" aria-pressed="false" data-slide="1"></button><button type="button" aria-label="流金沙海" aria-pressed="false" data-slide="2"></button><button type="button" aria-label="雲上王城" aria-pressed="false" data-slide="3"></button><button type="button" aria-label="楓谷瀑布" aria-pressed="false" data-slide="4"></button><button type="button" aria-label="月映星塔" aria-pressed="false" data-slide="5"></button><button type="button" aria-label="金帆商港" aria-pressed="false" data-slide="6"></button><button type="button" aria-label="櫻燈古城" aria-pressed="false" data-slide="7"></button><button type="button" aria-label="薔薇宮廷" aria-pressed="false" data-slide="8"></button><button type="button" aria-label="黑曜瀑灣" aria-pressed="false" data-slide="9"></button><button type="button" aria-label="花鏡溫室" aria-pressed="false" data-slide="10"></button><button type="button" aria-label="睡蓮水殿" aria-pressed="false" data-slide="11"></button><button type="button" aria-label="鐘樓學院" aria-pressed="false" data-slide="12" hidden></button><button type="button" aria-label="赤帆船塢" aria-pressed="false" data-slide="13" hidden></button><button type="button" aria-label="白夜行館" aria-pressed="false" data-slide="14" hidden></button><button type="button" aria-label="雷鳴競技場" aria-pressed="false" data-slide="15" hidden></button>
             <button type="button" id="cycle-scene" aria-label="暫停輪播">Ⅱ</button>
           </div>
           <div class="cover-copy"><p class="cover-kicker" lang="en">Corner Quest</p>
@@ -78,7 +78,10 @@
             <div class="journal-entry">
               <button type="button" data-wardrobe id="wardrobe-open" aria-haspopup="dialog">
                 <i class="crew-face portrait-0" aria-hidden="true"></i><span>造型衣櫥</span><small id="outfit-count">0/48</small>
-              </button><button type="button" id="profile-open" class="home-link">帳戶與對局紀錄</button> <span id="profile-badge">訪客</span></div>
+              </button>
+              <button type="button" class="home-link" id="home-cast" aria-haspopup="dialog"><span>首頁角色</span> <small id="cast-total">8/8</small></button>
+              <button type="button" class="home-link" id="home-stories" aria-haspopup="dialog">角色故事</button>
+              <button type="button" id="profile-open" class="home-link">帳戶與對局紀錄</button> <span id="profile-badge">訪客</span></div>
           </div>
 
         </section>
@@ -177,12 +180,35 @@
 <label class="field-label">已有朋友的房間代碼？<input id="join-code" maxlength="8" autocomplete="off" placeholder="8 碼房間代碼"></label><button id="room-join" class="pass-button">加入房間</button><button id="room-watch" class="pass-button">觀戰</button></div>
 <div id="room-lobby" hidden><p>房間代碼 <strong id="room-code"></strong></p><p id="room-map"></p><label class="field-label">邀請連結<input id="room-invite" readonly></label><button id="room-copy" class="pass-button">複製邀請連結</button><label id="team-switch" class="map-size-choice"><input type="checkbox" id="room-teams"> 團隊對戰</label><button type="button" data-wardrobe class="home-link" id="lobby-style">造型衣櫥</button><ol id="room-members"></ol><div id="bot-controls" hidden><label class="strategy-choice" id="room-strategy-choice"><span>電腦難度</span><i class="rank-gems" aria-hidden="true"><b></b><b></b><b></b><b></b></i><select id="room-strategy"><option value="easy">簡單</option><option selected value="normal">一般</option><option value="hard">困難</option><option value="expert">非常困難</option></select></label><button id="bot-add" class="pass-button">＋ 加入電腦</button><button id="bot-remove" class="text-button">移除一位電腦</button></div><div id="lobby-chat"></div><p id="room-status" role="status"></p><button id="room-start" class="dark-button">開始對局</button><button id="room-rematch" class="dark-button" hidden>返回等待室</button><button id="room-leave" class="text-button">離開房間</button></div><p id="room-error" role="alert"></p></dialog>
 <section id="party-chat" class="chat-panel" hidden><div class="section-heading">聊天紀錄 <small>房內對話</small></div><div class="chat-history" id="chat-history" role="log" aria-live="polite"></div><form id="chat-form"><input id="chat-input" maxlength="240" autocomplete="off" placeholder="和大家說點什麼…" aria-label="聊天訊息"><button class="dark-button" type="submit">送出</button></form></section>
-<dialog id="outfit-view" aria-label="放大插畫"><img alt=""><button type="button" aria-label="關閉">×</button></dialog>
+<dialog class="cq-book" id="cast-dialog" aria-labelledby="cast-heading">
+      <header><h2 id="cast-heading">首頁角色</h2><strong id="cast-size"></strong><button id="cast-close" type="button" aria-label="關閉">×</button></header>
+      <p id="cast-help" role="status"></p>
+      <div id="cast-grid"></div>
+      <footer><button id="cast-clear" type="button">清空重選</button><button id="cast-save" class="primary" type="button">儲存名單</button></footer>
+    </dialog>
+    <dialog class="cq-book" id="chronicle" aria-labelledby="story-title">
+      <header><h2 id="story-title">第十三聲鐘</h2><strong id="story-total"></strong><button id="story-close" type="button" aria-label="關閉">×</button></header>
+      <div id="story-roster" role="group" aria-label="選擇角色"></div>
+      <div class="story-spread">
+        <div id="story-art"><div><small id="story-origin"></small><h3 id="story-name"></h3><span id="story-job"></span></div></div>
+        <article>
+          <nav id="story-tabs" aria-label="角色故事"></nav>
+          <div id="story-content" aria-live="polite"><h3 id="story-chapter"></h3><p id="story-copy"></p></div>
+          <div id="story-links"><span>交會人物</span><button type="button"></button><button type="button"></button></div>
+        </article>
+      </div>
+      <footer><span>累計完成對局</span><strong id="story-count"></strong><button id="story-next" class="primary" type="button">下一章</button></footer>
+    </dialog>
+    <dialog id="outfit-view" aria-label="放大插畫"><img alt=""><button type="button" aria-label="關閉">×</button></dialog>
     <dialog id="wardrobe" aria-labelledby="wardrobe-title">
       <div class="outfit-stage">
         <div id="outfit-art" aria-hidden="true"></div>
         <button id="outfit-zoom" type="button" aria-label="放大插畫" title="放大插畫">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+        </button>
+        <button type="button" id="veil-toggle" hidden aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 5Q12 14 21 5l-1 11q-8 9-16 0zM3 5V2m18 3V2M4 13q8 9 16 0M12 10v4"/><path d="m12 5 1-1-1-1-1 1z"/></svg>
+          <span>戴面紗</span>
         </button>
         <div class="outfit-heading">
           <h2 id="wardrobe-title">造型衣櫥</h2>
@@ -207,6 +233,8 @@
           <button type="button" data-style-filter="all">全員</button>
           <button type="button" data-style-filter="mature">大姊姊系</button>
           <button type="button" data-style-filter="gentle">清純系</button>
+          <button type="button" data-style-filter="proud">傲嬌系</button>
+          <button type="button" data-style-filter="men">男角</button>
         </div>
         <div id="outfit-roster" role="group" aria-label="選擇角色"></div>
         <div id="outfit-actions" class="outfit-actions" role="group" aria-label="選擇造型"></div>
@@ -220,8 +248,10 @@
           <progress id="outfit-bar" value="0" max="3" aria-label="解鎖進度"></progress>
           <p>完成對局即可累積，勝負與平手都算。觀戰和中途離場不計。</p>
         </div>
+        <div class="outfit-tools"><button id="outfit-story" type="button">角色故事</button><button id="outfit-lineup" type="button">首頁名單</button></div>
         <div class="outfit-footer">
           <button id="outfit-reset" type="button">依座位分配</button>
+          <button id="outfit-save" type="button">儲存造型</button>
           <button id="outfit-apply" class="dark-button" type="button">套用造型</button>
         </div>
       </div>
@@ -315,6 +345,7 @@
         <i class="crew-face portrait-0" aria-hidden="true"></i>
         <span><b id="result-outfit"></b><span id="result-goal"></span></span><strong aria-hidden="true">›</strong>
       </button>
+      <button id="story-result" class="home-link" type="button" hidden><span>解鎖故事</span> · <b></b> ›</button>
       <div class="result-exits">
         <button type="button" class="home-link" data-home>回首頁</button>
         <button type="button" class="home-link" data-postgame-leave hidden>離開房間</button>
@@ -342,18 +373,19 @@
       <details id="privacy-policy"><summary>隱私權政策</summary><p>為保留造型解鎖進度，訪客的瀏覽器或已登入帳號的伺服器會另存最多 48 個已完成對局的識別碼。</p><p>訪客的最近對局儲存在此瀏覽器。註冊後，伺服器會儲存帳號、加鹽雜湊的密碼、同意政策的時間與版本，以及最近 20 場對局摘要。</p><p>登入使用必要的 Cookie，最多維持 30 天。對局摘要只供登入此帳號的人查閱。登出後，此裝置會回到訪客模式。</p><p>登入時會短暫記錄嘗試次數以保護帳戶。請使用遊戲專用密碼，目前未提供密碼重設。</p></details>
     </dialog>
     <footer class="game-credits">製作者：陳昱翰 · 版本 2.0.0</footer>
-    <script src="i18n.js?v=expressions1"></script>
-    <script src="online-api.js?v=expressions1"></script>
-    <script src="engine.js?v=expressions1"></script>
-    <script src="policy.js?v=expressions1"></script>
-    <script src="rl-model.js?v=expressions1"></script>
-    <script src="arena.js?v=expressions1"></script>
-    <script src="league-model.js?v=expressions1"></script>
-    <script src="collection.js?v=expressions1"></script>
-    <script src="wardrobe.js?v=expressions1"></script>
-    <script src="rooms.js?v=expressions1"></script>
-    <script src="profile.js?v=expressions1"></script>
-    <script src="reactions.js?v=expressions1"></script>
-    <script src="game.js?v=expressions1"></script>
+    <script src="i18n.js?v=chronicle1"></script>
+    <script src="online-api.js?v=chronicle1"></script>
+    <script src="engine.js?v=chronicle1"></script>
+    <script src="policy.js?v=chronicle1"></script>
+    <script src="rl-model.js?v=chronicle1"></script>
+    <script src="arena.js?v=chronicle1"></script>
+    <script src="league-model.js?v=chronicle1"></script>
+    <script src="collection.js?v=chronicle1"></script>
+    <script src="wardrobe.js?v=chronicle1"></script>
+    <script src="chronicle.js?v=chronicle1"></script>
+    <script src="rooms.js?v=chronicle1"></script>
+    <script src="profile.js?v=chronicle1"></script>
+    <script src="reactions.js?v=chronicle1"></script>
+    <script src="game.js?v=chronicle1"></script>
   <script src="install.js"></script></body>
 </html>
