@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 [assembly: AssemblyTitle("Corner Quest")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("2.0.0.0")]
 internal static class CornerQuest {
     [STAThread] static void Main() {
         const string url = "https://tianmingkanae.github.io/corner-quest/";

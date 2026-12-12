@@ -1,8 +1,8 @@
-# Corner Quest 四隅探險 1.0.0
+# Corner Quest 四隅探險 2.0.0
 
 2 到 8 位冒險者在覆蓋的棋盤上翻牌、拾取武器並爭奪安全區。支援立體地圖、組隊、聊天室與觀戰。多人開局分別抽籤決定出生位置及每輪行動順序。
 
-[直接遊玩](https://tianmingkanae.github.io/corner-quest/) · [下載 1.0.0](https://github.com/TianMingKanae/corner-quest/releases/tag/v1.0.0)
+[直接遊玩](https://tianmingkanae.github.io/corner-quest/) · [下載 2.0.0](https://github.com/TianMingKanae/corner-quest/releases/tag/v2.0.0)
 
 | 平台 | 安裝及遊玩 |
 | --- | --- |
