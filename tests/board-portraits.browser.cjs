@@ -1,0 +1,53 @@
+// Run with Node, playwright-core and Chrome installed.
+const {chromium}=require("playwright-core");
+const assert=require("node:assert/strict");
+const {startServer}=require("../server/server.cjs");
+
+async function check(){
+  const browser=await chromium.launch({channel:"chrome"});
+  const server=startServer(0);
+  try{
+    await new Promise(resolve=>server.once("listening",resolve));
+    const page=await browser.newPage();
+    await page.goto("http://127.0.0.1:"+server.address().port);
+    await page.click("#home-local");
+    await page.click("#setup-form [type=submit]");
+    const tile="#board .player-tile .portrait";
+    await page.waitForSelector(tile);
+    assert.equal(await page.locator(tile).count(),4);
+    // Check computed styles inside the board, where grid variables are inherited.
+    const actual=await page.locator(tile).first().evaluate(async node=>{
+      const sample=node.cloneNode(false);
+      node.parentElement.append(sample);
+      const files=new Map(),styles=[];
+      try{
+        for(let id=0;id<144;id++){
+          sample.className="portrait "+window.CQWardrobe.faceClass(id);
+          const style=getComputedStyle(sample);
+          const url=style.backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
+          if(!url)throw Error("Missing board portrait "+id);
+          if(!files.has(url)){
+            const img=new Image();
+            img.src=url;
+            files.set(url,img.decode());
+          }
+          styles.push([new URL(url).pathname,style.backgroundSize]);
+        }
+        await Promise.all(files.values());
+        return styles;
+      }finally{sample.remove();}
+    });
+    for(const [id,style] of actual.entries()){
+      const expected=id<56?["/crew.webp","800% 700%"]:
+        id<84?["/encore.webp","400% 700%"]:
+        id<96?["/dancers.webp","400% 300%"]:
+        id<108?["/veiled.webp","400% 300%"]:["/cast4.webp","400% 900%"];
+      assert.deepEqual(style,expected,"Board portrait "+id);
+    }
+    console.log("Verified 144 board portraits");
+  }finally{
+    await browser.close();
+    server.close();
+  }
+}
+check().catch(error=>{console.error(error);process.exitCode=1;});
