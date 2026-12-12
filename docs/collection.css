@@ -289,7 +289,7 @@ html:is([lang=en],[lang=es]) .book-cover h1 {letter-spacing:.015em;font-size:cla
 
 /* The portrait atlas shares the exact face art used by the covers. */
 .crew-face,:is(#play-screen,#room-members) .portrait {
-  background:#162344 url(crew.webp) var(--portrait-x,0%) var(--portrait-y,0%)/800% 700% no-repeat;
+  background:#162344 var(--faces,url(crew.webp)) var(--portrait-x,0%) var(--portrait-y,0%)/var(--cols,800%) 700% no-repeat;
 }
 :is(.portrait-0,.portrait-8,.portrait-16,.portrait-24,.portrait-32,.portrait-40,.portrait-48){--portrait-x:0.00000%}
 :is(.portrait-1,.portrait-9,.portrait-17,.portrait-25,.portrait-33,.portrait-41,.portrait-49){--portrait-x:14.28571%}
@@ -306,7 +306,7 @@ html:is([lang=en],[lang=es]) .book-cover h1 {letter-spacing:.015em;font-size:cla
 :is(.portrait-32,.portrait-33,.portrait-34,.portrait-35,.portrait-36,.portrait-37,.portrait-38,.portrait-39){--portrait-y:66.66667%;--frame:#e5a6ff}
 :is(.portrait-40,.portrait-41,.portrait-42,.portrait-43,.portrait-44,.portrait-45,.portrait-46,.portrait-47){--portrait-y:83.33333%;--frame:#8dcafa}
 :is(.portrait-48,.portrait-49,.portrait-50,.portrait-51,.portrait-52,.portrait-53,.portrait-54,.portrait-55){--portrait-y:100.00000%;--frame:#ff7280}
-:is(#play-screen,#room-members,#wardrobe-open) :is(.portrait,.crew-face):not(.portrait-0,.portrait-1,.portrait-2,.portrait-3,.portrait-4,.portrait-5,.portrait-6,.portrait-7) {
+:is(#play-screen,#room-members,#wardrobe-open) :is(.portrait,.crew-face):not(.portrait-0,.portrait-1,.portrait-2,.portrait-3,.portrait-4,.portrait-5,.portrait-6,.portrait-7,.portrait-56,.portrait-57,.portrait-58,.portrait-59) {
   outline:2px solid var(--frame);outline-offset:0;box-shadow:0 0 9px var(--frame);
 }
 #own-illustration {border-radius:7px;aspect-ratio:1.83;margin:0 0 8px;background:var(--scene) 89% 8% / 188% auto no-repeat}
@@ -447,3 +447,106 @@ html:is([lang=en],[lang=es]) .book-cover h1 {letter-spacing:.015em;font-size:cla
 #wardrobe .outfit-caption span {color:white}
 #style-result[hidden] {display:none}
 @media (max-width:760px) {#wardrobe .outfit-actions .lock {width:13px;flex-shrink:0}}
+/* Character portraits and timed reactions share the same square frame. */
+:is(.portrait-56,.portrait-60,.portrait-64,.portrait-68,.portrait-72,.portrait-76,.portrait-80){--faces:url(encore.webp);--cols:400%;--portrait-x:0.00000%}
+:is(.portrait-57,.portrait-61,.portrait-65,.portrait-69,.portrait-73,.portrait-77,.portrait-81){--faces:url(encore.webp);--cols:400%;--portrait-x:33.33333%}
+:is(.portrait-58,.portrait-62,.portrait-66,.portrait-70,.portrait-74,.portrait-78,.portrait-82){--faces:url(encore.webp);--cols:400%;--portrait-x:66.66667%}
+:is(.portrait-59,.portrait-63,.portrait-67,.portrait-71,.portrait-75,.portrait-79,.portrait-83){--faces:url(encore.webp);--cols:400%;--portrait-x:100.00000%}
+:is(.portrait-56,.portrait-57,.portrait-58,.portrait-59){--portrait-y:0.00000%;--frame:transparent}
+:is(.portrait-60,.portrait-61,.portrait-62,.portrait-63){--portrait-y:16.66667%;--frame:#6edecb}
+:is(.portrait-64,.portrait-65,.portrait-66,.portrait-67){--portrait-y:33.33333%;--frame:#ffd575}
+:is(.portrait-68,.portrait-69,.portrait-70,.portrait-71){--portrait-y:50.00000%;--frame:#ffbbd4}
+:is(.portrait-72,.portrait-73,.portrait-74,.portrait-75){--portrait-y:66.66667%;--frame:#e5a6ff}
+:is(.portrait-76,.portrait-77,.portrait-78,.portrait-79){--portrait-y:83.33333%;--frame:#8dcafa}
+:is(.portrait-80,.portrait-81,.portrait-82,.portrait-83){--portrait-y:100.00000%;--frame:#ff7280}
+.hero-0{--reaction-y:0.00000%}
+.hero-1{--reaction-y:9.09091%}
+.hero-2{--reaction-y:18.18182%}
+.hero-3{--reaction-y:27.27273%}
+.hero-4{--reaction-y:36.36364%}
+.hero-5{--reaction-y:45.45455%}
+.hero-6{--reaction-y:54.54545%}
+.hero-7{--reaction-y:63.63636%}
+.hero-8{--reaction-y:72.72727%}
+.hero-9{--reaction-y:81.81818%}
+.hero-10{--reaction-y:90.90909%}
+.hero-11{--reaction-y:100.00000%}
+.mood-loot {--reaction-x:0%}
+.mood-hurt {--reaction-x:33.33333%}
+.mood-win {--reaction-x:66.66667%}
+.mood-loss {--reaction-x:100%}
+.crew-face.reaction,:is(#play-screen,#room-members) .portrait.reaction {
+  background:#192444 url(reactions.webp) var(--reaction-x) var(--reaction-y)/400% 1200% no-repeat;
+}
+#style-filters {display:flex;align-items:center;gap:6px;padding-right:36px}
+#style-filters button {flex:1;border:1px solid #a2bbdd64;background:#172846;color:#cde1fc;border-radius:20px;padding:7px 3px}
+#style-filters button[aria-pressed=true] {background:#fece87;color:#332a37;border-color:#fff1cb;box-shadow:0 2px 16px #edbc6233}
+#wardrobe .outfit-body {padding-top:22px;gap:12px}
+#outfit-roster {grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#wardrobe #outfit-roster button {font-size:13px}
+#outfit-roster button[hidden],#expression-preview[hidden] {display:none}
+#outfit-roster .crew-face {width:58px}
+#outfit-roster button span {max-width:100%;overflow-wrap:anywhere}
+#wardrobe .outfit-caption {margin-bottom:105px;margin-top:auto}
+#expression-row {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 12px 13px;position:absolute;bottom:0;left:0;right:0;z-index:2;border:1px solid #e9c9838c;background:#081631dd;border-radius:13px;backdrop-filter:blur(12px);padding:5px}
+#wardrobe #expression-row button {display:grid;justify-items:center;align-content:center;gap:5px;padding:5px 1px;border:1px solid transparent;color:#ebf4ff;background:none;border-radius:8px;overflow-wrap:anywhere;font-size:12px}
+#expression-row .crew-face {width:42px;border-radius:50%;box-shadow:0 0 0 1px #b2dfff4d}
+#wardrobe #expression-row button:is(:hover,[aria-pressed=true]) {border-color:#f9d495;color:#ffe7b0;background:#eaa64833}
+#wardrobe #outfit-zoom {padding-bottom:112px}
+#expression-preview {position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);width:min(56%,268px);box-shadow:0 0 0 2px #ffeaac,0 0 0 7px #17213eaa,0 15px 60px #09102aa8}
+.outfit-stage:has(#expression-preview:not([hidden])) #outfit-art {filter:blur(6px) brightness(.55);transform:scale(1.08)}
+.outfit-stage:has(#expression-preview:not([hidden])) #outfit-zoom {cursor:zoom-out}
+.outfit-stage:has(#expression-preview:not([hidden])) #outfit-zoom svg {display:none}
+#wardrobe .outfit-heading {padding:18px}
+#wardrobe #wardrobe-close {top:18px;right:12px}
+#loot-notice .crew-face {width:62px;flex:none;box-shadow:0 0 0 2px #fcd581}
+#loot-notice .loot-card {gap:11px}
+#winner-faces {display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:100%;margin:6px auto 10px}
+#winner-faces .result-face {position:relative;display:grid;justify-items:center;padding-bottom:10px}
+#winner-faces .crew-face {width:clamp(37px,7vw,57px);box-shadow:0 0 0 2px #a7b8d9}
+#winner-faces b {color:#e9efff;position:absolute;bottom:0;background:#182642;border-radius:12px;font:700 11px/1.45 system-ui;padding:0 6px}
+#winner-faces .win .crew-face {width:clamp(56px,8vw,80px);box-shadow:0 0 0 3px #ffde92,0 4px 24px #fea14ab0}
+#winner-faces .win b {color:#251d2e;background:#ffda88}
+html #winner-dialog .winner-art {width:50px;height:50px;margin:0 auto 10px}
+@media(prefers-reduced-motion:no-preference){
+  #expression-preview:not([hidden]) {animation:portrait-in .28s ease-out}
+  @keyframes portrait-in{from{opacity:.3;scale:.95}to{opacity:1;scale:1}}
+}
+@media(max-width:1050px){
+  .scene-bar button {width:21px}
+  #wardrobe #outfit-roster button {font-size:11px}
+  #outfit-roster {gap:4px}
+}
+@media(max-width:880px) {#scene-title {display:none}}
+@media(max-width:760px){
+  .scene-bar {width:min(95%,335px);justify-content:space-between}
+  .scene-bar button {width:7.5%}
+  .scene-bar [data-slide]::before {width:7px;height:7px}
+  #wardrobe #wardrobe-close {top:10px;right:10px}
+  #wardrobe .outfit-body {gap:8px;padding:10px}
+  #style-filters {padding-right:0}
+  #wardrobe #style-filters button {font-size:12px;padding:5px 2px}
+  #wardrobe .outfit-stage {height:clamp(238px,33dvh,300px)}
+  #wardrobe .outfit-caption {margin:0 12px 74px;margin-top:auto;gap:1px;max-width:52%}
+  #wardrobe .outfit-heading {padding:11px}
+  #wardrobe #outfit-zoom {padding:0 9px 76px 0}
+  #wardrobe #outfit-roster button {padding:2px 1px;gap:2px;letter-spacing:0}
+  #outfit-roster .crew-face {max-width:42px}
+  #outfit-roster small {font-size:9px;line-height:1;padding:2px}
+  #expression-row {padding:2px;gap:2px;margin:0 5px 5px}
+  #expression-row .crew-face {width:31px}
+  #wardrobe #expression-row button {font-size:10px;padding:3px 1px;gap:3px}
+  #expression-preview {width:126px;top:38%;left:68%}
+  #wardrobe #outfit-label {margin-top:2px}
+  #outfit-progress p {margin:0;line-height:1.45}
+  #outfit-progress #outfit-bar {margin:6px 0}
+  #loot-notice .crew-face {width:44px}
+  html #loot-notice .loot-card {gap:9px;padding:9px 12px}
+  html #loot-notice .loot-card i {width:44px;height:44px}
+  #loot-notice .loot-card small {overflow-wrap:anywhere}
+}
+@media(max-width:385px) {
+  #outfit-roster small{display:none}
+  #wardrobe #outfit-roster button {font-size:10px}
+  #wardrobe #expression-row button {font-size:9px}
+}

@@ -101,7 +101,24 @@
         })[c],
     );
   let portraits=[];
-  const portrait = id => `<div class="avatar portrait portrait-${portraits[id]}" aria-hidden="true"></div>`;
+  const reactions=window.createReactions();
+  let reactionTimer;
+  const faceClass=id=>window.CQWardrobe.faceClass(portraits[id],reactions.current(id,performance.now()));
+  const portrait = id => `<div class="avatar portrait ${faceClass(id)}" data-emote-seat="${id}" aria-hidden="true"></div>`;
+  function expireReactions(){
+    // Update the portraits in place, preserving the cube rotation, focus and aim.
+    for(const node of document.querySelectorAll("[data-emote-seat]")){
+      const seat=Number(node.dataset.emoteSeat);
+      if(!node.isConnected || portraits[seat]==null)continue;
+      node.className=(node.classList.contains("avatar")?"avatar ":"")+"portrait "+faceClass(seat);
+    }
+    scheduleReactions();
+  }
+  function scheduleReactions(){
+    clearTimeout(reactionTimer);
+    const now=performance.now(),until=reactions.next(now);
+    if(Number.isFinite(until))reactionTimer=setTimeout(expireReactions,Math.ceil(until-now)+12);
+  }
   let state,
     mode = "move",
     selectedWeapon = null,
@@ -316,7 +333,7 @@
     const detail=instant ? (key==="heart"?"目前生命 "+owner.hp+" / "+owner.maxHp:"目前護甲 "+owner.armor) : "背包現有 "+count+" 件"+(weapon?" · 已裝備":"");
 
     const notice=$("loot-notice");
-    notice.innerHTML=`<div class="loot-card"><i>${relic(key)}</i><div><small>${escape(owner.name)} · ${instant?"立即生效":"收入背包"}</small><b>${item.name}</b><span>${detail}</span></div></div>`;
+    notice.innerHTML=`<div class="loot-card"><span class="crew-face ${window.CQWardrobe.faceClass(portraits[player],"loot")}" aria-hidden="true"></span><i>${relic(key)}</i><div><small>${escape(owner.name)} · ${instant?"立即生效":"收入背包"}</small><b>${item.name}</b><span>${detail}</span></div></div>`;
     clearTimeout(lootTimer);
     lootTimer=setTimeout(()=>notice.replaceChildren(),2900);
     if(!instant && !matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -393,6 +410,8 @@
     const online = state.mode === "online";
     if(online ? rooms.playing&&!rooms.watching : hasLocalGame&&!rooms.active&&home.hidden)recordMatch();
     portraits=window.CQWardrobe.roster(state.players,!online);
+    reactions.observe(state,performance.now());
+    scheduleReactions();
     $("style-result").hidden=online && rooms.watching;
     drawOverview();
     renderInitiative();
@@ -461,7 +480,7 @@
           classes += recent.effect === "bomb" ? " boom" : " recent";
         const label = `${String.fromCharCode(65 + t.x)}${t.y + 1}，${q ? `${q.name}${q.team!=null?"，"+E.teamLabel(q.team):""}，${q.hp} 格生命` : covered ? "未探索卡片" : (E.WEAPONS[t.type] || E.ITEMS[t.type]).name}${movable ? "，可移動" : ""}${target ? "，可攻擊" : inRange ? "，射程內" : ""}`;
         const content = q
-          ? `<span class="portrait portrait-${portraits[q.id]}" aria-hidden="true"></span><span class="pawn-number" data-number="${q.id+1}">P${q.id + 1}${q.team!=null?"·"+String.fromCharCode(65+q.team):""}</span>`
+          ? `<span class="portrait ${faceClass(q.id)}" data-emote-seat="${q.id}" aria-hidden="true"></span><span class="pawn-number" data-number="${q.id+1}">P${q.id + 1}${q.team!=null?"·"+String.fromCharCode(65+q.team):""}</span>`
           : covered
             ? svg("cardback", "card-symbol")
             : t.type === "empty"
@@ -537,6 +556,10 @@
     }
     if (state.over) {
       const winner = state.winner === null ? null : state.players[state.winner];
+      $("winner-faces").innerHTML=state.players.map(q=>{
+        const face=reactions.current(q.id,performance.now());
+        return `<span class="result-face ${face}"><i class="crew-face ${window.CQWardrobe.faceClass(portraits[q.id],face)}" aria-hidden="true"></i><b>${face==="win"?"★ ":""}P${q.id+1}</b></span>`;
+      }).join("");
       $("winner-title").textContent = winner
         ? (winner.team!=null?E.victory(winner)+" 獲勝！":`${winner.name}，最後的贏家。`)
         : "本局平手。";

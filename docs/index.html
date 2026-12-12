@@ -32,9 +32,9 @@
       })();
     </script>
     <title>四隅探險 Corner Quest</title>
-    <link rel="stylesheet" href="style.css?v=festival2" />
-    <link rel="stylesheet" href="battle.css?v=festival2" />
-    <link rel="stylesheet" href="collection.css?v=festival2" />
+    <link rel="stylesheet" href="style.css?v=expressions1" />
+    <link rel="stylesheet" href="battle.css?v=expressions1" />
+    <link rel="stylesheet" href="collection.css?v=expressions1" />
   <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#362f40"></head>
   <body class="at-home">
     <div class="app-shell">
@@ -63,9 +63,9 @@
       </header>
       <main id="landing" aria-labelledby="home-title">
         <section class="book-cover">
-          <div class="panorama" aria-hidden="true"><i class="current"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="panorama" aria-hidden="true"><i class="current"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="scene-bar" role="group" aria-label="首頁插畫">
-            <span id="scene-title">暮光群島</span><button type="button" aria-label="暮光群島" aria-pressed="true" data-slide="0"></button><button type="button" aria-label="極光雪境" aria-pressed="false" data-slide="1"></button><button type="button" aria-label="流金沙海" aria-pressed="false" data-slide="2"></button><button type="button" aria-label="雲上王城" aria-pressed="false" data-slide="3"></button><button type="button" aria-label="楓谷瀑布" aria-pressed="false" data-slide="4"></button><button type="button" aria-label="月映星塔" aria-pressed="false" data-slide="5"></button><button type="button" aria-label="金帆商港" aria-pressed="false" data-slide="6"></button><button type="button" aria-label="櫻燈古城" aria-pressed="false" data-slide="7"></button>
+            <span id="scene-title">暮光群島</span><button type="button" aria-label="暮光群島" aria-pressed="true" data-slide="0"></button><button type="button" aria-label="極光雪境" aria-pressed="false" data-slide="1"></button><button type="button" aria-label="流金沙海" aria-pressed="false" data-slide="2"></button><button type="button" aria-label="雲上王城" aria-pressed="false" data-slide="3"></button><button type="button" aria-label="楓谷瀑布" aria-pressed="false" data-slide="4"></button><button type="button" aria-label="月映星塔" aria-pressed="false" data-slide="5"></button><button type="button" aria-label="金帆商港" aria-pressed="false" data-slide="6"></button><button type="button" aria-label="櫻燈古城" aria-pressed="false" data-slide="7"></button><button type="button" aria-label="薔薇宮廷" aria-pressed="false" data-slide="8"></button><button type="button" aria-label="黑曜瀑灣" aria-pressed="false" data-slide="9"></button><button type="button" aria-label="花鏡溫室" aria-pressed="false" data-slide="10"></button><button type="button" aria-label="睡蓮水殿" aria-pressed="false" data-slide="11"></button>
             <button type="button" id="cycle-scene" aria-label="暫停輪播">Ⅱ</button>
           </div>
           <div class="cover-copy"><p class="cover-kicker" lang="en">Corner Quest</p>
@@ -193,8 +193,21 @@
           <h3 id="outfit-name"></h3>
           <span id="outfit-role"></span><span id="outfit-label"></span>
         </div>
+        <span id="expression-preview" hidden aria-hidden="true"></span>
+        <div id="expression-row" role="group" aria-label="表情預覽">
+          <button type="button"><i class="crew-face" aria-hidden="true"></i><span>平常</span></button>
+          <button type="button"><i class="crew-face" aria-hidden="true"></i><span>驚喜</span></button>
+          <button type="button"><i class="crew-face" aria-hidden="true"></i><span>受傷</span></button>
+          <button type="button"><i class="crew-face" aria-hidden="true"></i><span>勝利</span></button>
+          <button type="button"><i class="crew-face" aria-hidden="true"></i><span>落敗</span></button>
+        </div>
       </div>
       <div class="outfit-body">
+        <div id="style-filters" role="group" aria-label="角色風格">
+          <button type="button" data-style-filter="all">全員</button>
+          <button type="button" data-style-filter="mature">大姊姊系</button>
+          <button type="button" data-style-filter="gentle">清純系</button>
+        </div>
         <div id="outfit-roster" role="group" aria-label="選擇角色"></div>
         <div id="outfit-actions" class="outfit-actions" role="group" aria-label="選擇造型"></div>
         <template id="outfit-template">
@@ -294,6 +307,7 @@
     </dialog>
     <dialog id="winner-dialog">
       <div class="winner-art" data-art="trophy"></div>
+      <div id="winner-faces"></div>
       <div class="dialog-eyebrow">THE ADVENTURE ENDS</div>
       <h2 id="winner-title"></h2>
       <p id="winner-text"></p>
@@ -328,17 +342,18 @@
       <details id="privacy-policy"><summary>隱私權政策</summary><p>為保留造型解鎖進度，訪客的瀏覽器或已登入帳號的伺服器會另存最多 48 個已完成對局的識別碼。</p><p>訪客的最近對局儲存在此瀏覽器。註冊後，伺服器會儲存帳號、加鹽雜湊的密碼、同意政策的時間與版本，以及最近 20 場對局摘要。</p><p>登入使用必要的 Cookie，最多維持 30 天。對局摘要只供登入此帳號的人查閱。登出後，此裝置會回到訪客模式。</p><p>登入時會短暫記錄嘗試次數以保護帳戶。請使用遊戲專用密碼，目前未提供密碼重設。</p></details>
     </dialog>
     <footer class="game-credits">製作者：陳昱翰 · 版本 2.0.0</footer>
-    <script src="i18n.js?v=festival2"></script>
-    <script src="online-api.js?v=festival2"></script>
-    <script src="engine.js?v=festival2"></script>
-    <script src="policy.js?v=festival2"></script>
-    <script src="rl-model.js?v=festival2"></script>
-    <script src="arena.js?v=festival2"></script>
-    <script src="league-model.js?v=festival2"></script>
-    <script src="collection.js?v=festival2"></script>
-    <script src="wardrobe.js?v=festival2"></script>
-    <script src="rooms.js?v=festival2"></script>
-    <script src="profile.js?v=festival2"></script>
-    <script src="game.js?v=festival2"></script>
+    <script src="i18n.js?v=expressions1"></script>
+    <script src="online-api.js?v=expressions1"></script>
+    <script src="engine.js?v=expressions1"></script>
+    <script src="policy.js?v=expressions1"></script>
+    <script src="rl-model.js?v=expressions1"></script>
+    <script src="arena.js?v=expressions1"></script>
+    <script src="league-model.js?v=expressions1"></script>
+    <script src="collection.js?v=expressions1"></script>
+    <script src="wardrobe.js?v=expressions1"></script>
+    <script src="rooms.js?v=expressions1"></script>
+    <script src="profile.js?v=expressions1"></script>
+    <script src="reactions.js?v=expressions1"></script>
+    <script src="game.js?v=expressions1"></script>
   <script src="install.js"></script></body>
 </html>

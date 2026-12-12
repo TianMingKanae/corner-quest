@@ -152,6 +152,28 @@
 簡單|Easy|やさしい|쉬움|Fácil
 一般|Normal|ふつう|보통|Normal
 放大插畫|Enlarge artwork|イラストを拡大|일러스트 확대|Ampliar ilustración
+薔薇宮廷|Rose Court|薔薇の宮廷|장미 궁전|Corte de Rosas
+黑曜瀑灣|Obsidian Bay|黒曜の入江|흑요 만|Bahía Obsidiana
+花鏡溫室|Glass Garden|花鏡の温室|꽃의 온실|Jardín de Cristal
+睡蓮水殿|Lily Palace|睡蓮の水殿|수련 궁전|Palacio del Lago
+緋紅舞會主人|Crimson Hostess|緋色の舞踏会の主|진홍 무도회의 주인|Anfitriona del baile
+砂海女王|Desert Queen|砂海の女王|사막의 여왕|Reina del desierto
+花園調香師|Garden Perfumer|花園の調香師|정원의 조향사|Perfumista del jardín
+月湖豎琴師|Moonlake Harpist|月湖のハープ奏者|달빛 호수의 하프 연주자|Arpista del lago
+角色風格|Character style|タイプ|캐릭터 스타일|Estilo de personaje
+全員|All|全員|전체|Todas
+大姊姊系|Mature|お姉さん系|언니 스타일|Maduras
+清純系|Sweet|清楚系|청순 스타일|Dulces
+表情預覽|Expressions|表情を見る|표정 미리보기|Expresiones
+平常|Idle|通常|기본|Normal
+驚喜|Surprise|驚き|놀람|Sorpresa
+受傷|Hurt|ダメージ|피해|Dolor
+勝利|Victory|勝利|승리|Victoria
+落敗|Defeat|敗北|패배|Derrota
+薇拉|Vera|ヴェラ|베라|Vera
+艾絲翠|Astra|アストラ|아스트라|Astra
+花奈|Hana|ハナ|하나|Hana
+雪音|Yukine|ユキネ|유키네|Yukine
 造型衣櫥|Wardrobe|衣装室|옷장|Vestuario
 選擇造型|Choose outfit|衣装を選ぶ|의상 선택|Elegir atuendo
 選擇角色|Choose character|キャラを選ぶ|캐릭터 선택|Elegir personaje

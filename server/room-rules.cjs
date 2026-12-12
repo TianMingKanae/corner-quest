@@ -2,7 +2,7 @@
 function roomRules(E,seatRng=Math.random,rlAction) {
   const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>v.toString(16).padStart(2,"0")).join("");
   const json=(status,data)=>({status,data});
-const validLook=value=>Number.isInteger(value)&&value>=0&&value<56?value:null;
+const validLook=value=>Number.isInteger(value)&&value>=0&&value<84?value:null;
 const member=(name,now,look)=>({look:validLook(look),id:randomHex(10),seen:now,name:String(name||"旅人").trim().slice(0,16)||"旅人",token:randomHex(24),left:false});
 function fail(status,message){throw Object.assign(new Error(message),{status});}
 function armClock(room,now){
