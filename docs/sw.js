@@ -1,4 +1,4 @@
-const cacheName="cq-pages-2.0.0-chronicle1";
+const cacheName="cq-pages-2.0.0-chronicle2";
 const outfitFiles=["voyage","breeze","prestige","maid","bunny","lounge","lace","dance","veil"].flatMap(tier=>
   ["mio","luna","rhea","iris","faye","selene","nora","rin","vera","astra","hana","yuki","claire","kael","lucien","rajin"].map(hero=>hero+"-"+tier+".webp"));
 const shell=["./","index.html","game.js","engine.js","policy.js","rl-model.js","arena.js","league-model.js","collection.js","collection.css","skylands.webp","relics.webp","northstar.webp","decks.webp","aurora.webp","compass-back.webp","rooms.js","profile.js","online-api.js","i18n.js","battle.css","style.css","atlas.svg","wardrobe.js","chronicle.js","reactions.js",...outfitFiles,"crew.webp","encore.webp","reactions.webp","dancers.webp","veiled.webp","veiled-reactions.webp","cast4.webp","new-reactions.webp","new-veiled.webp","manifest.webmanifest","install.js","icon-192.png","icon-512.png"];

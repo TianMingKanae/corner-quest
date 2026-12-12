@@ -190,7 +190,7 @@
   }
   function update(name,history,completed){
     const identity=name?"user-"+name:"guest",previous=count,priorLook=look;
-    const changed=identity!==owner;
+    const changed=identity!==owner,initializing=owner===undefined;
     count=name?Math.max(0,Math.min(cap,Math.trunc(Number(completed)||0))):guestCount(history);
     if(changed){
       if($("outfit-view").open)$("outfit-view").close();
@@ -200,7 +200,12 @@
       home=readHome(get("cq-home-"+identity),look,count);
       if($("cast-dialog").open)$("cast-dialog").close();
       if($("chronicle").open)$("chronicle").close();
-      if(dialog.open){filter="all";mood="idle";selected=look??0;}
+      // The account request can finish after the user has already picked a
+      // character. Keep that preview on first load, reset only on sign-in changes.
+      if(dialog.open){
+        if(initializing)selected=home.outfits[idOf(selected)];
+        else {filter="all";mood="idle";selected=look??0;}
+      }
     }else if(count>previous){
       newUnlock=atGoal(count).at(-1)??-1;
     }else if(history[0]?.status==="playing" || count<previous){
@@ -255,6 +260,7 @@
     const active=look===selected && home.outfits[id]===selected;
     apply.disabled=owner===undefined || active;
     apply.textContent=active?"出戰中":"套用並出戰";
+    $("outfit-lineup").disabled=$("outfit-story").disabled=owner===undefined;
     $("outfit-save").disabled=owner===undefined||home.outfits[id]===selected;
     $("outfit-save").textContent=home.outfits[id]===selected?"已儲存":"儲存造型";
     $("outfit-lineup").textContent=home.order.includes(id)?"首頁名單":"未在首頁名單";
