@@ -818,3 +818,56 @@ body,body :is(button,input,select,textarea),#landing .cover-lead,#landing .field
   #play-screen #initiative .portrait {width:18px;height:18px}
   #play-screen #initiative small {display:none}
 }
+
+/* Shared sound mixer for the title screen and battle toolbar. */
+#play-screen #battle-audio {
+  flex:none;margin-left:auto;border:1px solid #ab9778;color:#ffe5ab;
+  padding:0;width:32px;height:32px;border-radius:9px
+}
+#battle-audio svg {width:18px;height:18px}
+#play-screen .battle-bar .board-scale {margin-left:0}
+#play-screen #battle-audio.silent,#sound-button.silent {color:#cdc3d5}
+#audio-panel {
+  position:fixed;inset:max(58px,calc(env(safe-area-inset-top) + 50px)) max(12px,env(safe-area-inset-right)) auto auto;
+  margin:0;width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 72px - env(safe-area-inset-top));
+  overflow:auto;overscroll-behavior:contain;padding:15px 18px 17px;border:1px solid #d6b577;border-radius:16px;
+  color:#fff6e4;background:radial-gradient(ellipse at 100% 0,#354469,transparent 70%),#151c35;
+  box-shadow:0 16px 52px #04082270,inset 0 0 0 4px #d6b57711;font-size:14px;color-scheme:dark
+}
+#audio-panel .audio-heading,#audio-panel label,#audio-panel .audio-actions {
+  display:flex;align-items:center;justify-content:space-between;gap:8px
+}
+#audio-panel h2 {margin:0;color:#ffe3a4;font-size:19px;letter-spacing:.04em}
+#audio-panel button {
+  color:inherit;border:1px solid #a99577;background:#ffffff08;
+  border-radius:8px;font:inherit;font-weight:600;padding:7px 9px
+}
+#audio-panel .audio-heading button {font:21px/1 system-ui;width:32px;height:32px;padding:0;border-radius:50%}
+#audio-panel .track-info {
+  display:flex;gap:10px;align-items:center;background:#0a0d225c;border-radius:9px;
+  padding:7px 12px;margin:12px 0 17px;color:#f6e7c3
+}
+#audio-panel .track-info span {font:23px/1.2 Georgia;color:#ffd47b}
+#audio-panel label {font-weight:600}
+#audio-panel output {font-variant-numeric:tabular-nums;color:#ffd88e}
+#audio-panel input[type="range"] {
+  display:block;width:100%;height:26px;accent-color:#f5ca82;cursor:pointer;margin:1px 0 12px;padding:0
+}
+#audio-panel .audio-actions button {flex:1;min-height:38px}
+#audio-panel #audio-preview,#audio-panel #audio-mute[aria-pressed=true] {
+  background:linear-gradient(#ffe2ae,#ebb76a);color:#26223b;border-color:#ffda96
+}
+#audio-panel button:disabled {opacity:.48;cursor:default}
+#audio-panel button:hover:not(:disabled) {box-shadow:0 0 0 2px #ffdb9666}
+#audio-panel :focus-visible {outline:2px solid #fff2c1;outline-offset:2px}
+#audio-panel #audio-unavailable {color:#ffb9ad;margin:10px 0 0}
+@media (max-width:455px),(max-height:500px) {
+  #play-screen #battle-audio {width:28px;height:28px}
+}
+@media (max-width:380px) {
+  #play-screen #battle-audio {display:none}
+  #play-screen .battle-bar .board-scale {margin-left:auto}
+}
+@media (max-height:500px) {
+  #audio-panel {inset-block-start:8px;max-height:calc(100dvh - 16px)}
+}

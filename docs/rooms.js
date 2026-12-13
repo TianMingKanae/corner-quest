@@ -1,5 +1,5 @@
 // Each browser stores its seat credential locally. Invitations contain only a room code.
-window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot}){
+window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot,onChat}){
   const $=id=>document.getElementById(id),dialog=$("room-dialog");
   let skew=0;
   const localServer=["localhost","127.0.0.1","[::1]"].includes(location.hostname);
@@ -37,6 +37,7 @@ window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot}){
   }
   for(const modal of document.querySelectorAll("dialog"))new MutationObserver(showNotices).observe(modal,{attributes:true,attributeFilter:["open"]});
   function flashChat(message){
+    onChat?.();
     const button=document.createElement("button"),author=document.createElement("b"),snippet=document.createElement("span"),label=document.createElement("small");
     label.textContent=window.CQLang.t("房間新訊息");
     author.textContent=message.name;snippet.textContent=message.text;

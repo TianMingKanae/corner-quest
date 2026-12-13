@@ -9,6 +9,7 @@ const mime={html:"text/html",css:"text/css",js:"text/javascript",svg:"image/svg+
 const rooms=new Map();
 assets.set("/online-api.js","online-api.js");
 assets.set("/profile.js","profile.js");
+assets.set("/sound.js","sound.js");
 assets.set("/battle.css","battle.css");
 const outfitFiles=["voyage","breeze","prestige","maid","bunny","lounge","lace","dance","veil"].flatMap(tier=>
   ["mio","luna","rhea","iris","faye","selene","nora","rin","vera","astra","hana","yuki","claire","kael","lucien","rajin"].map(hero=>hero+"-"+tier+".webp"));

@@ -3,40 +3,40 @@
   "maps": 96,
   "ranking": [
     {
-      "key": "cubeSafe",
-      "points": 532,
-      "games": 960,
-      "score": 0.5542
-    },
-    {
       "key": "cube",
-      "points": 531.5,
+      "points": 566.5,
       "games": 960,
-      "score": 0.5536
+      "score": 0.5901
     },
     {
-      "key": "duel",
+      "key": "cubeSafe",
       "points": 516.5,
       "games": 960,
       "score": 0.538
     },
     {
-      "key": "league",
-      "points": 487,
+      "key": "duel",
+      "points": 498.5,
       "games": 960,
-      "score": 0.5073
+      "score": 0.5193
     },
     {
       "key": "survival",
-      "points": 422,
+      "points": 461.5,
       "games": 960,
-      "score": 0.4396
+      "score": 0.4807
+    },
+    {
+      "key": "league",
+      "points": 452.5,
+      "games": 960,
+      "score": 0.4714
     },
     {
       "key": "rl",
-      "points": 391,
+      "points": 384.5,
       "games": 960,
-      "score": 0.4073
+      "score": 0.4005
     }
   ],
   "pairs": [
@@ -45,135 +45,135 @@
       "vs": "duel",
       "count": 2,
       "games": 192,
-      "wins": 80,
-      "draws": 2,
-      "losses": 110
+      "wins": 81,
+      "draws": 4,
+      "losses": 107
     },
     {
       "key": "league",
       "vs": "cube",
       "count": 2,
       "games": 192,
-      "wins": 85,
-      "draws": 9,
-      "losses": 98
+      "wins": 82,
+      "draws": 3,
+      "losses": 107
     },
     {
       "key": "league",
       "vs": "cubeSafe",
       "count": 2,
       "games": 192,
-      "wins": 88,
-      "draws": 6,
-      "losses": 98
+      "wins": 86,
+      "draws": 7,
+      "losses": 99
     },
     {
       "key": "league",
       "vs": "survival",
       "count": 2,
       "games": 192,
-      "wins": 109,
-      "draws": 4,
-      "losses": 79
+      "wins": 89,
+      "draws": 3,
+      "losses": 100
     },
     {
       "key": "league",
+      "vs": "rl",
+      "count": 2,
+      "games": 192,
+      "wins": 104,
+      "draws": 4,
+      "losses": 84
+    },
+    {
+      "key": "duel",
+      "vs": "cube",
+      "count": 2,
+      "games": 192,
+      "wins": 80,
+      "draws": 7,
+      "losses": 105
+    },
+    {
+      "key": "duel",
+      "vs": "cubeSafe",
+      "count": 2,
+      "games": 192,
+      "wins": 86,
+      "draws": 7,
+      "losses": 99
+    },
+    {
+      "key": "duel",
+      "vs": "survival",
+      "count": 2,
+      "games": 192,
+      "wins": 101,
+      "draws": 5,
+      "losses": 86
+    },
+    {
+      "key": "duel",
       "vs": "rl",
       "count": 2,
       "games": 192,
       "wins": 112,
-      "draws": 5,
-      "losses": 75
+      "draws": 2,
+      "losses": 78
     },
     {
-      "key": "duel",
-      "vs": "cube",
-      "count": 2,
-      "games": 192,
-      "wins": 86,
-      "draws": 6,
-      "losses": 100
-    },
-    {
-      "key": "duel",
+      "key": "cube",
       "vs": "cubeSafe",
       "count": 2,
       "games": 192,
-      "wins": 88,
-      "draws": 3,
-      "losses": 101
+      "wins": 97,
+      "draws": 7,
+      "losses": 88
     },
     {
-      "key": "duel",
+      "key": "cube",
       "vs": "survival",
+      "count": 2,
+      "games": 192,
+      "wins": 117,
+      "draws": 5,
+      "losses": 70
+    },
+    {
+      "key": "cube",
+      "vs": "rl",
+      "count": 2,
+      "games": 192,
+      "wins": 128,
+      "draws": 3,
+      "losses": 61
+    },
+    {
+      "key": "cubeSafe",
+      "vs": "survival",
+      "count": 2,
+      "games": 192,
+      "wins": 98,
+      "draws": 6,
+      "losses": 88
+    },
+    {
+      "key": "cubeSafe",
+      "vs": "rl",
       "count": 2,
       "games": 192,
       "wins": 116,
-      "draws": 10,
-      "losses": 66
-    },
-    {
-      "key": "duel",
-      "vs": "rl",
-      "count": 2,
-      "games": 192,
-      "wins": 102,
-      "draws": 8,
-      "losses": 82
-    },
-    {
-      "key": "cube",
-      "vs": "cubeSafe",
-      "count": 2,
-      "games": 192,
-      "wins": 94,
-      "draws": 3,
-      "losses": 95
-    },
-    {
-      "key": "cube",
-      "vs": "survival",
-      "count": 2,
-      "games": 192,
-      "wins": 106,
       "draws": 6,
-      "losses": 80
-    },
-    {
-      "key": "cube",
-      "vs": "rl",
-      "count": 2,
-      "games": 192,
-      "wins": 119,
-      "draws": 5,
-      "losses": 68
-    },
-    {
-      "key": "cubeSafe",
-      "vs": "survival",
-      "count": 2,
-      "games": 192,
-      "wins": 108,
-      "draws": 7,
-      "losses": 77
-    },
-    {
-      "key": "cubeSafe",
-      "vs": "rl",
-      "count": 2,
-      "games": 192,
-      "wins": 120,
-      "draws": 1,
-      "losses": 71
+      "losses": 70
     },
     {
       "key": "survival",
       "vs": "rl",
       "count": 2,
       "games": 192,
-      "wins": 104,
-      "draws": 5,
-      "losses": 83
+      "wins": 106,
+      "draws": 4,
+      "losses": 82
     }
   ],
   "group": [
@@ -182,17 +182,17 @@
       "vs": "classic",
       "count": 2,
       "games": 72,
-      "wins": 55,
-      "draws": 0,
-      "losses": 17
+      "wins": 58,
+      "draws": 1,
+      "losses": 13
     },
     {
       "key": "league",
       "vs": "classic",
       "count": 4,
       "games": 144,
-      "wins": 120,
-      "draws": 1,
+      "wins": 121,
+      "draws": 0,
       "losses": 23
     },
     {
@@ -200,102 +200,48 @@
       "vs": "classic",
       "count": 8,
       "games": 288,
-      "wins": 168,
-      "draws": 1,
-      "losses": 119
-    },
-    {
-      "key": "duel",
-      "vs": "classic",
-      "count": 2,
-      "games": 72,
-      "wins": 56,
-      "draws": 0,
-      "losses": 16
-    },
-    {
-      "key": "duel",
-      "vs": "classic",
-      "count": 4,
-      "games": 144,
-      "wins": 107,
-      "draws": 0,
-      "losses": 37
-    },
-    {
-      "key": "duel",
-      "vs": "classic",
-      "count": 8,
-      "games": 288,
-      "wins": 151,
+      "wins": 172,
       "draws": 2,
-      "losses": 135
+      "losses": 114
     },
     {
-      "key": "cube",
+      "key": "duel",
       "vs": "classic",
       "count": 2,
       "games": 72,
-      "wins": 49,
+      "wins": 58,
       "draws": 0,
-      "losses": 23
+      "losses": 14
     },
     {
-      "key": "cube",
+      "key": "duel",
       "vs": "classic",
       "count": 4,
       "games": 144,
-      "wins": 114,
+      "wins": 111,
+      "draws": 0,
+      "losses": 33
+    },
+    {
+      "key": "duel",
+      "vs": "classic",
+      "count": 8,
+      "games": 288,
+      "wins": 163,
       "draws": 1,
-      "losses": 29
+      "losses": 124
     },
     {
       "key": "cube",
       "vs": "classic",
-      "count": 8,
-      "games": 288,
-      "wins": 184,
-      "draws": 1,
-      "losses": 103
-    },
-    {
-      "key": "cubeSafe",
-      "vs": "classic",
       "count": 2,
       "games": 72,
-      "wins": 50,
-      "draws": 1,
-      "losses": 21
-    },
-    {
-      "key": "cubeSafe",
-      "vs": "classic",
-      "count": 4,
-      "games": 144,
-      "wins": 128,
+      "wins": 52,
       "draws": 0,
-      "losses": 16
+      "losses": 20
     },
     {
-      "key": "cubeSafe",
-      "vs": "classic",
-      "count": 8,
-      "games": 288,
-      "wins": 200,
-      "draws": 3,
-      "losses": 85
-    },
-    {
-      "key": "survival",
-      "vs": "classic",
-      "count": 2,
-      "games": 72,
-      "wins": 53,
-      "draws": 0,
-      "losses": 19
-    },
-    {
-      "key": "survival",
+      "key": "cube",
       "vs": "classic",
       "count": 4,
       "games": 144,
@@ -304,13 +250,67 @@
       "losses": 28
     },
     {
+      "key": "cube",
+      "vs": "classic",
+      "count": 8,
+      "games": 288,
+      "wins": 187,
+      "draws": 3,
+      "losses": 98
+    },
+    {
+      "key": "cubeSafe",
+      "vs": "classic",
+      "count": 2,
+      "games": 72,
+      "wins": 47,
+      "draws": 0,
+      "losses": 25
+    },
+    {
+      "key": "cubeSafe",
+      "vs": "classic",
+      "count": 4,
+      "games": 144,
+      "wins": 124,
+      "draws": 1,
+      "losses": 19
+    },
+    {
+      "key": "cubeSafe",
+      "vs": "classic",
+      "count": 8,
+      "games": 288,
+      "wins": 192,
+      "draws": 0,
+      "losses": 96
+    },
+    {
+      "key": "survival",
+      "vs": "classic",
+      "count": 2,
+      "games": 72,
+      "wins": 51,
+      "draws": 2,
+      "losses": 19
+    },
+    {
+      "key": "survival",
+      "vs": "classic",
+      "count": 4,
+      "games": 144,
+      "wins": 120,
+      "draws": 0,
+      "losses": 24
+    },
+    {
       "key": "survival",
       "vs": "classic",
       "count": 8,
       "games": 288,
-      "wins": 175,
+      "wins": 176,
       "draws": 1,
-      "losses": 112
+      "losses": 111
     },
     {
       "key": "rl",
@@ -318,26 +318,26 @@
       "count": 2,
       "games": 72,
       "wins": 51,
-      "draws": 0,
-      "losses": 21
+      "draws": 1,
+      "losses": 20
     },
     {
       "key": "rl",
       "vs": "classic",
       "count": 4,
       "games": 144,
-      "wins": 104,
-      "draws": 0,
-      "losses": 40
+      "wins": 106,
+      "draws": 2,
+      "losses": 36
     },
     {
       "key": "rl",
       "vs": "classic",
       "count": 8,
       "games": 288,
-      "wins": 148,
-      "draws": 1,
-      "losses": 139
+      "wins": 125,
+      "draws": 0,
+      "losses": 163
     }
   ]
 }

@@ -65,6 +65,18 @@
 對局紀錄等待同步。|Match history is waiting to sync.|対局履歴の同期待ちです。|대전 기록 동기화 대기 중입니다.|El historial está pendiente de sincronización.
 嘗試次數過多，請稍後再試。|Too many attempts. Try again later.|試行回数が多すぎます。しばらくしてからお試しください。|시도 횟수가 너무 많습니다. 나중에 다시 시도하세요.|Demasiados intentos. Inténtalo más tarde.
 回首頁|Home|ホームへ|홈으로|Inicio
+聲音設定|Sound settings|サウンド設定|소리 설정|Ajustes de sonido
+背景音樂|Music|BGM|배경 음악|Música
+遊戲音效|Sound effects|効果音|효과음|Efectos de sonido
+全部靜音|Mute all|すべて消音|모두 음소거|Silenciar todo
+恢復聲音|Unmute|消音を解除|음소거 해제|Activar sonido
+試聽音效|Test sound|試聴|미리 듣기|Probar sonido
+無法播放聲音|Audio unavailable|音声を再生できません|소리를 재생할 수 없습니다|Audio no disponible
+晨光港灣|Harbor at Dawn|朝日の港|아침 햇살의 항구|Puerto al alba
+風帆與足跡|Sails and Footsteps|帆と足跡|돛과 발자국|Velas y huellas
+折光星階|Starlight Prism|星明かりのプリズム|별빛 프리즘|Prisma estelar
+霧線交鋒|At the Fog’s Edge|霧の境界|안개 경계선|Al borde de la niebla
+對局結束|Match over|対戦終了|대전 종료|Fin de la partida
 開啟音效|Enable sound|効果音をオン|효과음 켜기|Activar sonido
 關閉音效|Mute sound|効果音をオフ|효과음 끄기|Silenciar
 遊戲指南|How to play|遊び方|게임 방법|Cómo jugar
@@ -118,7 +130,7 @@
 加速縮圈|Faster fog|加速する霧|가속하는 안개|Niebla acelerada
 按下原地待機即可留在目前的格子，結束這次行動。|Choose Stay to end your turn on this tile.|待機を選ぶと、そのマスでターンを終了します。|대기를 누르면 현재 칸에서 턴을 마칩니다.|Pulsa Esperar para terminar el turno en tu casilla.
 被淘汰時，隨機掉落最多九件武器與道具到周圍九宮格。走上去即可拾取整格物品。|Eliminated players drop up to nine random items in the surrounding 3×3 area. Step on a tile to take everything on it.|脱落すると周囲3×3マスに最大9個の装備をランダムに落とします。移動先の品はまとめて拾えます。|탈락하면 주변 3×3칸에 장비가 무작위로 최대 9개 떨어집니다. 칸 위로 이동하면 전부 줍습니다.|Al caer, dejas hasta nueve objetos al azar en el área de 3×3. Recoges todo lo que haya en la casilla que pisas.
-後期縮圈間隔逐步縮短，最快每輪一次。繞過岩石需要更多時間時會延後。|Fog advances faster late in the game, up to once per round. Detours around rocks allow extra time.|終盤は最短で毎ラウンド霧が迫ります。岩を迂回する時間は確保されます。|후반에는 안개가 최대 매 라운드마다 좁혀 옵니다. 바위를 우회할 시간이 주어집니다.|La niebla avanza cada vez más rápido, hasta una vez por ronda. Los rodeos por rocas dan tiempo extra.
+第 11 輪開始縮圈，之後間隔依序為 4、3、2、1 輪。岩石不影響倒數。|Fog starts closing in on round 11. The interval drops from 4 to 3, 2 and finally 1 round. Rocks never delay it.|第11ラウンドから霧が迫り、間隔は4、3、2、1ラウンドと短くなります。岩があっても時間は延びません。|11라운드부터 안개가 4, 3, 2, 1라운드 간격으로 좁혀 옵니다. 바위가 있어도 시간은 늘어나지 않습니다.|La niebla avanza desde la ronda 11, a intervalos de 4, 3, 2 y finalmente 1 ronda. Las rocas no retrasan el avance.
 無法通行。可跳過或用炸彈清除。|Blocks movement. Jump over it or clear it with a bomb.|通行不可。ジャンプで越えるか爆弾で壊せます。|이동을 막습니다. 점프로 넘거나 폭탄으로 없애세요.|Bloquea el paso. Salta por encima o usa una bomba.
 {0} 掉落 {1} 件裝備。|{0} dropped gear ×{1}.|{0}が装備を{1}個落とした。|{0} 님이 장비 {1}개를 떨어뜨렸습니다.|{0} dejó equipo ×{1}.
 輪到 {0}。|{0}'s turn.|{0}の番。|{0}의 차례.|Turno de {0}.
@@ -328,7 +340,7 @@
 傳送與跳步|Teleport and leap|転移とジャンプ|순간이동과 도약|Teletransporte y salto
 傳送可抵達 4 格內已翻開、無人無物的空地。跳步可往上下左右跳整整 2 格，中間的牌與石頭保持原狀。若落點是蓋牌，只翻開落點；翻到石頭會留在原地。兩種道具每次消耗一個與一回合。|Teleport to a revealed, empty square within 4 steps. Leap exactly 2 squares in a straight line over the middle card or rock. Reveal only the destination; landing on a hidden rock leaves you in place. Each use costs one item and one turn.|転移は4マス以内の公開済みの空き地へ。ジャンプは縦横にちょうど2マス、途中は飛び越えます。着地先だけ公開し、岩ならその場に留まります。各1個と1ターンを消費します。|순간이동은 4칸 이내의 공개된 빈칸으로 갑니다. 도약은 상하좌우 정확히 2칸을 뛰며 중간 카드는 건드리지 않습니다. 착지점만 공개하고 바위면 제자리에 남습니다. 둘 다 아이템 하나와 한 턴을 씁니다.|Teletranspórtate a una casilla vacía y descubierta a 4 pasos o menos. Salta 2 casillas en línea recta por encima de una carta o roca. Solo revelas el destino. Si hay una roca oculta al aterrizar, te quedas donde estabas. Cada uso consume un objeto y un turno.
 霧區與回合時間|Fog and turn time|霧と制限時間|안개와 제한 시간|Niebla y tiempo de turno
-新局的最終安全區隨機落在可到達的地點。每次只縮一側一格，虛線預告下一批霧區，並按繞過石頭的步數預留時間。每輪開始時，圈外玩家直接失去 1 血。最終安全區不再縮小，20 輪後仍未分勝負則平手。每回合有 5 秒準備與 30 秒行動，可提前出手，逾時自動換人。|The final zone is randomly chosen on reachable ground. One edge shrinks at a time. Dashed tiles warn you, with time to walk around rocks. Outside players lose 1 HP each round. The final zone lasts 20 rounds before a draw. Each turn allows 5 seconds to prepare and 30 to act. Act early or pass on timeout.|到達可能な場所に最終安全地帯を抽選。片側ずつ1マス縮小し、破線で予告します。岩を回り込む時間も確保。各ラウンドの開始時、圏外はHPを1失います。最終地帯で20ラウンド経過すると引き分け。各ターンは準備5秒と行動30秒。早めに行動でき、時間切れはパス。|도달 가능한 곳에 최종 안전 구역이 정해집니다. 한 번에 한쪽이 한 칸 줄며 점선으로 예고하고 바위를 돌아갈 시간을 줍니다. 매 라운드 시작 시 구역 밖은 체력 1을 잃습니다. 최종 구역에서 20라운드가 지나면 무승부입니다. 준비 5초와 행동 30초가 주어지며 일찍 행동할 수 있고 시간 초과 시 턴이 넘어갑니다.|La zona final se elige al azar en terreno accesible. El área se reduce por un lado cada vez. Las líneas discontinuas avisan con tiempo para rodear las rocas. Fuera de la zona pierdes 1 punto de vida por ronda. Tras 20 rondas en la zona final, la partida termina en empate. Tienes 5 segundos para prepararte y 30 para actuar. Puedes actuar antes. Si se agota el tiempo, pasas el turno.
+新局的最終安全區隨機落在可到達的地點。每次只縮一側一格，虛線預告下一批霧區。每輪開始時，圈外玩家直接失去 1 血。最終安全區不再縮小，20 輪後仍未分勝負則平手。每回合有 5 秒準備與 30 秒行動，可提前出手，逾時自動換人。|The final zone is randomly chosen on reachable ground. One edge shrinks at a time. Dashed tiles warn you. Outside players lose 1 HP each round. The final zone lasts 20 rounds before a draw. Each turn allows 5 seconds to prepare and 30 to act. Act early or pass on timeout.|到達可能な場所に最終安全地帯を抽選。片側ずつ1マス縮小し、破線で予告します。各ラウンドの開始時、圏外はHPを1失います。最終地帯で20ラウンド経過すると引き分け。各ターンは準備5秒と行動30秒。早めに行動でき、時間切れはパス。|도달 가능한 곳에 최종 안전 구역이 정해집니다. 한 번에 한쪽이 한 칸 줄며 점선으로 예고합니다. 매 라운드 시작 시 구역 밖은 체력 1을 잃습니다. 최종 구역에서 20라운드가 지나면 무승부입니다. 준비 5초와 행동 30초가 주어지며 일찍 행동할 수 있고 시간 초과 시 턴이 넘어갑니다.|La zona final se elige al azar en terreno accesible. El área se reduce por un lado cada vez. Las líneas discontinuas avisan del avance. Fuera de la zona pierdes 1 punto de vida por ronda. Tras 20 rondas en la zona final, la partida termina en empate. Tienes 5 segundos para prepararte y 30 para actuar. Puedes actuar antes. Si se agota el tiempo, pasas el turno.
 空手時|Starting unarmed|素手のとき|맨손일 때|Empiezas sin armas
 點背包裡的武器，再點射程內的對手攻擊。地圖與生還玩家手中的武器和炸彈全部用盡時，以平手結束。|Select a weapon in your pack, then an opponent in range. If the board and all survivors run out of weapons and bombs, the match is a draw.|バッグの武器を選び、射程内の相手を押すと攻撃します。盤上と生存者の武器・爆弾がすべて尽きると引き分けです。|가방에서 무기를 고른 뒤 사거리 안의 상대를 눌러 공격하세요. 게임판과 생존자의 무기와 폭탄이 모두 떨어지면 무승부입니다.|Elige un arma en la mochila y luego un rival a tu alcance. Si no quedan armas ni bombas en el tablero ni entre los supervivientes, hay empate.
 生命已滿|Full health|HP満タン|체력 최대|Vida completa

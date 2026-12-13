@@ -102,14 +102,43 @@ test("new flat and cube matches keep an opening grace period and accelerate late
   for(const shape of [4,5,6,7,8,9]){
     const s=E.createGame(null,null,"local",seeded(73),6,shape);
     const plan=s.stormPlan;
-    assert.ok(plan[1].round>=11);
+    assert.equal(plan[1].round,11);
     const gaps=plan.slice(1).map((step,i)=>step.round-plan[i].round);
-    assert.ok(gaps.every(n=>Number.isInteger(n)&&n>=1));
-    assert.ok(gaps.slice(-4).some(n=>n<=2));
+    assert.deepEqual(gaps,gaps.map((_,i)=>i===0?10:4-Math.floor(4*i/gaps.length)));
+    for(let seed=0;seed<15;seed++){
+      const stages=E.createGame(null,null,"local",seeded(seed+400),6,shape).stormPlan;
+      assert.deepEqual(stages.slice(1).map((t,i)=>t.round-stages[i].round),
+        stages.slice(1).map((_,i)=>i===0?10:4-Math.floor(4*i/(stages.length-1))));
+    }
     const t=s.tiles.find(t=>t.type!=="void" && t.type!=="rock" && E.zoneDistance(plan.at(-1),t,s));
     Object.assign(s.players[0],{x:t.x,y:t.y,hp:1});
     s.turn=s.players.length-1;s.round=plan.at(-1).round-1;
     E.action(s,{type:"pass"},seeded(45));
     assert.ok(!s.players[0].alive && drops(s).length);
+  }
+});
+
+test("only the latest resolved action supplies cues, with fog on actual advances",()=>{
+  for(const [type,cue] of [["rock","rock"],["trap","trap"],["bow","weapon"],["potion","pickup"],["heart","heal"],["shield","shield"]]){
+    const s=setup();
+    Object.assign(E.tileAt(s,2,3),{type,revealed:false});
+    assert.ok(E.action(s,{type:"move",x:2,y:3}).ok);
+    assert.deepEqual(s.sounds,["flip",cue]);
+    assert.ok(E.action(s,{type:"pass"}).ok);
+    assert.deepEqual(s.sounds,["pass"]);
+  }
+  for(const item of ["jump","teleport","scan","bomb"]){
+    const s=setup();
+    s.players[0].items[item]=1;
+    assert.ok(E.action(s,{type:"item",item,x:3,y:3}).ok);
+    assert.deepEqual(s.sounds,[item]);
+  }
+  for(const shape of [4,9]){
+    const s=E.createGame(null,null,"local",seeded(12),2,shape);
+    while(s.round<12){
+      const oldRound=s.round;
+      assert.ok(E.action(s,{type:"pass"}).ok);
+      assert.deepEqual(s.sounds,s.round===11 && oldRound===10?["pass","fog"]:["pass"]);
+    }
   }
 });

@@ -32,9 +32,9 @@
       })();
     </script>
     <title>四隅探險 Corner Quest</title>
-    <link rel="stylesheet" href="style.css?v=field1" />
-    <link rel="stylesheet" href="battle.css?v=field1" />
-    <link rel="stylesheet" href="collection.css?v=field1" />
+    <link rel="stylesheet" href="style.css?v=music1" />
+    <link rel="stylesheet" href="battle.css?v=music1" />
+    <link rel="stylesheet" href="collection.css?v=music1" />
   <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#362f40"></head>
   <body class="at-home">
     <div class="app-shell">
@@ -51,8 +51,9 @@
           <button
             class="icon-button"
             id="sound-button"
-            aria-label="開啟音效"
-            title="開啟音效"
+            type="button" popovertarget="audio-panel"
+            aria-label="聲音設定"
+            title="聲音設定"
           ></button
           ><button class="text-button" id="help-button">
             遊戲指南 <span>↗</span></button
@@ -107,6 +108,7 @@
               <span id="board-size"></span>
               <button type="button" class="guide-open" id="battle-guide" aria-haspopup="dialog">圖鑑</button>
               <strong id="turn-clock" role="timer" aria-label="回合倒數"></strong>
+              <button type="button" id="battle-audio" class="icon-button" popovertarget="audio-panel" title="聲音設定" aria-label="聲音設定"></button>
               <div class="board-scale" role="group" aria-label="棋盤縮放">
                 <button type="button" id="zoom-out" aria-label="縮小棋盤" title="縮小棋盤">−</button>
                 <button type="button" id="zoom-reset" aria-label="恢復預設大小" title="恢復預設大小">100%</button>
@@ -307,12 +309,27 @@
         </div>
       </form>
     </dialog>
+    <section id="audio-panel" popover aria-labelledby="sound-title">
+      <div class="audio-heading"><h2 id="sound-title">聲音設定</h2>
+        <button type="button" popovertarget="audio-panel" popovertargetaction="hide" aria-label="關閉">×</button>
+      </div>
+      <div class="track-info"><span aria-hidden="true">♫</span><b id="track-name"></b></div>
+      <label for="music-volume">背景音樂<output id="music-value" for="music-volume"></output></label>
+      <input id="music-volume" type="range" min="0" max="100" step="1">
+      <label for="effects-volume">遊戲音效<output id="effects-value" for="effects-volume"></output></label>
+      <input id="effects-volume" type="range" min="0" max="100" step="1">
+      <div class="audio-actions">
+        <button type="button" id="audio-mute" aria-pressed="false">全部靜音</button>
+        <button type="button" id="audio-preview">試聽音效</button>
+      </div>
+      <p id="audio-unavailable" hidden>無法播放聲音</p>
+    </section>
     <dialog id="help-dialog">
       <div class="setup-title"><button type="button" class="home-link dialog-back" id="close-help">返回</button><h2>遊戲指南</h2></div>
       <div class="rules"><p><b>原地待機</b>按下原地待機即可留在目前的格子，結束這次行動。</p>
         <p><b>淘汰掉落</b>被淘汰時，隨機掉落最多九件武器與道具到周圍九宮格。走上去即可拾取整格物品。</p>
         <p>放大後可按住棋盤拖曳，點百分比回到全圖。</p>
-        <p><b>加速縮圈</b>後期縮圈間隔逐步縮短，最快每輪一次。繞過岩石需要更多時間時會延後。</p>
+        <p><b>加速縮圈</b>第 11 輪開始縮圈，之後間隔依序為 4、3、2、1 輪。岩石不影響倒數。</p>
         <p><b>立體探險</b>拖曳方塊，或按下方六個面切換視角。字母或首字代表隊伍或玩家，藍點標示可移動的面，紅點標示可攻擊的面。按 ◎ 回到角色視角。移動與射程都能跨面。</p><p><b>團隊對戰</b>分成兩至四隊。隊友免受友方武器和炸彈傷害，投彈者仍會受傷。最後仍有人存活的隊伍獲勝。</p>
         <p>
           <b>01 / 輪流行動</b
@@ -338,7 +355,7 @@
           格，中間的牌與石頭保持原狀。若落點是蓋牌，只翻開落點；翻到石頭會留在原地。兩種道具每次消耗一個與一回合。
         </p>
         <p>
-          <b>06 / 霧區與回合時間</b>新局的最終安全區隨機落在可到達的地點。每次只縮一側一格，虛線預告下一批霧區，並按繞過石頭的步數預留時間。每輪開始時，圈外玩家直接失去 1 血。最終安全區不再縮小，20 輪後仍未分勝負則平手。每回合有 5 秒準備與 30 秒行動，可提前出手，逾時自動換人。</p><p><b>07 / 空手時</b
+          <b>06 / 霧區與回合時間</b>新局的最終安全區隨機落在可到達的地點。每次只縮一側一格，虛線預告下一批霧區。每輪開始時，圈外玩家直接失去 1 血。最終安全區不再縮小，20 輪後仍未分勝負則平手。每回合有 5 秒準備與 30 秒行動，可提前出手，逾時自動換人。</p><p><b>07 / 空手時</b
           >點背包裡的武器，再點射程內的對手攻擊。地圖與生還玩家手中的武器和炸彈全部用盡時，以平手結束。
         </p>
       </div>
@@ -383,19 +400,20 @@
       <details id="privacy-policy"><summary>隱私權政策</summary><p>為保留造型解鎖進度，訪客的瀏覽器或已登入帳號的伺服器會另存最多 48 個已完成對局的識別碼。</p><p>訪客的最近對局儲存在此瀏覽器。註冊後，伺服器會儲存帳號、加鹽雜湊的密碼、同意政策的時間與版本，以及最近 20 場對局摘要。</p><p>登入使用必要的 Cookie，最多維持 30 天。對局摘要只供登入此帳號的人查閱。登出後，此裝置會回到訪客模式。</p><p>登入時會短暫記錄嘗試次數以保護帳戶。請使用遊戲專用密碼，目前未提供密碼重設。</p></details>
     </dialog>
     <footer class="game-credits">製作者：陳昱翰 · 版本 2.0.0</footer>
-    <script src="i18n.js?v=field1"></script>
-    <script src="online-api.js?v=field1"></script>
-    <script src="engine.js?v=field1"></script>
-    <script src="policy.js?v=field1"></script>
-    <script src="rl-model.js?v=field1"></script>
-    <script src="arena.js?v=field1"></script>
-    <script src="league-model.js?v=field1"></script>
-    <script src="collection.js?v=field1"></script>
-    <script src="wardrobe.js?v=field1"></script>
-    <script src="chronicle.js?v=field1"></script>
-    <script src="rooms.js?v=field1"></script>
-    <script src="profile.js?v=field1"></script>
-    <script src="reactions.js?v=field1"></script>
-    <script src="game.js?v=field1"></script>
+    <script src="i18n.js?v=music1"></script>
+    <script src="online-api.js?v=music1"></script>
+    <script src="engine.js?v=music1"></script>
+    <script src="policy.js?v=music1"></script>
+    <script src="rl-model.js?v=music1"></script>
+    <script src="arena.js?v=music1"></script>
+    <script src="league-model.js?v=music1"></script>
+    <script src="collection.js?v=music1"></script>
+    <script src="wardrobe.js?v=music1"></script>
+    <script src="chronicle.js?v=music1"></script>
+    <script src="rooms.js?v=music1"></script>
+    <script src="profile.js?v=music1"></script>
+    <script src="reactions.js?v=music1"></script>
+    <script src="sound.js?v=music1"></script>
+    <script src="game.js?v=music1"></script>
   <script src="install.js"></script></body>
 </html>

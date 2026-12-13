@@ -3,10 +3,10 @@
     "players": 2,
     "trained": true,
     "games": 240,
-    "wins": 172,
+    "wins": 175,
     "draws": 0,
-    "losses": 68,
-    "rounds": 4385
+    "losses": 65,
+    "rounds": 4361
   },
   {
     "players": 2,
@@ -15,16 +15,16 @@
     "wins": 11,
     "draws": 0,
     "losses": 229,
-    "rounds": 3618
+    "rounds": 3617
   },
   {
     "players": 4,
     "trained": true,
     "games": 480,
-    "wins": 263,
-    "draws": 0,
-    "losses": 217,
-    "rounds": 13132
+    "wins": 251,
+    "draws": 1,
+    "losses": 228,
+    "rounds": 13236
   },
   {
     "players": 4,
@@ -33,24 +33,24 @@
     "wins": 16,
     "draws": 2,
     "losses": 462,
-    "rounds": 12721
+    "rounds": 12704
   },
   {
     "players": 8,
     "trained": true,
     "games": 960,
-    "wins": 334,
+    "wins": 322,
     "draws": 0,
-    "losses": 626,
-    "rounds": 41597
+    "losses": 638,
+    "rounds": 40956
   },
   {
     "players": 8,
     "trained": false,
     "games": 960,
-    "wins": 11,
+    "wins": 12,
     "draws": 1,
-    "losses": 948,
-    "rounds": 38282
+    "losses": 947,
+    "rounds": 38127
   }
 ]

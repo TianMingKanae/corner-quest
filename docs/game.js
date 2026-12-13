@@ -125,8 +125,6 @@
     timer = null,
     toastTimer = null,
     gameToken = 0,
-    sound = false,
-    audio = null,
     recent = null;
   const home = $("landing");
   const header=document.querySelector(".header"),settings=header.querySelector("nav"),credits=document.querySelector(".game-credits");
@@ -138,6 +136,8 @@
     $("home-resume").textContent = state.over ? "查看上次對局結果" : "繼續上次的對局 →";
     $("home-match-note").hidden = !rooms.playing || state.over;
   }
+  const sound=window.CQSound;
+  sound.setup(svg);
   function showScreen(play) {
     for(const panel of $("play-screen").querySelectorAll(":popover-open"))panel.hidePopover();
     (play?$("match-settings"):header).append(settings);
@@ -147,6 +147,7 @@
     hidePawnStatus();
 
     $("loot-notice").replaceChildren();
+    if(!play)sound.scene(null);
     home.hidden = play;
     $("play-screen").hidden = !play;
     document.body.classList.toggle("at-home", !play);
@@ -160,14 +161,22 @@
   } catch {}
   if (!state) state = E.createGame();
   const rooms=window.setupRooms({
-    notify:toast, onLoot:showLoot,
+    notify:toast, onLoot:showLoot, onChat:()=>sound.play("chat"),
     onChange(room, started, finished){
       clearTimeout(timer);
       if(!room.game){syncHomeActions();if($("winner-dialog").open)$("winner-dialog").close();render();return;}
       if(state.matchId!==room.game.matchId || state.turn!==room.game.turn ||
          state.steps!==room.game.steps || room.game.over)mode="move";
       if(!rooms.atHome && (started || state.mode!=="online"))showScreen(true);
-      state=room.game;syncHomeActions();render();if(finished)announceResult();
+      const previous=state;
+      state=room.game;syncHomeActions();render();
+      if(home.hidden){
+        if(previous.matchId===state.matchId){
+          if(previous.steps<state.steps)playAction(previous.players.filter(p=>p.alive).length);
+          else if(finished)playResult();
+        }else if(started && !state.steps)sound.play("start");
+      }
+      if(finished)announceResult();
     },
     onExit(){let saved;try{saved=E.restoreGame(JSON.parse(localStorage.getItem(STORAGE)));}catch{} hasLocalGame=!!saved;state=saved||E.createGame();mode="move";showScreen(false);render();scheduleAI();},
     onLeave(){if(state.mode==="online"&&!state.over&&!rooms.watching)recordMatch("left");}
@@ -180,37 +189,18 @@
       localStorage.setItem(STORAGE, JSON.stringify(state));
     } catch {}
   }
-  function tone(kind) {
-    if (!sound) return;
-    try {
-      audio ||= new (window.AudioContext || window.webkitAudioContext)();
-      audio.resume();
-      const o = audio.createOscillator(),
-        g = audio.createGain();
-      o.connect(g);
-      g.connect(audio.destination);
-      o.type = kind === "bomb" ? "sawtooth" : "sine";
-      o.frequency.setValueAtTime(
-        {
-          move: 380,
-          pickup: 660,
-          hit: 160,
-          rock: 100,
-          heal: 520,
-          bomb: 80,
-          equip: 440,
-        }[kind] || 400,
-        audio.currentTime,
-      );
-      o.frequency.exponentialRampToValueAtTime(
-        kind === "pickup" ? 990 : 120,
-        audio.currentTime + 0.13,
-      );
-      g.gain.setValueAtTime(0.045, audio.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.2);
-      o.start();
-      o.stop(audio.currentTime + 0.2);
-    } catch {}
+  function playResult(){
+    const winner=state.players[state.winner];
+    const me=state.players[ownSeat()];
+    const won=state.mode==="local" || rooms.watching || me && winner && (winner.id===me.id || E.allied(me,winner));
+    sound.play(!winner?"draw":won?"win":"loss",.38);
+  }
+  function playAction(aliveBefore){
+    const cues=state.sounds||[];
+    cues.forEach((kind,i)=>sound.play(kind,.14*i));
+    if(state.players.filter(p=>p.alive).length<aliveBefore)sound.play("drop",.24);
+    if(state.over)playResult();
+    else if(humanTurn() && state.mode!=="local")sound.play("turn",.34);
   }
   let feedbackGame=null, privateNotes=[];
   function ownSeat(){
@@ -294,7 +284,7 @@
     if(previousEdge===edge)return;
     previousEdge=edge;
     if(edge.panel.matches(":popover-open"))return;
-    if(document.querySelector(".battle-drawer:popover-open,#overview:popover-open") && !hoverPanel)return;
+    if(document.querySelector(".battle-drawer:popover-open,#overview:popover-open,#audio-panel:popover-open") && !hoverPanel)return;
     closeHoverPanel();edge.panel.showPopover();hoverPanel=edge.panel;
   });
   document.documentElement.addEventListener("pointerleave",()=>{previousEdge=null;queueHoverClose();});
@@ -344,7 +334,7 @@
       flight.onfinish=()=>gem.remove();
     }
   }
-  let lootTimer;
+  let lootTimer,lastTick;
   function updateClock(){
     if (!home.hidden) return;
     const el=$("turn-clock");if(!el)return;
@@ -354,6 +344,11 @@
     const seconds=Math.max(0,Math.ceil((online?rooms.remaining:state.localDeadline-Date.now())/1000));
     el.textContent=seconds>30?"準備 "+(seconds-30)+" 秒":"行動 "+seconds+" 秒";
     el.classList.toggle("urgent",seconds<=8);
+    const tick=state.matchId+"-"+state.steps+"-"+seconds;
+    if(seconds>0 && seconds<=3 && tick!==lastTick && humanTurn()){
+      lastTick=tick;
+      sound.play(seconds===1?"last":"tick");
+    }
     if(!online&&!seconds&&!rooms.active&&!document.querySelector("dialog[open]"))perform({type:"pass"},true);
   }
   let revealRemaining=false;
@@ -403,6 +398,7 @@
     bar.replaceChildren(heading,...buttons);
   }
   function render() {
+    sound.scene(home.hidden?state:null);
     if(!state.over)revealRemaining=false;
     $("reveal-cards").hidden=!state.over;
     $("reveal-cards").textContent=revealRemaining?"顯示對局原貌":"揭曉剩餘卡牌";
@@ -568,6 +564,7 @@
   function perform(a, ai = false) {
     if (!ai && !humanTurn()) return;
     if(rooms.active){if(!ai)rooms.act(a);return;}
+    const aliveBefore=state.players.filter(p=>p.alive).length;
     const result = E.action(state, a);
     if (!result.ok) {
       if (!ai) toast(result.message);
@@ -576,7 +573,7 @@
     recent = Number.isInteger(a.x)
       ? { x: a.x, y: a.y, effect: result.effect }
       : null;
-    tone(result.effect);
+    if(a.type==="equip")sound.play("equip");else playAction(aliveBefore);
     if (!ai && a.type==="equip") toast(result.message);
     if (a.type !== "equip"){mode="move";state.localDeadline=Date.now()+35000;}
     save();
@@ -860,6 +857,7 @@
     const button=event.target.closest("[data-gear]");
     if(!button || button.disabled || !humanTurn())return;
     const key=button.dataset.gear;
+    sound.play("equip");
     $("pack").hidePopover();
     if(mode===key || (mode==="attack" && selectedWeapon===key)){cancelTarget();return;}
     if(E.WEAPONS[key]){selectedWeapon=key;mode="attack";recent=null;render();}
@@ -872,17 +870,6 @@
     closeHoverPanel();
     selectedWeapon=null;
     perform({ type: "pass" });
-  });
-  $("sound-button").innerHTML = svg("mute");
-  $("sound-button").addEventListener("click", () => {
-    sound = !sound;
-    $("sound-button").innerHTML = svg(sound ? "sound" : "mute");
-    $("sound-button").setAttribute(
-      "aria-label",
-      sound ? "關閉音效" : "開啟音效",
-    );
-    $("sound-button").title = sound ? "關閉音效" : "開啟音效";
-    if (sound) tone("pickup");
   });
   function syncLocalSize(){
     syncLocalTeams();
@@ -970,7 +957,7 @@
     if ($("winner-dialog").open) $("winner-dialog").close();
     save();
     render();
-    tone("pickup");
+    sound.play("start");
     toast("新的冒險開始了。祝你好運！");scheduleAI();
   });
   $("battle-guide").onclick=()=>{
@@ -1020,7 +1007,7 @@
   $("again-button").addEventListener("click", openSetup);
   document.addEventListener("keydown", (e) => {
     if (
-      !home.hidden || document.querySelector(".battle-drawer:popover-open,#overview:popover-open,dialog[open]") ||
+      !home.hidden || document.querySelector(".battle-drawer:popover-open,#overview:popover-open,#audio-panel:popover-open,dialog[open]") ||
       !humanTurn() ||
       ["SELECT", "INPUT", "TEXTAREA"].includes(document.activeElement.tagName)
     )

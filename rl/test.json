@@ -3,28 +3,28 @@
   "maps": 180,
   "ranking": [
     {
-      "key": "league",
-      "points": 818.5,
+      "key": "survival",
+      "points": 839.5,
       "games": 1080,
-      "score": 0.7579
+      "score": 0.7773
     },
     {
       "key": "duel",
-      "points": 807,
+      "points": 797,
       "games": 1080,
-      "score": 0.7472
+      "score": 0.738
     },
     {
       "key": "scout",
-      "points": 450,
+      "points": 449,
       "games": 1080,
-      "score": 0.4167
+      "score": 0.4157
     },
     {
       "key": "novice",
-      "points": 84.5,
+      "points": 74.5,
       "games": 1080,
-      "score": 0.0782
+      "score": 0.069
     }
   ],
   "pairs": [
@@ -33,54 +33,54 @@
       "vs": "scout",
       "count": 2,
       "games": 360,
-      "wins": 45,
+      "wins": 46,
       "draws": 1,
-      "losses": 314
+      "losses": 313
     },
     {
       "key": "novice",
       "vs": "duel",
       "count": 2,
       "games": 360,
-      "wins": 19,
+      "wins": 16,
       "draws": 0,
-      "losses": 341
+      "losses": 344
     },
     {
       "key": "novice",
-      "vs": "league",
+      "vs": "survival",
       "count": 2,
       "games": 360,
-      "wins": 20,
+      "wins": 12,
       "draws": 0,
-      "losses": 340
+      "losses": 348
     },
     {
       "key": "scout",
       "vs": "duel",
-      "count": 2,
-      "games": 360,
-      "wins": 62,
-      "draws": 1,
-      "losses": 297
-    },
-    {
-      "key": "scout",
-      "vs": "league",
       "count": 2,
       "games": 360,
       "wins": 73,
-      "draws": 0,
-      "losses": 287
+      "draws": 1,
+      "losses": 286
+    },
+    {
+      "key": "scout",
+      "vs": "survival",
+      "count": 2,
+      "games": 360,
+      "wins": 61,
+      "draws": 2,
+      "losses": 297
     },
     {
       "key": "duel",
-      "vs": "league",
+      "vs": "survival",
       "count": 2,
       "games": 360,
-      "wins": 168,
-      "draws": 1,
-      "losses": 191
+      "wins": 163,
+      "draws": 7,
+      "losses": 190
     }
   ],
   "group": [
@@ -89,135 +89,135 @@
       "vs": "classic",
       "count": 2,
       "games": 240,
-      "wins": 65,
-      "draws": 1,
-      "losses": 174
+      "wins": 60,
+      "draws": 0,
+      "losses": 180
     },
     {
       "key": "novice",
       "vs": "classic",
       "count": 4,
       "games": 480,
-      "wins": 134,
-      "draws": 1,
-      "losses": 345
+      "wins": 147,
+      "draws": 0,
+      "losses": 333
     },
     {
       "key": "novice",
       "vs": "classic",
       "count": 8,
       "games": 960,
-      "wins": 89,
-      "draws": 0,
-      "losses": 871
-    },
-    {
-      "key": "scout",
-      "vs": "classic",
-      "count": 2,
-      "games": 240,
-      "wins": 136,
-      "draws": 0,
-      "losses": 104
-    },
-    {
-      "key": "scout",
-      "vs": "classic",
-      "count": 4,
-      "games": 480,
-      "wins": 246,
-      "draws": 1,
-      "losses": 233
-    },
-    {
-      "key": "scout",
-      "vs": "classic",
-      "count": 8,
-      "games": 960,
-      "wins": 264,
-      "draws": 1,
-      "losses": 695
-    },
-    {
-      "key": "duel",
-      "vs": "classic",
-      "count": 2,
-      "games": 240,
-      "wins": 173,
+      "wins": 76,
       "draws": 3,
-      "losses": 64
+      "losses": 881
+    },
+    {
+      "key": "scout",
+      "vs": "classic",
+      "count": 2,
+      "games": 240,
+      "wins": 138,
+      "draws": 1,
+      "losses": 101
+    },
+    {
+      "key": "scout",
+      "vs": "classic",
+      "count": 4,
+      "games": 480,
+      "wins": 270,
+      "draws": 0,
+      "losses": 210
+    },
+    {
+      "key": "scout",
+      "vs": "classic",
+      "count": 8,
+      "games": 960,
+      "wins": 306,
+      "draws": 1,
+      "losses": 653
+    },
+    {
+      "key": "duel",
+      "vs": "classic",
+      "count": 2,
+      "games": 240,
+      "wins": 184,
+      "draws": 0,
+      "losses": 56
     },
     {
       "key": "duel",
       "vs": "classic",
       "count": 4,
       "games": 480,
-      "wins": 277,
+      "wins": 282,
       "draws": 0,
-      "losses": 203
+      "losses": 198
     },
     {
       "key": "duel",
       "vs": "classic",
       "count": 8,
       "games": 960,
-      "wins": 378,
+      "wins": 425,
       "draws": 0,
-      "losses": 582
+      "losses": 535
     },
     {
-      "key": "league",
+      "key": "survival",
       "vs": "classic",
       "count": 2,
       "games": 240,
-      "wins": 162,
+      "wins": 179,
       "draws": 0,
-      "losses": 78
+      "losses": 61
     },
     {
-      "key": "league",
+      "key": "survival",
       "vs": "classic",
       "count": 4,
       "games": 480,
-      "wins": 343,
+      "wins": 335,
       "draws": 0,
-      "losses": 137
+      "losses": 145
     },
     {
-      "key": "league",
+      "key": "survival",
       "vs": "classic",
       "count": 8,
       "games": 960,
-      "wins": 465,
+      "wins": 481,
       "draws": 1,
-      "losses": 494
+      "losses": 478
     },
     {
       "key": "rl",
       "vs": "classic",
       "count": 2,
       "games": 240,
-      "wins": 171,
+      "wins": 170,
       "draws": 0,
-      "losses": 69
+      "losses": 70
     },
     {
       "key": "rl",
       "vs": "classic",
       "count": 4,
       "games": 480,
-      "wins": 280,
-      "draws": 0,
-      "losses": 200
+      "wins": 262,
+      "draws": 2,
+      "losses": 216
     },
     {
       "key": "rl",
       "vs": "classic",
       "count": 8,
       "games": 960,
-      "wins": 338,
-      "draws": 1,
-      "losses": 621
+      "wins": 329,
+      "draws": 0,
+      "losses": 631
     }
   ]
 }

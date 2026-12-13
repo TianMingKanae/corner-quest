@@ -520,26 +520,20 @@
       log(s, `${p.name} 拾取了${ITEMS[type].name}。`, "discovery", p.id);
     }
   }
-  // Keep the opening grace period. Later waves allow fewer turns, but
-  // never less than the measured escape route around obstacles.
-  function interval(stage,total,travel){
-    if(stage===1)return Math.max(10,travel+2);
-    const progress=(stage-1)/total;
-    return Math.max(travel,4-Math.floor(4*progress));
+  // Terrain affects the destination, never the countdown.
+  function interval(stage,total){
+    if(stage===1)return 10;
+    return 4-Math.floor(4*(stage-1)/total);
   }
   function planStorm(s,rng){
     const bounds={left:0,right:s.width-1,top:0,bottom:s.height-1};
     // Choose a traversable destination in the same component as the spawns.
-    function distances(sources){
-      const dist=new Map(sources.map(t=>[t,0])),queue=[...sources];
-      for(let i=0;i<queue.length;i++)for(const n of neighbors(s,queue[i])){
-        const t=tileAt(s,n.x,n.y);
-        if(t.type==="rock"||dist.has(t))continue;
-        dist.set(t,dist.get(queue[i])+1);queue.push(t);
-      }
-      return dist;
+    const reachable=[tileAt(s,s.players[0].x,s.players[0].y)];
+    const seen=new Set(reachable);
+    for(let i=0;i<reachable.length;i++)for(const n of neighbors(s,reachable[i])){
+      const t=tileAt(s,n.x,n.y);
+      if(t.type!=="rock" && !seen.has(t)){seen.add(t);reachable.push(t);}
     }
-    const reachable=[...distances([tileAt(s,s.players[0].x,s.players[0].y)]).keys()];
     if(s.sides===9){
       const center=reachable[Math.floor(rng()*reachable.length)];
       const surface={x:center.x,y:center.y};
@@ -547,10 +541,7 @@
       const plan=[{round:1,radius:max,...bounds}];
       s.cubeDepths=depths;
       for(let radius=max-1;radius>=1;radius--){
-        const paths=distances(reachable.filter(t=>depths[t.y*s.width+t.x]<=radius));
-        const retreat=reachable.filter(t=>depths[t.y*s.width+t.x]===radius+1);
-        const travel=Math.max(0,...retreat.map(t=>paths.get(t)));
-        plan.push({round:plan.at(-1).round+interval(plan.length,max-1,travel),radius,...bounds});
+        plan.push({round:plan.at(-1).round+interval(plan.length,max-1),radius,...bounds});
       }
       return plan;
     }
@@ -563,13 +554,9 @@
     while(true){
       const edges=Object.keys(goal).filter(k=>bounds[k]!==goal[k]);
       if(!edges.length)break;
-      const edge=edges[Math.floor(rng()*edges.length)],previous={...bounds};
+      const edge=edges[Math.floor(rng()*edges.length)];
       bounds[edge]+=Math.sign(goal[edge]-bounds[edge]);
-      const safe=reachable.filter(t=>!zoneDistance(bounds,t));
-      const dist=distances(safe);
-      let travel=0;
-      for(const t of reachable)if(!zoneDistance(previous,t))travel=Math.max(travel,dist.get(t));
-      const round=plan.at(-1).round+interval(plan.length,s.width+s.height-4,travel);
+      const round=plan.at(-1).round+interval(plan.length,s.width+s.height-4);
       plan.push({round,...bounds});
     }
     return plan;
@@ -647,7 +634,7 @@
   function action(s, a, rng=Math.random) {
     if (s.over) return { ok: false, message: "對局已結束，開始新的冒險吧。" };
     const p = current(s);
-    let loot = null;
+    let loot = null, flipped = false;
     let message = "",
       effect = "move";
     if (a.type === "equip") {
@@ -698,6 +685,7 @@
         );
       }
       const wasHidden = !t.revealed;
+      flipped=wasHidden;
       t.revealed = true;
       if (t.type === "rock") {
         message = "翻到了石頭！留在原地，本回合結束。";
@@ -796,7 +784,18 @@
       message = "休息一下，等待下一次機會。";
       log(s, `${p.name} 結束回合。`, "normal", p.id);
     } else return { ok: false, message: "無效的行動。" };
+    // A snapshot carries only the most recent public sound cues. The
+    // receiving client plays these once when it sees the step advance.
+    const sounds=[];
+    if(mobility)sounds.push(a.item);
+    else if(flipped)sounds.push("flip");
+    const kind=loot?(WEAPONS[loot.key]?"weapon":loot.key==="heart"?"heal":loot.key==="shield"?"shield":"pickup"):
+      a.item==="scan"?"scan":effect==="hit" && a.type!=="attack"?"trap":effect;
+    if(!sounds.length || kind!=="move")sounds.push(kind);
+    const round=s.round;
     finish(s,rng);
+    if(s.round!==round && (s.stormPlan ? zone(s).round===s.round : s.round>=8 && s.round%4===0))sounds.push("fog");
+    s.sounds=sounds;
     return { ok: true, message, effect, loot };
   }
   function aiAction(s, rng = Math.random) {
