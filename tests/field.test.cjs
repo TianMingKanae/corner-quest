@@ -142,3 +142,12 @@ test("only the latest resolved action supplies cues, with fog on actual advances
     }
   }
 });
+
+test("traps are scarce and outside every spawn's first step, including cube seams",()=>{
+  for(const shape of [4,5,6,7,8,9])for(const n of [2,4,8]){
+    const s=E.createGame(null,null,"local",seeded(120*shape+n),n,shape);
+    const hidden=s.tiles.filter(t=>!t.revealed),traps=hidden.filter(t=>t.type==="trap");
+    assert.equal(traps.length,Math.max(1,Math.round(hidden.length*.02)));
+    for(const p of s.players)for(const t of traps)assert.ok(E.distance(p,t,s)>1);
+  }
+});

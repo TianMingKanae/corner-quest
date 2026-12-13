@@ -122,3 +122,24 @@ test("all catalog languages preserve every numbered placeholder",()=>{
     }
   }
 });
+
+test("expert duel simulation cannot peek at hidden cards or change the real match",()=>{
+  for(const shape of [4,9]){
+    const s=E.createGame(null,null,"local",random(77),2,shape);
+    const [p,q]=s.players;
+    Object.assign(p,{x:0,y:0,strategy:"expert",weapons:["bow"],weapon:"bow"});
+    Object.assign(q,{x:2,y:0,hp:3});
+    Object.assign(p.items,{bomb:1,teleport:1});
+    for(const player of s.players)Object.assign(E.tileAt(s,player.x,player.y),{type:"empty",revealed:true});
+    const original=structuredClone(s),masked=structuredClone(s);
+    for(const t of masked.tiles)if(!t.revealed)t.type="trap";
+    const action=pick(s,random(28));
+    assert.deepEqual(action,pick(masked,random(28)));
+    assert.deepEqual(s,original);
+    assert.ok(E.action(original,action).ok);
+    q.hp=1;
+    const hit=pick(s,random(18));
+    assert.ok(E.action(s,hit).ok);
+    assert.equal(s.winner,p.id);
+  }
+});

@@ -32,9 +32,9 @@
       })();
     </script>
     <title>四隅探險 Corner Quest</title>
-    <link rel="stylesheet" href="style.css?v=field2" />
-    <link rel="stylesheet" href="battle.css?v=field2" />
-    <link rel="stylesheet" href="collection.css?v=field2" />
+    <link rel="stylesheet" href="style.css?v=field3" />
+    <link rel="stylesheet" href="battle.css?v=field3" />
+    <link rel="stylesheet" href="collection.css?v=field3" />
   <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#362f40"></head>
   <body class="at-home">
     <div class="app-shell">
@@ -64,9 +64,9 @@
       </header>
       <main id="landing" aria-labelledby="home-title">
         <section class="book-cover">
-          <div class="panorama" aria-hidden="true"><i class="current"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i></div>
+          <div class="panorama" aria-hidden="true"><i class="current"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i></div>
           <div class="scene-bar" role="group" aria-label="首頁插畫">
-            <span id="scene-title">暮光群島</span><button type="button" aria-label="暮光群島" aria-pressed="true" data-slide="0"></button><button type="button" aria-label="極光雪境" aria-pressed="false" data-slide="1"></button><button type="button" aria-label="流金沙海" aria-pressed="false" data-slide="2"></button><button type="button" aria-label="雲上王城" aria-pressed="false" data-slide="3"></button><button type="button" aria-label="楓谷瀑布" aria-pressed="false" data-slide="4"></button><button type="button" aria-label="月映星塔" aria-pressed="false" data-slide="5"></button><button type="button" aria-label="金帆商港" aria-pressed="false" data-slide="6"></button><button type="button" aria-label="櫻燈古城" aria-pressed="false" data-slide="7"></button><button type="button" aria-label="薔薇宮廷" aria-pressed="false" data-slide="8"></button><button type="button" aria-label="黑曜瀑灣" aria-pressed="false" data-slide="9"></button><button type="button" aria-label="花鏡溫室" aria-pressed="false" data-slide="10"></button><button type="button" aria-label="睡蓮水殿" aria-pressed="false" data-slide="11"></button><button type="button" aria-label="鐘樓學院" aria-pressed="false" data-slide="12" hidden></button><button type="button" aria-label="赤帆船塢" aria-pressed="false" data-slide="13" hidden></button><button type="button" aria-label="白夜行館" aria-pressed="false" data-slide="14" hidden></button><button type="button" aria-label="雷鳴競技場" aria-pressed="false" data-slide="15" hidden></button>
+            <span id="scene-title">暮光群島</span><button type="button" aria-label="暮光群島" aria-pressed="true" data-slide="0"></button><button type="button" aria-label="極光雪境" aria-pressed="false" data-slide="1"></button><button type="button" aria-label="流金沙海" aria-pressed="false" data-slide="2"></button><button type="button" aria-label="雲上王城" aria-pressed="false" data-slide="3"></button><button type="button" aria-label="楓谷瀑布" aria-pressed="false" data-slide="4"></button><button type="button" aria-label="月映星塔" aria-pressed="false" data-slide="5"></button><button type="button" aria-label="金帆商港" aria-pressed="false" data-slide="6"></button><button type="button" aria-label="櫻燈古城" aria-pressed="false" data-slide="7"></button><button type="button" aria-label="薔薇宮廷" aria-pressed="false" data-slide="8"></button><button type="button" aria-label="黑曜瀑灣" aria-pressed="false" data-slide="9"></button><button type="button" aria-label="花鏡溫室" aria-pressed="false" data-slide="10"></button><button type="button" aria-label="睡蓮水殿" aria-pressed="false" data-slide="11"></button><button type="button" aria-label="鐘樓學院" aria-pressed="false" data-slide="12" hidden></button><button type="button" aria-label="赤帆船塢" aria-pressed="false" data-slide="13" hidden></button><button type="button" aria-label="白夜行館" aria-pressed="false" data-slide="14" hidden></button><button type="button" aria-label="雷鳴競技場" aria-pressed="false" data-slide="15" hidden></button><button type="button" aria-label="鐘樓學院" aria-pressed="false" data-slide="16" hidden></button><button type="button" aria-label="暮光群島" aria-pressed="false" data-slide="17" hidden></button>
             <button type="button" id="cycle-scene" aria-label="暫停輪播">Ⅱ</button>
           </div>
           <div class="cover-copy"><p class="cover-kicker" lang="en">Corner Quest</p>
@@ -122,7 +122,7 @@
               <button id="result-summary" class="pass-button"></button>
             </div>
             <div id="initiative" aria-label="行動順序"></div>
-            <div id="target-bar" hidden><strong id="target-name"></strong><button type="button" id="cancel-target">取消施法，改走一步</button></div>
+
             <div class="table-desk">
               <aside class="table-left">
                 <section class="desk-box field-summary"><h2>戰場概況</h2><dl><dt>存活玩家</dt><dd id="alive-total"></dd><dt>未翻卡牌</dt><dd id="covered-total"></dd></dl><div id="desk-storm"></div></section>
@@ -159,6 +159,7 @@
             </div>
           </section>
           <nav class="battle-rail" aria-label="對局工具">
+            <button id="cancel-target" type="button" hidden>取消施法</button>
             <button id="pack-shortcut" class="edge-handle" type="button" aria-controls="pack" aria-expanded="false"><span id="pack-shortcut-icon"></span>背包 <b id="pack-total"></b></button>
             <div class="rail-tools"><button type="button" popovertarget="log-drawer"><i data-art="scan"></i><span>紀錄</span></button><button type="button" popovertarget="menu-drawer"><i data-art="compass"></i><span>選單</span></button></div>
           </nav>
@@ -200,7 +201,7 @@
         <div id="story-art"><div><small id="story-origin"></small><h3 id="story-name"></h3><span id="story-job"></span></div></div>
         <article>
           <nav id="story-tabs" aria-label="角色故事"></nav>
-          <div id="story-content" aria-live="polite"><h3 id="story-chapter"></h3><p id="story-copy"></p></div>
+          <div id="story-content" tabindex="0" aria-live="polite"><h3 id="story-chapter"></h3><p id="story-copy"></p></div>
           <div id="story-links"><span>交會人物</span><button type="button"></button><button type="button"></button></div>
         </article>
       </div>
@@ -224,7 +225,7 @@
         <div class="outfit-caption">
           <small id="outfit-region"></small>
           <h3 id="outfit-name"></h3>
-          <span id="outfit-role"></span><span id="outfit-label"></span>
+          <span id="outfit-role"></span><span id="outfit-label"></span><p id="outfit-quote" hidden></p>
         </div>
         <span id="expression-preview" hidden aria-hidden="true"></span>
         <div id="expression-row" role="group" aria-label="表情預覽">
@@ -236,11 +237,8 @@
         </div>
       </div>
       <div class="outfit-body">
-        <div id="style-filters" role="group" aria-label="角色風格">
-          <button type="button" data-style-filter="all">全員</button>
-          <button type="button" data-style-filter="mature">大姊姊系</button>
-          <button type="button" data-style-filter="gentle">清純系</button>
-          <button type="button" data-style-filter="proud">傲嬌系</button>
+        <div id="style-filters" role="group" aria-label="角色性別">
+          <button type="button" data-style-filter="women">女角</button>
           <button type="button" data-style-filter="men">男角</button>
         </div>
         <div id="outfit-roster" role="group" aria-label="選擇角色"></div>
@@ -325,7 +323,8 @@
     </section>
     <dialog id="help-dialog">
       <div class="setup-title"><button type="button" class="home-link dialog-back" id="close-help">返回</button><h2>遊戲指南</h2></div>
-      <div class="rules"><p><b>原地待機</b>移動模式下，點自己在棋盤上的頭像即可原地待機。</p>
+      <div class="rules"><p><b>尖刺陷阱</b>約有 2% 的蓋牌是陷阱。踩中損失 1 血，護盾可以抵擋。偵察可提前發現陷阱。</p>
+        <p><b>原地待機</b>移動模式下，點自己在棋盤上的頭像即可原地待機。</p>
         <p><b>淘汰掉落</b>被淘汰時，隨機掉落最多九件武器與道具到周圍九宮格。走上去即可拾取整格物品。</p>
         <p>放大後可按住棋盤拖曳，點百分比回到全圖。</p>
         <p><b>加速縮圈</b>第 11 輪開始縮圈，之後間隔依序為 4、3、2、1 輪。岩石不影響倒數。</p>
@@ -399,20 +398,21 @@
       <details id="privacy-policy"><summary>隱私權政策</summary><p>為保留造型解鎖進度，訪客的瀏覽器或已登入帳號的伺服器會另存最多 48 個已完成對局的識別碼。</p><p>訪客的最近對局儲存在此瀏覽器。註冊後，伺服器會儲存帳號、加鹽雜湊的密碼、同意政策的時間與版本，以及最近 20 場對局摘要。</p><p>登入使用必要的 Cookie，最多維持 30 天。對局摘要只供登入此帳號的人查閱。登出後，此裝置會回到訪客模式。</p><p>登入時會短暫記錄嘗試次數以保護帳戶。請使用遊戲專用密碼，目前未提供密碼重設。</p></details>
     </dialog>
     <footer class="game-credits">製作者：陳昱翰 · 版本 2.0.0</footer>
-    <script src="i18n.js?v=field2"></script>
-    <script src="online-api.js?v=field2"></script>
-    <script src="engine.js?v=field2"></script>
-    <script src="policy.js?v=field2"></script>
-    <script src="rl-model.js?v=field2"></script>
-    <script src="arena.js?v=field2"></script>
-    <script src="league-model.js?v=field2"></script>
-    <script src="collection.js?v=field2"></script>
-    <script src="wardrobe.js?v=field2"></script>
-    <script src="chronicle.js?v=field2"></script>
-    <script src="rooms.js?v=field2"></script>
-    <script src="profile.js?v=field2"></script>
-    <script src="reactions.js?v=field2"></script>
-    <script src="sound.js?v=field2"></script>
-    <script src="game.js?v=field2"></script>
+    <script src="i18n.js?v=field3"></script>
+    <script src="online-api.js?v=field3"></script>
+    <script src="engine.js?v=field3"></script>
+    <script src="policy.js?v=field3"></script>
+    <script src="rl-model.js?v=field3"></script>
+    <script src="arena.js?v=field3"></script>
+    <script src="league-model.js?v=field3"></script>
+    <script src="collection.js?v=field3"></script>
+    <script src="wardrobe.js?v=field3"></script>
+    <script src="stories.js?v=field3"></script>
+    <script src="chronicle.js?v=field3"></script>
+    <script src="rooms.js?v=field3"></script>
+    <script src="profile.js?v=field3"></script>
+    <script src="reactions.js?v=field3"></script>
+    <script src="sound.js?v=field3"></script>
+    <script src="game.js?v=field3"></script>
   <script src="install.js"></script></body>
 </html>

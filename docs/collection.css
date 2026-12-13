@@ -640,7 +640,7 @@ html #winner-dialog .winner-art {width:50px;height:50px;margin:0 auto 10px}
 #cycle-scene{order:10}
 #cast-total {font:600 12px system-ui;color:#ffdb92}
 #wardrobe .outfit-body {gap:9px}
-#outfit-roster {grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+#outfit-roster {grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
 #wardrobe #outfit-roster button{font-size:11px;letter-spacing:0;padding:3px 2px;gap:3px}
 #outfit-roster small {font-size:9px;padding:0 2px}
 #wardrobe #outfit-roster button span{line-height:1.25}
@@ -673,7 +673,7 @@ html #winner-dialog .winner-art {width:50px;height:50px;margin:0 auto 10px}
 #cast-grid .crew-face{width:100%;border-radius:7px;box-shadow:none}
 #cast-grid b {position:absolute;top:3px;right:3px;width:24px;height:24px;line-height:24px;border-radius:50%;background:#ffe3a7;color:#2d213b;box-shadow:0 1px 5px #100917b0}
 #cast-grid b:empty{display:none}
-#story-roster{grid-template-columns:repeat(16,minmax(0,1fr));margin:17px 0;gap:8px}
+#story-roster{grid-template-columns:repeat(18,minmax(0,1fr));margin:17px 0;gap:8px}
 #story-roster button{width:100%;background-image:var(--faces,url(crew.webp?v=cel1));padding:0;border-radius:50%;opacity:.72;box-shadow:none}
 #story-roster button:is([aria-pressed=true],:hover){opacity:1;box-shadow:0 0 0 2px #ffd684,0 0 14px #ffc76b55}
 .story-spread{display:grid;grid-template-columns:.92fr 1.18fr;border-radius:12px;overflow:hidden}
@@ -705,7 +705,7 @@ html #winner-dialog .winner-art {width:50px;height:50px;margin:0 auto 10px}
   #cast-grid button{font-size:12px;gap:5px;padding:4px}
   #cast-grid .crew-face{max-width:76px}
   #cast-grid b{width:19px;height:19px;font-size:11px;line-height:19px}
-  #story-roster{grid-template-columns:repeat(8,minmax(0,1fr));margin:12px 0;gap:7px}
+  #story-roster{grid-template-columns:repeat(9,minmax(0,1fr));margin:12px 0;gap:7px}
   #story-roster button{max-width:46px;justify-self:center}
   .story-spread{grid-template-columns:1fr}
   #story-art {min-height:clamp(122px,41vw,225px);background-position:75% top}
@@ -761,16 +761,12 @@ body,body :is(button,input,select,textarea),#landing .cover-lead,#landing .field
 #initiative button small,#initiative b {white-space:nowrap;flex:none}
 #initiative .team-tag {font-style:normal;font-weight:bold;margin-right:4px;display:inline-block;line-height:1.25}
 #board .tile:has(.team-flag) {container-type:size}
-#board .tile:has(.team-flag) .portrait {
-  --badge:clamp(7px,22cqmin,12px);
-  inset:0 0 var(--badge);width:min(96cqw,calc(100cqh - var(--badge)));height:auto;
-  max-height:calc(100% - var(--badge));box-shadow:none
-}
 #play-screen .team-flag,#play-screen .pile-count {
   position:absolute;bottom:0;right:0;pointer-events:none;display:block;
   border-radius:4px 0 2px 0;padding:0 3px;font:800 clamp(9px,.75vw,13px)/1.1 var(--ui-font)
 }
-#play-screen .team-flag {left:0;margin:auto;width:fit-content;border-radius:3px;font-size:clamp(7px,22cqmin,12px);line-height:1;padding:0 3px}
+#play-screen .team-flag {left:auto;bottom:0;right:0;z-index:2;border-radius:4px 0 3px 0;
+  font-size:clamp(7px,22cqmin,12px);line-height:1.08;padding:1px 3px;box-shadow:0 0 0 1px #fff6d2}
 #play-screen .tile.dropped {box-shadow:inset 0 0 0 2px #ffcd73,0 0 6px #ffd26c77}
 #play-screen .pile-count {background:#ffdb8e;color:#2c1e38}
 #board .tile:is(.item,.rock) {container-type:size}
@@ -893,4 +889,37 @@ html #loot-notice .hurt {border-color:#fa917c;background:linear-gradient(120deg,
 @media(max-height:540px) {
   #loot-notice .loot-card:not(:last-child) {display:none}
   html #loot-notice .loot-card {padding:5px 9px}
+}
+
+/* Harbor expansion. Persisted looks have stable ids independent of cast order. */
+.portrait-108,.portrait-144,.portrait-145 {
+  --faces:url(harbor-idle.webp);--portrait-cols:300%;--portrait-rows:100%;
+  --portrait-x:0%;--portrait-y:0%;--frame:transparent
+}
+.portrait-144 {--portrait-x:50%}
+.portrait-145 {--portrait-x:100%}
+.hero-16 {--reaction-y:0%}
+.hero-17 {--reaction-y:50%}
+.hero-12:not(.veiled){--reaction-y:100%}
+:is(#play-screen,#room-members) .portrait.reaction:is(.hero-12,.hero-16,.hero-17):not(.veiled),
+.crew-face.reaction:is(.hero-12,.hero-16,.hero-17):not(.veiled) {
+  background-image:url(harbor-faces.webp);background-size:400% 300%
+}
+#wardrobe #outfit-actions [hidden],#wardrobe #outfit-roster [hidden]{display:none}
+#outfit-quote {margin:8px 0 0;max-width:32ch;min-height:2em;color:#ffe6b0;font-size:15px;font-weight:600;line-height:1.6}
+#story-edition:not([hidden]) {display:flex;gap:20px;border-bottom:1px solid #92623d45}
+#story-edition button {padding:1px 0 7px;border:none;border-radius:0;background:none;color:#6e4c53;font-size:15px}
+#story-edition button[aria-pressed=true] {box-shadow:inset 0 -3px #a65c31;color:#622d26;font-weight:750}
+#chronicle .story-spread article {min-width:0;gap:14px}
+#story-content {height:clamp(225px,40dvh,490px);overflow-y:auto;overscroll-behavior:contain;padding:0 14px 7px 0;scrollbar-width:thin;scrollbar-color:#bb8b61 #f9e8cd;scrollbar-gutter:stable}
+#story-copy {white-space:pre-line;overflow-wrap:anywhere;letter-spacing:.025em}
+#chronicle #story-art:not(.poster) {background-position:87% top}
+@media(max-width:760px){
+  #chronicle .story-spread article {padding:12px;gap:10px}
+  #chronicle .story-spread #story-art {min-height:clamp(90px,29vw,145px)}
+  #chronicle #story-art:not(.poster){background-position:74% 24%}
+  #story-content {height:clamp(180px,36dvh,400px);padding-right:5px}
+  #story-roster {gap:5px}
+  #story-edition button {font-size:14px}
+  #outfit-quote {font-size:13px}
 }

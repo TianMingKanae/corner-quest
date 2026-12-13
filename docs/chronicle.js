@@ -67,12 +67,20 @@
     ["雷真每場比賽都在開打前數自己的心跳。昨晚第十二下之後，整座競技場的人都停在了半空中，連歡呼聲也懸著。","Raijin counted heartbeats before every fight. After twelve last night the crowd froze mid-leap, a cheer still hanging in the air.","ライジンは試合前に鼓動を数える。昨夜は十二で観客が宙に止まり、歓声まで浮かんだ。","라이진은 경기 전 심장 소리를 셌다. 어젯밤 열두 번 뒤 관객들이 공중에 멈췄다. 함성까지 떠 있었다.","Raijin contaba sus latidos antes del combate. Anoche, al duodécimo, el público quedó suspendido en pleno salto, con el grito en el aire."],
     ["他向雪音學了最難的一招，該敲鼓時把手收回來。練到第七次，凜的影子終於和她踩在同一塊磚上。","Yukine taught him his hardest move, holding back a beat. On the seventh try Rin’s shadow landed on her tile.","ユキネに一番難しい技を習った。打つ瞬間に手を引く。七度目でリンと影が同じ石を踏んだ。","유키네에게 가장 어려운 기술을 배웠다. 북을 칠 순간 손을 거두는 것. 일곱 번째에 린과 그림자가 같은 돌을 밟았다.","Yukine le enseñó lo más difícil, contener un golpe. Al séptimo intento Rin y su sombra pisaron la misma baldosa."],
     ["鐘聲停下，觀眾的雙腳終於落地。雷真卻先跑向北門。他把熱麵包掰成兩半，大的那半照舊留給路西安。","When the bells fell quiet the crowd landed. Raijin raced north and split a warm loaf. As always the bigger half was Lucien’s.","鐘がやんで観客が着地した。北門へ走りパンを割る。いつも通り大きい方はリュシアンに。","종이 멎자 관객들이 땅에 내려왔다. 라이진은 북문으로 달려가 빵을 쪼갰다. 큰 쪽은 언제나 루시안 몫이었다.","Callaron las campanas. El público tocó tierra. Raijin corrió al norte y partió un pan caliente. Como siempre, el trozo grande era para Lucien."],
-    ["第十三聲鐘沒有再響。白鷺號靠岸時，十六個人從不同方向拉緊同一條纜繩。澪的弟弟跳下船，一眼就認出了她懷裡的藍瓶。「姊，今天早餐換我做吧。」這回花奈記下的香味，是奶油和兩面都沒焦的吐司。","There was no thirteenth chime. As the Egret docked, sixteen people took up the same rope. Mio’s brother spotted the blue bottle in her arms. “Let me make breakfast, Sis.” This time Hana wrote down butter and toast, perfectly golden on both sides.","十三度目の鐘は鳴らなかった。白鷺号が着き十六人が一本の綱を引いた。ミオの青い瓶を見た弟が言った。「姉ちゃん、朝は僕が作るよ」ハナが記した香りはバターと両面きつね色のパンだった。","열세 번째 종은 울리지 않았다. 백로호가 닿자 열여섯 사람이 한 밧줄을 당겼다. 미오가 안은 푸른 병을 본 동생이 말했다. “누나, 오늘 아침은 내가 할게.” 하나가 적은 향은 버터와 양면 다 노릇한 식빵이었다.","No hubo otra campanada. Al atracar la Garza, dieciséis personas tiraron del mismo cabo. El hermano de Mio vio la botella azul en sus brazos. «Hoy preparo yo el desayuno». Hana anotó mantequilla y tostadas, doradas por ambos lados."]
+    ["慢半拍的懷錶","A Half Beat Late","半拍遅れの時計","반 박자 늦은 시계","Medio compás tarde"],
+    ["緹娜把懷錶拆到最後一顆螺絲。一粒鹽在齒輪上跳舞，跳的恰巧是失蹤那艘船的呼號。","Tina took out the last screw. A grain of salt danced on the gear, tapping out the missing ship’s call sign.","ティナが最後のねじを外すと、塩の粒が歯車の上で行方不明の船の符号を刻んだ。","티나가 마지막 나사를 풀자 소금 알갱이가 톱니 위에서 실종된 배의 호출 부호를 쳤다.","Al sacar Tina el último tornillo, un grano de sal bailó sobre el engranaje al ritmo de la señal del barco perdido."],
+    ["她每多修好一隻鐘，求救聲就輕一點。於是她給學院開了張估價單，工項寫的是「讓全城慢半拍」。","Each clock she fixed made the cry fainter. Her estimate for the academy read, “Slow the whole city by half a beat.”","時計を直すたび声は弱まった。学院に出した見積書には「街を半拍遅らせる」と書いた。","고칠수록 소리가 작아졌다. 학원에 낸 견적서에는 도시 전체를 반 박자 늦춘다고 적었다.","A cada reloj reparado, la llamada se oía menos. El presupuesto decía «Retrasar la ciudad medio compás»."],
+    ["鐘舌懸在半空。遠處的瑪蓮舉起手，讓她再等一等。這回，海上傳回第二個人的聲音。","The clapper hung still. Marlene held up a hand for silence. A second voice answered from the sea.","鐘の舌が止まる。マレーネが手で待てと告げた。海から二人目の声がした。","종이 멎었다. 마를렌이 기다리라고 손을 들었다. 바다에서 두 번째 목소리가 들렸다.","El badajo quedó inmóvil. Marlene pidió silencio. Del mar llegó una segunda voz."],
+    ["等一聲回家","A Light Low on the Water","水際の明かり","물가의 불빛","Una luz a ras del agua"],
+    ["前任守望長留下兩盞燈。瑪蓮每晚只點一盞，另一盞收在床下，燈芯一直是乾的。","Her predecessor left two lamps. Marlene lit one each night. Under her bed the second wick stayed dry.","先代が残した灯りは二つ。毎夜一つを灯し、もう一つは寝台の下にしまった。","전임자가 등불 둘을 남겼다. 매일 밤 하나만 켜고 나머지는 침대 밑에 두었다.","Su antecesor dejó dos lámparas. Encendía una cada noche y guardaba la otra bajo la cama."],
+    ["緹娜借來半拍寂靜。瑪蓮聽見有人敲鍋沿，聲音比浪還低。原來從底艙的窗口看不見塔頂。","In Tina’s half beat of silence, a spoon rang on a pot below the waves. The tower was invisible from the galley.","半拍の静けさに鍋をたたく音。船底の窓から塔は見えなかった。","반 박자의 고요 속에 솥을 두드리는 소리가 났다. 배 밑창에선 탑이 보이지 않았다.","En el silencio oyó una cuchara contra una olla. Desde la cocina no se veía la torre."],
+    ["她把第二盞燈綁在小艇上，划到海霧裡。這一次，她等到鍋沿叮叮響了兩聲才掉頭。","She tied the second lamp to a skiff and rowed into the fog. This time she waited for two chimes before turning home.","もう一つの灯りを小舟に結び霧へ出た。鍋が二度鳴るまで待って引き返した。","남은 등불을 배에 달고 안개로 들어갔다. 두 번의 대답을 듣고서야 돌아섰다.","Ató la otra lámpara al bote y remó hacia la niebla. Esta vez esperó dos repiques antes de virar."],
+    ["第十三聲鐘沒有再響。白鷺號靠岸時，十八個人從不同方向拉緊同一條纜繩。澪的弟弟跳下船，一眼就認出了她懷裡的藍瓶。「姊，今天早餐換我做吧。」這回花奈記下的香味，是奶油和兩面都沒焦的吐司。","There was no thirteenth chime. As the Egret docked, eighteen people took up the same rope. Mio’s brother spotted the blue bottle in her arms. “Let me make breakfast, Sis.” This time Hana wrote down butter and toast, perfectly golden on both sides.","十三度目の鐘は鳴らなかった。白鷺号が着き十八人が一本の綱を引いた。ミオの青い瓶を見た弟が言った。「姉ちゃん、朝は僕が作るよ」ハナが記した香りはバターと両面きつね色のパンだった。","열세 번째 종은 울리지 않았다. 백로호가 닿자 열여덟 사람이 한 밧줄을 당겼다. 미오가 안은 푸른 병을 본 동생이 말했다. “누나, 오늘 아침은 내가 할게.” 하나가 적은 향은 버터와 양면 다 노릇한 식빵이었다.","No hubo otra campanada. Al atracar la Garza, dieciocho personas tiraron del mismo cabo. El hermano de Mio vio la botella azul en sus brazos. «Hoy preparo yo el desayuno». Hana anotó mantequilla y tostadas, doradas por ambos lados."]
   ];
   const links=[[2,10],[5,0],[9,0],[13,6],[10,0],[11,1],[8,3],[12,15],
-    [6,9],[2,13],[4,14],[15,5],[7,0],[3,9],[10,15],[11,7]];
-  const goals=i=>[0,i+1,i+17,36];
-  const unlocked=count=>16+Math.min(count,32)+(count>=36?1:0);
+    [6,17],[2,13],[4,14],[15,5],[7,16],[3,9],[10,15],[11,7],[12,17],[8,0]];
+  const goals=i=>[0,i<16?i+1:i+17,i<16?i+17:35,36];
+  const unlocked=count=>links.reduce((sum,_,i)=>sum+goals(i).slice(0,3).filter(n=>n<=count).length,0)+Number(count>=36);
   if(typeof module!=="undefined"&&module.exports){
     module.exports={pages,links,goals,unlocked};return;
   }
@@ -92,7 +100,36 @@
     b.onclick=()=>read(hero,i);
     $("story-tabs").append(b);return b;
   });
+  const arcs=[
+    {name:"零號渡口",ids:[0,2,9,13,3,6],titles:["左腳的靴子","海底的早安","最後一張票"]},
+    {name:"留一拍給海",ids:[1,5,11,15,7,12],titles:["另一邊的夏天","隔水合奏","留一拍給海"]},
+    {name:"等一聲回家",ids:[4,10,14,8,16,17],titles:["回音","燈影","歸途"]}
+  ];
+  const prequels=["南坡二十六戶燈塔","","魚肚白湯屋","長褲號的第一封信","借來的紅花","","","","","欠一場雨","把春天退回去","","","借工船","國王睡著了","","第七隻銅罐","有鉗茶室"];
+  const panel=$("story-content"),tools=document.createElement("nav");
+  tools.id="story-edition";tools.setAttribute("aria-label","閱讀模式");
+  panel.before(tools);
+  let edition="personal",bookmark=null;
+  const editions=["personal","ensemble","summary"];
+  const modes=["個人篇","群像篇","提要"].map((title,i)=>{
+    const b=document.createElement("button");
+    b.type="button";b.textContent=title;
+    b.onclick=()=>{edition=editions[i];read(hero,part)};
+    tools.append(b);return b;
+  });
+  function savePage(){
+    if(!bookmark || !book.open)return;
+    try{localStorage.setItem(bookmark,String(panel.scrollTop))}catch{}
+  }
+  let saveTimer;
+  panel.addEventListener("scroll",()=>{
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(savePage,150);
+  });
   function read(id,index){
+    clearTimeout(saveTimer);
+    savePage();
+    bookmark=null;
     hero=id;part=index;
     const lead=wardrobe.leads[id],earned=wardrobe.count,required=goals(id);
     const lang=Math.max(0,["zh-Hant","en","ja","ko","es"].indexOf(document.documentElement.lang));
@@ -105,7 +142,7 @@
     $("story-origin").textContent=lead.region;
     $("story-job").textContent=lead.role;
     $("story-count").textContent=earned;
-    $("story-total").textContent=unlocked(earned)+" / 49";
+    $("story-total").textContent=unlocked(earned)+" / 55";
     faces.forEach((b,i)=>{
       b.className="crew-face portrait-"+wardrobe.costume(i);
       b.setAttribute("aria-pressed",String(i===id));
@@ -116,16 +153,46 @@
     });
     chapter.dataset.storyText=body.dataset.storyText="";
     const t=window.CQLang.t;
-    chapter.textContent=locked?t("章節未解鎖"):index===3?t("歸航"):pages[id*4][lang];
+    const arc=arcs.find(a=>a.ids.includes(id));
+    const long=lang===0 && index!==3 && !locked;
+    tools.hidden=!long;
+    modes.forEach((b,i)=>b.setAttribute("aria-pressed",String(editions[i]===edition)));
+    const group=edition==="ensemble" && long;
+    chapter.textContent=locked?t("章節未解鎖"):index===3?t("歸航"):group?
+      arc.name+" · "+arc.titles[index]:pages[id*4][lang];
+    const story=long && window.CQStories?.[edition]?.[id]?.[index];
+    let prose=story;
+    if(story && edition==="personal"){
+      const title=prequels[id];
+      if(title)chapter.textContent=title;
+      else{
+        const split=story.indexOf("\n");
+        chapter.textContent=story.slice(0,split).replace(/^〈|〉$/g,"").replace(/^[一二三]　/,"");
+        prose=story.slice(split).trimStart();
+      }
+    }
     body.textContent=locked?t("再完成 "+(required[index]-earned)+" 場解鎖"):
-      pages[index===3?64:id*4+index+1][lang];
+      prose || pages[index===3?72:id*4+index+1][lang];
+    if(story){
+      bookmark=["cq-reader",wardrobe.reader,edition,id,index].join("-");
+      let offset=0;
+      try{offset=Number(localStorage.getItem(bookmark))||0}catch{}
+      const key=bookmark;
+      requestAnimationFrame(()=>{if(bookmark===key)panel.scrollTop=offset});
+    }
+    panel.scrollTop=0;
     related.forEach((b,n)=>{
       const other=links[id][n];
       b.textContent=wardrobe.leads[other].name;
       b.onclick=()=>read(other,Math.min(index,goals(other).filter(g=>g<=earned).length-1,2));
     });
-    $("story-next").textContent=index===3||locked?"回到序章":"下一章";
-    $("story-next").onclick=()=>read(id,index===3||locked?0:index+1);
+    const n=arc.ids.indexOf(id)+1;
+    $("story-next").textContent=index===3||locked?"回到序章":group?"下一視角":"下一章";
+    $("story-next").onclick=()=>{
+      if(!group)return read(id,index===3||locked?0:index+1);
+      const nextPart=index+Number(n===arc.ids.length);
+      read(arc.ids[n%arc.ids.length],nextPart);
+    };
   }
   function open(id){
     read(id,0);
@@ -134,9 +201,9 @@
   window.CQChronicle={showReward(total){
     const btn=$("story-result");
     btn.hidden=true;
-    if(total<1||(total>32&&total!==36))return;
+    if(total<1||total>36)return;
     const epilogue=total===36;
-    const reader=epilogue?window.CQScenes.current:(total-1)%16;
+    const reader=epilogue?window.CQScenes.current:total>=33?(total===34?17:16):(total-1)%16;
     const part=goals(reader).indexOf(total);
     btn.querySelector("b").textContent=epilogue?"歸航":wardrobe.leads[reader].name;
     btn.onclick=()=>{read(reader,part);book.showModal();};
@@ -144,5 +211,6 @@
   }};
   $("home-stories").onclick=()=>open(window.CQScenes.current);
   $("outfit-story").onclick=()=>open(wardrobe.selected);
-  $("story-close").onclick=()=>book.close();
+  $("story-close").onclick=()=>{savePage();book.close();};
+  book.addEventListener("cancel",savePage);
 })();

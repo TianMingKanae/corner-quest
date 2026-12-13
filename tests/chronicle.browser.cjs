@@ -1,0 +1,58 @@
+// Run with playwright-core on Chrome or add the argument "firefox".
+const {chromium,firefox}=require("playwright-core");
+const assert=require("node:assert/strict");
+const {startServer}=require("../server/server.cjs");
+
+async function check(){
+  const browser=await (process.argv[2]==="firefox"?firefox.launch():chromium.launch({channel:"chrome"}));
+  const server=startServer(0);
+  try{
+    await new Promise(resolve=>server.once("listening",resolve));
+    for(const viewport of [{width:1440,height:810},{width:390,height:844}]){
+      const page=await browser.newPage({viewport,reducedMotion:"reduce"});
+      const errors=[];
+      page.on("pageerror",error=>errors.push(error.message));
+      page.setDefaultTimeout(5500);
+      await page.goto("http://127.0.0.1:"+server.address().port);
+      await page.click("#wardrobe-open");
+      assert.equal(await page.locator("[data-style-filter]").count(),2);
+      await page.click('[data-style-filter="men"]');
+      assert.equal(await page.locator("#outfit-roster button:visible").count(),3);
+      await page.click('[data-style-filter="women"]');
+      assert.equal(await page.locator("#outfit-roster button:visible").count(),15);
+      const roster=page.locator("#outfit-roster button");
+      await roster.nth(12).click();
+      const quotes=new Set();
+      for(const button of await page.locator("#expression-row button").all()){
+        await button.click();
+        quotes.add(await page.innerText("#outfit-quote"));
+      }
+      assert.equal(quotes.size,5);
+      await roster.nth(17).click();
+      await page.click("#outfit-story");
+      assert.equal(await page.innerText("#story-name"),"瑪蓮");
+      assert.ok((await page.innerText("#story-copy")).length>2000);
+      const panel=page.locator("#story-content");
+      await panel.evaluate(el=>el.scrollTop=360);
+      await page.waitForTimeout(250);
+      await page.click("#story-close");
+      await page.click("#outfit-story");
+      await page.waitForFunction(()=>document.getElementById("story-content").scrollTop===360);
+      await page.locator("#story-edition button").nth(1).click();
+      assert.ok((await page.innerText("#story-copy")).length>250);
+      await page.click("#story-next");
+      assert.equal(await page.innerText("#story-name"),"菲");
+      assert.ok(await page.isHidden("#story-edition"));
+      assert.ok((await page.innerText("#story-copy")).includes("解鎖"));
+      await page.click("#story-close");
+      await page.click("#outfit-apply");
+      await page.click("#home-local");
+      await page.click("#setup-form [type=submit]");
+      await page.waitForSelector("#board .portrait-145");
+      assert.deepEqual(errors,[]);
+      await page.close();
+      console.log("Reader, reactions and new hero OK",viewport.width);
+    }
+  }finally{await browser.close();server.close();}
+}
+check().catch(error=>{console.error(error);process.exitCode=1;});

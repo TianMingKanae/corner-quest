@@ -1,0 +1,50 @@
+[
+  {
+    "count": 2,
+    "cube": false,
+    "games": 720,
+    "wins": 487,
+    "draws": 6,
+    "avgRounds": 43.46666666666667
+  },
+  {
+    "count": 2,
+    "cube": true,
+    "games": 384,
+    "wins": 263,
+    "draws": 4,
+    "avgRounds": 24.328125
+  },
+  {
+    "count": 4,
+    "cube": false,
+    "games": 1440,
+    "wins": 510,
+    "draws": 26,
+    "avgRounds": 78.84444444444445
+  },
+  {
+    "count": 4,
+    "cube": true,
+    "games": 768,
+    "wins": 283,
+    "draws": 12,
+    "avgRounds": 48.997395833333336
+  },
+  {
+    "count": 8,
+    "cube": false,
+    "games": 1440,
+    "wins": 349,
+    "draws": 38,
+    "avgRounds": 117.17083333333333
+  },
+  {
+    "count": 8,
+    "cube": true,
+    "games": 768,
+    "wins": 161,
+    "draws": 36,
+    "avgRounds": 65.59114583333333
+  }
+]

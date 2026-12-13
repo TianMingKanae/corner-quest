@@ -57,7 +57,11 @@ async function check(){
     await host.hover("#pack-shortcut");
     assert.equal(await host.locator('.pack-card.arm[data-gear=bomb]').count(),1);
     await host.click('.pack-card.arm[data-gear=bomb]');
-    await host.waitForSelector("#cancel-target:visible");
+    await host.waitForSelector(".battle-rail #cancel-target:visible");
+    await host.click("#cancel-target");
+    assert.equal(await host.locator("#board .stay-option").count(),1);
+    await host.hover("#pack-shortcut");
+    await host.click(".pack-card[data-gear=bomb]");
     assert.equal(await host.locator(".stay-option").count(),0);
     await host.click('#board [data-player="1"]');
     await notice(guest,"hurt");

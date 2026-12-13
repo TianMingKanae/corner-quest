@@ -564,8 +564,7 @@
               : `${state.mode === "local" ? `輪到 ${p.name}。` : ""}點藍格移動，點自己頭像待機。`;
     $("hint").innerHTML = svg("info") + `<span>${mode==="attack" && isHuman ? escape(E.WEAPONS[weapon]?.name||"")+" · " : ""}${escape(hint)}</span>`;
     const targeting=isHuman && mode!=="move";
-    $("target-bar").hidden=!targeting;
-    if(targeting)$("target-name").textContent=(mode==="attack"?E.WEAPONS[weapon]:E.ITEMS[mode])?.name||"";
+    $("cancel-target").hidden=!targeting;
     updateClock();
     $("postgame-bar").hidden = !state.over;
     for(const button of document.querySelectorAll("[data-postgame-leave]")){

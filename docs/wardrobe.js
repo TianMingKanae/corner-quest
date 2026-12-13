@@ -4,22 +4,24 @@
   "use strict";
   const $=id=>document.getElementById(id);
   const leads=[
-    {file:"mio",name:"澪",role:"潮汐領航員",region:"暮光群島",style:"gentle"},
-    {file:"luna",name:"露娜",role:"銀霜魔導士",region:"極光雪境",style:"gentle"},
-    {file:"rhea",name:"蕾雅",role:"赤砂尋寶家",region:"流金沙海",style:"mature"},
-    {file:"iris",name:"艾莉絲",role:"飛空艇船長",region:"雲上王城",style:"mature"},
-    {file:"faye",name:"菲",role:"林地遊俠",region:"楓谷瀑布",style:"gentle"},
-    {file:"selene",name:"賽琳",role:"月影魔女",region:"月映星塔",style:"mature"},
-    {file:"nora",name:"諾拉",role:"飛艇商人",region:"金帆商港",style:"mature"},
-    {file:"rin",name:"凜",role:"夜櫻斥候",region:"櫻燈古城",style:"gentle"},
-    {file:"vera",name:"薇拉",role:"緋紅舞會主人",region:"薔薇宮廷",style:"mature"},
-    {file:"astra",name:"艾絲翠",role:"砂海女王",region:"黑曜瀑灣",style:"mature"},
-    {file:"hana",name:"花奈",role:"花園調香師",region:"花鏡溫室",style:"gentle"},
-    {file:"yuki",name:"雪音",role:"月湖豎琴師",region:"睡蓮水殿",style:"gentle"},
-    {"file":"claire","name":"克萊兒","role":"星圖研究生","region":"鐘樓學院","style":"proud"},
+    {file:"mio",name:"澪",role:"潮汐領航員",region:"暮光群島",style:"women"},
+    {file:"luna",name:"露娜",role:"銀霜魔導士",region:"極光雪境",style:"women"},
+    {file:"rhea",name:"蕾雅",role:"赤砂尋寶家",region:"流金沙海",style:"women"},
+    {file:"iris",name:"艾莉絲",role:"飛空艇船長",region:"雲上王城",style:"women"},
+    {file:"faye",name:"菲",role:"林地遊俠",region:"楓谷瀑布",style:"women"},
+    {file:"selene",name:"賽琳",role:"月影魔女",region:"月映星塔",style:"women"},
+    {file:"nora",name:"諾拉",role:"飛艇商人",region:"金帆商港",style:"women"},
+    {file:"rin",name:"凜",role:"夜櫻斥候",region:"櫻燈古城",style:"women"},
+    {file:"vera",name:"薇拉",role:"緋紅舞會主人",region:"薔薇宮廷",style:"women"},
+    {file:"astra",name:"艾絲翠",role:"砂海女王",region:"黑曜瀑灣",style:"women"},
+    {file:"hana",name:"花奈",role:"花園調香師",region:"花鏡溫室",style:"women"},
+    {file:"yuki",name:"雪音",role:"月湖豎琴師",region:"睡蓮水殿",style:"women"},
+    {"file":"claire","name":"克萊兒","role":"星圖研究生","region":"鐘樓學院","style":"women"},
     {"file":"kael","name":"凱爾","role":"赤帆艦長","region":"赤帆船塢","style":"men"},
     {"file":"lucien","name":"路西安","role":"白夜醫師","region":"白夜行館","style":"men"},
-    {"file":"rajin","name":"雷真","role":"雷鳴拳師","region":"雷鳴競技場","style":"men"}
+    {"file":"rajin","name":"雷真","role":"雷鳴拳師","region":"雷鳴競技場","style":"men"},
+    {file:"tina",name:"緹娜",role:"鐘錶修復師",region:"鐘樓學院",style:"women"},
+    {file:"marlene",name:"瑪蓮",role:"燈塔守望長",region:"暮光群島",style:"women"}
   ];
   const tiers=[
     {file:"voyage",name:"冒險裝",goals:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
@@ -59,6 +61,8 @@
   registerVeils(0,12);   // 96..107
   register(12,16,0,8);   // 108..139
   registerVeils(12,16);  // 140..143
+  tiers[0].goals.push(0,0);
+  register(16,18,0,1); // 144..145, standalone characters
   const coveredLook=look=>looks[look]?.plain!=null;
   const unveiled=look=>looks[look]?.plain??look;
   function tierName(id,tier){
@@ -78,7 +82,7 @@
   const valid=n=>Number.isInteger(n) && n>=0 && n<looks.length;
   const eligible=(n,completed)=>valid(n) && completed>=goals[unveiled(n)];
   // Keep saved IDs and filenames stable while refreshing cached illustrations.
-  const artUrl=file=>file+"?v=cel1";
+  const artUrl=file=>file+(file==="claire-voyage.webp"?"?v=cel2":"?v=cel1");
   function artwork(index){
     const tier=tiers[tierOf(index)];
     return leads[idOf(index)].file+"-"+(coveredLook(index)?"veil":tier.file)+".webp";
@@ -104,12 +108,20 @@
   }
   const filters=[...document.querySelectorAll("[data-style-filter]")];
   const expressions=[...document.querySelectorAll("#expression-row button")];
-  let filter="all",mood="idle";
+  let filter="women",mood="idle";
   function faceClass(look,type="idle"){
     return "portrait-"+look+(coveredLook(look)?" veiled":"")+(type==="idle"?"":" reaction hero-"+idOf(look)+" mood-"+type);
   }
   function preview(type){
     mood=type;
+    const line=$("outfit-quote");
+    const lines={
+      12:["這題還要想？我都算完兩種解法了。","才、才沒有很開心。再來一個嘛！","偷襲學姊？這科你等著重修吧。","猜我讓了你幾步？嘻，零步。","剛才是示範錯誤解法。再一局！"],
+      16:["給我半拍。整座城都能準時。","這個齒距，漂亮！","嘶，發條咬人。","分秒不差。","倒撥一格行不行？"],
+      17:["我守著燈，你放心出航。","留一份給晚歸的人。","沒事，船還穩。","都回來了。這才叫贏。","先清點人數，再談輸贏。"]
+    };
+    line.hidden=!lines[idOf(selected)];
+    line.textContent=lines[idOf(selected)]?.[moods.indexOf(mood)]||"";
     const zoom=$("expression-preview");
     zoom.hidden=mood==="idle";
     zoom.className="crew-face "+faceClass(selected,mood);
@@ -206,7 +218,7 @@
       // character. Keep that preview on first load, reset only on sign-in changes.
       if(dialog.open){
         if(initializing)selected=home.outfits[idOf(selected)];
-        else {filter="all";mood="idle";selected=look??0;}
+        else {mood="idle";selected=look??0;filter=leads[idOf(selected)].style;}
       }
     }else if(count>previous){
       newUnlock=atGoal(count).at(-1)??-1;
@@ -237,17 +249,18 @@
     preview(mood);
     filters.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.styleFilter===filter)));
     badges.forEach((b,i)=>{
-      b.hidden=filter!=="all" && leads[i].style!==filter;
+      b.hidden=leads[i].style!==filter;
       b.setAttribute("aria-pressed",String(i===id));
       b.classList.toggle("is-equipped",look!==null && idOf(look)===i);
       b.querySelector("i").className="crew-face portrait-"+home.outfits[i];
-      b.querySelector("small").textContent=tiers.filter(t=>count>=t.goals[i]).length+"/"+tiers.length;
+      b.querySelector("small").textContent=tiers.filter(t=>count>=t.goals[i]).length+"/"+tiers.filter(t=>t.goals[i]!=null).length;
     });
-    const progress=tiers.slice().sort((a,b)=>a.goals[id]-b.goals[id]);
+    const progress=tiers.filter(t=>t.goals[id]!=null).sort((a,b)=>a.goals[id]-b.goals[id]);
     const next=progress.find(t=>t.goals[id]>count);
     choices.forEach((b,i)=>{
       const target=tiers[i].goals[id];
-      b.disabled=target>count;
+      b.hidden=target==null;
+      b.disabled=b.hidden||target>count;
       b.querySelector("span").textContent=tierName(id,i);
       b.setAttribute("aria-pressed",String(tier===i));
       b.querySelector("small").textContent=b.disabled?target:i===tier?"✓":"";
@@ -256,8 +269,9 @@
     const goal=(next??progress.at(-1)).goals[id];
     $("outfit-message").textContent=next?"再完成 "+(goal-count)+" 場解鎖":"造型全數解鎖";
     $("outfit-next").textContent=next?tierName(id,tiers.indexOf(next)):"";
-    $("outfit-tally").textContent=Math.min(count,goal)+" / "+goal;
-    $("outfit-bar").max=goal;
+    $("outfit-tally").textContent=goal?Math.min(count,goal)+" / "+goal:"✓";
+    $("outfit-bar").hidden=!goal;
+    $("outfit-bar").max=goal||1;
     $("outfit-bar").value=Math.min(count,goal);
     const active=look===selected && home.outfits[id]===selected;
     apply.disabled=owner===undefined || active;
@@ -304,7 +318,7 @@
   });
   for(const b of filters)b.onclick=()=>{
     filter=b.dataset.styleFilter;
-    if(filter!=="all" && filter!==leads[idOf(selected)].style){
+    if(filter!==leads[idOf(selected)].style){
       const first=leads.findIndex(lead=>lead.style===filter);
       selected=home.outfits[first];
     }
@@ -314,10 +328,11 @@
   for(const button of document.querySelectorAll("[data-wardrobe]")){
     button.onclick=()=>{
       const fromResult=button.id==="style-result";
-      filter="all";mood="idle";
+      mood="idle";
       const target=goals.indexOf(count+1);
       const current=slides.findIndex(el=>el.classList.contains("current"));
       selected=fromResult && allowed(newUnlock)?newUnlock:fromResult && target>=0?indexOfLook(idOf(target),0):button.id==="wardrobe-open"?home.outfits[Math.max(current,0)]:look??home.outfits[Math.max(current,0)];
+      filter=leads[idOf(selected)].style;
       draw();dialog.showModal();
       badges[idOf(selected)].focus({preventScroll:true});
     };
@@ -382,7 +397,7 @@
     if(dialog.open)draw();
   };
   window.CQWardrobe={update,roster,illustrate,faceClass,leads,get equipped(){return look;},
-    get count(){return count;},get selected(){return idOf(selected);},
+    get reader(){return owner;},get count(){return count;},get selected(){return idOf(selected);},
     costume:i=>home.outfits[i],artwork,artUrl};
   drawHome();
 })();

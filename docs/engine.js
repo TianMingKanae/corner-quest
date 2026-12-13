@@ -416,6 +416,13 @@
     }
     seedMobilityCards(s, rng);
     stockStartingWeapons(s,rng);
+    // Keep weapons, mobility guarantees and the first step from each spawn intact.
+    const hidden=s.tiles.filter(t=>!t.revealed);
+    const pool=hidden.filter(t=>!WEAPONS[t.type] && !["rock","bomb","jump","teleport"].includes(t.type)
+      && s.players.every(p=>distance(p,t,s)>1));
+    for(let n=Math.min(pool.length,Math.max(1,Math.round(hidden.length*.02)));n>0;n--){
+      pool.splice(Math.floor(rng()*pool.length),1)[0].type="trap";
+    }
     s.stormPlan=planStorm(s,rng);
     log(s, count+" 位冒險者已抵達。翻開第一張卡吧！", "discovery");
     return s;

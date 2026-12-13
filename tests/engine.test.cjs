@@ -134,7 +134,7 @@ test("seeded full games on different sizes reach results and survive save/restor
   }
 });
 
-test("all covered cells have loot or stone, even where the generator opens a corridor", () => {
+test("all covered cells have loot, traps or stone, even where the generator opens a corridor", () => {
   const ordinary = E.createGame();
   assert.deepEqual([ordinary.width, ordinary.height], [16, 12]);
   for (const rng of [() => 0, () => 0.999, Math.random]) {
@@ -145,6 +145,7 @@ test("all covered cells have loot or stone, even where the generator opens a cor
         E.WEAPONS[t.type] ||
           [
             "rock",
+            "trap",
             "bomb",
             "medkit",
             "heart",

@@ -23,16 +23,20 @@ async function check(){
       const before=await read();
       assert.equal(await page.locator(".team-flag").count(),8);
       assert.ok(await page.locator(".team-flag").evaluateAll(flags=>flags.every(flag=>
-        flag.previousElementSibling.getBoundingClientRect().bottom<=flag.getBoundingClientRect().top+.1)));
+        {const a=flag.previousElementSibling.getBoundingClientRect(),b=flag.getBoundingClientRect(),t=flag.parentElement.getBoundingClientRect();
+          return a.height>=.75*Math.min(t.height,t.width) && b.right>=t.right-5 && b.bottom>=t.bottom-5;})));
       const names=await page.locator("#initiative button").allTextContents();
       assert.equal(names.length,8);
       assert.ok(names.every((name,i)=>name.includes(before.players[before.turnOrder[i]].name)));
       const timer=await page.locator("#turn-clock").boundingBox();
       assert.ok(Math.abs(timer.x+timer.width/2-viewport.width/2)<1);
-      await page.click("#battle-guide");
+      assert.equal(await page.isVisible("#battle-guide"),viewport.width<960);
+      if(viewport.width<960){
+        await page.click("#battle-guide");
       await page.waitForSelector("#help-dialog:visible");
       assert.ok(await page.locator("#guide-start").evaluate(el=>el.getBoundingClientRect().top<innerHeight));
       await page.keyboard.press("Escape");
+      }else assert.ok(await page.isVisible("#field-icons"));
       await page.click("#board .player-tile:not(.is-current)");
       assert.equal((await read()).steps,0);
       await page.click("#initiative [aria-current]");

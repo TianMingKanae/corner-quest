@@ -21,7 +21,7 @@ async function check(){
       node.parentElement.append(sample);
       const files=new Map(),styles=[];
       try{
-        for(let id=0;id<144;id++){
+        for(let id=0;id<146;id++){
           sample.className="portrait "+window.CQWardrobe.faceClass(id);
           const style=getComputedStyle(sample);
           const url=style.backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
@@ -38,13 +38,13 @@ async function check(){
       }finally{sample.remove();}
     });
     for(const [id,style] of actual.entries()){
-      const expected=id<56?["/crew.webp","800% 700%"]:
+      const expected=id===108||id>=144?["/harbor-idle.webp","300% 100%"]:id<56?["/crew.webp","800% 700%"]:
         id<84?["/encore.webp","400% 700%"]:
         id<96?["/dancers.webp","400% 300%"]:
         id<108?["/veiled.webp","400% 300%"]:["/cast4.webp","400% 900%"];
       assert.deepEqual(style,expected,"Board portrait "+id);
     }
-    console.log("Verified 144 board portraits");
+    console.log("Verified 146 board portraits");
   }finally{
     await browser.close();
     server.close();

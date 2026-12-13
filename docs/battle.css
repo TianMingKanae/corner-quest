@@ -198,9 +198,13 @@ html[data-theme=dark] .desk-box {background:#302b36;color:#ede2d0;border-color:#
 #cube-controls:not([hidden]) {position:absolute;bottom:5px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:3px;white-space:nowrap;border:1px solid #b09b75;border-radius:9px;padding:4px;background:#342e3e;color:#fff3d4;font:600 12px system-ui}
 #cube-controls span {padding:0 4px}#cube-controls button {padding:4px;min-width:26px;border-radius:5px;color:inherit;background:#51465c;border:0;cursor:pointer}
 
-#target-bar:not([hidden]) {display:flex;flex:none;align-items:center;justify-content:center;gap:1rem;padding:3px 8px;background:#403649;color:#fff3df;border-bottom:1px solid #ae9369;font-size:14px}
-#cancel-target {padding:5px 14px;min-height:34px;border-radius:6px;border:1px solid #dfbf83;background:#f6deb0;color:#33283a;font-weight:700;cursor:pointer}
+#play-screen .battle-rail #cancel-target {
+  grid-column:1;justify-self:start;color:#ffe0a6;font-weight:750;text-decoration:underline;
+  text-underline-offset:4px;white-space:normal;line-height:1.2
+}
+#play-screen #cancel-target[hidden]{display:none}
 #cancel-target:focus-visible {outline:2px solid white;outline-offset:2px}
+@media(min-width:960px){#play-screen #battle-guide{display:none}}
 
 /* Public turn sequence and board tokens */
 #play-screen {--hud:#29223d;--trim:#b69864}

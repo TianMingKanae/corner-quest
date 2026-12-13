@@ -348,6 +348,29 @@
 空手時|Starting unarmed|素手のとき|맨손일 때|Empiezas sin armas
 點背包裡的武器，再點射程內的對手攻擊。地圖與生還玩家手中的武器和炸彈全部用盡時，以平手結束。|Select a weapon in your pack, then an opponent in range. If the board and all survivors run out of weapons and bombs, the match is a draw.|バッグの武器を選び、射程内の相手を押すと攻撃します。盤上と生存者の武器・爆弾がすべて尽きると引き分けです。|가방에서 무기를 고른 뒤 사거리 안의 상대를 눌러 공격하세요. 게임판과 생존자의 무기와 폭탄이 모두 떨어지면 무승부입니다.|Elige un arma en la mochila y luego un rival a tu alcance. Si no quedan armas ni bombas en el tablero ni entre los supervivientes, hay empate.
 生命已滿|Full health|HP満タン|체력 최대|Vida completa
+取消施法|Cancel|解除|취소|Cancelar
+這題還要想？我都算完兩種解法了。|Still thinking? I’ve solved it twice already.|まだ考えてるの？もう二通り解けたよ。|아직도 고민해? 난 벌써 두 가지로 풀었는데.|¿Aún pensando? Ya lo resolví de dos maneras.
+才、才沒有很開心。再來一個嘛！|I’m not that excited. One more, please!|べ、別に喜んでないし。もう一個！|기, 기쁜 거 아니거든. 하나만 더!|¡No me hace tanta ilusión! Otro, por favor.
+偷襲學姊？這科你等著重修吧。|Ambushing your senior? See you in summer school.|先輩に不意打ち？再履修だね。|선배를 기습해? 재수강 각이네.|¿Emboscar a tu tutora? Nos vemos en septiembre.
+猜我讓了你幾步？嘻，零步。|Guess how many free moves I gave you. Heh, zero.|何手譲ったと思う？ふふ、ゼロ。|몇 수 봐줬게? 히힛, 하나도 안 봐줬지.|¿Cuántas jugadas te regalé? Je, ninguna.
+剛才是示範錯誤解法。再一局！|That was how NOT to do it. Rematch!|今のは悪い例だよ。もう一戦！|방금은 오답 시범이야. 한 판 더!|Era un ejemplo de cómo perder. ¡Otra partida!
+給我半拍。整座城都能準時。|Give me half a beat and the whole city will be on time.|半拍あれば、街中の時計が合うよ。|반 박자만 줘. 도시의 시간을 맞출게.|Dame medio compás y toda la ciudad será puntual.
+這個齒距，漂亮！|Perfect gears!|見事な歯車！|기어 간격이 예술이야!|¡Qué engranaje!
+嘶，發條咬人。|Ow, the spring bites.|痛っ、ぜんまいに噛まれた。|아야, 태엽이 물었어.|Ay, el muelle muerde.
+分秒不差。|Right on time.|時間ぴったり。|정확히 제시간에.|Justo a tiempo.
+倒撥一格行不行？|Can I turn it back one tick?|一目盛り戻してもいい？|한 칸만 되돌릴까?|¿Puedo atrasarlo un segundo?
+我守著燈，你放心出航。|I’ll tend the light. Sail easy.|灯りは任せて。行ってらっしゃい。|등불은 맡겨. 안심하고 떠나.|Yo cuido el faro. Navega sin miedo.
+留一份給晚歸的人。|Save some for those coming home late.|遅く帰る人の分も残そう。|늦게 올 사람 몫도 남겨 두자.|Guarda algo para quien llegue tarde.
+沒事，船還穩。|We’re still afloat.|大丈夫、船は無事。|괜찮아, 배는 멀쩡해.|Seguimos a flote.
+都回來了。這才叫贏。|Everyone’s back. That’s a win.|皆戻った。それが勝利よ。|다 돌아왔네. 이게 승리지.|Volvieron todos. Eso es ganar.
+先清點人數，再談輸贏。|Head count first. Scores later.|勝敗より、まず点呼。|인원부터 확인해. 승패는 나중에.|Primero contamos a la gente. Luego los puntos.
+女角|Women|女性|여성|Mujeres
+角色性別|Gender|性別|성별|Género
+緹娜|Tina|ティナ|티나|Tina
+瑪蓮|Marlene|マレーネ|마를렌|Marlene
+鐘錶修復師|Watch restorer|時計修復師|시계 복원가|Restauradora de relojes
+燈塔守望長|Head lighthouse keeper|灯台長|등대지기장|Jefa del faro
+約有 2% 的蓋牌是陷阱。踩中損失 1 血，護盾可以抵擋。偵察可提前發現陷阱。|About 2% of hidden cards are traps. Stepping on one costs 1 HP unless shielded. Scan to reveal them.|伏せ札の約2%が罠です。踏むとHPが1減ります。盾で防げ、偵察で見つけられます。|숨은 카드의 약 2%가 함정입니다. 밟으면 체력 1을 잃습니다. 방패로 막거나 정찰로 발견할 수 있습니다.|Un 2% de las cartas ocultas son trampas. Pierdes 1 de vida al pisarlas sin escudo. Explora para detectarlas.
 取消施法，改走一步|Cancel and walk|解除して歩く|취소하고 걷기|Cancelar y caminar
 取消選取|Cancel selection|選択を解除|선택 취소|Cancelar selección
 武器圖鑑|Weapon guide|武器図鑑|무기 도감|Guía de armas
