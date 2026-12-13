@@ -41,19 +41,19 @@ function play(seed, weights, training, seat, count, shape, compact=false) {
   while (!s.over && (me.alive || !training)) {
     if (s.steps>3000) throw Error("Match did not terminate");
     if (s.turn!==seat) {
-      if(!E.action(s,E.aiAction(s,rng)).ok)throw Error("Invalid classic bot action");
+      if(!E.action(s,E.aiAction(s,rng),map).ok)throw Error("Invalid classic bot action");
       continue;
     }
     if(!training){
       const move=policy.choose(E,s,weights,actor);
-      if(!E.action(s,move).ok)throw Error("Invalid evaluation action");
+      if(!E.action(s,move,map).ok)throw Error("Invalid evaluation action");
       continue;
     }
     const phase = Math.min(5,Math.floor(s.round/5));
     if(history.length)history.at(-1).reward += .21*(strength()-before);
     const {action,gradient}=sample(policy.scoreActions(E,s,weights),actor);
     const hp=enemyHP(), start=strength(), kills=me.kills;
-    if(!E.action(s,action).ok)throw Error("Invalid sampled action");
+    if(!E.action(s,action,map).ok)throw Error("Invalid sampled action");
     before=strength();
     const reward=.22*(hp-enemyHP())+.32*(me.kills-kills)+.19*(before-start)-.008;
     history.push({phase,gradient,reward});

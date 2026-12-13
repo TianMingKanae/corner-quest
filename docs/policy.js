@@ -92,11 +92,12 @@
         d>1 && p.items.teleport && E.canLand(s,p,tile,"teleport")?"teleport":null;
       if(!item && (d!==1 || !E.canLand(s,p,tile,"move")))continue;
       const kind=tile.revealed?tile.type:null;
+      const pile=kind && tile.extra || [];
       const action=item?{type:"item",item}:{type:"move"};
       add({...action,x:tile.x,y:tile.y},tile,{
         newTile:!tile.revealed, unarmedExplore:!armed && !tile.revealed,
-        visibleWeapon:!!E.WEAPONS[kind] || kind==="bomb",
-        visibleHealth:kind==="shield" || kind==="heart",
+        visibleWeapon:!!E.WEAPONS[kind] || kind==="bomb" || pile.some(k=>E.WEAPONS[k]||k==="bomb"),
+        visibleHealth:kind==="shield" || kind==="heart" || pile.some(k=>k==="heart"||k==="shield"),
         visibleSupply:!!kind && kind!=="empty", relocate:!!item
       });
     }

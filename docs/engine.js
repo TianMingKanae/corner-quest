@@ -77,7 +77,7 @@
       icon: "jump",
       desc: "向上下左右跳兩格，可越過石頭，只翻落點",
     },
-    rock: { name: "石頭", icon: "rock" },
+    rock: { name: "石頭", icon: "rock", desc: "無法通行。可跳過或用炸彈清除。" },
     empty: { name: "空地", icon: "leaf" },
     potion: { name: "生命藥水", icon: "potion", desc: "回復 2 格生命" },
     medkit: { name: "醫療包", icon: "medkit", desc: "回復全部生命" },
@@ -444,19 +444,62 @@
     if (mode === "jump") return d === 2 && (s.sides===9 ? [[0,-1],[1,0],[0,1],[-1,0]].some(([dx,dy])=>{const q=step(s,p,dx,dy,2);return q.x===t.x&&q.y===t.y;}) : t.x === p.x || t.y === p.y);
     return mode === "move" && d === 1;
   }
-  function hurt(s, p, damage, source, pierce = false) {
+  // A surface diagonal is shared by two adjacent cardinal neighbours.
+  // This also folds correctly across a cube edge without using the flat net.
+  function scatter(s,p,rng){
+    const bag=p.weapons.splice(0);
+    p.weapon=null;
+    for(const key of Object.keys(p.items)){
+      for(let n=0;n<Math.min(p.items[key],s.tiles.length+1);n++)bag.push(key);
+      p.items[key]=0;
+    }
+    if(!bag.length)return;
+    const origin=tileAt(s,p.x,p.y),near=new Set([origin]);
+    if(s.sides===9){
+      const ring=neighbors(s,p);
+      for(let i=0;i<4;i++){
+        const a=ring[i],b=ring[(i+1)%4];
+        near.add(tileAt(s,a.x,a.y));
+        for(const t of neighbors(s,a))if(distance(t,b,s)===1)near.add(tileAt(s,t.x,t.y));
+      }
+    }else{
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)near.add(tileAt(s,p.x+dx,p.y+dy));
+    }
+    const cells=[...near].filter(t=>t && t.type!=="rock" && t.type!=="trap" && !occupant(s,t.x,t.y));
+    if(!cells.length)return;
+    function shuffle(list){
+      for(let i=list.length-1;i>0;i--){
+        const j=Math.floor(rng()*(i+1));
+        [list[i],list[j]]=[list[j],list[i]];
+      }
+    }
+    shuffle(bag);shuffle(cells);
+    const count=Math.min(9,bag.length);
+    for(let i=0;i<count;i++){
+      const t=cells[i%cells.length];
+      if(t.type!=="empty")(t.extra??=[]).push(t.type);
+      t.type=bag[i];t.revealed=true;t.dropped=true;
+    }
+    log(s,p.name+" 掉落 "+count+" 件裝備。","discovery",p.id);
+  }
+  function hurt(s, p, damage, source, pierce = false, rng = Math.random) {
     const absorbed = pierce ? 0 : Math.min(p.armor, damage);
     p.armor -= absorbed;
     p.hp = Math.max(0, p.hp - damage + absorbed);
     if (absorbed) log(s, `${p.name} 的護盾吸收 ${absorbed} 點傷害。`, "normal", p.id);
     if (p.hp === 0) {
       p.alive = false;
+      scatter(s,p,rng);
       if (source && source.id !== p.id) source.kills++;
       log(s, `${p.name} 已被淘汰。`, "danger", p.id);
     }
   }
-  function pickup(s, p, t) {
-    const type = t.type;
+  function pickup(s, p, t, rng) {
+    const contents=[t.type,...(t.extra||[])];
+    t.type="empty";delete t.extra;delete t.dropped;
+    for(const type of contents)collect(s,p,type,rng);
+  }
+  function collect(s,p,type,rng){
     if (type === "empty" || type === "rock") return;
     if (WEAPONS[type]) {
       p.weapons.push(type);
@@ -471,12 +514,18 @@
       log(s, `${p.name} 獲得護盾，目前護甲 ${p.armor}。`, "discovery", p.id);
     } else if (type === "trap") {
       log(s, `${p.name} 踩中陷阱，受到 1 點傷害。`, "danger", p.id);
-      hurt(s, p, 1);
+      hurt(s, p, 1, null, false, rng);
     } else {
       p.items[type] = (p.items[type] || 0) + 1;
       log(s, `${p.name} 拾取了${ITEMS[type].name}。`, "discovery", p.id);
     }
-    t.type = "empty";
+  }
+  // Keep the opening grace period. Later waves allow fewer turns, but
+  // never less than the measured escape route around obstacles.
+  function interval(stage,total,travel){
+    if(stage===1)return Math.max(10,travel+2);
+    const progress=(stage-1)/total;
+    return Math.max(travel,4-Math.floor(4*progress));
   }
   function planStorm(s,rng){
     const bounds={left:0,right:s.width-1,top:0,bottom:s.height-1};
@@ -501,7 +550,7 @@
         const paths=distances(reachable.filter(t=>depths[t.y*s.width+t.x]<=radius));
         const retreat=reachable.filter(t=>depths[t.y*s.width+t.x]===radius+1);
         const travel=Math.max(0,...retreat.map(t=>paths.get(t)));
-        plan.push({round:plan.at(-1).round+Math.max(plan.length===1?10:4,travel+2),radius,...bounds});
+        plan.push({round:plan.at(-1).round+interval(plan.length,max-1,travel),radius,...bounds});
       }
       return plan;
     }
@@ -520,12 +569,12 @@
       const dist=distances(safe);
       let travel=0;
       for(const t of reachable)if(!zoneDistance(previous,t))travel=Math.max(travel,dist.get(t));
-      const round=plan.at(-1).round+Math.max(plan.length===1?10:4,travel+2);
+      const round=plan.at(-1).round+interval(plan.length,s.width+s.height-4,travel);
       plan.push({round,...bounds});
     }
     return plan;
   }
-  // At round 8 the first outer row/column becomes fog. The centre never disappears.
+  // Old saves without a plan use the original fixed schedule.
   function zone(s,round=s.round){
     if(s.stormPlan)return s.stormPlan.findLast(stage=>stage.round<=round)||s.stormPlan[0];
     const layer=round<8?0:1+Math.floor((round-8)/4);
@@ -549,7 +598,7 @@
     s.players.forEach((p,i)=>Object.assign(p,starts[i]));
     s.turnOrder=shuffle(s.players.map(p=>p.id));s.turn=s.turnOrder[0];
   }
-  function advanceTurn(s){
+  function advanceTurn(s,rng=Math.random){
     do {
       const next=((s.turnOrder?s.turnOrder.indexOf(s.turn):s.turn)+1)%s.players.length;
       s.turn=s.turnOrder?s.turnOrder[next]:next;
@@ -561,6 +610,7 @@
           if(["left","right","top","bottom","radius"].some(k=>bounds[k]!==previous[k]))log(s,"安全區縮小了！","danger");
           for(const p of s.players)if(p.alive&&zoneDistance(bounds,p,s)){
             p.hp=Math.max(0,p.hp-1);p.alive=p.hp>0;
+            if(!p.alive)scatter(s,p,rng);
             log(s,p.name+(p.alive?" 在霧區失去 1 血。":" 在霧區被淘汰。"),"danger",p.id);
           }
           const alive=s.players.filter(p=>p.alive);
@@ -569,13 +619,13 @@
       }
     }while(!current(s).alive);
   }
-  function finish(s) {
+  function finish(s,rng) {
     s.steps++;
     const alive = s.players.filter((p) => p.alive);
     const exhausted =
       alive.length > 1 &&
       !alive.some((p) => p.weapons.length || p.items.bomb) &&
-      !s.tiles.some((t) => WEAPONS[t.type] || t.type === "bomb");
+      !s.tiles.some((t) => WEAPONS[t.type] || t.type === "bomb" || t.extra?.some(k=>WEAPONS[k]||k==="bomb"));
     if (lastSide(alive) || exhausted) {
       s.over = true;
       s.winner = alive.length && lastSide(alive) ? alive[0].id : null;
@@ -592,9 +642,9 @@
       );
       return;
     }
-    advanceTurn(s);
+    advanceTurn(s,rng);
   }
-  function action(s, a) {
+  function action(s, a, rng=Math.random) {
     if (s.over) return { ok: false, message: "對局已結束，開始新的冒險吧。" };
     const p = current(s);
     let loot = null;
@@ -672,7 +722,7 @@
             `${p.name} 移動至 ${String.fromCharCode(65 + p.x)}${p.y + 1}。`,"normal",p.id,
           );
         if (effect === "pickup") loot = {key:t.type, player:p.id};
-        pickup(s, p, t);
+        pickup(s, p, t, rng);
       }
     } else if (a.type === "attack") {
       const weapon=a.weapon??p.weapon;
@@ -689,7 +739,7 @@
         `${p.name} 以${w.name}攻擊${target.name}，造成 ${w.damage} 點傷害。`,
         "danger",p.id,
       );
-      hurt(s, target, w.damage, p, w.pierce);
+      hurt(s, target, w.damage, p, w.pierce,rng);
       p.weapons.splice(p.weapons.indexOf(weapon), 1);
       p.weapon=p.weapons.includes(weapon)?weapon:p.weapons.at(-1)??null;
       message += " 已消耗一把" + w.name + "。";
@@ -721,6 +771,7 @@
         const t = tileAt(s, a.x, a.y);
         if (!t || distance(p, t,s) > 3)
           return { ok: false, message: "炸彈只能投到 3 格以內的位置。" };
+        p.items.bomb--; // A self-elimination cannot drop the spent bomb.
         let rocks = 0;
         for (const tile of s.tiles)
           if (distance(t, tile,s) <= 1) {
@@ -734,17 +785,18 @@
         for (const target of s.players)
           if (target.alive && (target.id===p.id || !allied(p,target)) && distance(t, target,s) <= 1) {
             log(s, `${target.name} 被爆炸波及，受到 2 點傷害。`, "danger", target.id);
-            hurt(s, target, 2, p);
+            hurt(s, target, 2, p, false, rng);
           }
         message = `轟！炸開 ${rocks} 塊石頭。`;
         effect = "bomb";
       }
-      p.items[a.item]--;
+      if(a.item!=="bomb")p.items[a.item]--;
     } else if (a.type === "pass") {
+      effect="pass";
       message = "休息一下，等待下一次機會。";
       log(s, `${p.name} 結束回合。`, "normal", p.id);
     } else return { ok: false, message: "無效的行動。" };
-    finish(s);
+    finish(s,rng);
     return { ok: true, message, effect, loot };
   }
   function aiAction(s, rng = Math.random) {
@@ -937,7 +989,8 @@
             t.x === i % s.width &&
             t.y === Math.floor(i / s.width) &&
             (ITEMS[t.type] || WEAPONS[t.type] || (t.type==="void" && t.revealed && s.sides>=5)) &&
-            typeof t.revealed === "boolean",
+            typeof t.revealed === "boolean" &&
+            (t.extra==null || (t.revealed && Array.isArray(t.extra) && t.extra.every(k=>Object.hasOwn(WEAPONS,k)||["potion","bomb","medkit","scan","jump","teleport","shield","heart"].includes(k)))),
         ) &&
         s.players.length >= 2 && s.players.length <= MAX_PLAYERS &&
         s.players.every(

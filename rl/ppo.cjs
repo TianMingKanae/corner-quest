@@ -63,7 +63,7 @@ function rollout(seed,kind,weights,critic,index,pool){
     if(s.steps>3000)throw Error("Unfinished match");
     if(s.turn!==p.id){
       const a=opponent(E,s,rivals[s.turn],enemies);
-      if(!E.action(s,a).ok)throw Error("Illegal rival move");
+      if(!E.action(s,a,rnd).ok)throw Error("Illegal rival move");
       continue;
     }
     const x=stateFeatures(s,p);
@@ -71,7 +71,7 @@ function rollout(seed,kind,weights,critic,index,pool){
     const probs=distribution(rows,weights),pick=select(probs,actor);
     const before=quality(),kills=p.kills;
     const damage=rows[pick].x[0];
-    if(!E.action(s,rows[pick].action).ok)throw Error("Illegal move");
+    if(!E.action(s,rows[pick].action,rnd).ok)throw Error("Illegal move");
     const reward=(["survival","cubeSafe"].includes(kind) ? .025 : .1)*damage+.09*(p.kills-kills)-.002;
     steps.push({x,rows,pick,before,reward,prob:probs[pick],v:dot(x,critic)});
   }

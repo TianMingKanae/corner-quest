@@ -9,9 +9,20 @@
     "potion","medkit","bomb","shield","heart",
     "rock","trap","pack","compass","trophy"
   ];
+  // Pixel centres on the 800 px atlas. The painted rows are uneven.
+  const centers=[
+    [87,83],[247,81],[403,82],[568,81],[723,84],
+    [88,239],[241,239],[398,238],[569,239],[720,239],
+    [84,395],[245,393],[398,392],[557,390],[715,396],
+    [82,545],[239,547],[399,544],[558,544],[715,546],
+    [77,705],[238,711],[396,704],[550,702],[718,705]
+  ];
   function relic(key){
     const index=keys.indexOf(key);
-    return index<0?"":`<span aria-hidden="true" class="relic" style="background-position:${index%5*25}% ${Math.floor(index/5)*25}%"></span>`;
+    if(index<0)return "";
+    const [x,y]=centers[index];
+    const pos=n=>((n-80)/640*100).toFixed(4)+"%";
+    return `<span aria-hidden="true" class="relic" style="background-position:${pos(x)} ${pos(y)}"></span>`;
   }
   const levels={easy:"簡單",normal:"一般",hard:"困難",expert:"非常困難",classic:"經典電腦",rl:"強化學習 RL"};
   window.CQArt={relic,level:id=>Object.hasOwn(levels,id)?levels[id]:"電腦"};

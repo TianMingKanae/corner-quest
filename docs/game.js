@@ -256,7 +256,6 @@
   }
   const bagButton = $("pack-shortcut");
   const edgePanels=[
-    {button:$("players-shortcut"),panel:$("players-drawer")},
     {button:bagButton,panel:$("pack")}
   ];
   let hoverPanel=null, previousEdge=null, edgeTimer=null;
@@ -289,8 +288,7 @@
       clearTimeout(edgeTimer);edgeTimer=null;previousEdge=null;return;
     }
     const handle=edgePanels.find(({button})=>button.contains(target));
-    const edge=handle || (event.clientX<8 ? edgePanels[0] :
-      event.clientY>=innerHeight-9 && !target.closest("button") ? edgePanels[1] : null);
+    const edge=handle || (event.clientY>=innerHeight-9 && !target.closest("button") ? edgePanels[0] : null);
     if(!edge){previousEdge=null;queueHoverClose();return;}
     clearTimeout(edgeTimer);edgeTimer=null;
     if(previousEdge===edge)return;
@@ -379,11 +377,17 @@
       const button=document.createElement("button");
       button.type="button";
       button.style.setProperty("--player",p.color);
-      button.title="P"+(p.id+1)+" · "+p.name+" · "+p.hp+"/"+p.maxHp;
+      button.title=p.name+(p.team!=null?" · "+E.teamLabel(p.team):"")+" · "+p.hp+"/"+p.maxHp;
       button.setAttribute("aria-label",button.title);
       if(p.id===state.turn)button.setAttribute("aria-current","step");
       const label=document.createElement("span");
-      label.textContent="P"+(p.id+1);
+      label.textContent=p.name;
+      if(p.team!=null){
+        const team=document.createElement("em");
+        team.textContent=String.fromCharCode(65+p.team);
+        team.className="team-tag team-"+p.team;
+        label.prepend(team);
+      }
       const health=document.createElement("small");
       health.textContent="♥ "+p.hp+(p.armor?" ◇ "+p.armor:"");
       button.innerHTML=portrait(p.id);
@@ -413,12 +417,9 @@
     reactions.observe(state,performance.now());
     scheduleReactions();
     $("style-result").hidden=online && rooms.watching;
-    drawOverview();
+    if($("overview").matches(":popover-open"))drawOverview();
     renderInitiative();
     const roster = online ? state.players.filter(p=>rooms.members.some(m=>m.seat===p.id)) : state.players;
-    $("session-label").innerHTML =
-      `${svg("people")} ${state.mode==="online"?"線上房間 · "+roster.filter(p=>!p.bot).length+" 位真人 · "+roster.filter(p=>p.bot).length+" 位電腦":state.mode==="solo"?"單人冒險 · 你 vs. "+(state.players.length-1)+" AI":"同機對局 · "+state.players.length+" 人"}`;
-    if (rooms.watching) $("session-label").append(" · 觀戰中");
     $("pass-button").hidden = rooms.watching;
     $("again-button").hidden = rooms.watching;
     renderPack(p);
@@ -426,14 +427,11 @@
     $("players").innerHTML = roster
       .map(
         (q) =>
-          `<article data-seat="${q.id}" class="player-card ${q.id === state.turn && !state.over ? "active" : ""} ${!q.alive ? "dead" : ""}" style="--player:${q.color}">${portrait(q.id)}<div class="player-meta"><div class="player-name">${escape(q.name)} ${q.team!=null?`<b class="team-tag team-${q.team}">${E.teamLabel(q.team)}</b>`:""} ${online && rooms.members.some(m=>m.host && m.seat===q.id)?'<span class="host-tag">房主</span>':""} <small>${q.bot && q.strategy?window.CQArt.level(q.strategy):q.rl?"RL":q.bot?"電腦":state.mode==="online"&&q.id===rooms.seat?"你":state.mode === "solo" ? (q.id === 0 ? "你" : "AI") : `P${q.id + 1}`}</small></div>${hearts(q,true)}<small class="player-loc">P${q.id+1} · ${String.fromCharCode(65+q.x)}${q.y+1}</small>${arsenal(q)}</div><span class="player-number">0${q.id + 1}</span>${q.id === state.turn && !state.over ? '<span class="turn-badge">行動中</span>' : ""}${!q.alive ? '<span class="turn-badge">已淘汰</span>' : ""}</article>`,
+          `<article data-seat="${q.id}" class="player-card ${q.id === state.turn && !state.over ? "active" : ""} ${!q.alive ? "dead" : ""}" style="--player:${q.color}">${portrait(q.id)}<div class="player-meta"><div class="player-name">${escape(q.name)} ${q.team!=null?`<b class="team-tag team-${q.team}">${E.teamLabel(q.team)}</b>`:""} ${online && rooms.members.some(m=>m.host && m.seat===q.id)?'<span class="host-tag">房主</span>':""} <small>${q.bot && q.strategy?window.CQArt.level(q.strategy):q.rl?"RL":q.bot?"電腦":state.mode==="online"&&q.id===rooms.seat?"你":state.mode === "solo" ? (q.id === 0 ? "你" : "AI") : ""}</small></div>${hearts(q,true)}<small class="player-loc">${String.fromCharCode(65+q.x)}${q.y+1}</small>${arsenal(q)}</div>${q.id === state.turn && !state.over ? '<span class="turn-badge">行動中</span>' : ""}${!q.alive ? '<span class="turn-badge">已淘汰</span>' : ""}</article>`,
       )
       .join("");
     $("board-size").textContent = `${E.SHAPES[state.sides||4]} · ${state.sides===9?state.width/3:state.width} × ${state.sides===9?state.width/3:state.height}`;
     $("center-pawn").disabled=state.over;
-    $("active-name").textContent="P"+(p.id+1)+" · "+p.name;
-    $("round-label").textContent =
-      `第 ${String(state.round).padStart(2, "0")} 回合`;
     const vertical=portraitLayout.matches && state.width>state.height && state.sides!==9;
     const columns=vertical?state.height:state.width, rows=vertical?state.width:state.height;
     viewport.classList.toggle("vertical-map",vertical);
@@ -478,17 +476,19 @@
         if (bomb) classes += " bomb-range";
         if (recent && recent.x === t.x && recent.y === t.y)
           classes += recent.effect === "bomb" ? " boom" : " recent";
-        const label = `${String.fromCharCode(65 + t.x)}${t.y + 1}，${q ? `${q.name}${q.team!=null?"，"+E.teamLabel(q.team):""}，${q.hp} 格生命` : covered ? "未探索卡片" : (E.WEAPONS[t.type] || E.ITEMS[t.type]).name}${movable ? "，可移動" : ""}${target ? "，可攻擊" : inRange ? "，射程內" : ""}`;
+        const label = `${String.fromCharCode(65 + t.x)}${t.y + 1}，${q ? `${q.name}${q.team!=null?"，"+E.teamLabel(q.team):""}，${q.hp} 格生命` : covered ? "未探索卡片" : [t.type,...(t.extra||[])].map(k=>(E.WEAPONS[k]||E.ITEMS[k]).name).join("、")}${movable ? "，可移動" : ""}${target ? "，可攻擊" : inRange ? "，射程內" : ""}`;
+        if(t.dropped && !q)classes+=" dropped";
         const content = q
-          ? `<span class="portrait ${faceClass(q.id)}" data-emote-seat="${q.id}" aria-hidden="true"></span><span class="pawn-number" data-number="${q.id+1}">P${q.id + 1}${q.team!=null?"·"+String.fromCharCode(65+q.team):""}</span>`
+          ? `<span class="portrait ${faceClass(q.id)}" data-emote-seat="${q.id}" aria-hidden="true"></span>${q.team==null?"":`<span class="team-flag team-${q.team}">${String.fromCharCode(65+q.team)}</span>`}`
           : covered
             ? svg("cardback", "card-symbol")
             : t.type === "empty"
               ? '<span class="floor-mark">·</span>'
-              : relic(t.type);
+              : relic(t.type)+(t.extra?.length?`<span class="pile-count">×${t.extra.length+1}</span>`:"");
         return `<button class="${classes}" data-x="${t.x}" data-y="${t.y}" aria-label="${escape(label)}" ${q ? `data-player="${q.id}" style="--player:${q.color}"` : `title="${escape(label)}"`} ${!q && !isHuman && !(state.over&&revealRemaining) ? "disabled" : ""}>${content}${movable ? '<span class="tile-indicator"></span>' : ""}</button>`;
       });
     const cube=state.sides===9,board=$("board");
+    if(viewport.classList.contains("cube-view")!==cube)setBoardZoom(100);
     viewport.classList.toggle("cube-view",cube);$("cube-controls").hidden=!cube;
     if(cube){
       const n=state.width/3,faces=Array.from({length:6},()=>[]);
@@ -500,14 +500,6 @@
       updateFaceButtons(viewer);
       if(focus!==lastCubeFocus){faceCamera(cubeFace(viewer),true);lastCubeFocus=focus;}
     }else{lastCubeFocus=null;board.innerHTML=tileMarkup.join("");}
-    const own=rooms.watching?p:online?state.players[rooms.seat]:state.mode==="solo"?state.players[0]:p;
-    const illustration=$("own-illustration");
-    const focus=own && portraits[own.id];
-    illustration.hidden=focus==null || rooms.watching || state.mode==="local" || (online && rooms.seat!==own?.id);
-    if(!illustration.hidden)window.CQWardrobe.illustrate(illustration,focus);
-    const card=own && $("players").querySelector(`[data-seat="${own.id}"]`);
-    $("own-status").replaceChildren(...(card?[card.cloneNode(true)]:[]));
-    $("own-title").textContent=rooms.watching||state.mode==="local"?"目前行動者":"我的狀態";
     viewport.style.setProperty("--columns",columns);
     viewport.style.setProperty("--rows",rows);
     if(inspectedPlayer!==null)refreshPawnStatus();
@@ -543,7 +535,7 @@
               ? state.players.some((q) => E.canAttack(state, p, q, weapon))
                 ? "對手在射程內！點擊橘色格子發動攻擊。"
                 : "目前沒有可攻擊的對手。先探索，或切換射程更遠的武器。"
-              : `${state.mode === "local" ? `輪到玩家 ${p.id + 1}。` : ""}點擊相鄰的藍色格子，翻牌並移動。`;
+              : `${state.mode === "local" ? `輪到 ${p.name}。` : ""}點擊相鄰的藍色格子，翻牌並移動。`;
     $("hint").innerHTML = svg("info") + `<span>${mode==="attack" && isHuman ? escape(E.WEAPONS[weapon]?.name||"")+" · " : ""}${escape(hint)}</span>`;
     const targeting=isHuman && mode!=="move";
     $("target-bar").hidden=!targeting;
@@ -558,13 +550,13 @@
       const winner = state.winner === null ? null : state.players[state.winner];
       $("winner-faces").innerHTML=state.players.map(q=>{
         const face=reactions.current(q.id,performance.now());
-        return `<span class="result-face ${face}"><i class="crew-face ${window.CQWardrobe.faceClass(portraits[q.id],face)}" aria-hidden="true"></i><b>${face==="win"?"★ ":""}P${q.id+1}</b></span>`;
+        return `<span class="result-face ${face}"><i class="crew-face ${window.CQWardrobe.faceClass(portraits[q.id],face)}" aria-hidden="true"></i><b>${face==="win"?"★ ":""}${escape(q.name)}</b></span>`;
       }).join("");
       $("winner-title").textContent = winner
         ? (winner.team!=null?E.victory(winner)+" 獲勝！":`${winner.name}，最後的贏家。`)
         : "本局平手。";
       $("winner-text").textContent =
-        `探索 ${revealed} 張卡片，歷經 ${state.round} 回合。${winner && winner.team!=null ? E.victory(winner)+" 獲勝！" : winner ? `玩家 ${winner.id + 1} 以 ${winner.hp} 格生命贏得勝利。` : escape(state.logs[0]?.text || "本局平手。")}`;
+        `探索 ${revealed} 張卡片，歷經 ${state.round} 回合。${winner && winner.team!=null ? E.victory(winner)+" 獲勝！" : winner ? `${winner.name} 以 ${winner.hp} 格生命贏得勝利。` : escape(state.logs[0]?.text || "本局平手。")}`;
       $("result-summary").textContent = $("winner-title").textContent + " 查看結算";
     }
   }
@@ -635,13 +627,13 @@
       for(const q of occupants){
         const pin=document.createElement("b");
         pin.style.setProperty("--pin",q.color);
-        pin.textContent=String(q.id+1);
+        pin.textContent=q.team==null?Array.from(q.name)[0]:String.fromCharCode(65+q.team);
         if(q.id===focus.id)pin.className="mine";
         pins.append(pin);
       }
       button.querySelector("small")?.remove();
       button.append(pins);
-      button.title=[...occupants.map(q=>"P"+(q.id+1)+" · "+q.name),
+      button.title=[...occupants.map(q=>q.name),
         targets.length?window.CQLang.t("可選格數")+" "+targets.length:""].filter(Boolean).join(" / ");
     }
     markFront();
@@ -672,21 +664,29 @@
     const button=e.target.closest("[data-face]");if(button)faceCamera(Number(button.dataset.face));
   };
   viewport.addEventListener("pointerdown",e=>{
-    if(state.sides!==9||!e.isPrimary||e.button!==0||e.target.closest("#cube-controls"))return;
-    viewport.classList.add("rotating");
-    blockClick=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,pitch,yaw};
+    if(!e.isPrimary||e.button!==0||e.target.closest("#cube-controls"))return;
+    blockClick=false;
+    const pan=state.sides!==9;
+    if(pan && zoom<=100)return;
+    viewport.classList.add(pan?"panning":"rotating");
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,pitch,yaw,pan,left:viewport.scrollLeft,top:viewport.scrollTop};
   });
   window.addEventListener("pointermove",e=>{
     if(!drag||e.pointerId!==drag.id)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!blockClick&&Math.hypot(dx,dy)<5)return;
     if(!blockClick){viewport.setPointerCapture(e.pointerId);hidePawnStatus();}
+    if(drag.pan){
+      blockClick=true;
+      viewport.scrollTo(drag.left-dx,drag.top-dy);
+      return;
+    }
     viewport.classList.remove("straight");
     blockClick=true;yaw=drag.yaw+dx*.55;pitch=Math.max(-90,Math.min(90,drag.pitch-dy*.55));rotateCube();
   });
   function endRotation(e){
     if(drag?.id!==e.pointerId)return;
-    viewport.classList.remove("rotating");
+    viewport.classList.remove("rotating","panning");
     drag=null;
   }
   window.addEventListener("pointerup",endRotation);window.addEventListener("pointercancel",endRotation);
@@ -736,24 +736,35 @@
   viewport.addEventListener("scroll",hidePawnStatus,{passive:true});
   window.addEventListener("resize",hidePawnStatus);
   function setBoardZoom(value){
-    zoom=Math.max(50,Math.min(100,value));
+    const cx=(viewport.scrollLeft+viewport.clientWidth/2)/viewport.scrollWidth;
+    const cy=(viewport.scrollTop+viewport.clientHeight/2)/viewport.scrollHeight;
+    zoom=Math.max(50,Math.min(250,value));
+    viewport.classList.toggle("zoomed",zoom>100 && state.sides!==9);
     viewport.style.setProperty("--scale",zoom/100);
-    $("zoom-reset").textContent=zoom+"%";$("zoom-out").disabled=zoom===50;$("zoom-in").disabled=zoom===100;
+    $("zoom-reset").textContent=zoom+"%";$("zoom-out").disabled=zoom===50;$("zoom-in").disabled=zoom===250;
+    if(state.sides!==9 && zoom>100)viewport.scrollTo(cx*viewport.scrollWidth-viewport.clientWidth/2,cy*viewport.scrollHeight-viewport.clientHeight/2);
+    else viewport.scrollTo(0,0);
     hidePawnStatus();
   }
-  $("zoom-out").onclick=()=>setBoardZoom(zoom-10);
-  $("zoom-in").onclick=()=>setBoardZoom(zoom+10);
+  $("zoom-out").onclick=()=>setBoardZoom(zoom-25);
+  $("zoom-in").onclick=()=>setBoardZoom(zoom+25);
   $("zoom-reset").onclick=()=>setBoardZoom(100);
   $("map-shortcut").onclick=()=>{$("menu-drawer").hidePopover();$("overview").showPopover();};
   $("center-pawn").onclick=()=>{
     $("menu-drawer").hidePopover();
     if(state.sides===9)faceCamera(cubeFace(E.current(state)));
-    const pawn=$("board").querySelector(".is-current");if(pawn)inspectPawn(pawn);
+    const focus=E.current(state);
+    locate(focus.x,focus.y);
+    inspectPawn($("board").querySelector(".is-current"));
   };
   function locate(x,y){
     const tile=$("board").querySelector(`[data-x="${x}"][data-y="${y}"]`);
     if(!tile)return;
     if(state.sides===9)faceCamera(cubeFace({x,y}));
+    else if(zoom>100){
+      const a=viewport.getBoundingClientRect(),b=tile.getBoundingClientRect();
+      viewport.scrollBy(b.left+b.width/2-a.left-a.width/2,b.top+b.height/2-a.top-a.height/2);
+    }
     if($("overview").matches(":popover-open"))$("overview").hidePopover();
 
     tile.animate([{outline:"3px solid #ffd87b",outlineOffset:"-3px"},{outline:"0 solid transparent"}],{duration:900});
@@ -777,15 +788,14 @@
       if(p.alive){
         const x=(p.x+.5)*cell,y=(p.y+.5)*cell;
         ctx.fillStyle="#292333";ctx.strokeStyle=p.color;ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fill();ctx.stroke();
-        ctx.fillStyle="#fff";ctx.font="bold 21px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(p.id+1),x,y+1);
+        ctx.fillStyle="#fff";ctx.font="bold 21px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(Array.from(p.name)[0],x,y+1);
       }
       const button=document.createElement("button"),badge=document.createElement("b"),label=document.createElement("span"),position=document.createElement("small");
       button.type="button";button.disabled=!p.alive;button.style.setProperty("--player",p.color);
-      badge.textContent="P"+(p.id+1);label.textContent=p.name;
+      badge.textContent=p.team==null?"●":String.fromCharCode(65+p.team);label.textContent=p.name;
       position.textContent=p.alive?String.fromCharCode(65+p.x)+(p.y+1):"已淘汰";
       button.append(badge,label,position);button.onclick=()=>locate(p.x,p.y);roster.append(button);
     }
-    const mini=$("mini-canvas");mini.width=map.width;mini.height=map.height;mini.getContext("2d").drawImage(map,0,0);
   }
   $("overview").addEventListener("toggle",event=>{if(event.newState==="open")drawOverview();});
   $("overview-map").onclick=event=>{
@@ -858,7 +868,11 @@
 
     }else perform({type:"item",item:key});
   });
-  $("pass-button").addEventListener("click", () => perform({ type: "pass" }));
+  $("pass-button").addEventListener("click", () => {
+    closeHoverPanel();
+    selectedWeapon=null;
+    perform({ type: "pass" });
+  });
   $("sound-button").innerHTML = svg("mute");
   $("sound-button").addEventListener("click", () => {
     sound = !sound;
@@ -891,7 +905,7 @@
     const previous=Array.from(list.querySelectorAll("select"),s=>s.value);
     list.replaceChildren(...Array.from({length:count},(_,i)=>{
       const label=document.createElement("label"),select=document.createElement("select");
-      label.textContent="P"+(i+1)+" ";
+      label.textContent=E.NAMES[i]+" ";
       for(let n=0;n<4;n++)select.add(new Option(E.teamLabel(n),n));
       select.value=previous[i]??String(i%2);label.append(select);return label;
     }));
@@ -959,6 +973,11 @@
     tone("pickup");
     toast("新的冒險開始了。祝你好運！");scheduleAI();
   });
+  $("battle-guide").onclick=()=>{
+    closeHoverPanel();
+    $("help-dialog").showModal();
+    $("guide-start").scrollIntoView({block:"start"});
+  };
   $("help-button").addEventListener("click", () => {
     clearTimeout(timer);
     $("help-dialog").showModal();
@@ -968,6 +987,24 @@
   $("deck-dialog").addEventListener("close", scheduleAI);
   $("wardrobe").addEventListener("close",scheduleAI);
   window.addEventListener("cq-look",()=>{if(home.hidden && state.mode!=="online")render();});
+  const fieldIcons=$("field-icons");
+  for(const [key,item] of Object.entries({...E.WEAPONS,...E.ITEMS})){
+    if(key==="empty")continue;
+    const button=document.createElement("button");
+    button.type="button";
+    button.title=item.name;
+    button.setAttribute("aria-label",item.name);
+    button.setAttribute("aria-pressed","false");
+    button.innerHTML=relic(key);
+    button.onclick=()=>{
+      fieldIcons.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed","false");
+      button.setAttribute("aria-pressed","true");
+      const detail=E.WEAPONS[key]?"傷害 "+item.damage+" / "+E.rangeLabel(item):item.desc;
+      $("field-detail").innerHTML="<b>"+item.name+"</b><span>"+detail+"</span>";
+    };
+    fieldIcons.append(button);
+  }
+  fieldIcons.firstElementChild.click();
   $("item-guide").innerHTML = Object.entries(E.WEAPONS)
     .map(
       ([key, w]) =>

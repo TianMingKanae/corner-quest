@@ -31,6 +31,7 @@
     const scarce=mine.attacks.length<2 || mine.reach<3;
     const loot=t=>{
       if(!t.revealed)return 0;
+      if(t.extra)return Math.min(3,[t.type,...t.extra].reduce((sum,type)=>sum+loot({type,revealed:true}),0));
       if(t.type==="heart")return p.maxHp<8?1.5:0.4;
       if(t.type==="shield")return p.armor<4?1.5:0;
       if(t.type==="medkit"||t.type==="potion")return supplies<7?1:.4;
@@ -84,7 +85,7 @@
       const around=moving?E.neighbors(s,t).map(n=>E.tileAt(s,n.x,n.y)):[];
       const adjacent=Math.max(0,...around.map(loot));
       const value=moving?loot(t):0;
-      const shield=moving && t.revealed && t.type==="shield"?Math.min(2,4-p.armor):0;
+      const shield=moving && t.revealed && (t.type==="shield" || t.extra?.includes("shield"))?Math.min(2,4-p.armor):0;
       const threat=info.rangeGap;
       const currentDanger=danger+(fog?1:0);
       const safe=currentDanger===0;

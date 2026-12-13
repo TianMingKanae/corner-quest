@@ -19,7 +19,9 @@ test("deployed policies match the selected checkpoints and use only visible terr
     assert.deepEqual(model.weights[level],run.weights||run);
     assert.equal(model.temperature[level],run.temperature||0);
   }
-  const cube=require("../rl/runs/cube.json");
+  const bestCube=require("../rl/cube-qualify.json").ranking[0].key;
+  assert.equal(model.cubeLevels.expert,bestCube);
+  const cube=require("../rl/runs/"+bestCube+".json");
   assert.deepEqual(cube.features,[...base.features,...arena.extras,...arena.surfaceFeatures]);
   assert.deepEqual(model.cubeExpert,cube.checkpoints[4096].weights);
   for(const shape of [4,5,6,7,8,9]){

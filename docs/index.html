@@ -32,9 +32,9 @@
       })();
     </script>
     <title>四隅探險 Corner Quest</title>
-    <link rel="stylesheet" href="style.css?v=cel1" />
-    <link rel="stylesheet" href="battle.css?v=cel1" />
-    <link rel="stylesheet" href="collection.css?v=portraits1" />
+    <link rel="stylesheet" href="style.css?v=field1" />
+    <link rel="stylesheet" href="battle.css?v=field1" />
+    <link rel="stylesheet" href="collection.css?v=field1" />
   <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#362f40"></head>
   <body class="at-home">
     <div class="app-shell">
@@ -105,7 +105,8 @@
             <header class="battle-bar">
               <button type="button" class="battle-home" data-home aria-label="回首頁"><span aria-hidden="true">✣</span> <b>Corner Quest</b></button>
               <span id="board-size"></span>
-              <span id="active-name"></span><span id="round-label"></span><strong id="turn-clock" role="timer" aria-label="回合倒數"></strong>
+              <button type="button" class="guide-open" id="battle-guide" aria-haspopup="dialog">圖鑑</button>
+              <strong id="turn-clock" role="timer" aria-label="回合倒數"></strong>
               <div class="board-scale" role="group" aria-label="棋盤縮放">
                 <button type="button" id="zoom-out" aria-label="縮小棋盤" title="縮小棋盤">−</button>
                 <button type="button" id="zoom-reset" aria-label="恢復預設大小" title="恢復預設大小">100%</button>
@@ -121,8 +122,14 @@
             <div id="initiative" aria-label="行動順序"></div>
             <div id="target-bar" hidden><strong id="target-name"></strong><button type="button" id="cancel-target">取消施法，改走一步</button></div>
             <div class="table-desk">
-              <aside class="table-left"><section class="desk-box"><h2 id="own-title">我的狀態</h2><div id="own-illustration" hidden aria-hidden="true"></div><div id="own-status"></div></section>
-                <section class="desk-box"><h2>小地圖</h2><button type="button" id="mini-open" popovertarget="overview" aria-label="戰場全圖"><canvas id="mini-canvas"></canvas></button></section><section class="desk-box field-summary"><h2>戰場概況</h2><dl><dt>存活玩家</dt><dd id="alive-total"></dd><dt>未翻卡牌</dt><dd id="covered-total"></dd></dl><div id="desk-storm"></div></section></aside>
+              <aside class="table-left">
+                <section class="desk-box field-summary"><h2>戰場概況</h2><dl><dt>存活玩家</dt><dd id="alive-total"></dd><dt>未翻卡牌</dt><dd id="covered-total"></dd></dl><div id="desk-storm"></div></section>
+                <section class="desk-box quick-guide">
+                  <h2>道具圖鑑</h2>
+                  <div id="field-icons"></div>
+                  <div id="field-detail" aria-live="polite"></div>
+                </section>
+              </aside>
             <div class="board-surround"><nav id="cube-controls" hidden aria-label="立體視角"><span>拖曳旋轉</span><button type="button" data-face="0">前</button><button type="button" data-face="1">右</button><button type="button" data-face="2">後</button><button type="button" data-face="3">左</button><button type="button" data-face="4">頂</button><button type="button" data-face="5">底</button><button type="button" id="cube-focus" aria-label="回到角色視角" title="回到角色視角">◎</button></nav><div class="board-sheet">
               <div
                 id="column-labels"
@@ -149,13 +156,12 @@
 <section class="feed-group"><h2>我的動態</h2><ol id="my-feedback"></ol></section><section class="feed-group"><h2>其他玩家</h2><ol id="desk-events"></ol></section></section><div id="desk-chat"></div></aside>
             </div>
           </section>
-          <button id="players-shortcut" class="edge-handle" type="button" aria-controls="players-drawer" aria-expanded="false"><i data-art="people"></i><span>玩家狀態</span></button>
           <nav class="battle-rail" aria-label="對局工具">
-            <button id="pass-button" type="button"><span>結束回合</span></button>
+            <button id="pass-button" type="button"><span>原地待機</span></button>
             <button id="pack-shortcut" class="edge-handle" type="button" aria-controls="pack" aria-expanded="false"><span id="pack-shortcut-icon"></span>背包 <b id="pack-total"></b></button>
             <div class="rail-tools"><button type="button" popovertarget="log-drawer"><i data-art="scan"></i><span>紀錄</span></button><button type="button" popovertarget="menu-drawer"><i data-art="compass"></i><span>選單</span></button></div>
           </nav>
-          <section id="players-drawer" class="battle-drawer" popover aria-labelledby="players-drawer-title"><div class="drawer-head"><h2 id="players-drawer-title">玩家狀態</h2><button type="button" class="home-link" popovertarget="players-drawer" popovertargetaction="hide">返回</button></div><div id="session-label" class="session-label"></div><section id="players" class="players" aria-label="玩家狀態"></section></section>
+          <div id="players" hidden></div>
           <section id="log-drawer" class="battle-drawer" popover aria-labelledby="log-drawer-title"><div class="drawer-head"><h2 id="log-drawer-title">紀錄</h2><button type="button" class="home-link" popovertarget="log-drawer" popovertargetaction="hide">返回</button></div>
             <div id="match-chat"></div><div id="storm-note" class="storm-note"></div>
             <div class="board-footer"><div class="legend"><span><i class="legend-box covered"></i>未探索</span><span><i class="legend-box walkable"></i>可移動</span><span><i class="legend-box target"></i>可攻擊</span></div><span id="exploration"></span></div>
@@ -303,7 +309,11 @@
     </dialog>
     <dialog id="help-dialog">
       <div class="setup-title"><button type="button" class="home-link dialog-back" id="close-help">返回</button><h2>遊戲指南</h2></div>
-      <div class="rules"><p><b>立體探險</b>拖曳方塊，或按下方六個面切換視角。數字代表玩家，藍點標示可移動的面，紅點標示可攻擊的面。按 ◎ 回到角色視角。移動與射程都能跨面。</p><p><b>團隊對戰</b>分成兩至四隊。隊友免受友方武器和炸彈傷害，投彈者仍會受傷。最後仍有人存活的隊伍獲勝。</p>
+      <div class="rules"><p><b>原地待機</b>按下原地待機即可留在目前的格子，結束這次行動。</p>
+        <p><b>淘汰掉落</b>被淘汰時，隨機掉落最多九件武器與道具到周圍九宮格。走上去即可拾取整格物品。</p>
+        <p>放大後可按住棋盤拖曳，點百分比回到全圖。</p>
+        <p><b>加速縮圈</b>後期縮圈間隔逐步縮短，最快每輪一次。繞過岩石需要更多時間時會延後。</p>
+        <p><b>立體探險</b>拖曳方塊，或按下方六個面切換視角。字母或首字代表隊伍或玩家，藍點標示可移動的面，紅點標示可攻擊的面。按 ◎ 回到角色視角。移動與射程都能跨面。</p><p><b>團隊對戰</b>分成兩至四隊。隊友免受友方武器和炸彈傷害，投彈者仍會受傷。最後仍有人存活的隊伍獲勝。</p>
         <p>
           <b>01 / 輪流行動</b
           >玩家從不同的角落出發。每回合選擇移動、攻擊、使用道具或跳過；最後存活的玩家獲勝。
@@ -332,7 +342,7 @@
           >點背包裡的武器，再點射程內的對手攻擊。地圖與生還玩家手中的武器和炸彈全部用盡時，以平手結束。
         </p>
       </div>
-      <h3>武器圖鑑</h3><div id="item-guide" class="item-guide"></div>
+      <h3 id="guide-start">武器圖鑑</h3><div id="item-guide" class="item-guide"></div>
       <h3>補給與奇遇</h3><div id="supply-guide" class="item-guide"></div>
     </dialog>
     <dialog id="winner-dialog">
@@ -373,19 +383,19 @@
       <details id="privacy-policy"><summary>隱私權政策</summary><p>為保留造型解鎖進度，訪客的瀏覽器或已登入帳號的伺服器會另存最多 48 個已完成對局的識別碼。</p><p>訪客的最近對局儲存在此瀏覽器。註冊後，伺服器會儲存帳號、加鹽雜湊的密碼、同意政策的時間與版本，以及最近 20 場對局摘要。</p><p>登入使用必要的 Cookie，最多維持 30 天。對局摘要只供登入此帳號的人查閱。登出後，此裝置會回到訪客模式。</p><p>登入時會短暫記錄嘗試次數以保護帳戶。請使用遊戲專用密碼，目前未提供密碼重設。</p></details>
     </dialog>
     <footer class="game-credits">製作者：陳昱翰 · 版本 2.0.0</footer>
-    <script src="i18n.js?v=cel1"></script>
-    <script src="online-api.js?v=cel1"></script>
-    <script src="engine.js?v=cel1"></script>
-    <script src="policy.js?v=cel1"></script>
-    <script src="rl-model.js?v=cel1"></script>
-    <script src="arena.js?v=cel1"></script>
-    <script src="league-model.js?v=cel1"></script>
-    <script src="collection.js?v=cel1"></script>
-    <script src="wardrobe.js?v=cel1"></script>
-    <script src="chronicle.js?v=cel1"></script>
-    <script src="rooms.js?v=cel1"></script>
-    <script src="profile.js?v=cel1"></script>
-    <script src="reactions.js?v=cel1"></script>
-    <script src="game.js?v=cel1"></script>
+    <script src="i18n.js?v=field1"></script>
+    <script src="online-api.js?v=field1"></script>
+    <script src="engine.js?v=field1"></script>
+    <script src="policy.js?v=field1"></script>
+    <script src="rl-model.js?v=field1"></script>
+    <script src="arena.js?v=field1"></script>
+    <script src="league-model.js?v=field1"></script>
+    <script src="collection.js?v=field1"></script>
+    <script src="wardrobe.js?v=field1"></script>
+    <script src="chronicle.js?v=field1"></script>
+    <script src="rooms.js?v=field1"></script>
+    <script src="profile.js?v=field1"></script>
+    <script src="reactions.js?v=field1"></script>
+    <script src="game.js?v=field1"></script>
   <script src="install.js"></script></body>
 </html>

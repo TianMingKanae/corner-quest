@@ -489,14 +489,6 @@ h1 span {
   max-width: 44px;
   filter: drop-shadow(0 2px 0 #ffffff80);
 }
-.pawn-number {
-  position: absolute;
-  bottom: 3px;
-  right: 4px;
-  font-size: 7px;
-  font-weight: 700;
-  opacity: 0.7;
-}
 .tile.move-option {
   border-color: #70a48b;
   background: #e3edd8;
@@ -1403,11 +1395,6 @@ dialog p {
   .tile.player-tile.is-current {
     outline-width: 1px;
     outline-offset: 1px;
-  }
-  .pawn-number {
-    font-size: 5px;
-    bottom: 1px;
-    right: 2px;
   }
   .tile.move-option .tile-indicator {
     height: 4px;

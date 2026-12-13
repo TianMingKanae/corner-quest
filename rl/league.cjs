@@ -35,7 +35,7 @@ function game(keys,seed,shape,mode){
     const key=keys[s.turn];
     const action=E.current(s).strategy?arena.play(E,base,old,model,s,streams[s.turn])
       :opponent(E,s,entrants[key],streams[s.turn]);
-    if(i>3500 || !E.action(s,action).ok)throw Error(JSON.stringify({keys,seed,shape,action}));
+    if(i>3500 || !E.action(s,action,map).ok)throw Error(JSON.stringify({keys,seed,shape,action}));
   }
   return s.winner;
 }

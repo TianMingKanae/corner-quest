@@ -111,6 +111,19 @@
 可攻擊|Attackable|攻撃可能|공격 가능|Al alcance
 你的行動|Your actions|あなたの行動|내 행동|Tus acciones
 每回合擇一|One per turn|毎ターン1回|턴마다 하나|Una por turno
+原地待機|Stay|待機|대기|Esperar
+圖鑑|Guide|図鑑|도감|Guía
+道具圖鑑|Field guide|アイテム図鑑|아이템 도감|Guía de objetos
+淘汰掉落|Dropped gear|脱落時のドロップ|탈락 시 드롭|Botín al caer
+加速縮圈|Faster fog|加速する霧|가속하는 안개|Niebla acelerada
+按下原地待機即可留在目前的格子，結束這次行動。|Choose Stay to end your turn on this tile.|待機を選ぶと、そのマスでターンを終了します。|대기를 누르면 현재 칸에서 턴을 마칩니다.|Pulsa Esperar para terminar el turno en tu casilla.
+被淘汰時，隨機掉落最多九件武器與道具到周圍九宮格。走上去即可拾取整格物品。|Eliminated players drop up to nine random items in the surrounding 3×3 area. Step on a tile to take everything on it.|脱落すると周囲3×3マスに最大9個の装備をランダムに落とします。移動先の品はまとめて拾えます。|탈락하면 주변 3×3칸에 장비가 무작위로 최대 9개 떨어집니다. 칸 위로 이동하면 전부 줍습니다.|Al caer, dejas hasta nueve objetos al azar en el área de 3×3. Recoges todo lo que haya en la casilla que pisas.
+後期縮圈間隔逐步縮短，最快每輪一次。繞過岩石需要更多時間時會延後。|Fog advances faster late in the game, up to once per round. Detours around rocks allow extra time.|終盤は最短で毎ラウンド霧が迫ります。岩を迂回する時間は確保されます。|후반에는 안개가 최대 매 라운드마다 좁혀 옵니다. 바위를 우회할 시간이 주어집니다.|La niebla avanza cada vez más rápido, hasta una vez por ronda. Los rodeos por rocas dan tiempo extra.
+無法通行。可跳過或用炸彈清除。|Blocks movement. Jump over it or clear it with a bomb.|通行不可。ジャンプで越えるか爆弾で壊せます。|이동을 막습니다. 점프로 넘거나 폭탄으로 없애세요.|Bloquea el paso. Salta por encima o usa una bomba.
+{0} 掉落 {1} 件裝備。|{0} dropped gear ×{1}.|{0}が装備を{1}個落とした。|{0} 님이 장비 {1}개를 떨어뜨렸습니다.|{0} dejó equipo ×{1}.
+輪到 {0}。|{0}'s turn.|{0}の番。|{0}의 차례.|Turno de {0}.
+{0} 以 {1} 格生命贏得勝利。|{0} wins with {1} HP.|{0}がHP{1}で勝利。|{0} 님이 체력 {1}로 승리했습니다.|{0} gana con {1} de vida.
+放大後可按住棋盤拖曳，點百分比回到全圖。|Drag a zoomed board to pan. Select the percentage to reset.|拡大中はドラッグで移動。倍率を押すと全体表示に戻ります。|확대 후 드래그로 이동하고 배율을 누르면 전체 지도로 돌아갑니다.|Arrastra el tablero ampliado para moverte. Pulsa el porcentaje para restablecer la vista.
 結束回合|End turn|ターン終了|턴 종료|Terminar turno
 方向鍵移動 · A 攻擊 · B 炸彈 · Esc 取消|Arrows: move · A: attack · B: bomb · Esc: cancel|矢印：移動 · A：攻撃 · B：爆弾 · Esc：解除|방향키: 이동 · A: 공격 · B: 폭탄 · Esc: 취소|Flechas para moverte · A para atacar · B para la bomba · Esc para cancelar
 冒險紀錄|Adventure log|冒険記録|모험 기록|Diario de aventura
@@ -126,7 +139,7 @@
 立體探險|Cube expedition|キューブ探検|큐브 탐험|Expedición en cubo
 可選格數|Available tiles|選べるマス|선택 가능 칸|Casillas disponibles
 回到角色視角|Focus character|キャラに戻る|캐릭터로 돌아가기|Centrar en el personaje
-拖曳方塊，或按下方六個面切換視角。數字代表玩家，藍點標示可移動的面，紅點標示可攻擊的面。按 ◎ 回到角色視角。移動與射程都能跨面。|Drag to rotate or select one of six faces. Numbers are players. Blue dots show moves and red dots show targets. Press ◎ to refocus. Movement and attacks work across edges.|ドラッグまたは下のボタンで面を切り替えます。数字はプレイヤー、青い点は移動先、赤い点は攻撃先です。◎でキャラに戻ります。面をまたいで移動・攻撃できます。|드래그하거나 아래 여섯 면을 눌러 회전하세요. 숫자는 플레이어, 파란 점은 이동, 빨간 점은 공격 가능한 면입니다. ◎로 돌아가세요. 다른 면으로 이동하거나 공격할 수 있습니다.|Arrastra para girar el cubo o elige una de las seis caras. Los números identifican a los jugadores. Los puntos azules indican movimientos y los rojos, objetivos. Pulsa ◎ para volver a tu personaje. Puedes moverte y atacar de una cara a otra.
+拖曳方塊，或按下方六個面切換視角。字母或首字代表隊伍或玩家，藍點標示可移動的面，紅點標示可攻擊的面。按 ◎ 回到角色視角。移動與射程都能跨面。|Drag to rotate or select one of six faces. Initials identify teams or players. Blue dots show moves and red dots show targets. Press ◎ to refocus. Movement and attacks work across edges.|ドラッグまたは下のボタンで面を切り替えます。頭文字はチームかプレイヤー、青い点は移動先、赤い点は攻撃先です。◎でキャラに戻ります。面をまたいで移動・攻撃できます。|드래그하거나 아래 여섯 면을 눌러 회전하세요. 첫 글자는 팀 또는 플레이어, 파란 점은 이동, 빨간 점은 공격 가능한 면입니다. ◎로 돌아가세요. 다른 면으로 이동하거나 공격할 수 있습니다.|Arrastra para girar el cubo o elige una de las seis caras. Las iniciales identifican equipos o jugadores. Los puntos azules indican movimientos y los rojos, objetivos. Pulsa ◎ para volver a tu personaje. Puedes moverte y atacar de una cara a otra.
 拖曳旋轉|Drag to rotate|ドラッグで回転|드래그하여 회전|Arrastra para girar
 前|Front|前|앞|Frente
 右|Right|右|오른쪽|Der.
@@ -635,7 +648,7 @@ CORNER QUEST|CORNER QUEST|コーナークエスト|코너 퀘스트|CORNER QUEST
     }
   }
   const skip='script,style,svg,#language,#room-language,#setup-language,#room-code,#chat-history p,#chat-notices button,[data-story-text]';
-  const namesIn='.player-name,.current-person,.log-entry,#room-members li,#pack-owner,#pack-title,#hint,#winner-title,#winner-text,#result-summary,#loot-notice,#toast,.tile,#room-error';
+  const namesIn='#initiative,#winner-faces,#overview-roster,.feed-group,.player-name,.current-person,.log-entry,#room-members li,#pack-owner,#pack-title,#hint,#winner-title,#winner-text,#result-summary,#loot-notice,#toast,.tile,#room-error';
   const attrs=["title","aria-label","placeholder"];
   function visit(node){
     if(node.nodeType===Node.TEXT_NODE){
