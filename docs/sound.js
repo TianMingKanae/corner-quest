@@ -303,7 +303,7 @@
     document.addEventListener("click",e=>{
       unlock(e);
       if(e.isTrusted && e.target.closest("button:not(:disabled)") &&
-         !e.target.closest("#board,#audio-panel,#pass-button,#pack-cards,#sound-button,#battle-audio"))play("click");
+         !e.target.closest("#board,#audio-panel,#pack-cards,#sound-button,#battle-audio"))play("click");
     },true);
     document.addEventListener("visibilitychange",()=>{
       if(!ctx)return;

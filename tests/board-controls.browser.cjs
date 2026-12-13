@@ -33,7 +33,11 @@ async function check(){
       await page.waitForSelector("#help-dialog:visible");
       assert.ok(await page.locator("#guide-start").evaluate(el=>el.getBoundingClientRect().top<innerHeight));
       await page.keyboard.press("Escape");
-      await page.click("#pass-button");
+      await page.click("#board .player-tile:not(.is-current)");
+      assert.equal((await read()).steps,0);
+      await page.click("#initiative [aria-current]");
+      assert.equal((await read()).steps,0);
+      await page.click("#board .stay-option");
       const after=await read();
       assert.equal(after.steps,1);
       assert.deepEqual(after.players,before.players);

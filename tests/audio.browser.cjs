@@ -61,7 +61,7 @@ async function check(){
     await page.selectOption("#local-shape","4");
     await page.click("#setup-form [type=submit]");
     await scene("風帆與足跡");
-    await page.click("#pass-button");
+    await page.click("#board .stay-option");
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("corner-quest-v1")).sounds),["pass"]);
     await page.click("#battle-audio");
     assert.equal(await page.inputValue("#music-volume"),"100");

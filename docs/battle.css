@@ -32,7 +32,7 @@ body:not(.at-home) .header {display:none}
 .battle-rail {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;background:var(--hud);color:var(--hud-text);border-top:1px solid var(--trim);padding:3px max(8px,env(safe-area-inset-right)) max(3px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 .rail-tools {grid-column:3;justify-self:end;display:flex;align-items:center;gap:4px}
 .battle-rail button,.battle-rail #pack-shortcut {position:static;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:4px 9px;border:0;border-radius:6px;background:transparent;color:inherit;box-shadow:none;font:600 13px/1.2 system-ui,sans-serif}
-.battle-rail #pass-button {grid-column:1;justify-self:start}.battle-rail #pack-shortcut {grid-column:2;background:#58475b;border:1px solid #af9373;padding-inline:16px}
+.battle-rail #pack-shortcut {grid-column:2;background:#58475b;border:1px solid #af9373;padding-inline:16px}
 .battle-rail i,.edge-handle i,.battle-rail #pack-shortcut-icon {display:grid;place-items:center}
 .battle-rail svg,.battle-rail #pack-shortcut svg,.edge-handle svg {width:18px;height:18px;color:#e6c88f}
 .battle-rail button:hover:not(:disabled),.battle-rail button:focus-visible,.battle-bar button:hover {background:#645264}
@@ -163,8 +163,6 @@ html[data-theme=dark] .board-sheet::before {background:#342f365e;border-color:#b
 }
 .vertical-map .board {grid-auto-flow:column}
 .desk-notes .battle-hint {justify-content:flex-start;flex-wrap:wrap}.desk-notes .hint {padding:0;justify-content:flex-start;text-align:left;min-height:0}
-#my-feedback {font-size:13px;margin:6px 0}#my-feedback:empty{display:none}
-#desk-events .log-entry {padding:4px 0}
 #desk-chat:empty,#desk-chat:has([hidden]) {display:none}
 #desk-chat .chat-panel {padding:10px}#desk-chat .chat-history {max-height:20dvh}
 html[data-theme=dark] .table-desk {background:#211e26}
@@ -178,20 +176,17 @@ html[data-theme=dark] .desk-box {background:#302b36;color:#ede2d0;border-color:#
  .table-left {display:none}.table-right {grid-row:1}.table-desk .board-surround {grid-row:2}
  .desk-notes {display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:8px;padding:5px 8px}
  .desk-notes h2,.desk-notes h2:not(:first-child){font-size:11px;margin:0 0 2px;grid-row:1}
- .desk-notes .battle-hint {grid-row:2;grid-column:1}.desk-notes #my-feedback {grid-column:1;grid-row:3}
- #desk-events {grid-row:2 / span 2;grid-column:2}#desk-events .log-entry {font-size:11px}
- #desk-events .log-entry:nth-child(n+2){display:none}
  #play-screen #pack[popover] {max-height:42dvh}
 }
-@media(max-height:480px){#play-screen #pack[popover]{max-height:32dvh} .desk-box{padding:5px} #desk-events .log-entry:nth-child(n+2){display:none}}
+@media(max-height:480px){#play-screen #pack[popover]{max-height:32dvh} .desk-box{padding:5px}}
 .desk-notes .battle-hint,.desk-notes .hint,.desk-notes .hint span {min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}.desk-notes .hint {flex:1 1 150px}.desk-notes .hint svg {flex:none}
 .desk-notes .feed-group {min-width:0;margin-top:10px;border-top:1px solid #a2907b55;padding-top:7px}
 .feed-group h2 {margin:0}
-.desk-notes .feed-group ol {list-style:none;margin:4px 0 0;padding:0;max-height:18dvh;overflow:auto;overscroll-behavior:contain;font-size:13px;line-height:1.45}
+.desk-notes .feed-group ol {list-style:none;margin:4px 0 0;padding:0;max-height:32dvh;overflow:auto;overscroll-behavior:contain;font-size:13px;line-height:1.45}
 .feed-group li {padding:4px 0;overflow-wrap:anywhere}.feed-group li+li {border-top:1px dotted #ab987855}
 .field-summary dl {display:grid;grid-template-columns:1fr auto;gap:5px;margin:4px 0 8px;font-size:13px}
 .field-summary dd {font-weight:700;margin:0;font-variant-numeric:tabular-nums}#desk-storm {font-size:12px;border-top:1px solid #ad9b8955;padding-top:6px}
-@media(max-width:959px){.desk-notes .battle-hint {grid-row:1;grid-column:1/-1}.desk-notes .feed-group {grid-row:2;margin-top:3px;padding-top:3px}.desk-notes .feed-group ol{max-height:8dvh;font-size:11px}}
+@media(max-width:959px){.desk-notes .battle-hint {grid-row:1;grid-column:1/-1}.desk-notes .feed-group {grid-row:2;grid-column:1/-1;margin-top:3px;padding-top:3px}.desk-notes .feed-group ol{max-height:8dvh;font-size:11px}}
 
 .table-desk .cube-view {position:relative;touch-action:none;user-select:none;cursor:grab;background:radial-gradient(ellipse at center,#85775b28,transparent 66%)}
 .table-desk .cube-view:active {cursor:grabbing}

@@ -739,16 +739,14 @@ body,body :is(button,input,select,textarea),#landing .cover-lead,#landing .field
   box-shadow:0 0 14px #ffa92a22;letter-spacing:.02em
 }
 #play-screen #turn-clock.urgent {background:#ffb597;color:#551b16;border-color:#ff8c58}
-#battle-guide,#play-screen .battle-rail #pass-button {
+#battle-guide {
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   border-radius:7px;padding:5px 12px;line-height:1.4;
   background:#283953;border:1px solid #b89760;color:#ffdfa7;font-weight:650
 }
 #battle-guide::before {content:"";width:14px;height:12px;border:1.5px solid currentColor;
   border-radius:3px;background:linear-gradient(to right,transparent 46%,currentColor 46% 54%,transparent 54%)}
-#play-screen .battle-rail #pass-button:not(:disabled):hover,#battle-guide:hover {background:#5b4536}
-#play-screen .battle-rail #pass-button:disabled {opacity:.52}
-#play-screen .battle-rail #pass-button::before {content:"";width:3px;height:12px;border-inline:3px solid currentColor}
+#battle-guide:hover {background:#5b4536}
 #play-screen .table-desk .board-surround.zoomed {overflow:hidden;touch-action:none;overscroll-behavior:contain;justify-content:flex-start}
 #play-screen .board-surround.panning,#play-screen .board-surround.panning * {cursor:grabbing}
 #play-screen .table-left {scrollbar-width:thin}
@@ -796,7 +794,6 @@ body,body :is(button,input,select,textarea),#landing .cover-lead,#landing .field
   #play-screen #turn-clock {font-size:13px;min-width:0;padding:5px 8px}
   #battle-guide {font-size:12px;padding:4px 7px}
   #play-screen .board-scale button {min-width:26px;padding-inline:3px}
-  #play-screen .battle-rail #pass-button {padding:4px 7px}
   #play-screen #initiative:not([hidden]) {display:flex;flex-wrap:wrap;padding:3px;gap:3px}
   #play-screen #initiative button {max-width:calc(25% - 3px);min-height:29px;border-radius:9px;flex:1 1 21%;padding:2px;justify-content:center}
   #play-screen #initiative button>span {position:static;color:inherit;font-size:11px;background:none;padding:0}
@@ -804,11 +801,10 @@ body,body :is(button,input,select,textarea),#landing .cover-lead,#landing .field
   #play-screen .team-flag {padding-inline:2px}
 }
 @media (max-width:455px) {
-  #battle-guide::before,#play-screen #pass-button::before {display:none}
+  #battle-guide::before {display:none}
   #play-screen #turn-clock {font-size:12px;padding-inline:4px}
   #play-screen .board-scale button {min-width:21px}
   #play-screen .battle-home {min-width:25px}
-  #play-screen .battle-rail #pass-button {padding-inline:4px;font-size:11px}
 }
 @media (max-height:500px) and (orientation:landscape) {
   #play-screen .battle-bar {min-height:32px;padding-block:1px}
@@ -870,4 +866,31 @@ body,body :is(button,input,select,textarea),#landing .cover-lead,#landing .field
 }
 @media (max-height:500px) {
   #audio-panel {inset-block-start:8px;max-height:calc(100dvh - 16px)}
+}
+
+/* Keep personal feedback clear of the turn order and touch controls. */
+#play-screen .tile.stay-option {cursor:pointer}
+#loot-notice {
+  position:fixed;z-index:10;pointer-events:none;
+  right:max(10px,env(safe-area-inset-right));bottom:calc(56px + env(safe-area-inset-bottom) + var(--pack-offset,0px));
+  display:grid;justify-items:end;gap:6px;width:max-content;max-width:calc(100vw - 24px)
+}
+html #loot-notice .loot-card {
+  max-width:100%;min-width:0;gap:9px;padding:10px 14px;overflow-wrap:anywhere;
+  animation-name:notice-arrive
+}
+#loot-notice .loot-card>div {min-width:0}
+#loot-notice .loot-card small {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(178px,46vw)}
+#loot-notice .loot-card b {font:700 19px/1.5 var(--ui-font)}
+#loot-notice .crew-face,html #loot-notice .loot-card i {width:44px;height:44px;flex:none}
+html #loot-notice .hurt {border-color:#fa917c;background:linear-gradient(120deg,#411a2f,#181833)}
+#loot-notice .hurt b {color:#ffac96}
+#loot-notice .hurt .crew-face {box-shadow:0 0 0 2px #ffac96}
+@keyframes notice-arrive {from{transform:translateX(16px);opacity:0}to{transform:none;opacity:1}}
+#desk-events li {padding:5px 6px;border-inline-start:3px solid transparent}
+#desk-events .personal {border-inline-start-color:#c39956;background:#c6995015}
+#desk-events .danger {border-inline-start-color:#e3796f}
+@media(max-height:540px) {
+  #loot-notice .loot-card:not(:last-child) {display:none}
+  html #loot-notice .loot-card {padding:5px 9px}
 }

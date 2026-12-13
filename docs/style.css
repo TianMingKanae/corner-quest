@@ -1717,7 +1717,7 @@ body{background:linear-gradient(150deg,#eeedf6,#faf4eb 64%,#eee9f1)}
 .turn-panel{background:linear-gradient(135deg,#303458,#514778);color:#fff3e8}.turn-panel .hearts{color:#ffb393}.turn-eyebrow,.current-person p,.weapon-stats,.turn-panel .hearts small{color:#d8d4ec}.weapon>svg{color:#ffd5a2}.weapon-select{background:#333250;color:#f1ecff;border-color:#79749c}
 .hint,.pass-button,.action-button.selected,.item-button,.mode-options>label:has(input:checked){background:#eeebf7;border-color:#c9c4df;color:#4d4774}.action-button.selected{background:#e4e5fc;border-color:#908ab7}
 .item-button svg,.item-button small,.item-count,.mini-cross,.round{color:#6a6487}.item-button:hover:not(:disabled),.pass-button:hover:not(:disabled){background:#dfd9f1}
-.arsenal{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px;color:#766c83;font-size:11px}.arsenal span{background:#f1edf5;padding:2px 5px;border-radius:4px;color:#565069}.arsenal .equipped{background:#e2dcf0;color:#42395f}
+.arsenal{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px;color:#766c83;font-size:11px}.arsenal>span{background:#f1edf5;padding:2px 5px;border-radius:4px;color:#565069}.arsenal .equipped{background:#e2dcf0;color:#42395f}
 .storm-note{padding:7px 18px;font-size:12px;background:#f0eaf6;color:#6d517e}.storm-note::before{content:'◈';margin-right:7px}
 #turn-clock{font-variant-numeric:tabular-nums;white-space:nowrap;padding:5px 8px;border-radius:5px;background:#ebe7f6;color:#494066;font-size:12px}
 #turn-clock.urgent{background:#ffdec9;color:#8c3b1d}.chat-panel{border:1px solid #d9d4e0;background:#fffcf8;border-radius:10px;padding:16px}
@@ -1776,7 +1776,7 @@ body{background:linear-gradient(150deg,#eeedf6,#faf4eb 64%,#eee9f1)}
   box-shadow:0 0 0 1px #987e59,0 2px 4px #30243a26;
 }
 .player-meta {min-width:0}.player-name {overflow-wrap:anywhere}
-.arsenal span {display:inline-flex;align-items:center;gap:3px}.arsenal svg {width:12px;height:12px}
+.arsenal>span {display:inline-flex;align-items:center;gap:3px}.arsenal svg {width:12px;height:12px}
 .arena-panel {border:1px solid #b59b79;box-shadow:0 4px 0 #d8c7ae,0 8px 22px #34253612}
 .arena-heading {background:linear-gradient(105deg,#352e49,#504059);color:#fff0d4;border-top-color:#c79a63}
 .arena-heading .mini-cross,.arena-heading .round,.arena-heading #board-size {color:#f1d9b2}
@@ -1826,7 +1826,6 @@ body{background:linear-gradient(150deg,#eeedf6,#faf4eb 64%,#eee9f1)}
 #pack-shortcut {position:fixed;bottom:max(16px,env(safe-area-inset-bottom));right:16px;gap:7px;z-index:8;background:#46374c;color:#fff2cb;border:1px solid #c8a66d;border-radius:24px;padding:9px 13px;box-shadow:0 4px 12px #38283940;font-size:14px;font-weight:700}
 #pack-shortcut svg {width:19px;height:19px}#pack-shortcut b {border-radius:12px;min-width:21px;background:#ffdfa1;color:#4a3545;padding:1px 5px}
 body:not(.at-home) .game-credits {padding-bottom:64px}
-#loot-notice {position:fixed;z-index:10;pointer-events:none;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px)}
 .loot-card {display:flex;align-items:center;gap:16px;padding:15px 26px 15px 16px;color:#fff2cd;border:2px solid #e2ba7e;border-radius:10px;background:radial-gradient(ellipse at top left,#74536b,#30273e 72%);box-shadow:inset 0 0 0 3px #483649,inset 0 0 0 4px #b18d65,0 6px 25px #35223e55}
 .loot-card i {width:54px;height:60px;border:1px solid #d7b375;border-radius:5px;background:radial-gradient(#926c60,#553c55);box-shadow:0 0 15px #e0b47255}
 .loot-card i svg {width:34px;height:34px}.loot-card b,.loot-card small,.loot-card span {display:block}
@@ -1911,7 +1910,7 @@ body:not(.at-home) .game-credits {padding-bottom:64px}
   & dialog::backdrop {background:#0c0b14ad}
   & #play-screen .player-card {background:linear-gradient(110deg,#312c39,#272530);border-color:var(--line)}
   & #play-screen .player-card.active {border-color:var(--player)}
-  & .board-tools,& .hint,& .guide-item,& .setup-note,& .arsenal span,& .pack-card {
+  & .board-tools,& .hint,& .guide-item,& .setup-note,& .arsenal>span,& .pack-card {
     background:var(--field);border-color:var(--line);color:var(--ink)
   }
   & .board-footer,& .log-entry,& .rules,& .rules p {border-color:var(--line)}

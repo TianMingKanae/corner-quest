@@ -172,7 +172,10 @@
       state=room.game;syncHomeActions();render();
       if(home.hidden){
         if(previous.matchId===state.matchId){
-          if(previous.steps<state.steps)playAction(previous.players.filter(p=>p.alive).length);
+          if(previous.steps<state.steps){
+            playAction(previous.players.filter(p=>p.alive).length);
+            showDamage(previous.players);
+          }
           else if(finished)playResult();
         }else if(started && !state.steps)sound.play("start");
       }
@@ -210,24 +213,17 @@
   function drawFeeds(){
     const match=state.matchId||state;
     if(feedbackGame!==match){feedbackGame=match;privateNotes=[];}
-    const seat=ownSeat(),mine=[],others=[];
-    for(const entry of state.logs){
-      let id=entry.playerId;
-      if(id===undefined){
-        const matches=state.players.filter(p=>entry.text.startsWith(p.name+" "));
-        if(matches.length===1)id=matches[0].id;
-      }
-      if(id==null)continue;
-      (id===seat?mine:others).push(entry);
-    }
-    function list(el,entries){
-      el.replaceChildren(...entries.slice(0,10).map(entry=>{
-        const li=document.createElement("li");li.textContent=entry.text;return li;
-      }));
-      if(!entries.length){const li=document.createElement("li");li.textContent="尚無動態";el.append(li);}
-    }
-    list($("my-feedback"),[...privateNotes.filter(n=>n.playerId===seat),...mine].sort((a,b)=>(b.at||0)-(a.at||0)));
-    list($("desk-events"),others);
+    const seat=ownSeat(),list=$("desk-events");
+    const entries=[...privateNotes.filter(n=>n.playerId===seat),...state.logs]
+      .sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,10);
+    if(!entries.length)entries.push({text:"尚無動態"});
+    list.replaceChildren(...entries.map(entry=>{
+      const li=document.createElement("li");
+      li.textContent=entry.text;
+      if(seat>=0 && entry.playerId===seat)li.classList.add("personal");
+      if(entry.kind==="danger")li.classList.add("danger");
+      return li;
+    }));
   }
   function toast(message) {
     if(home.hidden && !document.querySelector("dialog[open]")){privateNotes.unshift({text:message,at:Date.now(),playerId:ownSeat()});privateNotes=privateNotes.slice(0,10);drawFeeds();return;}
@@ -239,10 +235,15 @@
   function hearts(p, large = false) {
     return `<div class="hearts">${Array.from({ length: p.maxHp }, (_, i) => svg("heart", i >= p.hp ? "empty-heart" : "")).join("")}${large ? `<small>${p.hp} / ${p.maxHp}</small>` : ""}${p.armor ? `<small>◇ ${p.armor}</small>` : ""}</div>`;
   }
-  function arsenal(p){
+  function armaments(p){
     const counts=new Map();
     for(const key of p.weapons)counts.set(key,(counts.get(key)||0)+1);
-    return '<div class="arsenal" aria-label="全部武器">'+(counts.size?[...counts].map(([key,n])=>'<span '+(p.weapon===key?'class="equipped"':'')+'>'+relic(key)+E.WEAPONS[key].name+' ×'+n+'</span>').join(''):'空手')+'</div>';
+    if(p.items.bomb>0)counts.set("bomb",p.items.bomb);
+    return counts;
+  }
+  function arsenal(p){
+    const counts=armaments(p);
+    return '<div class="arsenal" aria-label="全部武器">'+(counts.size?[...counts].map(([key,n])=>'<span '+(p.weapon===key?'class="equipped"':'')+'>'+relic(key)+(E.WEAPONS[key]||E.ITEMS[key]).name+' ×'+n+'</span>').join(''):'空手')+'</div>';
   }
   const bagButton = $("pack-shortcut");
   const edgePanels=[
@@ -298,9 +299,8 @@
       select.replaceChildren(new Option("跟隨回合", ""), ...state.players.map(q => new Option(q.name, String(q.id))));
     }
     const owner = shared && select.value !== "" ? state.players[Number(select.value)] : state.mode === "solo" ? state.players[0] : rooms.seat >= 0 ? state.players[rooms.seat] : active;
-    const counts = new Map();
-    for(const key of owner.weapons) counts.set(key,(counts.get(key)||0)+1);
-    for(const [key,n] of Object.entries(owner.items)) if(n>0) counts.set(key,n);
+    const counts=armaments(owner);
+    for(const [key,n] of Object.entries(owner.items)) if(n>0 && key!=="bomb") counts.set(key,n);
     const total = [...counts.values()].reduce((sum,n)=>sum+n,0);
     $("pack-title").textContent = shared || rooms.watching ? owner.name+"的背包" : "我的背包";
     $("pack-count").textContent = total+" 件";
@@ -311,30 +311,60 @@
       const mine = owner.id===active.id && humanTurn();
       const fullHp=!weapon && ["potion","medkit"].includes(key) && owner.hp===owner.maxHp;
       const canUse=mine && !fullHp;
-      return `<button type="button" class="pack-card ${weapon?"arm":"supply"}" data-gear="${key}" ${canUse?"":"disabled"}><i>${relic(key)}</i><span class="gear-detail"><b>${item.name}</b> <strong>×${n}</strong><small>${detail}</small></span>${fullHp?"<em>生命已滿</em>":""}</button>`;
+      return `<button type="button" class="pack-card ${weapon||key==="bomb"?"arm":"supply"}" data-gear="${key}" ${canUse?"":"disabled"}><i>${relic(key)}</i><span class="gear-detail"><b>${item.name}</b> <strong>×${n}</strong><small>${detail}</small></span>${fullHp?"<em>生命已滿</em>":""}</button>`;
     }).join("") || '<p class="pack-empty">背包是空的，翻開卡牌尋找裝備。</p>';
   }
+  // Compare only successive positions in the same game. Polls, gear changes
+  // and profile updates must never replay a damage notice.
+  function showDamage(before){
+    if(!home.hidden || rooms.watching)return;
+    for(const p of state.players){
+      if(state.mode==="local" ? p.bot : p.id!==ownSeat())continue;
+      const old=before[p.id];
+      if(!old)continue;
+      const hp=old.hp-p.hp,armor=old.armor-p.armor;
+      if(hp<=0 && armor<=0)continue;
+      const title=hp>0?"受到傷害":"護盾抵擋";
+      const loss=[hp>0?"♥ −"+hp:"",armor>0?"◇ −"+armor:""].filter(Boolean).join("  ");
+      showNotice(p,"hurt","",title,loss,"目前生命 "+p.hp+" / "+p.maxHp);
+    }
+  }
+  function showNotice(owner,mood,icon,category,title,detail){
+    const notice=$("loot-notice"),card=document.createElement("div");
+    card.className="loot-card "+mood;
+    const face=window.CQWardrobe.faceClass(portraits[owner.id],mood);
+    card.innerHTML=`<span class="crew-face ${face}" aria-hidden="true"></span>${icon?"<i>"+icon+"</i>":""}<div><small>${escape(owner.name)} · ${category}</small><b>${title}</b><span>${detail}</span></div>`;
+    notice.append(card);
+    while(notice.children.length>2)notice.firstChild.remove();
+    setTimeout(()=>card.remove(),2900);
+    return card;
+  }
+  const pack=$("pack");
+  function positionNotices(){
+    const extra=innerWidth<960 && pack.matches(":popover-open")?pack.offsetHeight:0;
+    $("loot-notice").style.setProperty("--pack-offset",extra+"px");
+  }
+  new ResizeObserver(positionNotices).observe(pack);
+  window.addEventListener("resize",positionNotices);
   function showLoot({key,player}){
+    if(!home.hidden)return;
     const owner=state.players[player], weapon=E.WEAPONS[key], item=weapon||E.ITEMS[key];
     const instant=key==="heart"||key==="shield";
     const count=weapon?owner.weapons.filter(k=>k===key).length:owner.items[key];
     const detail=instant ? (key==="heart"?"目前生命 "+owner.hp+" / "+owner.maxHp:"目前護甲 "+owner.armor) : "背包現有 "+count+" 件"+(weapon?" · 已裝備":"");
 
-    const notice=$("loot-notice");
-    notice.innerHTML=`<div class="loot-card"><span class="crew-face ${window.CQWardrobe.faceClass(portraits[player],"loot")}" aria-hidden="true"></span><i>${relic(key)}</i><div><small>${escape(owner.name)} · ${instant?"立即生效":"收入背包"}</small><b>${item.name}</b><span>${detail}</span></div></div>`;
-    clearTimeout(lootTimer);
-    lootTimer=setTimeout(()=>notice.replaceChildren(),2900);
+    const card=showNotice(owner,"loot",relic(key),instant?"立即生效":"收入背包",item.name,detail);
     if(!instant && !matchMedia("(prefers-reduced-motion: reduce)").matches){
-      const gem=notice.querySelector("i").cloneNode(true);
+      const gem=card.querySelector("i").cloneNode(true);
       gem.setAttribute("aria-hidden","true");gem.className="loot-flight";
       document.body.append(gem);
-      const from=notice.querySelector("i").getBoundingClientRect(), to=bagButton.getBoundingClientRect();
+      const from=card.querySelector("i").getBoundingClientRect(), to=bagButton.getBoundingClientRect();
       gem.style.left=from.left+"px";gem.style.top=from.top+"px";
       const flight=gem.animate([{opacity:0,transform:"scale(.9)"},{opacity:1,offset:.12},{opacity:.8,transform:`translate(${to.x+to.width/2-from.x-20}px,${to.y+to.height/2-from.y-20}px) scale(.28)`}],{delay:580,duration:640,easing:"ease-in-out"});
       flight.onfinish=()=>gem.remove();
     }
   }
-  let lootTimer,lastTick;
+  let lastTick;
   function updateClock(){
     if (!home.hidden) return;
     const el=$("turn-clock");if(!el)return;
@@ -416,7 +446,6 @@
     if($("overview").matches(":popover-open"))drawOverview();
     renderInitiative();
     const roster = online ? state.players.filter(p=>rooms.members.some(m=>m.seat===p.id)) : state.players;
-    $("pass-button").hidden = rooms.watching;
     $("again-button").hidden = rooms.watching;
     renderPack(p);
     $("players").style.setProperty("--seats",Math.min(4,roster.length));
@@ -466,13 +495,15 @@
         if(E.zoneDistance(bounds,t,state))classes+=" storm-tile";
         if (q)
           classes += ` player-tile ${q.id === p.id && !state.over ? "is-current" : ""}`;
+        const canStay=isHuman && mode==="move" && q?.id===p.id;
+        if(canStay)classes+=" stay-option";
         if (movable) classes += " move-option";
         if (inRange && !movable) classes += " weapon-range";
         if (target) classes += " attack-option";
         if (bomb) classes += " bomb-range";
         if (recent && recent.x === t.x && recent.y === t.y)
           classes += recent.effect === "bomb" ? " boom" : " recent";
-        const label = `${String.fromCharCode(65 + t.x)}${t.y + 1}，${q ? `${q.name}${q.team!=null?"，"+E.teamLabel(q.team):""}，${q.hp} 格生命` : covered ? "未探索卡片" : [t.type,...(t.extra||[])].map(k=>(E.WEAPONS[k]||E.ITEMS[k]).name).join("、")}${movable ? "，可移動" : ""}${target ? "，可攻擊" : inRange ? "，射程內" : ""}`;
+        const label = `${String.fromCharCode(65 + t.x)}${t.y + 1}，${q ? `${q.name}${q.team!=null?"，"+E.teamLabel(q.team):""}，${q.hp} 格生命` : covered ? "未探索卡片" : [t.type,...(t.extra||[])].map(k=>(E.WEAPONS[k]||E.ITEMS[k]).name).join("、")}${canStay?"，原地待機":movable?"，可移動":""}${target ? "，可攻擊" : inRange ? "，射程內" : ""}`;
         if(t.dropped && !q)classes+=" dropped";
         const content = q
           ? `<span class="portrait ${faceClass(q.id)}" data-emote-seat="${q.id}" aria-hidden="true"></span>${q.team==null?"":`<span class="team-flag team-${q.team}">${String.fromCharCode(65+q.team)}</span>`}`
@@ -503,7 +534,6 @@
     const revealed = cards.filter(t=>t.revealed).length;
     $("exploration").style.setProperty("--explored", (revealed / cards.length * 100) + "%");
     $("exploration").textContent = `已探索 ${revealed} / ${cards.length}`;
-    $("pass-button").disabled = !isHuman;
     $("log").innerHTML = state.logs
       .slice(0, 12)
       .map(
@@ -531,7 +561,7 @@
               ? state.players.some((q) => E.canAttack(state, p, q, weapon))
                 ? "對手在射程內！點擊橘色格子發動攻擊。"
                 : "目前沒有可攻擊的對手。先探索，或切換射程更遠的武器。"
-              : `${state.mode === "local" ? `輪到 ${p.name}。` : ""}點擊相鄰的藍色格子，翻牌並移動。`;
+              : `${state.mode === "local" ? `輪到 ${p.name}。` : ""}點藍格移動，點自己頭像待機。`;
     $("hint").innerHTML = svg("info") + `<span>${mode==="attack" && isHuman ? escape(E.WEAPONS[weapon]?.name||"")+" · " : ""}${escape(hint)}</span>`;
     const targeting=isHuman && mode!=="move";
     $("target-bar").hidden=!targeting;
@@ -564,6 +594,7 @@
   function perform(a, ai = false) {
     if (!ai && !humanTurn()) return;
     if(rooms.active){if(!ai)rooms.act(a);return;}
+    const before=state.players.map(({hp,armor})=>({hp,armor}));
     const aliveBefore=state.players.filter(p=>p.alive).length;
     const result = E.action(state, a);
     if (!result.ok) {
@@ -579,6 +610,7 @@
     save();
     render();
     if(!ai && result.loot)showLoot(result.loot);
+    showDamage(before);
     if(state.over)announceResult();
     scheduleAI();
   }
@@ -801,6 +833,11 @@
   };
   $("board").addEventListener("click", (e) => {
     const tile = e.target.closest(".tile");
+    if(mode==="move" && humanTurn() && tile?.dataset.player===String(state.turn)){
+      hidePawnStatus();closeHoverPanel();
+      perform({type:"pass"});
+      return;
+    }
     if(tile?.hasAttribute("data-player") && (mode==="move" || !humanTurn())){
       inspectPawn(tile);return;
     }
@@ -865,11 +902,6 @@
       mode=key;recent=null;render();
 
     }else perform({type:"item",item:key});
-  });
-  $("pass-button").addEventListener("click", () => {
-    closeHoverPanel();
-    selectedWeapon=null;
-    perform({ type: "pass" });
   });
   function syncLocalSize(){
     syncLocalTeams();
@@ -975,7 +1007,8 @@
   $("wardrobe").addEventListener("close",scheduleAI);
   window.addEventListener("cq-look",()=>{if(home.hidden && state.mode!=="online")render();});
   const fieldIcons=$("field-icons");
-  for(const [key,item] of Object.entries({...E.WEAPONS,...E.ITEMS})){
+  const arms={...E.WEAPONS,bomb:E.ITEMS.bomb};
+  for(const [key,item] of Object.entries({...arms,...E.ITEMS})){
     if(key==="empty")continue;
     const button=document.createElement("button");
     button.type="button";
@@ -992,14 +1025,14 @@
     fieldIcons.append(button);
   }
   fieldIcons.firstElementChild.click();
-  $("item-guide").innerHTML = Object.entries(E.WEAPONS)
+  $("item-guide").innerHTML = Object.entries(arms)
     .map(
       ([key, w]) =>
-        `<div class="guide-item">${relic(key)}<span>${w.name}<br>傷害 ${w.damage} / ${E.rangeLabel(w)}</span></div>`,
+        `<div class="guide-item">${relic(key)}<span>${w.name}<br>${w.desc||`傷害 ${w.damage} / ${E.rangeLabel(w)}`}</span></div>`,
     )
     .join("");
   $("supply-guide").innerHTML = Object.entries(E.ITEMS)
-    .filter(([,item]) => item.desc)
+    .filter(([key,item]) => !arms[key] && item.desc)
     .map(([key,item]) => `<div class="guide-item">${relic(key)}<span><b>${item.name}</b><br>${item.desc}</span></div>`)
     .join("");
   $("review-button").onclick=()=>{$("winner-dialog").close();revealRemaining=true;render();};

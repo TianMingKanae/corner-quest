@@ -128,7 +128,11 @@
 道具圖鑑|Field guide|アイテム図鑑|아이템 도감|Guía de objetos
 淘汰掉落|Dropped gear|脱落時のドロップ|탈락 시 드롭|Botín al caer
 加速縮圈|Faster fog|加速する霧|가속하는 안개|Niebla acelerada
-按下原地待機即可留在目前的格子，結束這次行動。|Choose Stay to end your turn on this tile.|待機を選ぶと、そのマスでターンを終了します。|대기를 누르면 현재 칸에서 턴을 마칩니다.|Pulsa Esperar para terminar el turno en tu casilla.
+移動模式下，點自己在棋盤上的頭像即可原地待機。|In move mode, select your portrait on the board to stay put and end your turn.|移動モードで盤上の自分の顔をタップすると、その場で待機してターンを終えます。|이동 모드에서 보드 위 자신의 초상화를 누르면 제자리에서 턴을 마칩니다.|En modo movimiento, toca tu retrato en el tablero para quedarte en tu casilla y terminar el turno.
+所有人都能在角色狀態中看見武器與炸彈數量。|Everyone can see weapon and bomb counts on player cards.|各プレイヤーの武器と爆弾の所持数は全員に公開されます。|모든 플레이어가 캐릭터 상태에서 무기와 폭탄 수를 볼 수 있습니다.|Todos pueden ver la cantidad de armas y bombas en la ficha de cada jugador.
+點藍格移動，點自己頭像待機。|Tap a blue tile to move or your board portrait to stay.|青いマスで移動、自分の顔で待機。|파란 칸을 누르면 이동하고 내 초상화를 누르면 대기합니다.|Toca una casilla azul para moverte o tu retrato para esperar.
+受到傷害|Damage taken|被ダメージ|받은 피해|Daño recibido
+護盾抵擋|Shield absorbed|シールドで防御|보호막으로 방어|Daño bloqueado
 被淘汰時，隨機掉落最多九件武器與道具到周圍九宮格。走上去即可拾取整格物品。|Eliminated players drop up to nine random items in the surrounding 3×3 area. Step on a tile to take everything on it.|脱落すると周囲3×3マスに最大9個の装備をランダムに落とします。移動先の品はまとめて拾えます。|탈락하면 주변 3×3칸에 장비가 무작위로 최대 9개 떨어집니다. 칸 위로 이동하면 전부 줍습니다.|Al caer, dejas hasta nueve objetos al azar en el área de 3×3. Recoges todo lo que haya en la casilla que pisas.
 第 11 輪開始縮圈，之後間隔依序為 4、3、2、1 輪。岩石不影響倒數。|Fog starts closing in on round 11. The interval drops from 4 to 3, 2 and finally 1 round. Rocks never delay it.|第11ラウンドから霧が迫り、間隔は4、3、2、1ラウンドと短くなります。岩があっても時間は延びません。|11라운드부터 안개가 4, 3, 2, 1라운드 간격으로 좁혀 옵니다. 바위가 있어도 시간은 늘어나지 않습니다.|La niebla avanza desde la ronda 11, a intervalos de 4, 3, 2 y finalmente 1 ronda. Las rocas no retrasan el avance.
 無法通行。可跳過或用炸彈清除。|Blocks movement. Jump over it or clear it with a bomb.|通行不可。ジャンプで越えるか爆弾で壊せます。|이동을 막습니다. 점프로 넘거나 폭탄으로 없애세요.|Bloquea el paso. Salta por encima o usa una bomba.
