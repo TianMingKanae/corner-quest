@@ -1,0 +1,74 @@
+[
+  {
+    "i": 0,
+    "count": 4,
+    "team": false,
+    "cube": false,
+    "games": 160,
+    "wins": 43,
+    "draws": 2
+  },
+  {
+    "i": 0,
+    "count": 4,
+    "team": false,
+    "cube": true,
+    "games": 96,
+    "wins": 19,
+    "draws": 0
+  },
+  {
+    "i": 1,
+    "count": 4,
+    "team": false,
+    "cube": false,
+    "games": 160,
+    "wins": 36,
+    "draws": 3
+  },
+  {
+    "i": 1,
+    "count": 4,
+    "team": false,
+    "cube": true,
+    "games": 96,
+    "wins": 19,
+    "draws": 3
+  },
+  {
+    "i": 2,
+    "count": 4,
+    "team": false,
+    "cube": false,
+    "games": 160,
+    "wins": 37,
+    "draws": 4
+  },
+  {
+    "i": 2,
+    "count": 4,
+    "team": false,
+    "cube": true,
+    "games": 96,
+    "wins": 32,
+    "draws": 3
+  },
+  {
+    "i": 3,
+    "count": 4,
+    "team": false,
+    "cube": false,
+    "games": 160,
+    "wins": 39,
+    "draws": 6
+  },
+  {
+    "i": 3,
+    "count": 4,
+    "team": false,
+    "cube": true,
+    "games": 96,
+    "wins": 24,
+    "draws": 3
+  }
+]

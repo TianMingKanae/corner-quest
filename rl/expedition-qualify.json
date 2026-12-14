@@ -1,0 +1,56 @@
+[
+  {
+    "i": 0,
+    "count": 2,
+    "team": false,
+    "cube": false,
+    "games": 200,
+    "wins": 114,
+    "draws": 3
+  },
+  {
+    "i": 0,
+    "count": 2,
+    "team": false,
+    "cube": true,
+    "games": 120,
+    "wins": 58,
+    "draws": 5
+  },
+  {
+    "i": 1,
+    "count": 2,
+    "team": false,
+    "cube": false,
+    "games": 200,
+    "wins": 94,
+    "draws": 4
+  },
+  {
+    "i": 1,
+    "count": 2,
+    "team": false,
+    "cube": true,
+    "games": 120,
+    "wins": 58,
+    "draws": 3
+  },
+  {
+    "i": 2,
+    "count": 2,
+    "team": false,
+    "cube": false,
+    "games": 200,
+    "wins": 108,
+    "draws": 2
+  },
+  {
+    "i": 2,
+    "count": 2,
+    "team": false,
+    "cube": true,
+    "games": 120,
+    "wins": 62,
+    "draws": 3
+  }
+]

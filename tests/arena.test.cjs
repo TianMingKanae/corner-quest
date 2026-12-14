@@ -143,3 +143,43 @@ test("expert duel simulation cannot peek at hidden cards or change the real matc
     assert.equal(s.winner,p.id);
   }
 });
+
+test("team policy is the selected checkpoint and cannot read the hidden board",()=>{
+  assert.deepEqual(model.expedition.team,require("../rl/expedition-train.json").history[10]);
+  assert.deepEqual(model.expedition.cube.reply.values,require("../rl/expedition-rollout.json").generations[4].v);
+  for(const shape of [4,6,8,9]){
+    const rng=random(321+shape);
+    const s=E.createGame(null,null,"local",rng,4,shape);
+    E.randomizeMatch(s,rng);
+    for(const p of s.players){
+      p.team=p.id%2;
+      p.strategy="expert";
+      Object.assign(p.items,{bomb:1,scan:1,jump:1,teleport:1});
+    }
+    const copy=structuredClone(s),masked=structuredClone(s);
+    for(const t of masked.tiles)if(!t.revealed)t.type="rock";
+    const choice=pick(s,random(987));
+    assert.deepEqual(choice,pick(masked,random(987)));
+    assert.deepEqual(s,copy);
+    assert.ok(E.action(s,choice,rng).ok);
+    while(!s.over && s.steps<2000){
+      const a=pick(s,rng);
+      if(a.type==="attack")assert.ok(!E.allied(E.current(s),s.players[a.target]));
+      assert.ok(E.action(s,a,rng).ok);
+    }
+    assert.ok(s.over);
+  }
+});
+
+test("second-stage reports cover all match types with seats swapped",()=>{
+  const prior=require("../rl/expedition-test.json");
+  const final=require("../rl/expedition-check-small.json");
+  const rows=[...prior.filter(r=>r.team||r.count!==4||r.cube),...final];
+  assert.equal(new Set(rows.map(r=>[r.count,r.team,r.cube].join("/"))).size,10);
+  for(const r of rows){
+    assert.ok(r.games>0 && r.wins>=0 && r.draws>=0 && r.wins+r.draws<=r.games);
+    assert.equal(r.games%(r.team?2:r.count),0);
+  }
+  assert.equal(rows.reduce((a,r)=>a+r.games,0),3408);
+  assert.equal(require("../rl/expedition-train.json").games,23040);
+});

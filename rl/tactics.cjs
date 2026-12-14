@@ -19,7 +19,7 @@ function trial({seed,count,weights,enemy,sides,n,test=false}){
     const prior=shape===9?L.cubeExpert:L.weights.expert;
     while(!s.over){
       const w=s.turn===seat?weights:enemy,r=streams[s.turn];
-      const a=test&&s.turn===seat?A.play(E,P,null,L,s,r):
+      const a=test&&s.turn===seat?A.play(E,P,null,{...L,expedition:null},s,r):
         w?A.expert(E,P,s,prior,w,r):A.choose(E,P,s,prior,r);
       if(!E.action(s,a,rng).ok || s.steps>4000)throw Error(JSON.stringify(a));
     }

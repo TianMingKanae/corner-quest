@@ -143,13 +143,27 @@
   // Search short tactical exchanges using the frozen PPO policy as opponent.
   // Unknown tiles are given the same neutral prior for every candidate. Never
   // fork actual hidden cards or write to the authoritative state in a rollout.
-  function duelSearch(E,base,s,weights,rng,depth,prior){
+  function duelSearch(E,base,s,weights,rng,depth,prior,plan){
     const p=E.current(s),q=s.players.find(x=>x.alive && x.id!==p.id);
     if(!q || E.distance(p,q,s)>6)return choose(E,base,s,weights,rng);
     const sorted=choices(E,base,s,weights).sort((a,b)=>b.score-a.score);
     const candidates=new Set(sorted.slice(0,3));
     for(const f of [r=>r.x[0],r=>r.x[7],r=>r.x[10]&&!r.x[21],r=>r.action.item==="teleport"&&!r.x[21]]){
       const opt=sorted.find(f);if(opt)candidates.add(opt);
+    }
+    // Broaden the shortlist to include recovery, waiting and non-self-damaging attacks.
+    const reply=weights.slice();
+    if(plan?.reply){
+      for(const row of sorted.slice(3,5))candidates.add(row);
+      for(const f of [r=>r.x[13],r=>r.action.type==="pass",r=>r.x[0]&&!r.x[5]]){
+        const alt=sorted.find(f);if(alt)candidates.add(alt);
+      }
+      // Elimination, overkill and range cost are absolute, other features
+      // are residuals on top of the corresponding flat or cube PPO model.
+      plan.reply.keys.forEach((k,i)=>{
+        const n=plan.reply.values[i];
+        reply[k]=k>=1&&k<=3?n:reply[k]+n;
+      });
     }
     const health=v=>v.hp+v.armor;
     const evaluate=(g,v)=>{
@@ -172,7 +186,7 @@
         tiles:s.tiles.map(t=>t.revealed?{...t}:{x:t.x,y:t.y,type:"spear",revealed:false}),logs:[]};
       let score=prior*(row.score-sorted[0].score);
       for(let i=0;i<depth;i++){
-        const a=i===0?row.action:choose(E,base,g,weights,neutral);
+        const a=i===0?row.action:choose(E,base,g,reply,neutral);
         if(!E.action(g,a,neutral).ok){score=-1000;break;}
         const me=g.players[p.id],them=g.players[q.id];
         if(g.over){
@@ -186,7 +200,7 @@
     }
     return pick;
   }
-  function expert(E,base,s,weights,w,rng=Math.random){
+  function expert(E,base,s,weights,w,rng=Math.random,space){
     // Re-rank the PPO prior after removing counterattacks from eliminated rivals.
     const rows=choices(E,base,s,weights),p=E.current(s);
     const foes=s.players.filter(q=>q.alive&&q!==p&&!E.allied(q,p));
@@ -273,10 +287,107 @@
         heal && loss===0 && row.x[7]>=2,move&&!kind&&margin>5?row.x[26]:0
       ];
       f.push(...tactical);
-      const score=f.reduce((v,x,i)=>v+w[i]*x,0)+
+      const spacing=space&&move?space[0]*control+space[1]*Number(!kind)+space[2]*Number(!raw&&start>0&&near(t)===0)+space[3]*Number(!raw&&margin<=6)+space[4]*raw:0;
+      // Reward getting out of crossfire even when the alternate action is a shot.
+      const avoid=space?.length===14?space[5]*raw+space[6]*Number(dmg>0&&!kills)
+        +space[7]*loot+space[8]*Number(move&&kind==="empty"&&raw===0)
+        +space[9]*Number(heal>0)+space[10]*row.x[15]+space[11]*Number(move&&!kind&&!raw)
+        +space[12]*Number(move&&margin<=5&&control>0)+space[13]*depth:0;
+      const score=avoid+spacing+f.reduce((v,x,i)=>v+w[i]*x,0)+
         (kills===foes.length && hp>0?500:0)-(death?110:0)-(hp<=0?150:0)-
         (fog?8+3*fog:0)+(move&&!kind&&hp===1&&!armor?-4:0)+rng()*.08;
       if(score>best){best=score;pick=a;}
+    }
+    return pick;
+  }
+  // Residual policy trained from match outcomes. Score the public board only.
+  function expedition(E,base,s,weights,w,rng){
+    const p=E.current(s),allies=[],enemies=[];
+    for(const q of s.players)if(q.alive && q!==p)(E.allied(p,q)?allies:enemies).push(q);
+    const dist=(u,v)=>E.distance(u,v,s);
+    const rows=base.scoreActions(E,s,weights);
+    const next=E.zone(s,s.round+1),later=E.zone(s,s.round+5);
+    const health=v=>v.hp+v.armor;
+    const stock=v=>v.weapons.length+v.items.bomb;
+    function hit(v,d,armor){
+      let best=v.items.bomb&&d<=4?2-armor:0;
+      for(const k of v.weapons){
+        const a=E.WEAPONS[k];
+        if(a.range>=d)best=Math.max(best,a.damage-(a.pierce?0:armor));
+      }
+      return Math.max(0,best);
+    }
+    const duel=enemies.length===1&&!allies.length;
+    const close=t=>Math.min(8,...enemies.map(q=>dist(q,t)));
+    const gap=close(p),short=stock(p)<3;
+    const underFire=enemies.some(q=>hit(q,dist(q,p),0));
+    const needs=p.hp<p.maxHp && !(p.items.potion||p.items.medkit);
+    const supplies=[];
+    for(const t of s.tiles){
+      if(t.type==="void"||E.zoneDistance(later,t,s))continue;
+      if(!t.revealed)supplies.push([t,1]);
+      else if(t.type==="heart"||t.type==="shield"&&p.armor<4)supplies.push([t,3]);
+      else if(t.type==="arbalest"||t.type==="longbow"||t.extra||needs&&["potion","medkit"].includes(t.type))supplies.push([t,2]);
+      else if(short&&(E.WEAPONS[t.type]||t.type==="bomb"))supplies.push([t,1]);
+    }
+    function access(t){
+      let best=-10;
+      for(const [u,value] of supplies)best=Math.max(best,value-dist(t,u));
+      return best;
+    }
+    const route=access(p);
+    let best=-Infinity,pick;
+    for(const {action:a,x,score} of rows){
+      const move=a.type==="move"||a.item==="teleport"||a.item==="jump";
+      const t=move?E.tileAt(s,a.x,a.y):p,bomb=a.item==="bomb",gear=E.WEAPONS[a.weapon];
+      const fresh=move&&!t.revealed,heal=x[7],blast=bomb&&dist(p,a)<=1;
+      let hp=p.hp+heal,armor=p.armor,gain=0,bonus=0;
+      if(blast){hp-=Math.max(0,2-armor);armor=Math.max(0,armor-2);}
+      if(move && !fresh)for(const key of [t.type,...t.extra||[]]){
+        const tool=E.WEAPONS[key];
+        if(key==="trap"){if(armor)armor--;else hp--;bonus-=10;}
+        if(key==="heart"){if(hp<8)hp++;bonus+=2;}
+        if(key==="shield")armor=Math.min(armor+2,4);
+        if(tool)gain+=(tool.damage+tool.range*.55)/4;
+        if(key==="bomb")gain+=1.3;
+        if(key==="potion"||key==="medkit")bonus+=needs?4:1.8;
+        if(key==="jump"||key==="teleport")bonus+=1;
+      }
+      const fog=E.zoneDistance(next,t,s),late=E.zoneDistance(later,t,s);
+      let loss=0,raw=0,pierce=0,kills=0,damage=0,first=0,threat=0,focus=0;
+      for(const q of enemies){
+        const power=q.id===a.target?gear.damage:bomb&&dist(a,q)<=1?2:0;
+        const life=q.hp+(gear?.pierce?0:q.armor);
+        damage+=Math.min(life,power);
+        if(power>=life){kills++;continue;}
+        const d=dist(t,q),risk=hit(q,d,0);
+        raw+=risk;pierce+=hit(q,d,10);
+        if(move && !risk){
+          const future=hit(p,d,q.armor);
+          first=Math.max(first,future+(future>=q.hp?2:0));
+        }
+        if(power && allies.some(v=>hit(v,dist(v,q),0)+power>=health(q)))focus=1;
+        if(!risk&&hit(q,d-1,0))threat++;
+      }
+      loss=Math.max(pierce,raw-armor);
+      const margin=close(t)-gap;
+      const fatal=hp<=0 || (kills<enemies.length && hp<=loss+Number(fog>0));
+      const f=[score,damage,kills,loss,raw,heal,fresh,gain,bonus,
+        hp+armor-health(p)-heal,move?access(t)-route:0,first,threat,late,
+        move&&margin>0&&underFire,move&&fresh&&!raw?x[26]:0,margin,
+        move&&gap>=6?margin:0,short?gain:0,short&&fresh,move&&fresh&&raw===0,
+        a.item==="teleport",a.item==="jump",x[15],damage&&!raw,
+        damage&&raw,damage&&health(p)>=health(enemies[0])&&duel,
+        heal===1,heal>=3,heal&&hp>loss&&underFire,gear?.range||0,
+        move&&fresh&&hp<=2&&!armor,move&&raw===0&&gap<=6,focus,
+        move&&allies.length?Math.min(7,...allies.map(v=>dist(p,v)))-Math.min(7,...allies.map(v=>dist(t,v))):0,
+        fresh&&duel?margin:0,move&&late===0&&!raw?x[25]:0,move&&raw&&fresh,
+        damage&&short&&!kills,damage&&allies.length>0];
+      let value=0;
+      for(let i=0;i<f.length;i++)value+=w[i]*f[i];
+      value+=(kills===enemies.length&&hp>0?1000:0)-(fatal?120:0)-(hp<=0?200:0)
+        -(fog?9+fog*3:0)-(blast?7:0)-(heal&&a.item==="medkit"&&p.items.potion&&heal<=2?3:0)+rng()*.015;
+      if(value>best){best=value;pick=a;}
     }
     return pick;
   }
@@ -285,16 +396,20 @@
     const level=player.strategy ?? (player.rl?"rl":"classic");
     if(level==="expert" && league.tactics){
       const weights=s.sides===9?league.cubeExpert:league.weights.expert;
+      const next=league.expedition;
+      const plan=next?.[s.sides===9?"cube":"flat"]??next;
       if(s.players.filter(v=>v.alive).length===2)
-        return duelSearch(E,base,s,weights,rng,league.search.depth,league.search.prior);
-      return expert(E,base,s,weights,league.tactics,rng);
+        return duelSearch(E,base,s,weights,rng,league.search.depth,league.search.prior,plan);
+      if(next?.team && player.team!=null)return expedition(E,base,s,weights,next.team,rng);
+      const small=s.players.length<=4 && s.sides!==9;
+      return expert(E,base,s,weights,league.tactics,rng,small && next?.small?next.small:plan?.space);
     }
     if(s.sides===9 && s.cubeDepths && level==="expert")return choose(E,base,s,league.cubeExpert,rng);
     if(level==="rl")return base.choose(E,s,old.weights,rng);
     if(Object.hasOwn(league.weights,level))return choose(E,base,s,league.weights[level],rng,league.temperature[level]);
     return E.aiAction(s,rng);
   }
-  const api={extras,surfaceFeatures,choices,choose,expert,duelSearch,play};
+  const api={expedition,extras,surfaceFeatures,choices,choose,expert,duelSearch,play};
   if(typeof module!=="undefined" && module.exports)module.exports=api;
   else root.CQArena=api;
 })(globalThis);

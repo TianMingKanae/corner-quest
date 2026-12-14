@@ -4,27 +4,27 @@
   "ranking": [
     {
       "key": "cube",
-      "points": 857.5,
+      "points": 861,
       "games": 1080,
-      "score": 0.794
+      "score": 0.7972
     },
     {
       "key": "duel",
-      "points": 683,
+      "points": 681,
       "games": 1080,
-      "score": 0.6324
+      "score": 0.6306
     },
     {
       "key": "scout",
-      "points": 489.5,
+      "points": 490,
       "games": 1080,
-      "score": 0.4532
+      "score": 0.4537
     },
     {
       "key": "novice",
-      "points": 130,
+      "points": 128,
       "games": 1080,
-      "score": 0.1204
+      "score": 0.1185
     }
   ],
   "pairs": [
@@ -51,9 +51,9 @@
       "vs": "cube",
       "count": 2,
       "games": 360,
-      "wins": 24,
+      "wins": 22,
       "draws": 1,
-      "losses": 335
+      "losses": 337
     },
     {
       "key": "scout",
@@ -70,8 +70,8 @@
       "count": 2,
       "games": 360,
       "wins": 80,
-      "draws": 0,
-      "losses": 280
+      "draws": 1,
+      "losses": 279
     },
     {
       "key": "duel",
@@ -79,8 +79,8 @@
       "count": 2,
       "games": 360,
       "wins": 116,
-      "draws": 4,
-      "losses": 240
+      "draws": 0,
+      "losses": 244
     }
   ],
   "group": [
@@ -170,27 +170,27 @@
       "vs": "classic",
       "count": 2,
       "games": 240,
-      "wins": 183,
-      "draws": 0,
-      "losses": 57
+      "wins": 188,
+      "draws": 1,
+      "losses": 51
     },
     {
       "key": "cube",
       "vs": "classic",
       "count": 4,
       "games": 480,
-      "wins": 413,
+      "wins": 424,
       "draws": 0,
-      "losses": 67
+      "losses": 56
     },
     {
       "key": "cube",
       "vs": "classic",
       "count": 8,
       "games": 960,
-      "wins": 683,
-      "draws": 1,
-      "losses": 276
+      "wins": 715,
+      "draws": 5,
+      "losses": 240
     },
     {
       "key": "rl",

@@ -1,0 +1,38 @@
+[
+  {
+    "i": 0,
+    "count": 4,
+    "team": false,
+    "cube": false,
+    "games": 240,
+    "wins": 58,
+    "draws": 14
+  },
+  {
+    "i": 1,
+    "count": 4,
+    "team": false,
+    "cube": false,
+    "games": 240,
+    "wins": 57,
+    "draws": 9
+  },
+  {
+    "i": 2,
+    "count": 4,
+    "team": false,
+    "cube": false,
+    "games": 240,
+    "wins": 63,
+    "draws": 1
+  },
+  {
+    "i": 3,
+    "count": 4,
+    "team": false,
+    "cube": false,
+    "games": 240,
+    "wins": 63,
+    "draws": 6
+  }
+]

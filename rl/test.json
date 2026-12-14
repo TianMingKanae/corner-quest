@@ -4,27 +4,27 @@
   "ranking": [
     {
       "key": "survival",
-      "points": 914,
+      "points": 922.5,
       "games": 1080,
-      "score": 0.8463
+      "score": 0.8542
     },
     {
       "key": "duel",
-      "points": 724,
+      "points": 720,
       "games": 1080,
-      "score": 0.6704
+      "score": 0.6667
     },
     {
       "key": "scout",
-      "points": 442,
+      "points": 444.5,
       "games": 1080,
-      "score": 0.4093
+      "score": 0.4116
     },
     {
       "key": "novice",
-      "points": 80,
+      "points": 73,
       "games": 1080,
-      "score": 0.0741
+      "score": 0.0676
     }
   ],
   "pairs": [
@@ -51,9 +51,9 @@
       "vs": "survival",
       "count": 2,
       "games": 360,
-      "wins": 15,
+      "wins": 8,
       "draws": 0,
-      "losses": 345
+      "losses": 352
     },
     {
       "key": "scout",
@@ -69,18 +69,18 @@
       "vs": "survival",
       "count": 2,
       "games": 360,
-      "wins": 47,
-      "draws": 0,
-      "losses": 313
+      "wins": 49,
+      "draws": 1,
+      "losses": 310
     },
     {
       "key": "duel",
       "vs": "survival",
       "count": 2,
       "games": 360,
-      "wins": 103,
+      "wins": 99,
       "draws": 2,
-      "losses": 255
+      "losses": 259
     }
   ],
   "group": [
@@ -170,27 +170,27 @@
       "vs": "classic",
       "count": 2,
       "games": 240,
-      "wins": 178,
+      "wins": 177,
       "draws": 0,
-      "losses": 62
+      "losses": 63
     },
     {
       "key": "survival",
       "vs": "classic",
       "count": 4,
       "games": 480,
-      "wins": 366,
-      "draws": 0,
-      "losses": 114
+      "wins": 370,
+      "draws": 1,
+      "losses": 109
     },
     {
       "key": "survival",
       "vs": "classic",
       "count": 8,
       "games": 960,
-      "wins": 510,
+      "wins": 532,
       "draws": 0,
-      "losses": 450
+      "losses": 428
     },
     {
       "key": "rl",
