@@ -371,6 +371,43 @@
       for(const [u,value] of supplies)best=Math.max(best,value-dist(t,u));
       return best;
     }
+    // Relative turns include the wrap to the next round. A teammate who acts
+    // after a rival cannot be counted as an immediate follow-up.
+    const coordinated=w.length>40;
+    const order=s.turnOrder||s.players.map(v=>v.id);
+    const until=q=>(order.indexOf(q.id)-order.indexOf(p.id)+order.length)%order.length;
+    const fronts=coordinated?enemies.map(q=>{
+      let follow=0,cover=0;
+      for(const v of allies){
+        const available=hit(v,dist(v,q),0);
+        if(until(v)<until(q))follow+=available;
+        cover=Math.max(cover,available);
+      }
+      return {q,follow,cover,armed:hit(q,dist(q,p),0)};
+    }):[];
+    function teamwork(a,t,gear,bomb,move,fresh,raw,fog,hp,heal){
+      let combo=0,prevent=0,shared=0,exposed=0,lethal=0;
+      for(const {q,follow,cover,armed} of fronts){
+        const dealt=q.id===a.target?gear.damage:bomb&&dist(a,q)<=1?2:0;
+        const life=q.hp+(gear?.pierce?0:q.armor);
+        if(dealt>=life){prevent+=armed;continue;}
+        if(dealt&&follow>=health(q)-dealt)combo++;
+        if(!move)continue;
+        const range=dist(t,q),counter=hit(q,range,0),mine=hit(p,range,q.armor);
+        if(counter&&!cover)exposed++;
+        if(mine&&cover)shared++;
+        if(!counter&&mine>=q.hp)lethal++;
+      }
+      const adjacent=move?base.adjacent(E,s,t):[];
+      const paths=adjacent.filter(v=>(!v.revealed||v.type!=="rock")&&!E.zoneDistance(later,v,s));
+      const stash=paths.some(v=>v.revealed&&(v.type==="heart"||v.type==="shield"||v.extra));
+      const stranded=move&&E.zoneDistance(later,t,s)>0&&!paths.length;
+      return [combo,prevent,shared,exposed,lethal,stash,stranded,
+        fresh&&raw===0&&gap>5,move&&!fresh&&t.type==="empty"&&raw===0,
+        raw>=hp&&fog>0,heal&&hp-raw>=2,move&&raw===0&&paths.length>=3,
+        move&&raw>0&&!fresh,move&&fresh&&gap<=5&&!raw,move&&raw===0&&gap<=5&&close(t)>gap,
+        a.type==="pass"&&!underFire];
+    }
     const route=access(p);
     let best=-Infinity,pick;
     for(const {action:a,x,score} of rows){
@@ -419,6 +456,7 @@
         move&&allies.length?Math.min(7,...allies.map(v=>dist(p,v)))-Math.min(7,...allies.map(v=>dist(t,v))):0,
         fresh&&duel?margin:0,move&&late===0&&!raw?x[25]:0,move&&raw&&fresh,
         damage&&short&&!kills,damage&&allies.length>0];
+      if(coordinated)f.push(...teamwork(a,t,gear,bomb,move,fresh,raw,fog,hp,heal));
       let value=0;
       for(let i=0;i<f.length;i++)value+=w[i]*f[i];
       value+=(kills===enemies.length&&hp>0?1000:0)-(fatal?120:0)-(hp<=0?200:0)

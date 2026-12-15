@@ -42,7 +42,8 @@ if(require.main===module){
     console.log(r.name,r.confirm.wins,r.confirm.games,r.confirm.score,r.audit?"verified":"pending recheck");
     if(apply){
       const {name,id,key,candidate,test,confirm,finished,audit}=r;
-      current[key]={name,id,key,candidate,test,confirm,finished,audit};
+      const training=r.version===2?{version:2,opponents:r.teachers.map(t=>t.id),match:r.match}:undefined;
+      current[key]={name,id,key,candidate,test,confirm,finished,audit,training};
     }
   }
   if(apply&&files.length){

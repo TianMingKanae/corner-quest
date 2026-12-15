@@ -4,6 +4,49 @@ const {summary,sample,modes,config}=require("../rl/ladder.cjs");
 const {verify}=require("../rl/promote.cjs");
 const E=require("../docs/engine.js"),P=require("../docs/policy.js"),A=require("../docs/arena.js");
 const L=require("../docs/league-model.js"),{random}=require("../rl/ppo.cjs");
+test("same candidate cannot shop for test maps against a frozen opponent",()=>{
+  const {comparison,shortlist}=require("../rl/ladder.cjs");
+  const key="teamFlat",seen=[comparison(key,[1],null)];
+  assert.deepEqual(shortlist(key,[[1],[2],[2]],null,seen),[[2]]);
+  assert.deepEqual(shortlist(key,[[1],[2]],[2],seen),[[1]]);
+});
+test("the internal league keeps six distinct leaders without weakening the release gate",()=>{
+  const {advance,roster,fixtures,cycle}=require("../rl/ladder.cjs");
+  assert.deepEqual(new Set(cycle),new Set(modes));
+  const win={maps:80,games:160,wins:88,score:.55,se:.03};
+  let history=[];
+  for(let i=1;i<=8;i++)history=advance(history,[i],win,i);
+  assert.deepEqual(history.map(h=>h.id),[8,7,6,5,4,3]);
+  assert.equal(advance(history,[9],{...win,se:.08},9),history);
+  assert.equal(advance(history,[9],{...win,wins:80},9),history);
+  const pool=roster("teamFlat",[4],history);
+  assert.equal(pool.filter(w=>w?.[0]===4).length,1);
+  assert.deepEqual([0,1,2,3].map(j=>fixtures(pool,[8],[9],1,j)),[[4],[8],[9],[7]]);
+  const ffa={maps:16,games:128,wins:20,score:20/128,se:.015};
+  assert.equal(advance([], [1],ffa,1).length,1);
+});
+test("coordinated policies keep seat-swap parity on flat and folded boards",()=>{
+  for(const key of ["teamCube","teamFlat"]){
+    const w=config(key).init;
+    assert.equal(w.length,56);
+    const row=sample({key,count:8,w,opponent:w,seed:4437,j:2});
+    assert.equal(row.score,.5);
+  }
+});
+test("team scoring accounts for who can follow up before an enemy acts",()=>{
+  const s=E.createGame(16,12,"local",random(87),4,4);
+  const [p,ally,q,r]=s.players;
+  for(const [i,v] of s.players.entries()){
+    Object.assign(v,{team:i<2?0:1,x:[0,1,2,0][i],y:[0,1,0,2][i],weapons:["bow"],hp:2});
+  }
+  p.hp=p.maxHp=5;
+  const w=Array(56).fill(0);
+  w[40]=50;w[1]=1;
+  s.turn=p.id;
+  const act=order=>{s.turnOrder=order;return A.expedition(E,P,s,L.weights.expert,w,()=>.5)};
+  assert.equal(act([0,2,1,3]).target,r.id);
+  assert.equal(act([3,1,2,0]).target,q.id);
+});
 test("the shipped expert uses only independently verified champions",()=>{
   const champions=require("../rl/champions.json");
   const expected={};
