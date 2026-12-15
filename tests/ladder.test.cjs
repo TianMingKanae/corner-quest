@@ -10,20 +10,66 @@ test("same candidate cannot shop for test maps against a frozen opponent",()=>{
   assert.deepEqual(shortlist(key,[[1],[2],[2]],null,seen),[[2]]);
   assert.deepEqual(shortlist(key,[[1],[2]],[2],seen),[[1]]);
 });
-test("the internal league keeps six distinct leaders without weakening the release gate",()=>{
-  const {advance,roster,fixtures,cycle}=require("../rl/ladder.cjs");
-  assert.deepEqual(new Set(cycle),new Set(modes));
-  const win={maps:80,games:160,wins:88,score:.55,se:.03};
-  let history=[];
-  for(let i=1;i<=8;i++)history=advance(history,[i],win,i);
-  assert.deepEqual(history.map(h=>h.id),[8,7,6,5,4,3]);
-  assert.equal(advance(history,[9],{...win,se:.08},9),history);
-  assert.equal(advance(history,[9],{...win,wins:80},9),history);
-  const pool=roster("teamFlat",[4],history);
-  assert.equal(pool.filter(w=>w?.[0]===4).length,1);
-  assert.deepEqual([0,1,2,3].map(j=>fixtures(pool,[8],[9],1,j)),[[4],[8],[9],[7]]);
-  const ffa={maps:16,games:128,wins:20,score:20/128,se:.015};
-  assert.equal(advance([], [1],ffa,1).length,1);
+const S=require("../rl/selfplay.cjs");
+test("randomized blocks cover every mode, player count and geometry",()=>{
+  const {modeAt,incumbent}=require("../rl/ladder.cjs");
+  for(const offset of [0,8,16])assert.deepEqual(new Set(modes.map((_,i)=>modeAt(offset+i))),new Set(modes));
+  const boards=modes.flatMap(key=>S.schedule(key,40,4455));
+  assert.deepEqual(new Set(boards.map(m=>m.count)),new Set([2,3,4,5,6,7,8]));
+  assert.deepEqual(new Set(boards.map(m=>m.sides)),new Set([4,5,6,7,8,9]));
+  assert.deepEqual(new Set(boards.map(m=>m.teams)),new Set([0,2,3,4]));
+  assert.ok(new Set(boards.map(m=>m.width)).size>5);
+  assert.deepEqual(S.schedule("teamCube",25,1),S.schedule("teamCube",25,1));
+  assert.notDeepEqual(S.schedule("teamCube",25,1),S.schedule("teamCube",25,2));
+  const chain=[{w:[3],id:3,old:[2]},{w:[2],id:2,old:null}];
+  assert.deepEqual(incumbent("smallFlat",null,chain),{w:[3],id:3});
+  assert.throws(()=>incumbent("smallFlat",[999],chain));
+});
+test("a frozen clone has exactly zero edge for mixed team and player counts",()=>{
+  for(const key of ["teamCube","smallFlat","largeCube"]){
+    const w=config(key).init;
+    const rows=S.schedule(key,5,9062).map(g=>sample({...g,key,w,opponent:w}));
+    const m=S.mixedSummary(rows);
+    assert.equal(m.score,m.baseline);
+    assert.equal(m.se,0);
+    assert.equal(S.passes(m,1.6),false);
+  }
+});
+test("CEM narrows the search without losing all exploration",()=>{
+  const u=S.update([1],[1],[[2],[2],[2]],[{i:0},{i:1},{i:2}],[1]);
+  assert.ok(u.mean[0]>1&&u.mean[0]<2&&u.sigma[0]<1&&u.sigma[0]>0);
+});
+test("a rejected successor cannot replace the champion and accepted weights become the next opponent",async t=>{
+  const fs=require("node:fs"),dir=fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(),"cq-selfplay-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const {spawnSync}=require("node:child_process");
+  const code=`
+    const {runRound}=require("./rl/ladder.cjs"),{verify}=require("./rl/promote.cjs"),assert=require("node:assert/strict");
+    (async()=>{
+      let defender=null,success=true;
+      async function mock(tasks){
+        return tasks.map((m,i)=>{
+          const guard=m.seed%10000>=8000;
+          assert.deepEqual(m.opponent,guard?null:defender);
+          const games=m.count;
+          return {group:games+"x0",games,wins:success&&i%2===0?2:1,draws:0,rank:.5};
+        });
+      }
+      const first=await runRound("smallFlat",1,mock);
+      verify(first,{},true);defender=first.candidate;
+      success=false;
+      const rejected=await runRound("smallFlat",2,mock);
+      assert.equal(rejected.accept,false);
+      success=true;
+      const next=await runRound("smallFlat",3,mock);
+      assert.equal(next.parent,1);
+      verify(next,{smallFlat:first},true);
+      assert.throws(()=>verify({...next,audit:null},{smallFlat:first},true));
+      assert.throws(()=>verify({...next,guard:null},{smallFlat:first},true));
+    })().catch(e=>{console.error(e);process.exitCode=1});
+  `;
+  const p=spawnSync(process.execPath,["-e",code],{cwd:require("node:path").resolve(__dirname,".."),env:{...process.env,CQ_TRAIN_DIR:dir},encoding:"utf8"});
+  assert.equal(p.status,0,p.stderr);
 });
 test("coordinated policies keep seat-swap parity on flat and folded boards",()=>{
   for(const key of ["teamCube","teamFlat"]){
@@ -52,7 +98,7 @@ test("the shipped expert uses only independently verified champions",()=>{
   const expected={};
   for(const [key,r] of Object.entries(champions)){
     assert.equal(key,r.key);
-    verify({...r,accept:true,old:null},{},true);
+    verify({...r,...r.training,accept:true,old:null},{},true);
     expected[key]=r.candidate;
   }
   assert.deepEqual(L.contenders,expected);
