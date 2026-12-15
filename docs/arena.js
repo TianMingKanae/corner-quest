@@ -82,7 +82,7 @@
       }
       const fog=E.zoneDistance(zone,t,s);
       const heal=a.item==="potion"||a.item==="medkit"?row.x[7]:0;
-      const around=moving?E.neighbors(s,t).map(n=>E.tileAt(s,n.x,n.y)):[];
+      const around=moving?(base.adjacent?base.adjacent(E,s,t):E.neighbors(s,t).map(n=>E.tileAt(s,n.x,n.y))):[];
       const adjacent=Math.max(0,...around.map(loot));
       const value=moving?loot(t):0;
       const shield=moving && t.revealed && (t.type==="shield" || t.extra?.includes("shield"))?Math.min(2,4-p.armor):0;
@@ -143,9 +143,14 @@
   // Search short tactical exchanges using the frozen PPO policy as opponent.
   // Unknown tiles are given the same neutral prior for every candidate. Never
   // fork actual hidden cards or write to the authoritative state in a rollout.
-  function duelSearch(E,base,s,weights,rng,depth,prior,plan){
+  function duelSearch(E,base,s,weights,rng,depth,prior,plan,learned){
     const p=E.current(s),q=s.players.find(x=>x.alive && x.id!==p.id);
-    if(!q || E.distance(p,q,s)>6)return choose(E,base,s,weights,rng);
+    if(!q || E.distance(p,q,s)>6){
+      if(!learned)return choose(E,base,s,weights,rng);
+      const nav=weights.slice();
+      for(const [i,k] of [18,10,26,15,13,24].entries())nav[k]+=learned[i];
+      return choose(E,base,s,nav,rng);
+    }
     const sorted=choices(E,base,s,weights).sort((a,b)=>b.score-a.score);
     const candidates=new Set(sorted.slice(0,3));
     for(const f of [r=>r.x[0],r=>r.x[7],r=>r.x[10]&&!r.x[21],r=>r.action.item==="teleport"&&!r.x[21]]){
@@ -164,6 +169,9 @@
         const n=plan.reply.values[i];
         reply[k]=k>=1&&k<=3?n:reply[k]+n;
       });
+    }
+    if(learned){
+      for(const [i,k] of [0,7,10,21,22,24,26,44].entries())reply[k]+=learned[i+6];
     }
     const health=v=>v.hp+v.armor;
     const evaluate=(g,v)=>{
@@ -185,6 +193,7 @@
       const g={...s,players:s.players.map(v=>({...v,weapons:v.weapons.slice(),items:{...v.items}})),
         tiles:s.tiles.map(t=>t.revealed?{...t}:{x:t.x,y:t.y,type:"spear",revealed:false}),logs:[]};
       let score=prior*(row.score-sorted[0].score);
+      if(learned)score+=learned[14]*row.x[10]+learned[15]*row.x[0]+learned[16]*row.x[7]+learned[17]*row.x[21];
       for(let i=0;i<depth;i++){
         const a=i===0?row.action:choose(E,base,g,reply,neutral);
         if(!E.action(g,a,neutral).ok){score=-1000;break;}
@@ -200,7 +209,7 @@
     }
     return pick;
   }
-  function expert(E,base,s,weights,w,rng=Math.random,space){
+  function expert(E,base,s,weights,w,rng=Math.random,space,learned){
     // Re-rank the PPO prior after removing counterattacks from eliminated rivals.
     const rows=choices(E,base,s,weights),p=E.current(s);
     const foes=s.players.filter(q=>q.alive&&q!==p&&!E.allied(q,p));
@@ -219,12 +228,24 @@
     };
     const targets=s.tiles.filter(t=>t.type!=="void" && (!t.revealed ||
       !["trap","rock","empty"].includes(t.type)) && !E.zoneDistance(later,t,s));
-    const near=t=>targets.reduce((m,v)=>Math.min(m,dist(v,t)),12);
+    const near=t=>{
+      if(t.revealed===false && !E.zoneDistance(later,t,s))return 0;
+      let m=12;
+      for(const v of targets){m=Math.min(m,dist(v,t));if(!m)break;}
+      return m;
+    };
     const start=near(p),duel=foes.length===1;
     const resources=targets.filter(t=>t.revealed&&(t.type==="shield"||t.type==="heart"||t.type==="arbalest"||t.type==="longbow"));
     const nearest=t=>Math.min(7,...foes.map(q=>dist(t,q)));
     const route=t=>resources.reduce((d,v)=>Math.min(d,dist(t,v)),5);
     const weak=(!duel||p.hp+p.armor<=foes[0].hp+foes[0].armor) && targets.length>5;
+    // Prefer room to retreat on the safe side of the announced fog line.
+    // Estimate the middle from the visible boundary, never the final destination.
+    const announced=(learned&&s.stormPlan?.find(z=>z.round>s.round))||zone;
+    const radius=announced.radius??Math.max(announced.right-announced.left,announced.bottom-announced.top)/2;
+    const center=t=>announced.radius!=null?s.cubeDepths[t.y*s.width+t.x]:
+      Math.abs(t.x-(announced.left+announced.right)/2)+Math.abs(t.y-(announced.top+announced.bottom)/2);
+    const cramped=radius<=5;
     const margin=nearest(p),supply=route(p);
     let best=-Infinity,pick;
     for(const row of rows){
@@ -293,7 +314,22 @@
         +space[7]*loot+space[8]*Number(move&&kind==="empty"&&raw===0)
         +space[9]*Number(heal>0)+space[10]*row.x[15]+space[11]*Number(move&&!kind&&!raw)
         +space[12]*Number(move&&margin<=5&&control>0)+space[13]*depth:0;
-      const score=avoid+spacing+f.reduce((v,x,i)=>v+w[i]*x,0)+
+      // Rank uncontested supplies, threat overlap and survival beyond the next shrink.
+      let residual=0;
+      if(learned){
+        const gap=Math.min(10,...foes.map(q=>dist(t,q)));
+        const exposed=foes.reduce((n,q)=>n+Number(threat(q,dist(t,q),0)>0),0);
+        const v=[raw,Math.max(0,exposed-1),gap,Number(move&&!kind),Number(!raw&&move&&!kind),
+          Number(dmg>0&&!kills),kills,row.x[7],row.x[15],shot,depth,
+          supply-route(t),loot,Number(kind==="heart"||kind==="shield"),
+          Number(kind==="longbow"||kind==="arbalest"),row.x[26],Number(a.item==="teleport"),Number(move&&kind==="empty")];
+        if(learned.length===24)v.push(
+          cramped?center(p)-center(t):0, Number(fog>0), fog, Number(cramped&&dmg&&!kills),
+          Number(cramped&&move&&raw&&!fog),Number(cramped&&heal&&fog)
+        );
+        for(let i=0;i<v.length;i++)residual+=learned[i]*v[i];
+      }
+      const score=residual+avoid+spacing+f.reduce((v,x,i)=>v+w[i]*x,0)+
         (kills===foes.length && hp>0?500:0)-(death?110:0)-(hp<=0?150:0)-
         (fog?8+3*fog:0)+(move&&!kind&&hp===1&&!armor?-4:0)+rng()*.08;
       if(score>best){best=score;pick=a;}
@@ -391,25 +427,56 @@
     }
     return pick;
   }
+  // Exact one-action finishes take precedence over an approximate rollout.
+  // The engine resolves the full blast before deciding which team survived.
+  function finishNow(E,s,p){
+    const foes=s.players.filter(q=>q.alive&&q!==p&&!E.allied(p,q));
+    if(!foes.length)return;
+    const q=foes[0];
+    if(foes.length===1){
+      for(const key of p.weapons){
+        const w=E.WEAPONS[key];
+        if(w.damage>=q.hp+(w.pierce?0:q.armor)&&E.canAttack(s,p,q,key))
+          return {type:"attack",target:q.id,weapon:key};
+      }
+    }
+    if(!p.items.bomb||foes.some(v=>v.hp+v.armor>2||E.distance(p,v,s)>4))return;
+    let backup;
+    for(const t of [q,...E.neighbors(s,q)]){
+      if(E.distance(p,t,s)>3 || foes.some(v=>E.distance(v,t,s)>1))continue;
+      const action={type:"item",item:"bomb",x:t.x,y:t.y};
+      if(E.distance(p,t,s)>1)return action;
+      if(p.hp+p.armor>2||s.players.some(v=>v.alive&&v!==p&&E.allied(p,v)))backup=action;
+    }
+    return backup;
+  }
+  // Keep modes independent, even if a crowded match finishes in a duel.
+  function policyKey(s){
+    const group=s.players[0].team!=null?"team":s.players.length===2?"duel":s.players.length<=4?"small":"large";
+    return group+(s.sides===9?"Cube":"Flat");
+  }
   function play(E,base,old,league,s,rng=Math.random){
     const player=E.current(s);
     const level=player.strategy ?? (player.rl?"rl":"classic");
     if(level==="expert" && league.tactics){
+      const win=finishNow(E,s,player);
+      if(win)return win;
       const weights=s.sides===9?league.cubeExpert:league.weights.expert;
       const next=league.expedition;
+      const tuned=league.contenders?.[policyKey(s)];
       const plan=next?.[s.sides===9?"cube":"flat"]??next;
       if(s.players.filter(v=>v.alive).length===2)
-        return duelSearch(E,base,s,weights,rng,league.search.depth,league.search.prior,plan);
-      if(next?.team && player.team!=null)return expedition(E,base,s,weights,next.team,rng);
+        return duelSearch(E,base,s,weights,rng,league.search.depth,league.search.prior,plan,s.players.length===2&&player.team==null?tuned:null);
+      if(next?.team && player.team!=null)return expedition(E,base,s,weights,tuned||next.team,rng);
       const small=s.players.length<=4 && s.sides!==9;
-      return expert(E,base,s,weights,league.tactics,rng,small && next?.small?next.small:plan?.space);
+      return expert(E,base,s,weights,league.tactics,rng,small && next?.small?next.small:plan?.space,tuned);
     }
     if(s.sides===9 && s.cubeDepths && level==="expert")return choose(E,base,s,league.cubeExpert,rng);
     if(level==="rl")return base.choose(E,s,old.weights,rng);
     if(Object.hasOwn(league.weights,level))return choose(E,base,s,league.weights[level],rng,league.temperature[level]);
     return E.aiAction(s,rng);
   }
-  const api={expedition,extras,surfaceFeatures,choices,choose,expert,duelSearch,play};
+  const api={finishNow,policyKey,expedition,extras,surfaceFeatures,choices,choose,expert,duelSearch,play};
   if(typeof module!=="undefined" && module.exports)module.exports=api;
   else root.CQArena=api;
 })(globalThis);

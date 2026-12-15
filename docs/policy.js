@@ -9,6 +9,34 @@
     "closeArmed", "canStrikeNext", "threat", "lethalThreat", "fog", "nextFog",
     "exits", "newNeighbors", "retreat", "approachUnarmed", "finishNext"
   ];
+  // Static geometry only. Preserve row-major action order, including cube seams.
+  // Each duel examines the same neighborhoods repeatedly across hypothetical boards.
+  const neighborhoods=new Map();
+  function localIndices(E,s,p){
+    const key=[s.width,s.height,s.sides===9,p.x,p.y].join("/");
+    let cells=neighborhoods.get(key);
+    if(!cells){
+      cells=[];
+      for(let i=0;i<s.tiles.length;i++)if(E.distance(p,s.tiles[i],s)<=4)cells.push(i);
+      if(neighborhoods.size>=4096)neighborhoods.clear();
+      neighborhoods.set(key,cells);
+    }
+    return cells;
+  }
+  // Reuse index lists rather than allocating a fresh neighbor array for
+  // every bomb center, landing and second-stage PPO evaluation.
+  const exitsByShape=new Map();
+  function adjacent(E,s,t){
+    const shape=((s.sides||4)*64+s.width)*64+s.height;
+    let table=exitsByShape.get(shape);
+    if(!table){
+      if(exitsByShape.size>=40)exitsByShape.clear();
+      table=[];exitsByShape.set(shape,table);
+    }
+    const index=t.y*s.width+t.x;
+    const cells=table[index]??=E.neighbors(s,t).map(n=>n.y*s.width+n.x);
+    return cells.map(i=>s.tiles[i]);
+  }
   function scoreActions(E, s, weights) {
     const p=E.current(s);
     const opponents=s.players.filter(q=>q.alive && q!==p && !E.allied(p,q));
@@ -38,7 +66,7 @@
         power=Math.max(power,hit);
         if(hit>=q.hp+q.armor)finish=1;
       }
-      const adj=move?E.neighbors(s,t).map(n=>E.tileAt(s,n.x,n.y)):[];
+      const adj=move?adjacent(E,s,t):[];
       const heal=extra.heal||0;
       const row={
         ...extra, closeGap:Math.sign(delta), closeArmed:armed?Math.sign(delta):0,
@@ -71,14 +99,15 @@
     }
     let hidden=0;
     const bombChoices=new Map();
-    for(const tile of s.tiles){
+    for(const index of localIndices(E,s,p)){
+      const tile=s.tiles[index];
       if(tile.type==="void")continue;
       const d=dist(p,tile);
       if(d>4)continue;
       if(d<=2 && !tile.revealed)hidden++;
       if(d<=3 && p.items.bomb){
         const victims=opponents.filter(q=>dist(tile,q)<=1);
-        const rocks=[tile,...E.neighbors(s,tile).map(n=>E.tileAt(s,n.x,n.y))]
+        const rocks=[tile,...adjacent(E,s,tile)]
           .filter(n=>n.revealed && n.type==="rock").length;
         if(victims.length || rocks){
           const blastSelf=d<=1;
@@ -118,7 +147,7 @@
     const ties=choices.filter(c=>c.score===best);
     return ties[Math.floor(rng()*ties.length)].action;
   }
-  const policy={features,scoreActions,choose};
+  const policy={features,scoreActions,choose,adjacent};
   if(typeof module!=="undefined" && module.exports)module.exports=policy;
   else root.CQPolicy=policy;
 })(globalThis);
