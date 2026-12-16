@@ -1,8 +1,8 @@
-# Corner Quest 四隅探險 2.3.0
+# Corner Quest 四隅探險 2.4.0
 
 2 到 8 位冒險者在覆蓋的棋盤上翻牌、拾取武器並爭奪安全區。支援立體地圖、組隊、聊天室與觀戰。多人開局分別抽籤決定出生位置及每輪行動順序。
 
-[直接遊玩](https://tianmingkanae.github.io/corner-quest/) · [下載 2.3.0](https://github.com/TianMingKanae/corner-quest/releases/tag/v2.3.0)
+[直接遊玩](https://tianmingkanae.github.io/corner-quest/) · [下載 2.4.0](https://github.com/TianMingKanae/corner-quest/releases/tag/v2.4.0)
 
 | 平台 | 安裝及遊玩 |
 | --- | --- |
@@ -11,6 +11,19 @@
 | iPhone、iPad | 在 Safari 開啟遊戲，點分享 → 加入主畫面。也可從 Release 下載 CornerQuest-iOS.mobileconfig，在設定中安裝遊戲的 Web Clip。 |
 
 第一次開啟及連線對戰需要網路。建立線上房間後，將邀請網址或房間碼交給朋友。各平台共用房間與帳戶服務。
+
+### 2.4.0 非常困難電腦
+
+本版更新四組自我對戰權重。每場由一名新版電腦或一隊新版電腦，挑戰其餘使用 2.3.0 權重的電腦。下表為第三批獨立地圖的純勝場，平手不算勝場。
+
+| 模式 | 冠軍輪次 | 勝場／總場次 |
+| --- | ---: | ---: |
+| 平面 3～4 人個人戰 | 68 | 208／672 |
+| 立體 5～8 人個人戰 | 140 | 107／624 |
+| 平面團隊戰 | 238 | 227／520 |
+| 立體團隊戰 | 442 | 223／520 |
+
+團隊測試涵蓋兩至四隊。不同人數與隊伍數的均勢勝率不同，結果不代表對真人的勝率。其餘四個模式沿用原有權重。
 
 ## 造型衣櫥
 

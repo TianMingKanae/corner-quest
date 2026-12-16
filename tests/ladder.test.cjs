@@ -46,17 +46,19 @@ test("a rejected successor cannot replace the champion and accepted weights beco
   const code=`
     const {runRound}=require("./rl/ladder.cjs"),{verify}=require("./rl/promote.cjs"),assert=require("node:assert/strict");
     (async()=>{
-      let defender=null,success=true;
+      const released=require("./rl/champions.json");
+      const original=released.smallFlat?.candidate??null;
+      let defender=original,success=true;
       async function mock(tasks){
         return tasks.map((m,i)=>{
           const guard=m.seed%10000>=8000;
-          assert.deepEqual(m.opponent,guard?null:defender);
+          assert.deepEqual(m.opponent,guard?original:defender);
           const games=m.count;
           return {group:games+"x0",games,wins:success&&i%2===0?2:1,draws:0,rank:.5};
         });
       }
       const first=await runRound("smallFlat",1,mock);
-      verify(first,{},true);defender=first.candidate;
+      verify(first,released,true);defender=first.candidate;
       success=false;
       const rejected=await runRound("smallFlat",2,mock);
       assert.equal(rejected.accept,false);
