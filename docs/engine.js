@@ -641,7 +641,7 @@
   function action(s, a, rng=Math.random) {
     if (s.over) return { ok: false, message: "對局已結束，開始新的冒險吧。" };
     const p = current(s);
-    let loot = null, flipped = false;
+    let loot = null, flipped = false, attackCue = null;
     let message = "",
       effect = "move";
     if (a.type === "equip") {
@@ -729,6 +729,7 @@
       const w = WEAPONS[weapon];
       message = `${w.name}命中！造成 ${w.damage} 點傷害。`;
       effect = "hit";
+      attackCue = weapon;
       log(
         s,
         `${p.name} 以${w.name}攻擊${target.name}，造成 ${w.damage} 點傷害。`,
@@ -798,7 +799,7 @@
     else if(flipped)sounds.push("flip");
     const kind=loot?(WEAPONS[loot.key]?"weapon":loot.key==="heart"?"heal":loot.key==="shield"?"shield":"pickup"):
       a.item==="scan"?"scan":effect==="hit" && a.type!=="attack"?"trap":effect;
-    if(!sounds.length || kind!=="move")sounds.push(kind);
+    if(!sounds.length || kind!=="move")sounds.push(attackCue||kind);
     const round=s.round;
     finish(s,rng);
     if(s.round!==round && (s.stormPlan ? zone(s).round===s.round : s.round>=8 && s.round%4===0))sounds.push("fog");

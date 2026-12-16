@@ -34,7 +34,7 @@
     <title>四隅探險 Corner Quest</title>
     <link rel="stylesheet" href="style.css?v=field3" />
     <link rel="stylesheet" href="battle.css?v=field3" />
-    <link rel="stylesheet" href="collection.css?v=field3" />
+    <link rel="stylesheet" href="collection.css?v=music1" />
   <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#362f40"></head>
   <body class="at-home">
     <div class="app-shell">
@@ -311,10 +311,12 @@
         <button type="button" popovertarget="audio-panel" popovertargetaction="hide" aria-label="關閉">×</button>
       </div>
       <div class="track-info"><span aria-hidden="true">♫</span><b id="track-name"></b></div>
+      <select id="audio-score" aria-label="選擇配樂"></select>
       <label for="music-volume">背景音樂<output id="music-value" for="music-volume"></output></label>
       <input id="music-volume" type="range" min="0" max="100" step="1">
       <label for="effects-volume">遊戲音效<output id="effects-value" for="effects-volume"></output></label>
       <input id="effects-volume" type="range" min="0" max="100" step="1">
+      <select id="audio-cue" aria-label="選擇試聽音效"></select>
       <div class="audio-actions">
         <button type="button" id="audio-mute" aria-pressed="false">全部靜音</button>
         <button type="button" id="audio-preview">試聽音效</button>
@@ -398,9 +400,9 @@
       <details id="privacy-policy"><summary>隱私權政策</summary><p>為保留造型解鎖進度，訪客的瀏覽器或已登入帳號的伺服器會另存最多 48 個已完成對局的識別碼。</p><p>訪客的最近對局儲存在此瀏覽器。註冊後，伺服器會儲存帳號、加鹽雜湊的密碼、同意政策的時間與版本，以及最近 20 場對局摘要。</p><p>登入使用必要的 Cookie，最多維持 30 天。對局摘要只供登入此帳號的人查閱。登出後，此裝置會回到訪客模式。</p><p>登入時會短暫記錄嘗試次數以保護帳戶。請使用遊戲專用密碼，目前未提供密碼重設。</p></details>
     </dialog>
     <footer class="game-credits">製作者：陳昱翰 · 版本 2.4.0</footer>
-    <script src="i18n.js?v=field3"></script>
+    <script src="i18n.js?v=music1"></script>
     <script src="online-api.js?v=field3"></script>
-    <script src="engine.js?v=field3"></script>
+    <script src="engine.js?v=music1"></script>
     <script src="policy.js?v=league6"></script>
     <script src="rl-model.js?v=field3"></script>
     <script src="arena.js?v=league6"></script>
@@ -412,7 +414,7 @@
     <script src="rooms.js?v=field3"></script>
     <script src="profile.js?v=field3"></script>
     <script src="reactions.js?v=field3"></script>
-    <script src="sound.js?v=field3"></script>
+    <script src="sound.js?v=music1"></script>
     <script src="game.js?v=field3"></script>
   <script src="install.js"></script></body>
 </html>

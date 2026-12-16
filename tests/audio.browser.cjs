@@ -16,6 +16,14 @@ async function check(){
     // Observe the real samples downstream of the game mixer without replacing its output.
     await page.addInitScript(()=>{
       window.AudioContext=class extends window.AudioContext {
+        createBufferSource(){
+          const source=super.createBufferSource(),start=source.start.bind(source);
+          source.start=(...args)=>{
+            if(source.buffer?.duration>5)(window.clips??=[]).push([source.buffer.duration,source.loop,args[1]]);
+            return start(...args);
+          };
+          return source;
+        }
         createDynamicsCompressor(){
           const node=super.createDynamicsCompressor(),analyser=this.createAnalyser();
           analyser.fftSize=4096;
@@ -38,6 +46,10 @@ async function check(){
     await page.goto("http://127.0.0.1:"+server.address().port);
     assert.ok(await page.evaluate(()=>!window.peak));
     await page.click("#sound-button");
+    await scene("潮汐來信");
+    const recorded=async seconds=>page.waitForFunction(d=>window.clips?.some(([s,loop])=>loop&&Math.abs(s-d)<.1),seconds);
+    await recorded(73.85);
+    await page.selectOption("#audio-score","classic");
     await scene("晨光港灣");
     await audible();
     await page.click("#audio-mute");
@@ -46,11 +58,19 @@ async function check(){
     await page.click("#sound-button");
     assert.equal(await page.getAttribute("#audio-mute","aria-pressed"),"true");
     assert.ok(await page.isDisabled("#audio-preview"));
+    assert.equal(await page.inputValue("#audio-score"),"classic");
     await page.click("#audio-mute");
     await audible();
+    await page.selectOption("#audio-score","ember");
+    await scene("燼色終章");
+    await page.selectOption("#audio-score","auto");
+    await scene("潮汐來信");
+    await recorded(73.85);
     await page.locator("#music-volume").press("Home");
     await silent();
+    await page.selectOption("#audio-cue","wand");
     await page.click("#audio-preview");
+    await page.waitForFunction(()=>window.clips?.some(([s,loop,offset])=>!loop&&Math.abs(s-37.5)<.1&&offset===6.25));
     await audible();
     await page.locator("#music-volume").press("End");
     await page.locator("#effects-volume").press("Home");
@@ -60,7 +80,8 @@ async function check(){
     await page.locator('input[value="local"]').evaluate(el=>el.click());
     await page.selectOption("#local-shape","4");
     await page.click("#setup-form [type=submit]");
-    await scene("風帆與足跡");
+    await scene("追風列車");
+    await recorded(67.37);
     await page.click("#board .stay-option");
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("corner-quest-v1")).sounds),["pass"]);
     await page.click("#battle-audio");
@@ -75,14 +96,21 @@ async function check(){
       }));
     }
     await page.evaluate(()=>CQSound.scene({sides:9,round:1}));
-    await scene("折光星階");
+    await scene("鏡海星軌");
+    await recorded(63.3);
     await audible();
     await page.evaluate(()=>CQSound.scene({round:5,stormPlan:[{round:1},{round:5}]}));
-    await scene("霧線交鋒");
+    await scene("燼色終章");
+    await recorded(55.65);
     await audible();
     await page.evaluate(()=>CQSound.scene({over:true}));
     await scene("對局結束");
     await silent();
+    await page.route("**/cq-*.mp3",route=>route.abort());
+    await page.reload();
+    await page.click("#sound-button");
+    await scene("晨光港灣");
+    await audible();
     assert.deepEqual(errors,[]);
     console.log(engine,"audio OK");
   }finally{await browser.close();server.close();}

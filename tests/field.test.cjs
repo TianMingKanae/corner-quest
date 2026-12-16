@@ -151,3 +151,14 @@ test("traps are scarce and outside every spawn's first step, including cube seam
     for(const p of s.players)for(const t of traps)assert.ok(E.distance(p,t,s)>1);
   }
 });
+
+test("each attack publishes its own sound before the used item is consumed",()=>{
+  for(const key of Object.keys(E.WEAPONS)){
+    const s=setup(),p=s.players[0];
+    p.weapon=key;p.weapons=[key];
+    s.players[1].x=2;
+    attack(s);
+    assert.deepEqual(s.sounds,[key]);
+    assert.equal(p.weapon,null);
+  }
+});

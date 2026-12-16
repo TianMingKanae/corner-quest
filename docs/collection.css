@@ -839,6 +839,12 @@ body,body :is(button,input,select,textarea),#landing .cover-lead,#landing .field
   display:flex;gap:10px;align-items:center;background:#0a0d225c;border-radius:9px;
   padding:7px 12px;margin:12px 0 17px;color:#f6e7c3
 }
+#audio-panel select {
+  display:block;box-sizing:border-box;width:100%;min-width:0;min-height:38px;
+  padding:6px 10px;margin:0 0 14px;color:#fff5db;background:#17223b;
+  border:1px solid #9d896b;border-radius:8px;font:inherit;text-overflow:ellipsis
+}
+#audio-panel .track-info {margin-bottom:6px;overflow-wrap:anywhere}
 #audio-panel .track-info span {font:23px/1.2 Georgia;color:#ffd47b}
 #audio-panel label {font-weight:600}
 #audio-panel output {font-variant-numeric:tabular-nums;color:#ffd88e}

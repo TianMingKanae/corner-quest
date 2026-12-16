@@ -72,6 +72,20 @@
 恢復聲音|Unmute|消音を解除|음소거 해제|Activar sonido
 試聽音效|Test sound|試聴|미리 듣기|Probar sonido
 無法播放聲音|Audio unavailable|音声を再生できません|소리를 재생할 수 없습니다|Audio no disponible
+選擇配樂|Choose music|曲を選ぶ|음악 선택|Elegir música
+選擇試聽音效|Choose a sound to preview|試聴する効果音|미리 들을 효과음|Elegir efecto de sonido
+隨場景切換|Follow the scene|シーンに合わせる|장면에 맞추기|Según la escena
+經典配樂|Classic soundtrack|従来の音楽|클래식 음악|Música clásica
+潮汐來信|Letters from the Tide|潮騒の便り|파도의 편지|Cartas de la marea
+追風列車|Windchaser Express|風追い列車|바람을 쫓는 열차|El tren del viento
+鏡海星軌|Stars on the Mirror Sea|鏡海の星跡|거울 바다의 별길|Estelas del mar espejo
+燼色終章|Coda of Embers|残り火の終章|잔불의 종장|Coda de brasas
+拾取道具|Collect an item|アイテム入手|아이템 획득|Recoger objeto
+腳步|Footsteps|足音|발걸음|Pasos
+拾取武器|Collect a weapon|武器入手|무기 획득|Recoger arma
+迷霧逼近|Closing fog|迫る霧|다가오는 안개|Se acerca la niebla
+裝備掉落|Loot drop|装備ドロップ|장비 드롭|Caída de equipo
+冒險啟程|Set out|冒険の始まり|모험의 시작|Inicio de la aventura
 晨光港灣|Harbor at Dawn|朝日の港|아침 햇살의 항구|Puerto al alba
 風帆與足跡|Sails and Footsteps|帆と足跡|돛과 발자국|Velas y huellas
 折光星階|Starlight Prism|星明かりのプリズム|별빛 프리즘|Prisma estelar

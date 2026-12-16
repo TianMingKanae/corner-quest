@@ -3,3 +3,4 @@ out/
 *.keystore
 *.p12
 *.idsig
+audio/__pycache__/

@@ -5,11 +5,12 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const E = require("../docs/engine.js");
 const assets = new Map(Object.entries({"/":"index.html","/index.html":"index.html","/style.css":"style.css","/game.js":"game.js","/i18n.js":"i18n.js","/engine.js":"engine.js","/rooms.js":"rooms.js","/atlas.svg":"atlas.svg","/adventurers.webp":"adventurers.webp","/adventurers-party.webp":"adventurers-party.webp"}));
-const mime={html:"text/html",css:"text/css",js:"text/javascript",svg:"image/svg+xml",webp:"image/webp"};
+const mime={mp3:"audio/mpeg",html:"text/html",css:"text/css",js:"text/javascript",svg:"image/svg+xml",webp:"image/webp"};
 const rooms=new Map();
 assets.set("/online-api.js","online-api.js");
 assets.set("/profile.js","profile.js");
 assets.set("/sound.js","sound.js");
+for(const name of ["tide","sail","orbit","ember","effects"])assets.set("/cq-"+name+".mp3","cq-"+name+".mp3");
 assets.set("/battle.css","battle.css");
 const outfitFiles=["voyage","breeze","prestige","maid","bunny","lounge","lace","dance","veil"].flatMap(tier=>
   ["mio","luna","rhea","iris","faye","selene","nora","rin","vera","astra","hana","yuki","claire","kael","lucien","rajin"].map(hero=>hero+"-"+tier+".webp"));
@@ -49,7 +50,8 @@ function startServer(port=4173,host="127.0.0.1"){
       const url=new URL(req.url,"http://localhost");
       res.setHeader("X-Content-Type-Options","nosniff");res.setHeader("Referrer-Policy","no-referrer");
       if(req.method==="GET"&&assets.has(url.pathname)){
-        const file=assets.get(url.pathname);res.writeHead(200,{"Content-Type":mime[file.split(".").pop()]+"; charset=utf-8","Cache-Control":"no-cache"});res.end(fs.readFileSync(path.join(__dirname,"../docs",file)));return;
+        const file=assets.get(url.pathname);res.writeHead(200,{"Content-Type":mime[file.split(".").pop()]+(file.endsWith(".mp3")?"":"; charset=utf-8"),"Cache-Control":"no-cache"});
+        res.end(fs.readFileSync(path.join(__dirname,"../docs",file)));return;
       }
       if(url.pathname==="/api/config"&&req.method==="GET")return json(200,{publicOrigin:process.env.CORNER_PUBLIC_ORIGIN||""});
       const account=/^\/api\/account\/(me|login|register|logout|history)$/.exec(url.pathname);
