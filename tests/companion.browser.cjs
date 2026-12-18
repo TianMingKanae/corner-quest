@@ -73,6 +73,55 @@ async function check(){
       stage.hide();canvas.remove();return failures;
     },W.goals.length);
     assert.deepEqual(bad,[]);
+    // Freeze the body for pixel comparisons. Keep the actual loading,
+    // mouth renderer, canvas compositing and frame loop in use.
+    const mouths=await p.evaluate(async count=>{
+      const saved=CQMotion.animation,mesh=CQMotion.createMesh;
+      CQMotion.animation=()=>({pose:()=>({shift:0,lift:0}),speak(){},reset(){}});
+      CQMotion.createMesh=()=>null;
+      const canvas=document.createElement("canvas");
+      canvas.style.cssText="position:fixed;top:0;left:0;width:320px;height:320px";
+      document.body.append(canvas);
+      const stage=CQPortraitStage(canvas),ctx=canvas.getContext("2d",{willReadFrequently:true});
+      const read=()=>ctx.getImageData(0,0,canvas.width,canvas.height).data;
+      const next=()=>new Promise(requestAnimationFrame);
+      const errors=[];
+      let veils=0;
+      try{
+        for(let i=0;i<count;i++){
+          const file=CQWardrobe.artwork(i),hidden=file.endsWith("-veil.webp");
+          if(hidden)veils++;
+          stage.set(CQWardrobe.idOf(i),i);
+          const deadline=performance.now()+2000;
+          let base;
+          do{await next();base=read()}while(!base.some(x=>x)&&performance.now()<deadline);
+          let called=false;
+          stage.talk(()=>{called=true;return .55});
+          if(hidden)await new Promise(resolve=>setTimeout(resolve,60));
+          else while(!called&&performance.now()<deadline)await next();
+          const pixels=read();
+          let diff=0,outside=0,minX=1,maxX=0,minY=1,maxY=0;
+          for(let j=0;j<base.length;j+=4){
+            if(Math.abs(base[j]-pixels[j])+Math.abs(base[j+1]-pixels[j+1])+Math.abs(base[j+2]-pixels[j+2])<12)continue;
+            diff++;
+            const x=j/4%canvas.width/canvas.width,y=Math.floor(j/4/canvas.width)/canvas.height;
+            minX=Math.min(x,minX);maxX=Math.max(x,maxX);minY=Math.min(y,minY);maxY=Math.max(y,maxY);
+            // Rajin's higher face puts the upper lip around row 72 of 320.
+            if(x<.27||x>.78||y<.20||y>.64||pixels[j+3]!==base[j+3])outside++;
+          }
+          const width=maxX-minX,height=maxY-minY;
+          if(outside||width>.25||height>.19||(hidden?diff||called:diff<3||!called))
+            errors.push({file,diff,outside,called,width,height});
+          stage.rest();
+        }
+      }finally{
+        stage.hide();canvas.remove();CQMotion.animation=saved;CQMotion.createMesh=mesh;
+      }
+      return {errors,veils};
+    },W.goals.length);
+    assert.equal(mouths.veils,16);
+    assert.deepEqual(mouths.errors,[]);
+    console.log(W.goals.length-mouths.veils+" animated mouths and "+mouths.veils+" unchanged veils OK");
     const report=await p.evaluate(()=>{
       const state=CornerQuest.createGame(undefined,undefined,"local",Math.random,3,9);
       const portraits=CQWardrobe.roster(state.players,true),panel=document.querySelector("#companion");

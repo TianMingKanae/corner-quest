@@ -45,3 +45,35 @@ test("motion3 metadata and endpoints are consistent",()=>{
     assert.equal(Meta.TotalPointCount,total*3+Curves.length);
   }
 });
+
+test("torso follows the gesture, independent of syllables, and settles on suspension",async()=>{
+  const window={};
+  vm.runInNewContext(read("portrait-motion.js").toString(),{
+    window,performance:{now:()=>1000},
+    fetch:async url=>({json:async()=>JSON.parse(read(url.split("?")[0]))})
+  });
+  const a=window.CQMotion.animation(),b=window.CQMotion.animation();
+  for(const actor of [a,b]){
+    actor.pose(980,0,0,0);
+    actor.react("hurt");
+    actor.speak();
+  }
+  await new Promise(resolve=>setImmediate(resolve));
+  let excursion=0,lag=0;
+  for(let i=0;i<48;i++){
+    const now=1000+i*1000/30;
+    const v=a.pose(now,0,0,i%2,.85,.65),still=b.pose(now,0,0,0,.85,0);
+    for(const key of ["shift","lift","lagX","lagY"])assert.equal(v[key],still[key]);
+    assert.equal(Math.abs(still.bustY),0);
+    for(const key of ["lagX","lagY","bustX","bustY"])assert.ok(Math.abs(v[key])<=.075);
+    excursion=Math.max(excursion,Math.abs(v.shift));
+    lag=Math.max(lag,Math.abs(v.bustY));
+  }
+  assert.ok(excursion>.09&&lag>.005);
+  const late=a.pose(8000,0,0,1);
+  assert.equal(late.lagY,0);
+  a.reset();
+  const next=a.pose(8020,2,0,0);
+  assert.equal(next.lagX,0);
+  assert.equal(next.bustY,0);
+});

@@ -19,7 +19,7 @@
     [771,75,812,63,803,103,32,6,"#d98c62"],
     [774,83,818,71,808,112,30,0,"#efd1b9"],
     [787,76,827,64,816,101,36,7,"#b57250"],
-    [710,188,791,150,771,220,42,36,"#f3ab79"],
+    [710,188,791,150,772,223,46,34,"#f3ab79"],
     [770,139,853,115,824,186,42,8,"#ec9b77"]
   ];
   // Costume marks are relative to the face reference window. Final optional
@@ -66,7 +66,7 @@
       [109,125,155,109,140,145,19,0],
       [118,113,162,90,155,131,33,14],
       [111,127,158,108,148,149,23,0],
-      [115,116,163,97,150,137,30,0],
+      [115,116,163,97,150,137,30,5],
       [115,124,162,105,149,145,22,0],
       [84,117,137,97,122,142,31,22,1],
       [105,126,150,114,131,150,19,0],
@@ -84,7 +84,7 @@
       [113,128,161,111,146,147,22,0,1],
       [119,121,160,100,154,138,34,14],
       [111,127,158,108,148,149,23,0],
-      [126,116,173,96,163,136,30,0],
+      [126,116,173,96,163,136,30,5],
       [110,131,155,111,142,150,22,0],
       [92,120,140,101,128,144,30,24],
       [115,126,156,114,140,150,19,0],
@@ -102,7 +102,7 @@
       [109,124,155,108,140,145,20,0],
       [106,111,149,90,142,131,34,13],
       [126,126,171,108,164,149,23,0],
-      [107,102,154,82,141,121,29,0],
+      [107,102,154,82,141,121,29,5],
       [114,107,163,87,149,126,23,0,1],
       [94,104,141,83,131,126,30,23],
       [106,132,150,118,134,154,20,0],
@@ -161,11 +161,127 @@
     const origin=tier==="prestige"||tier==="breeze"?700:135;
     return [x+origin,y,u+origin,v,m+origin,n,veil?0:w,h,base[8],!veil&&closed];
   }
+  // The landmarks above are in the original painting. Articulate the lip
+  // pixels along the face normal. Never cover the face with a skin swatch.
+  function lipLayer(image,id,mark){
+    const [x,y,u,v,m,n,w,h]=mark;
+    if(!w)return null; // Veil
+    const angle=Math.atan2(v-y,u-x),cos=Math.cos(angle),sin=Math.sin(angle);
+    const smile=h>0&&![8,9,14,17].includes(id)&&!(id===15&&h===4);
+    const radius=Math.ceil(w*.85)+3,side=radius*2,S=3,N=side*S;
+    const plate=document.createElement("canvas");
+    plate.width=plate.height=N;
+    const brush=plate.getContext("2d",{willReadFrequently:true});
+    brush.setTransform(S*cos,-S*sin,S*sin,S*cos,N/2-S*(cos*m+sin*n),N/2+S*(sin*m-cos*n));
+    brush.drawImage(image,0,0);
+    const pixels=brush.getImageData(0,0,N,N).data;
+    // Trace the original ink from corner to corner once. A light prior and
+    // a smooth fit bridge gaps in fine, broken smile lines.
+    const seams=new Float32Array(N);
+    if(!smile){
+      // Fit a parabola rather than following the jagged edges of each
+      // pixel. The samples are symmetric, so the odd term is independent.
+      const halfSpan=Math.floor(w*.46*S);
+      let a=0,b=0,c=0,s2=0,s4=0;
+      for(let j=-halfSpan;j<=halfSpan;j++){
+        const t=j/halfSpan,col=j+N/2;
+        const center=id===17?-2:id===8?-.5:0;
+        let best=Infinity,ink=center;
+        for(let row=N/2-5*S;row<=N/2+5*S;row++){
+          const i=(row*N+col)*4,d=(row+.5-N/2)/S;
+          const luma=.35*pixels[i]+.55*pixels[i+1]+.1*pixels[i+2];
+          const score=luma+2*(d-center)**2;
+          if(score<best){best=score;ink=d}
+        }
+        a+=ink;b+=ink*t;c+=ink*t*t;
+        s2+=t*t;s4+=t**4;
+      }
+      const count=2*halfSpan+1,curve=(count*c-s2*a)/(count*s4-s2*s2);
+      for(let col=0;col<N;col++){
+        const t=(col-N/2)/halfSpan;
+        seams[col]=(a-s2*curve)/count+b/s2*t+curve*t*t;
+      }
+    }
+    const frames=new Map();
+    function build(step){
+      const level=step/12,frame=document.createElement("canvas");
+      frame.width=frame.height=N;
+      const g=frame.getContext("2d"),part=g.createImageData(N,N);
+      for(let col=0;col<N;col++){
+        const dx=(col+.5-N/2)/S,t=dx/(w*.5),edge=Math.abs(t);
+        if(edge>=1.32)continue;
+        const influence=Math.min(1,(1.32-edge)/.27);
+        const gap=Math.max(0,1-(t/.9)**2)*w*((id===14||id===17) ? .22 : .30)*level;
+        const seam=seams[col];
+        const top=seam-gap*.24,bottom=seam+gap*.76;
+        const stretch=1+influence*((h<=8?1.45:1)*level+.25*(1-level)-1);
+        const half=h*.5+1;
+        for(let row=0;row<N;row++){
+          const i=(row*N+col)*4,dy=(row+.5-N/2)/S;
+          let original=dy;
+          if(smile){
+            // Preserve the actual teeth, tongue and painted corners. Keep
+            // extra space around the corners so they travel with the lips.
+            const sign=dy<0?-1:1,r=Math.abs(dy),limit=half+Math.min(w*.27,10);
+            if(r>=limit)continue;
+            original=sign*(r<=half*stretch?r/stretch:
+              half+(r-half*stretch)*(limit-half)/(limit-half*stretch));
+          }else{
+            if(!gap)continue;
+            if(dy>top&&dy<bottom){
+              const d=(dy-top)/gap;
+              const tongue=Math.min(1,Math.max(0,(d-.56-.54*t*t)*10));
+              const shade=Math.min(1,Math.min(d,1-d)*10);
+              const tone=(id===8||id===17) ? .84 : 1;
+              part.data[i]=(94+24*shade+101*tongue)*tone;
+              part.data[i+1]=(34+6*shade+84*tongue)*tone;
+              part.data[i+2]=(46+8*shade+68*tongue)*tone;
+              // Feather the lip edge at source resolution, even on high DPI.
+              part.data[i+3]=255*Math.min(1,(dy-top)*1.6,(bottom-dy)*1.6);
+              continue;
+            }
+            const border=dy<=top?top:bottom;
+            const range=w*(dy<=top ? .22 : .46);
+            const weight=Math.max(0,1-Math.abs(dy-border)/range);
+            // Tuck the single line just inside the opening so the dark
+            // stroke cannot be copied to both the top and the bottom.
+            const tuck=Math.min(gap*.62,(id===8||id===17) ? .55 : 1.35);
+            original+=(seam-border+(dy<=top?-tuck:tuck))*weight;
+          }
+          const pos=Math.min(N-1,Math.max(0,original*S+N*.5-.5));
+          const k=Math.floor(pos),a=(k*N+col)*4,b=Math.min(a+4*N,pixels.length-4),f=pos-k;
+          for(let channel=0;channel<3;channel++)
+            part.data[i+channel]=(1-f)*pixels[a+channel]+f*pixels[b+channel];
+          part.data[i+3]=Math.min(1,Math.abs(original-dy)*3)*255;
+        }
+      }
+      g.putImageData(part,0,0);
+      return frame;
+    }
+    function draw(ctx,open){
+      const step=Math.round(Math.min(1,Math.max(0,open))*12);
+      if(smile?step===12&&h>8:step===0)return;
+      if(!frames.has(step))frames.set(step,build(step));
+      ctx.save();ctx.translate(m,n);ctx.rotate(angle);
+      ctx.imageSmoothingQuality="high";
+      ctx.drawImage(frames.get(step),-radius,-radius,side,side);ctx.restore();
+    }
+    // Narrow, tooth-bearing smiles also stretch above their resting height.
+    draw.neutral=smile?(h<=8 ? .625 : 1):0;
+    return draw;
+  }
+  // Lighter fabrics settle slightly later than structured coats.
+  const drape={voyage:.58,breeze:.82,prestige:.76,maid:.71,bunny:.6,lounge:.91,lace:.86,dance:1,veil:1};
+  // Response of the torso in adult portraits, damped by stiffer clothing.
+  // Other poses use the shared spine, shoulders and fabric rig alone.
+  const response={mio:.58,luna:.55,rhea:.66,iris:.57,faye:.48,selene:.65,nora:.61,
+    rin:.47,vera:.73,astra:.75,hana:.52,yuki:.53,marlene:.68};
   function create(canvas){
     const layer=document.createElement("canvas"),ctx=layer.getContext("2d"),output=canvas.getContext("2d");
     const motion=root.CQMotion.animation();
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-    let source,hero,rig,clip,awake=false,blink=0,volume=0,timer,frame,mesh,pivot,meter,previous=0;
+    let source,hero,rig,clip,lips,awake=false,blink=0,volume=0,timer,frame,mesh,pivot,meter,previous=0;
+    let settling=false,cloth=.7,support=0;
     function eyelid(x,y,w,angle,skin){
       ctx.save();ctx.translate(x,y);ctx.rotate(angle);
       ctx.scale(w/30,w/30);
@@ -176,27 +292,14 @@
       ctx.restore();
     }
     function face(){
-      const [x,y,u,v,m,n,w,h,skin]=rig;
+      const [x,y,u,v,,,,,skin]=rig;
       const angle=Math.atan2(v-y,u-x);
       if(blink&&!rig[9]){
         const eye=Math.hypot(u-x,v-y);
         eyelid(x,y,eye*.54,angle,skin);
         eyelid(u,v,eye*.59,angle,skin);
       }
-      if(volume<=0||!w)return;
-      ctx.save();ctx.translate(m,n);ctx.rotate(angle);
-      ctx.scale(w/32,w/32);
-      if(h){
-        ctx.fillStyle=skin;
-        ctx.beginPath();ctx.ellipse(0,0,18,Math.max(6,h*16/w+2),0,0,Math.PI*2);ctx.fill();
-      }
-      const open=2+volume*12;
-      ctx.beginPath();ctx.moveTo(-15,-1);ctx.quadraticCurveTo(0,3-open*.43,15,-1);
-      ctx.quadraticCurveTo(0,open*1.55,-15,-1);
-      ctx.fillStyle="#762d37";ctx.fill();
-      ctx.save();ctx.clip();ctx.fillStyle="#ec8880";
-      ctx.beginPath();ctx.ellipse(0,open*.77,10,open*.4,0,0,Math.PI*2);ctx.fill();ctx.restore();
-      ctx.restore();
+      if((meter||settling)&&lips)lips(ctx,volume);
     }
     function paint(){
       if(!awake||!source?.naturalWidth||!ctx||!output)return;
@@ -210,7 +313,7 @@
       const H=source.naturalHeight,wide=w>h*1.65;
       const cx=rig?(rig[0]+rig[2])/2:clip.center;
       const cy=rig?(rig[1]+rig[3])/2:H*.23;
-      const scale=rig?Math.max(h/H,Math.min(w/(hero>15?558:380),h/(cy*2.6))):h/H;
+      const scale=rig?Math.max(h/H,Math.min(w/(hero>15?580:400),h/(cy*2.85))):h/H;
       const x=w*(wide?.69:.5)-cx*scale;
       const y=Math.min(0,Math.max(h-H*scale,h*.31-cy*scale));
       pivot={x:(x+cx*scale)*px,y:(y+cy*scale)*px,
@@ -228,28 +331,40 @@
     function present(now,dirty){
       if(!pivot||!awake||!canvas.width||!canvas.height)return;
       let image=layer;
+      output.clearRect(0,0,canvas.width,canvas.height);
       if(!reduced.matches&&rig&&canvas.isConnected){
         if(mesh===undefined){
           try{mesh=root.CQMotion.createMesh()}catch{mesh=null}
-          canvas.dataset.motion=mesh?"motion3":"face";
+          canvas.dataset.motion=mesh?"motion3":"canvas2d";
         }
-        if(mesh)image=mesh(layer,pivot,motion.pose(now,hero,blink,volume),dirty);
+        const pose=motion.pose(now,hero,blink,volume,cloth,support);
+        if(mesh)image=mesh(layer,pivot,pose,dirty);
+        if(image===layer){
+          // Without WebGL, keep the figure together and move from the base.
+          const height=canvas.height;
+          output.save();
+          output.translate(pivot.x,height);
+          output.transform(1,0,-pose.shift*pivot.d/height,1+pose.lift*pivot.d/height,0,0);
+          output.drawImage(layer,-pivot.x,-height);
+          output.restore();
+          return;
+        }
       }
-      output.clearRect(0,0,canvas.width,canvas.height);
       output.drawImage(image,0,0);
     }
     function tick(now){
       frame=0;
       if(!awake||!canvas.isConnected||document.hidden||reduced.matches)return;
-      if(now-previous>=(meter?40:50)){
-        if(meter){
-          const target=Math.min(1,meter());
-          volume=volume*.28+target*.72;
+      if(now-previous>=32){
+        if(meter||settling){
+          const target=meter?Math.min(1,Math.max(0,meter())):lips.neutral;
+          volume+=(target-volume)*(meter ? .65 : .46);
+          if(settling&&Math.abs(target-volume)<.04){settling=false;volume=0}
           paint();
-        }else if(mesh)present(now,false);
+        }else present(now,false);
         previous=now;
       }
-      if(mesh||meter||mesh===undefined)frame=requestAnimationFrame(tick);
+      frame=requestAnimationFrame(tick);
     }
     function run(){
       if(!frame&&awake&&!reduced.matches&&!document.hidden)frame=requestAnimationFrame(tick);
@@ -262,17 +377,24 @@
         timer=setTimeout(()=>{blink=0;paint();schedule()},110);
       },3000+Math.random()*3900);
     }
-    function rest(){meter=null;volume=0;paint()}
+    function rest(){
+      settling=!!(awake&&lips&&(meter||settling)&&!reduced.matches&&!document.hidden);
+      meter=null;
+      if(settling)run();
+      else{volume=0;paint()}
+    }
     function talk(level){
-      if(!rig?.[6]||!awake||reduced.matches)return;
-      meter=level;run();
+      if(!rig||!awake||reduced.matches)return;
+      motion.speak();
+      if(!rig[6])return;
+      settling=false;meter=level;run();
     }
     function set(index,look){
       const wardrobe=root.CQWardrobe,file=wardrobe.artwork(look);
-      awake=true;hero=index;rig=landmarks(hero,file);
-      blink=0;volume=0;meter=null;schedule();run();
+      awake=true;hero=wardrobe.idOf(look)??index;rig=landmarks(hero,file);
+      blink=0;volume=0;meter=null;settling=false;motion.reset();schedule();run();
       if(source?.dataset.file===file){paint();return}
-      pivot=null;output.clearRect(0,0,canvas.width,canvas.height);
+      pivot=null;lips=null;output.clearRect(0,0,canvas.width,canvas.height);
       const image=source=new Image(),base=wardrobe.leads[hero].file+"-voyage.webp";
       function load(name){
         const shape=root.CQClips[name];
@@ -281,14 +403,24 @@
         clip={center:(left+right)/2,path:new Path2D(path)};
         if(name===base){rig=marks[hero];schedule()}
         image.dataset.file=name;
-        image.onload=()=>{if(source===image)paint()};
+        cloth=drape[name.split("-").pop().split(".")[0]]??.7;
+        support=(response[wardrobe.leads[hero].file]||0)*cloth;
+        image.onload=()=>{
+          if(source!==image)return;
+          if(rig&&rig[6]){
+            try{lips=lipLayer(image,hero,rig)}catch{lips=null}
+          }
+          paint();
+        };
         image.onerror=()=>{if(source===image&&name!==base)load(base)};
         image.src=wardrobe.artUrl(name);
       }
       load(file);
     }
     new ResizeObserver(paint).observe(canvas);
-    function reset(){blink=0;volume=0;paint();schedule();run()}
+    function reset(){
+      blink=0;volume=0;settling=false;motion.reset();paint();schedule();run();
+    }
     reduced.addEventListener("change",reset);
     document.addEventListener("visibilitychange",reset);
     return {set,talk,rest,react(cue){if(awake&&!reduced.matches)motion.react(cue)},hide(){
