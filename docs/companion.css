@@ -1,4 +1,4 @@
-/* Keep notices and artwork in separate rows. The portrait gives up space first. */
+/* Keep the portrait anchored while loot and damage notices enter and leave. */
 #companion-station {min-width:0;flex:none}
 #companion-station:not(:has(#companion:not([hidden]),.loot-card)) {display:none}
 #companion {isolation:isolate;position:relative;min-width:0;min-height:0;overflow:hidden;color:#fff;container-type:size}
@@ -33,24 +33,26 @@
 @media(min-width:960px){
   .table-right:has(#companion:not([hidden])){overflow:hidden}
   .companion-scene canvas{mask-image:linear-gradient(90deg,transparent,#000 7% 96%,transparent)}
-  .table-right .desk-notes{min-height:0;overflow:auto;flex:0 1 auto}
+  /* Feed entries can scroll. Give them most of the shrinkage before
+     allowing notices to extend upward over the feed on very short screens. */
+  .table-right .desk-notes{min-height:0;overflow:auto;flex:0 30 auto;margin-bottom:auto}
   .table-right .desk-notes .feed-group ol{max-height:22dvh}
-  #desk-chat{flex:none}
+  #desk-chat{order:1;flex:none}
   #desk-chat .chat-history {max-height:clamp(42px,12dvh,155px)}
-  #companion-station{display:flex;flex-direction:column;margin-top:auto;height:min(39dvh,27vw,415px);gap:0}
-  #companion-station:has(#companion[hidden]){height:auto}
-  .table-right:has(#party-chat:not([hidden])) #companion-station:has(#companion:not([hidden])){height:min(27dvh,22vw,340px)}
-  #companion{flex:1 1 0}
-  .table-right:has(#party-chat:not([hidden])) #companion-station:has(.loot-card + .loot-card):has(#companion:not([hidden])){
-    height:min(36dvh,330px)
+  /* Let notices use the gap below the feed, above chat and the portrait.
+     Never let the number of cards resize the canvas or change its crop. */
+  #companion-station{display:contents}
+  #companion{order:2;flex:none;height:min(39dvh,27vw,415px)}
+  .table-right:has(#party-chat:not([hidden])) #companion{height:min(27dvh,22vw,340px)}
+  #companion-station #loot-notice{
+    position:static;flex:0 1 auto;min-height:0;width:100%;max-width:100%;
+    grid-auto-rows:max-content;align-content:end
   }
-  #companion-station #loot-notice{position:static;flex:none;max-width:100%;width:100%;align-self:flex-end}
-  #companion-station #loot-notice:not(:empty){margin-top:6px}
+  #companion-station #loot-notice:empty{display:none}
   #companion-station #loot-notice .loot-card{width:100%;padding:7px 9px;font-size:12px;gap:6px}
   #companion-station #loot-notice .loot-card small{max-width:100%}
   #companion-station #loot-notice .loot-card b{font-size:15px}
   #companion-station #loot-notice .crew-face,#companion-station #loot-notice .loot-card i{width:34px;height:34px}
-  #companion-station:has(#loot-notice:not(:empty)){min-height:min-content}
 }
 @container (max-height:225px) {
   .companion-script{padding:10px 11px}
@@ -66,7 +68,16 @@
   .companion-script strong{display:none}
   .companion-quote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 }
-@media(min-width:960px) and (max-height:600px){
+@media(min-width:960px) and (max-height:840px){
+  #desk-chat .chat-history{max-height:8dvh}
+  .table-right .desk-notes{padding:6px 8px}
+  .table-right{gap:6px}
+  #companion-station #loot-notice .loot-card{padding:4px 6px;gap:5px}
+  #companion-station #loot-notice .loot-card :is(small,div>span){font-size:12px;line-height:1.25}
+  #companion-station #loot-notice .loot-card b{line-height:1.25}
+  #companion-station #loot-notice .loot-card.loot .crew-face{display:none}
+}
+@media(min-width:960px) and (max-height:700px){
   #desk-chat .chat-panel{padding:5px 8px}
   #desk-chat #chat-form{margin-top:4px}
   #desk-chat .chat-history{max-height:44px;min-height:24px}
@@ -75,8 +86,15 @@
   .table-right .desk-notes .feed-group ol{max-height:10dvh}
   #companion-station #loot-notice .loot-card:not(:last-child){display:none}
 }
+@media(min-width:960px) and (max-height:550px){
+  #desk-chat .section-heading{display:none}
+  #desk-chat .chat-history{max-height:28px}
+  #desk-chat #chat-form :is(input,button){padding:4px}
+  #companion-station #loot-notice .loot-card small{display:none}
+}
 @media(max-width:959px){
-  .battle-stage:has(>#companion:not([hidden])){grid-template-rows:minmax(0,1fr) clamp(54px,9dvh,82px) auto}
+  body{--portrait-height:clamp(54px,9dvh,82px)}
+  .battle-stage:has(>#companion:not([hidden])){grid-template-rows:minmax(0,1fr) var(--portrait-height) auto}
   .companion-scene canvas{left:auto;right:0;width:min(37%,160px);mask-image:linear-gradient(90deg,transparent,#000 23%)}
   #companion .companion-script{padding:2px min(36vw,153px) 2px 48px;background:none;justify-content:center}
   #companion .companion-script strong{display:flex;font-size:12px}
@@ -84,13 +102,12 @@
   html[data-theme=light] #companion .companion-script strong{color:#765024}
   #companion .companion-quote{font-size:12px;line-height:1.3;margin:0;-webkit-line-clamp:2}
   #companion .companion-voice{left:8px;top:50%;translate:0 -50%;width:32px;height:32px}
-  body:has(#companion:not([hidden])) #loot-notice{max-width:calc(100vw - 106px)}
-  body:has(#loot-notice:not(:empty)) #companion{justify-self:start;width:80px}
-  body:has(#loot-notice:not(:empty)) #companion canvas{width:100%;mask-image:none}
-  body:has(#loot-notice:not(:empty)) #companion :is(.companion-script,.companion-voice){display:none}
+  body:has(#companion:not([hidden])) #loot-notice{
+    bottom:calc(56px + env(safe-area-inset-bottom) + max(var(--portrait-height),var(--pack-offset,0px)))
+  }
 }
 @media(max-width:959px) and (max-height:480px){
-  .battle-stage:has(>#companion:not([hidden])){grid-template-rows:minmax(0,1fr) 39px auto}
+  body{--portrait-height:39px}
   #companion .companion-script{flex-direction:row;align-items:center;justify-content:start;gap:10px;padding-right:105px}
   #companion .companion-script strong{flex:none}
   #companion .companion-script strong::after{display:none}

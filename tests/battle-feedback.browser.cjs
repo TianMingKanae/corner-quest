@@ -39,14 +39,26 @@ async function check(){
     assert.equal(await host.getAttribute("#companion","data-seat"),"0");
     await guest.waitForSelector("#board .is-current");
     assert.equal(await guest.getAttribute("#companion","data-seat"),"1");
+    const portrait=p=>p.locator("#companion canvas").boundingBox();
+    const before=new Map([[host,await portrait(host)],[guest,await portrait(guest)]]);
     await host.click('#board [data-x="1"][data-y="0"]');
     const notice=async(p,type)=>{
       const card=p.locator("#loot-notice ."+type);
       await card.waitFor({state:"visible"});
       const r=await card.boundingBox(),v=p.viewportSize();
       const a=await p.locator("#companion").boundingBox();
-      assert.ok(a && (a.x+a.width<=r.x || a.y+a.height<=r.y),"portrait must yield to notices");
-      assert.ok(r.x>0 && v.width-r.x-r.width<25 && v.height-r.y-r.height>40 && v.height-r.y-r.height<90);
+      assert.deepEqual(await portrait(p),before.get(p),"a notice must not resize or move the portrait");
+      assert.ok(a && r.y+r.height<=a.y,"notice must clear the portrait and subtitles");
+      assert.ok(r.y>0 && r.x>0 && Math.abs(v.width-r.x-r.width)<25);
+      if(v.width>=960){
+        const chat=await p.locator("#desk-chat").boundingBox();
+        assert.ok(r.y+r.height<=chat.y,"notice must clear the chat");
+      }
+      // Even when a second event arrives in the same turn, the portrait
+      // must retain its original frame both during and after the notice.
+      await card.evaluate(el=>el.after(el.cloneNode(true)));
+      assert.deepEqual(await portrait(p),before.get(p));
+      await p.locator("#loot-notice").evaluate(el=>el.lastChild.remove());
     };
     await notice(host,"loot");
     for(const p of pages){
@@ -80,6 +92,8 @@ async function check(){
       assert.ok(feed.includes("小羽") && feed.includes("風鈴"));
       assert.equal(await p.locator(".feed-group").count(),1);
     }
+    await guest.waitForSelector("#loot-notice:empty",{state:"attached"});
+    for(const p of [host,guest])assert.deepEqual(await portrait(p),before.get(p));
     assert.deepEqual(errors,[]);
     console.log("Public counts, stay, combined feed and bottom-right notices OK");
   }finally{E.randomizeMatch=shuffle;await browser.close();server.close();}
