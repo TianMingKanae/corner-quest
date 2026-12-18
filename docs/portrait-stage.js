@@ -152,7 +152,23 @@
       [74,82,113,67,109,104,36,4,1]
     ]
   };
+  // Native transparent sprites from the Lantern Festival atlas.
+  const lantern={
+    "shion-voyage.webp":[225,220,305,185,277,269,34,0,"#f4b998"],
+    "kohaku-voyage.webp":[350,171,431,203,386,253,62,35,"#bd6d3d"],
+    "tina-breeze.webp":[264,208,345,176,326,246,43,32,"#f1af84"],
+    "marlene-breeze.webp":[285,176,364,155,335,223,38,0,"#f2ad89"],
+    "shion-breeze.webp":[227,221,305,185,283,267,42,20,"#f4b998"],
+    "kohaku-breeze.webp":[350,173,430,204,388,250,47,0,"#bb713f"],
+    "tina-gala.webp":[270,208,346,176,326,242,36,0,"#f4b892",1],
+    "marlene-gala.webp":[283,191,361,168,336,236,38,0,"#f4b18d"],
+    "tina-festival.webp":[264,208,345,176,326,246,43,32,"#f1af84"],
+    "marlene-festival.webp":[285,176,364,155,335,223,38,0,"#f2ad89"],
+    "shion-festival.webp":[244,198,311,166,293,238,35,0,"#f1b994"],
+    "kohaku-festival.webp":[347,157,420,189,377,235,58,33,"#c47546"]
+  };
   function landmarks(hero,file){
+    if(lantern[file])return lantern[file];
     const tier=file.split("-").pop().split(".")[0],base=marks[hero];
     if(tier==="voyage")return base;
     const veil=tier==="veil",pose=poses[veil?"dance":tier]?.[hero];
@@ -264,6 +280,7 @@
       if(!frames.has(step))frames.set(step,build(step));
       ctx.save();ctx.translate(m,n);ctx.rotate(angle);
       ctx.imageSmoothingQuality="high";
+      ctx.globalCompositeOperation="source-atop";
       ctx.drawImage(frames.get(step),-radius,-radius,side,side);ctx.restore();
     }
     // Narrow, tooth-bearing smiles also stretch above their resting height.
@@ -271,36 +288,17 @@
     return draw;
   }
   // Lighter fabrics settle slightly later than structured coats.
-  const drape={voyage:.58,breeze:.82,prestige:.76,maid:.71,bunny:.6,lounge:.91,lace:.86,dance:1,veil:1};
+  const drape={voyage:.58,breeze:.82,prestige:.76,maid:.71,bunny:.6,lounge:.91,lace:.86,dance:1,veil:1,gala:.57,festival:.67};
   // Response of the torso in adult portraits, damped by stiffer clothing.
   // Other poses use the shared spine, shoulders and fabric rig alone.
   const response={mio:.58,luna:.55,rhea:.66,iris:.57,faye:.48,selene:.65,nora:.61,
-    rin:.47,vera:.73,astra:.75,hana:.52,yuki:.53,marlene:.68};
+    rin:.47,vera:.73,astra:.75,hana:.52,yuki:.53,marlene:.68,shion:.53,kohaku:.63};
   function create(canvas){
     const layer=document.createElement("canvas"),ctx=layer.getContext("2d"),output=canvas.getContext("2d");
     const motion=root.CQMotion.animation();
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-    let source,hero,rig,clip,lips,awake=false,blink=0,volume=0,timer,frame,mesh,pivot,meter,previous=0;
+    let source,hero,rig,model,clip,lips,awake=false,blink=0,volume=0,timer,frame,mesh,pivot,meter,previous=0;
     let settling=false,cloth=.7,support=0;
-    function eyelid(x,y,w,angle,skin){
-      ctx.save();ctx.translate(x,y);ctx.rotate(angle);
-      ctx.scale(w/30,w/30);
-      ctx.fillStyle=skin;
-      ctx.beginPath();ctx.ellipse(0,0,16,10,0,0,Math.PI*2);ctx.fill();
-      ctx.strokeStyle="#321f30";ctx.lineWidth=2.6;ctx.lineCap="round";
-      ctx.beginPath();ctx.moveTo(-14,-1);ctx.quadraticCurveTo(0,7,14,-1);ctx.stroke();
-      ctx.restore();
-    }
-    function face(){
-      const [x,y,u,v,,,,,skin]=rig;
-      const angle=Math.atan2(v-y,u-x);
-      if(blink&&!rig[9]){
-        const eye=Math.hypot(u-x,v-y);
-        eyelid(x,y,eye*.54,angle,skin);
-        eyelid(u,v,eye*.59,angle,skin);
-      }
-      if((meter||settling)&&lips)lips(ctx,volume);
-    }
     function paint(){
       if(!awake||!source?.naturalWidth||!ctx||!output)return;
       const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -316,7 +314,7 @@
       const scale=rig?Math.max(h/H,Math.min(w/(hero>15?580:400),h/(cy*2.85))):h/H;
       const x=w*(wide?.69:.5)-cx*scale;
       const y=Math.min(0,Math.max(h-H*scale,h*.31-cy*scale));
-      pivot={x:(x+cx*scale)*px,y:(y+cy*scale)*px,
+      pivot={model,x:(x+cx*scale)*px,y:(y+cy*scale)*px,
         d:rig?Math.hypot(rig[2]-rig[0],rig[3]-rig[1])*scale*px:h*.12*px};
       ctx.setTransform(1,0,0,1,0,0);
       ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -324,7 +322,7 @@
       ctx.setTransform(canvas.width/w*scale,0,0,canvas.height/h*scale,x*canvas.width/w,y*canvas.height/h);
       ctx.clip(clip.path,"evenodd");
       ctx.drawImage(source,0,0);
-      if(rig&&!reduced.matches)face();
+      if(!reduced.matches&&(meter||settling)&&lips)lips(ctx,volume);
       ctx.restore();
       present(performance.now(),true);
     }
@@ -337,25 +335,23 @@
           try{mesh=root.CQMotion.createMesh()}catch{mesh=null}
           canvas.dataset.motion=mesh?"motion3":"canvas2d";
         }
-        const pose=motion.pose(now,hero,blink,volume,cloth,support);
+        const pose=motion.pose(now,hero,blink,volume,cloth,support,model);
         if(mesh)image=mesh(layer,pivot,pose,dirty);
-        if(image===layer){
-          // Without WebGL, keep the figure together and move from the base.
-          const height=canvas.height;
-          output.save();
-          output.translate(pivot.x,height);
-          output.transform(1,0,-pose.shift*pivot.d/height,1+pose.lift*pivot.d/height,0,0);
-          output.drawImage(layer,-pivot.x,-height);
-          output.restore();
-          return;
+        if(image===layer&&pose.chest){
+          mesh=root.CQMotion.software();
+          canvas.dataset.motion="canvas2d";
+          image=mesh(layer,pivot,pose,true);
         }
       }
-      output.drawImage(image,0,0);
+      output.drawImage(image,0,0,canvas.width,canvas.height);
     }
+    let blinkStart=-Infinity;
     function tick(now){
       frame=0;
       if(!awake||!canvas.isConnected||document.hidden||reduced.matches)return;
       if(now-previous>=32){
+        const ms=now-blinkStart;
+        blink=ms<0||ms>214?0:Math.min(1,ms/72,(214-ms)/112);
         if(meter||settling){
           const target=meter?Math.min(1,Math.max(0,meter())):lips.neutral;
           volume+=(target-volume)*(meter ? .65 : .46);
@@ -370,12 +366,13 @@
       if(!frame&&awake&&!reduced.matches&&!document.hidden)frame=requestAnimationFrame(tick);
     }
     function schedule(){
-      clearTimeout(timer);
+      clearTimeout(timer);blinkStart=-Infinity;
       if(!rig||rig[9]||!awake||reduced.matches||document.hidden)return;
-      timer=setTimeout(()=>{
-        blink=1;paint();
-        timer=setTimeout(()=>{blink=0;paint();schedule()},110);
-      },3000+Math.random()*3900);
+      const next=()=>{
+        blinkStart=performance.now();
+        timer=setTimeout(next,3350+Math.random()*3900);
+      };
+      timer=setTimeout(next,2700+Math.random()*3000);
     }
     function rest(){
       settling=!!(awake&&lips&&(meter||settling)&&!reduced.matches&&!document.hidden);
@@ -401,7 +398,8 @@
         if(!shape){if(name!==base)load(base);return}
         const [left,right,path]=shape;
         clip={center:(left+right)/2,path:new Path2D(path)};
-        if(name===base){rig=marks[hero];schedule()}
+        if(name===base){rig=landmarks(hero,base);schedule()}
+        model=rig&&root.CQPortraitRig.profile(hero,name,rig);
         image.dataset.file=name;
         cloth=drape[name.split("-").pop().split(".")[0]]??.7;
         support=(response[wardrobe.leads[hero].file]||0)*cloth;
@@ -412,7 +410,9 @@
           }
           paint();
         };
-        image.onerror=()=>{if(source===image&&name!==base)load(base)};
+        image.onerror=()=>{
+          if(source===image&&name!==base)load(base);
+        };
         image.src=wardrobe.artUrl(name);
       }
       load(file);

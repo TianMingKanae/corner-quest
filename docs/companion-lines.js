@@ -20,7 +20,9 @@
       ["藥箱備好了。走吧。","Medical kit ready. Let's go.","Botiquín listo. Vamos.","救急箱は用意した。行こう。","구급상자는 챙겼어. 가자."],
       ["聽見雷聲了嗎？該上場了！","Hear the thunder? We're up!","¿Oyes el trueno? ¡Nos toca!","雷が聞こえるか？ 出番だ！","천둥 소리 들려? 우리 차례야!"],
       ["給我半拍，就能準時出發！","Half a beat, and we're on time!","¡Medio compás y salimos a tiempo!","あと半拍で、定刻通り！","반 박자만 줘. 제때 출발할게!"],
-      ["我守著燈，你放心出航。","I'll keep the light on. Sail safely.","Cuidaré del faro. Buen viaje.","灯りは任せて。安心して行って。","등대는 내가 지킬게. 안심하고 떠나."]
+      ["我守著燈，你放心出航。","I'll keep the light on. Sail safely.","Cuidaré del faro. Buen viaje.","灯りは任せて。安心して行って。","등대는 내가 지킬게. 안심하고 떠나."],
+      ["翻開那張沒寫日期的地圖吧。","Open the undated map.","Abre el mapa sin fecha.","日付のない地図を開いて。","날짜가 없는 지도를 펼쳐 봐."],
+      ["飛行郵班，今天也準時！","Air mail, right on time!","¡Correo aéreo, puntual!","空の郵便、今日も定刻！","항공 우편, 오늘도 정시 도착!"]
     ],
     cues:[
     // mio
@@ -310,6 +312,36 @@
       draw:["兩盞燈都還亮著。","Two lights still burning.","Quedan dos luces.","二つの灯りが残ったね。","불빛 두 개가 남았네."],
       wait:["我會在這裡守望。","I’ll keep watch.","Vigilaré desde aquí.","ここから見守ってるよ。","여기서 지켜볼게."],
       ready:["我會照亮回家的路。","I’ll light your way home.","Iluminaré tu regreso.","帰り道は照らしておくね。","돌아갈 길을 비출게."]
+    },
+    {
+      turn:["該我落筆了。","My turn to write.","Me toca escribir.","私が書く番ね。","이제 내가 쓸 차례야."],
+      loot:["夾在書裡正合適。","A perfect bookmark.","Un marcapáginas perfecto.","しおりにぴったりね。","책갈피로 딱이네."],
+      weapon:["這一筆，會很深喔。","This stroke cuts deep.","Este trazo corta hondo.","深く刻むわよ。","깊이 새겨 줄게."],
+      heal:["墨水又滿了。","A full inkwell again.","Tinta de sobra.","インクが戻ったわ。","잉크가 다시 찼어."],
+      hurt:["啊，紙割到手了。","Ow, paper cut.","Ay, me corté con el papel.","あっ、紙で切った。","앗, 종이에 베였어."],
+      low:["還有最後一頁。","One page left.","Queda una página.","まだ最後のページがある。","아직 마지막 장이 있어."],
+      shield:["幸好是精裝本。","Good thing it’s a hardback.","Menos mal que es de tapa dura.","硬い表紙で助かった。","단단한 표지 덕에 살았어."],
+      fog:["字跡要被霧吃掉了。","The fog is eating the ink.","La niebla devora la tinta.","霧が文字を食べてる。","안개가 글자를 먹고 있어."],
+      win:["把你的名字寫在這裡吧。","Sign your name here.","Firma aquí.","ここに君の名前を書いて。","여기에 네 이름을 써 줘."],
+      loss:["這一頁，先折起來。","Let’s fold this page for now.","Doblemos esta página.","このページは折っておこう。","이 장은 접어 두자."],
+      draw:["留下兩種結局吧。","Let’s keep both endings.","Guardemos los dos finales.","結末は二つ残しましょう。","결말은 둘 다 남기자."],
+      wait:["等墨乾了再走。","Let the ink dry.","Esperemos a que se seque la tinta.","墨が乾くまで待って。","먹이 마를 때까지 기다려."],
+      ready:["你的座標，我記得。","I remember your coordinates.","Recuerdo tus coordenadas.","君の座標、覚えてるよ。","네 좌표는 기억해."]
+    },
+    {
+      turn:["換我接棒！","I’ll take it from here!","¡Tomo el relevo!","バトン、受け取った！","바통 받았어!"],
+      loot:["寄件人是誰呀？","Who sent this one?","¿Quién lo envió?","差出人は誰かな？","누가 보냈을까?"],
+      weapon:["急件，接好啦！","Express delivery! Catch!","¡Envío urgente! ¡Atrápalo!","速達だよ、受け取って！","특급 우편이야, 받아!"],
+      heal:["補給到了，再飛一趟！","Refueled! One more flight!","¡Con combustible! ¡Otro vuelo!","補給完了、もうひとっ飛び！","보급 완료, 한 번 더 날자!"],
+      hurt:["哎呀，亂流！","Whoa, turbulence!","¡Uy, turbulencias!","わっ、乱気流！","앗, 난기류야!"],
+      low:["別讓郵袋掉下去！","Don’t drop the mailbag!","¡Que no caiga la saca!","郵便袋を落とさないで！","우편 가방을 놓치지 마!"],
+      shield:["這郵袋真結實！","That’s one tough mailbag!","¡Qué saca tan resistente!","丈夫なかばんだね！","이 가방 튼튼하네!"],
+      fog:["看不見跑道了！","I’ve lost the runway!","¡No veo la pista!","滑走路が見えないよ！","활주로가 안 보여!"],
+      win:["最後一封也送到了！","Even the last letter made it!","¡Entregué hasta la última carta!","最後の手紙も届いたよ！","마지막 편지까지 배달했어!"],
+      loss:["抱歉，今天得迫降了。","Sorry, emergency landing.","Perdón, aterrizaje forzoso.","ごめん、今日は不時着だ。","미안, 오늘은 불시착이야."],
+      draw:["同時降落，漂亮！","Perfect simultaneous landing!","¡Aterrizaje simultáneo perfecto!","同時に着陸、見事！","동시 착륙, 멋지다!"],
+      wait:["在這裡等順風。","Waiting for a tailwind.","Esperando viento a favor.","ここで追い風を待つよ。","여기서 순풍을 기다릴게."],
+      ready:["收件人，準備簽收！","Get ready to sign!","¡Prepárate para firmar!","受け取りのサイン、お願い！","수령 서명 부탁해!"]
     }
     ]
   };

@@ -673,7 +673,7 @@ html #winner-dialog .winner-art {width:50px;height:50px;margin:0 auto 10px}
 #cast-grid .crew-face{width:100%;border-radius:7px;box-shadow:none}
 #cast-grid b {position:absolute;top:3px;right:3px;width:24px;height:24px;line-height:24px;border-radius:50%;background:#ffe3a7;color:#2d213b;box-shadow:0 1px 5px #100917b0}
 #cast-grid b:empty{display:none}
-#story-roster{grid-template-columns:repeat(18,minmax(0,1fr));margin:17px 0;gap:8px}
+#story-roster{grid-template-columns:repeat(20,minmax(0,1fr));margin:17px 0;gap:8px}
 #story-roster button{width:100%;background-image:var(--faces,url(crew.webp?v=cel1));padding:0;border-radius:50%;opacity:.72;box-shadow:none}
 #story-roster button:is([aria-pressed=true],:hover){opacity:1;box-shadow:0 0 0 2px #ffd684,0 0 14px #ffc76b55}
 .story-spread{display:grid;grid-template-columns:.92fr 1.18fr;border-radius:12px;overflow:hidden}
@@ -705,7 +705,7 @@ html #winner-dialog .winner-art {width:50px;height:50px;margin:0 auto 10px}
   #cast-grid button{font-size:12px;gap:5px;padding:4px}
   #cast-grid .crew-face{max-width:76px}
   #cast-grid b{width:19px;height:19px;font-size:11px;line-height:19px}
-  #story-roster{grid-template-columns:repeat(9,minmax(0,1fr));margin:12px 0;gap:7px}
+  #story-roster{grid-template-columns:repeat(10,minmax(0,1fr));margin:12px 0;gap:7px}
   #story-roster button{max-width:46px;justify-self:center}
   .story-spread{grid-template-columns:1fr}
   #story-art {min-height:clamp(122px,41vw,225px);background-position:75% top}
@@ -929,3 +929,37 @@ html #loot-notice .hurt {border-color:#fa917c;background:linear-gradient(120deg,
   #story-edition button {font-size:14px}
   #outfit-quote {font-size:13px}
 }
+
+/* Lantern collection. Keep the native alpha over scenery in the wardrobe,
+   chronicle and title carousel. Board portraits use a separate compact atlas. */
+.portrait-146{--faces:url(lantern-idle.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:0%;--frame:transparent}
+.portrait-147{--faces:url(lantern-idle.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:0%;--frame:transparent}
+.portrait-148{--faces:url(lantern-idle.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:0%;--frame:#f8d38f}
+.portrait-149{--faces:url(lantern-idle.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:0%;--frame:#f8d38f}
+.portrait-150{--faces:url(lantern-idle.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:50%;--frame:#f8d38f}
+.portrait-151{--faces:url(lantern-idle.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:50%;--frame:#f8d38f}
+.portrait-152{--faces:url(lantern-idle.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:50%;--frame:#f8d38f}
+.portrait-153{--faces:url(lantern-idle.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:50%;--frame:#f8d38f}
+.portrait-154{--faces:url(lantern-idle.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:100%;--frame:#f8d38f}
+.portrait-155{--faces:url(lantern-idle.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:100%;--frame:#f8d38f}
+.portrait-156{--faces:url(lantern-idle.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:100%;--frame:#f8d38f}
+.portrait-157{--faces:url(lantern-idle.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:100%;--frame:#f8d38f}
+.hero-18{--reaction-y:0%}
+.hero-19{--reaction-y:100%}
+:is(#play-screen,#room-members) .portrait.reaction:is(.hero-18,.hero-19),.crew-face.reaction:is(.hero-18,.hero-19){
+  background-image:url(lantern-faces.webp);background-size:400% 200%
+}
+.panorama i.lantern{background:var(--scene) right 4% bottom/auto 99% no-repeat,var(--landscape) center/cover}
+#wardrobe #outfit-art.lantern,#chronicle #story-art.lantern{
+  background:var(--scene) center top/cover no-repeat,linear-gradient(135deg,#16244333,#73443c66),var(--landscape) center/cover
+}
+@media(max-width:700px){
+  .panorama i.lantern{background-position:center bottom,center;background-size:auto 90%,cover}
+}
+
+/* Atlas cells are square even when a board track is rectangular. */
+@supports (width:1cqmin){
+  #play-screen .tile.player-tile {container-type:size}
+  #play-screen .tile.player-tile .portrait {inset:0;width:95cqmin;height:95cqmin}
+}
+#play-screen .avatar.portrait,.crew-face {flex-shrink:0;aspect-ratio:1}

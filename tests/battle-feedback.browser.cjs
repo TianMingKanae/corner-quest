@@ -40,11 +40,16 @@ async function check(){
     await guest.waitForSelector("#board .is-current");
     assert.equal(await guest.getAttribute("#companion","data-seat"),"1");
     const portrait=p=>p.locator("#companion canvas").boundingBox();
+    const faces=p=>p.locator("#board .player-tile .portrait").evaluateAll(nodes=>nodes.map(n=>[n.closest("[data-player]").dataset.player,n.className]).sort());
+    const initial=await faces(host);
+    assert.equal(initial.length,2);
     const before=new Map([[host,await portrait(host)],[guest,await portrait(guest)]]);
     await host.click('#board [data-x="1"][data-y="0"]');
     const notice=async(p,type)=>{
       const card=p.locator("#loot-notice ."+type);
       await card.waitFor({state:"visible"});
+      assert.deepEqual(await faces(p),initial,"loot and damage preserve both outfits");
+      assert.equal(await p.locator("#play-screen .reaction,#loot-notice .reaction").count(),0);
       const r=await card.boundingBox(),v=p.viewportSize();
       const a=await p.locator("#companion").boundingBox();
       assert.deepEqual(await portrait(p),before.get(p),"a notice must not resize or move the portrait");

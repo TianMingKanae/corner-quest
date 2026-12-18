@@ -12,7 +12,7 @@ test("saved looks retain character and tier through both roster expansions",()=>
     assert.equal(W.tierOf(existing),t);
   }
   assert.equal(W.cap,48);
-  assert.equal(W.atGoal(0).length,18);
+  assert.equal(W.atGoal(0).length,20);
   for(let count=1;count<=48;count++)assert.ok(W.atGoal(count).length>0);
   for(let id=0;id<W.goals.length;id++){
     assert.equal(W.eligible(id,0),W.tierOf(id)===0);
@@ -37,13 +37,13 @@ test("dancers and face veils unlock together with matching expression rows",()=>
     }
     assert.equal(W.artwork(veil),W.artwork(dancer).replace("-dance","-veil"));
   }
-  for(let id=0;id<146;id++){
+  for(let id=0;id<158;id++){
     const file=W.artwork(id);
     assert.equal(fs.readFileSync(path.join(__dirname,"../docs",file)).toString("ascii",8,12),"WEBP");
     files.add(file);
   }
-  assert.equal(files.size,146);
-  for(const invalid of [-1,146,null,1.5,"99"])assert.equal(W.eligible(invalid,48),false);
+  assert.equal(files.size,158);
+  for(const invalid of [-1,158,null,1.5,"99"])assert.equal(W.eligible(invalid,48),false);
 });
 
 test("cover selection migrates old outfits and never mixes characters or keeps locked looks",()=>{
@@ -56,7 +56,7 @@ test("cover selection migrates old outfits and never mixes characters or keeps l
     outfits:W.veils.slice()};
   const home=W.readHome(data,107,48);
   assert.deepEqual(home.order,[15,14,12,6,3,4,2,8]);
-  assert.deepEqual(home.outfits,[...W.veils,144,145]);
+  assert.deepEqual(home.outfits,[...W.veils,144,145,146,147]);
   data.outfits[1]=0;
   assert.equal(W.readHome(data,null,48).outfits[1],1);
   const base=W.readHome(data,143,0);
@@ -67,9 +67,9 @@ test("cover selection migrates old outfits and never mixes characters or keeps l
   assert.equal(W.readHome({fixed:true,order:[32]},null,0).order.length,8);
 });
 
-test("the chronicle has 18 connected paths, five languages and one shared finale",()=>{
+test("the chronicle has 20 connected paths, five languages and one shared finale",()=>{
   const S=require("../docs/chronicle.js");
-  assert.equal(S.pages.length,73);
+  assert.equal(S.pages.length,81);
   for(const row of S.pages){
     assert.equal(row.length,5);
     assert.ok(row.every(s=>s.trim()));
@@ -83,11 +83,11 @@ test("the chronicle has 18 connected paths, five languages and one shared finale
     const available=S.links.flatMap((others,i)=>S.goals(i).slice(0,3)).filter(g=>g<=n);
     assert.equal(S.unlocked(n),available.length+Number(n>=36));
   }
-  assert.equal(S.unlocked(0),18);
-  assert.equal(S.unlocked(36),55);
+  assert.equal(S.unlocked(0),20);
+  assert.equal(S.unlocked(36),61);
 });
 
-test("each hero has a distinct 10000-Han route without summaries or the shared ending",()=>{
+test("each of the original 18 heroes has a distinct 10000-Han route without summaries or the shared ending",()=>{
   const scope={window:{}};
   require("node:vm").runInNewContext(require("node:fs").readFileSync(require.resolve("../docs/stories.js"),"utf8"),scope);
   const {personal,ensemble}=scope.window.CQStories;

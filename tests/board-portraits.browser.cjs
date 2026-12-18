@@ -15,13 +15,23 @@ async function check(){
     const tile="#board .player-tile .portrait";
     await page.waitForSelector(tile);
     assert.equal(await page.locator(tile).count(),4);
+    const dimensions=await page.locator(tile).first().evaluate(node=>{
+      const parent=node.parentElement,css=parent.style.cssText;
+      try{
+        return [[44,55],[57,40]].map(([w,h])=>{
+          parent.style.cssText+=";width:"+w+"px!important;height:"+h+"px!important";
+          return [node.offsetWidth,node.offsetHeight];
+        });
+      }finally{parent.style.cssText=css}
+    });
+    for(const [w,h] of dimensions)assert.ok(w>0&&w===h,"icons must stay square");
     // Check computed styles inside the board, where grid variables are inherited.
     const actual=await page.locator(tile).first().evaluate(async node=>{
       const sample=node.cloneNode(false);
       node.parentElement.append(sample);
       const files=new Map(),styles=[];
       try{
-        for(let id=0;id<146;id++){
+        for(let id=0;id<158;id++){
           sample.className="portrait "+window.CQWardrobe.faceClass(id);
           const style=getComputedStyle(sample);
           const url=style.backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
@@ -38,13 +48,13 @@ async function check(){
       }finally{sample.remove();}
     });
     for(const [id,style] of actual.entries()){
-      const expected=id===108||id>=144?["/harbor-idle.webp","300% 100%"]:id<56?["/crew.webp","800% 700%"]:
+      const expected=id>=146?["/lantern-idle.webp","400% 300%"]:id===108||id>=144?["/harbor-idle.webp","300% 100%"]:id<56?["/crew.webp","800% 700%"]:
         id<84?["/encore.webp","400% 700%"]:
         id<96?["/dancers.webp","400% 300%"]:
         id<108?["/veiled.webp","400% 300%"]:["/cast4.webp","400% 900%"];
       assert.deepEqual(style,expected,"Board portrait "+id);
     }
-    console.log("Verified 146 board portraits");
+    console.log("Verified 158 board portraits");
   }finally{
     await browser.close();
     server.close();

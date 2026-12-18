@@ -52,7 +52,8 @@ function outline(mask,left,pad,scale){
  const s=await ort.InferenceSession.create(path.join(dir,'geometry.onnx'),{intraOpNumThreads:3,interOpNumThreads:1});
  for(let i=0;i<files.length;i++){
   const f=files[i];
-  const source=sharp('docs/'+f),{width,height}=await source.metadata();
+  const source=sharp('docs/'+f),{width,height,hasAlpha}=await source.metadata();
+  if(hasAlpha&&width===627&&height===627){db[f]=[0,627,"M0,0H627V627H0Z"];continue}
   const w=Math.min(width,Math.round(height*1.37)),left=width-w,h=Math.round(size*height/w),pad=Math.floor((size-h)/2);
   const raw=await source.extract({left,top:0,width:w,height}).removeAlpha().resize(size,h,{fit:'fill'}).raw().toBuffer();
   const data=new Float32Array(area*3);

@@ -10,12 +10,12 @@ const rooms=new Map();
 assets.set("/online-api.js","online-api.js");
 assets.set("/profile.js","profile.js");
 assets.set("/sound.js","sound.js");
-for(const name of ["companion.css","companion.js","portrait-clips.js","portrait-stage.js","companion-lines.js","voice-cues.js","portrait-motion.js","idle.motion3.json","cheer.motion3.json","hit.motion3.json","bow.motion3.json",...require("../docs/wardrobe.js").leads.map(h=>"cq-voice-"+h.file+".mp3")])assets.set("/"+name,name);
+for(const name of ["companion.css","companion.js","portrait-clips.js","portrait-stage.js","companion-lines.js","voice-cues.js","portrait-rig.js","portrait-motion.js","idle.motion3.json","cheer.motion3.json","hit.motion3.json","bow.motion3.json",...require("../docs/wardrobe.js").leads.map(h=>"cq-voice-"+h.file+".mp3")])assets.set("/"+name,name);
 for(const name of ["tide","sail","orbit","ember","effects"])assets.set("/cq-"+name+".mp3","cq-"+name+".mp3");
 assets.set("/battle.css","battle.css");
 const outfitFiles=["voyage","breeze","prestige","maid","bunny","lounge","lace","dance","veil"].flatMap(tier=>
   ["mio","luna","rhea","iris","faye","selene","nora","rin","vera","astra","hana","yuki","claire","kael","lucien","rajin"].map(hero=>hero+"-"+tier+".webp"));
-for(const file of ["wardrobe.js","chronicle.js","stories.js","reactions.js",...outfitFiles,"crew.webp","encore.webp","reactions.webp","dancers.webp","veiled.webp","veiled-reactions.webp","cast4.webp","new-reactions.webp","new-veiled.webp","tina-voyage.webp","marlene-voyage.webp","harbor-faces.webp","harbor-idle.webp","arena.js","league-model.js","collection.js","collection.css","skylands.webp","relics.webp","northstar.webp","decks.webp","aurora.webp","sunset.webp","quest-dusk.webp","compass-back.webp","policy.js","rl-model.js"])assets.set("/"+file,file);
+for(const file of ["wardrobe.js","chronicle.js","stories.js","reactions.js",...outfitFiles,"crew.webp","encore.webp","reactions.webp","dancers.webp","veiled.webp","veiled-reactions.webp","cast4.webp","new-reactions.webp","new-veiled.webp","tina-voyage.webp","marlene-voyage.webp","harbor-faces.webp","harbor-idle.webp","shion-voyage.webp","kohaku-voyage.webp","tina-breeze.webp","marlene-breeze.webp","shion-breeze.webp","kohaku-breeze.webp","tina-gala.webp","marlene-gala.webp","tina-festival.webp","marlene-festival.webp","shion-festival.webp","kohaku-festival.webp","lantern-idle.webp","lantern-faces.webp","arena.js","league-model.js","collection.js","collection.css","skylands.webp","relics.webp","northstar.webp","decks.webp","aurora.webp","sunset.webp","quest-dusk.webp","compass-back.webp","policy.js","rl-model.js"])assets.set("/"+file,file);
 const accountDir=process.env.CORNER_ACCOUNT_DIR || path.join(require("node:os").homedir(),".corner-quest","accounts");
 const accountFile=key=>path.join(accountDir,crypto.createHash("sha256").update(key).digest("hex")+".json");
 function readAccount(key){

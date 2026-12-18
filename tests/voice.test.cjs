@@ -48,13 +48,15 @@ test("motion3 metadata and endpoints are consistent",()=>{
 
 test("torso follows the gesture, independent of syllables, and settles on suspension",async()=>{
   const window={};
+  vm.runInNewContext(read("portrait-rig.js").toString(),{window});
+  const model=window.CQPortraitRig.profile(0,"mio-voyage.webp",[812,104,866,84,854,135,29,20]);
   vm.runInNewContext(read("portrait-motion.js").toString(),{
     window,performance:{now:()=>1000},
     fetch:async url=>({json:async()=>JSON.parse(read(url.split("?")[0]))})
   });
   const a=window.CQMotion.animation(),b=window.CQMotion.animation();
   for(const actor of [a,b]){
-    actor.pose(980,0,0,0);
+    actor.pose(980,0,0,0,.85,.65,model);
     actor.react("hurt");
     actor.speak();
   }
@@ -62,18 +64,59 @@ test("torso follows the gesture, independent of syllables, and settles on suspen
   let excursion=0,lag=0;
   for(let i=0;i<48;i++){
     const now=1000+i*1000/30;
-    const v=a.pose(now,0,0,i%2,.85,.65),still=b.pose(now,0,0,0,.85,0);
+    const v=a.pose(now,0,0,i%2,.85,.65,model),still=b.pose(now,0,0,0,.85,0,model);
     for(const key of ["shift","lift","lagX","lagY"])assert.equal(v[key],still[key]);
-    assert.equal(Math.abs(still.bustY),0);
-    for(const key of ["lagX","lagY","bustX","bustY"])assert.ok(Math.abs(v[key])<=.075);
+    assert.equal(Math.abs(still.chest[0].lower[1]),0);
+    for(const x of [v.lagX,v.lagY,...v.chest.flatMap(side=>Object.values(side).flat())])assert.ok(Math.abs(x)<=.085);
     excursion=Math.max(excursion,Math.abs(v.shift));
-    lag=Math.max(lag,Math.abs(v.bustY));
+    lag=Math.max(lag,Math.abs(v.chest[0].lower[1]));
   }
   assert.ok(excursion>.09&&lag>.005);
-  const late=a.pose(8000,0,0,1);
+  const late=a.pose(8000,0,0,1,.85,.65,model);
   assert.equal(late.lagY,0);
   a.reset();
-  const next=a.pose(8020,2,0,0);
+  const next=a.pose(8020,2,0,0,.85,.65,model);
   assert.equal(next.lagX,0);
-  assert.equal(next.bustY,0);
+  assert.equal(next.chest[0].lower[1],0);
+});
+
+test("every look has a continuous pose with local face controls and no flipped triangles",()=>{
+  const window={};
+  vm.runInNewContext(read("portrait-rig.js").toString(),{window,Math});
+  vm.runInNewContext(read("portrait-stage.js").toString().replace("root.CQPortraitStage=create;","root.getMark=landmarks;"),{window});
+  const {profile,bind,dynamics}=window.CQPortraitRig;
+  const layers=new Set(),fail=[];
+  for(let i=0;i<W.goals.length;i++){
+    const id=W.idOf(i),file=W.artwork(i),mark=window.getMark(id,file);
+    assert.ok(mark,file);
+    const model=profile(id,file,mark),d=41;
+    const rig=bind({model,x:150,y:81,d},300,300);
+    const {indices,uv}=rig,body=dynamics();
+    for(const layer of rig.layers)layers.add(layer.name);
+    const idle={ParamBodyAngleX:0,ParamBodyAngleZ:0,ParamBreath:.5,ParamEyeLOpen:1,
+      ParamMouthOpenY:0,shift:0,lift:0};
+    body.solve(0,idle,model,.71,.58);
+    let min=1;
+    for(const sign of [-1,1]){
+      const v={...idle,ParamBodyAngleX:7*sign,ParamBodyAngleZ:2*sign,ParamAngleZ:3*sign,
+        ParamAngleX:5*sign,ParamAngleY:3*sign,shift:.091*sign,lift:.09*sign,ParamEyeLOpen:0,
+        ParamMouthOpenY:1,raise:.022*sign,slope:.03*sign,smile:.03*sign};
+      const pose={...v,...body.solve(sign<0?34:110,v,model,.71,.58)};
+      if(model.w){
+        assert.notDeepEqual(pose.chest[0].lower,pose.chest[0].top);
+        assert.notDeepEqual(pose.chest[0].center,pose.chest[1].center);
+      }
+      const xyz=rig.skin(pose);
+      assert.equal(indices.length,3*(uv.length-2*(88+96+1)));
+      for(let j=0;j<indices.length;j+=3){
+        const a=indices[j]*3,b=indices[j+1]*3,c=indices[j+2]*3;
+        const area=(xyz[b]-xyz[a])*(xyz[c+1]-xyz[a+1])-(xyz[c]-xyz[a])*(xyz[b+1]-xyz[a+1]);
+        min=Math.min(min,area);
+      }
+    }
+    if(!(min>0))fail.push([file,min]);
+  }
+  assert.deepEqual(fail,[]);
+  for(const name of ["head","hairL","hairR","fringe","eyeL","eyeR","browL","browR","jaw","nose","spine","coat",
+     "neck","shoulderL","shoulderR","chestLUpper","chestRUpper","chestLLower","chestRLower","prop"])assert.ok(layers.has(name),name);
 });

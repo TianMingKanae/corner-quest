@@ -34,37 +34,23 @@
     }
   }
   function animation(){
-    let event,started=0,phrase=-Infinity,previous;
-    const garment={},chest={};
+    let event,started=0,phrase=-Infinity;
+    const dynamics=root.CQPortraitRig.dynamics();
     const cues={hurt:"hit",low:"hit",shield:"hit",loss:"bow",loot:"cheer",weapon:"cheer",
       win:"cheer",heal:"cheer",start:"cheer",turn:"cheer"};
+    // Expression envelopes are local to the speaking illustration.
+    // [brow raise, brow slope, eyelid narrowing, corner lift, hold]
+    const expressions={cheer:[.035,.017,.21,.034,.88],hit:[-.045,-.07,.74,-.02,.39],bow:[-.029,.056,.48,-.032,1.28]};
     function react(cue){
       event=cues[cue];
       started=performance.now();
       if(event)track(event);
     }
     function reset(){
-      previous=event=undefined;
+      dynamics.reset();event=undefined;
       phrase=-Infinity;
     }
-    // A damped follow-through in eye-spacing units. Substep at low frame
-    // rates and settle immediately after a suspended tab or a cast change.
-    function inertia(f,dt,x,y,frequency,damping,gain){
-      if(!Number.isFinite(dt)||dt<0||dt>.2){
-        Object.assign(f,{x,y,vx:0,vy:0});
-        return [0,0];
-      }
-      const count=Math.max(1,Math.ceil(dt*120)),step=dt/count;
-      for(let i=0;i<count;i++){
-        f.vx+=((x-f.x)*frequency*frequency-f.vx*damping)*step;
-        f.vy+=((y-f.y)*frequency*frequency-f.vy*damping)*step;
-        f.x+=f.vx*step;
-        f.y+=f.vy*step;
-      }
-      const limit=v=>Math.max(-.075,Math.min(.075,v));
-      return [limit((f.x-x)*gain*.57),limit((f.y-y)*gain*.87)];
-    }
-    function pose(now,hero,blink,mouth,cloth=.7,support=0){
+    function pose(now,hero,blink,mouth,cloth,support,model){
       const values={ParamMouthOpenY:mouth,ParamEyeLOpen:1-blink,ParamEyeROpen:1-blink};
       apply(values,track("idle"),now*.001*(.9+hero%6*.036)+hero*.41);
       if(event)apply(values,track(event),Math.max(0,(now-started)*.001));
@@ -75,81 +61,41 @@
       values.ParamBreath=breath+.5;
       const shift=(values.ParamBodyAngleX||0)*.013;
       const lift=(values.ParamBodyAngleY||0)*.019+.108*breath;
-      const angle=(values.ParamBodyAngleZ||0)*Math.PI/180;
-      const dt=(now-previous)*.001;
-      previous=now;
-      const freq=21-5*cloth;
-      const [lagX,lagY]=inertia(garment,dt,shift-2*angle,-lift,freq,1.22*freq,cloth);
-      const [bustX,bustY]=inertia(chest,dt,shift-1.8*angle,-lift-.037*breath,23,21,support);
-      return {...values,shift,lift,lagX,lagY,bustX,bustY};
+      const e=expressions[event],elapsed=(now-started)*.001;
+      const intensity=e&&elapsed>0&&elapsed<e[4]?Math.sin(Math.PI*Math.pow(elapsed/e[4],.66))**2:0;
+      const [raise,slope,squint,smile]=e||[0,0,0,0];
+      values.ParamEyeLOpen*=1-intensity*squint;
+      values.ParamEyeROpen=values.ParamEyeLOpen;
+      const base={...values,shift,lift,raise:raise*intensity,slope:slope*intensity,smile:smile*intensity};
+      return {...base,...dynamics.solve(now,base,model,cloth,support)};
     }
     return {pose,react,reset,speak(){phrase=performance.now()}};
   }
 
-  // A skinned mesh for the existing illustrations. Weights are derived from
-  // eye spacing and the neck pivot, so each costume keeps its own proportions.
+  // Project the articulated mesh into the actual portrait frame. Each
+  // piece has its own triangles and pivots, with one shared texture atlas.
   function createMesh(){
     const view=document.createElement("canvas");
     const gl=view.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:false,depth:false});
     if(!gl)return null;
     const program=gl.createProgram();
-    function shader(type,source){
+    function shader(type,code){
       const obj=gl.createShader(type);
-      gl.shaderSource(obj,source);gl.compileShader(obj);
+      gl.shaderSource(obj,code);gl.compileShader(obj);
       if(!gl.getShaderParameter(obj,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(obj));
       gl.attachShader(program,obj);gl.deleteShader(obj);
     }
     shader(gl.VERTEX_SHADER,`#version 300 es
       layout(location=0) in vec2 uv;
+      layout(location=1) in vec3 position;
+      uniform vec2 size;
       out vec2 tex;
-      uniform vec2 size, eyes, recoil;
-      uniform float unit;
-      uniform vec3 angles;
-      uniform vec3 body;
-      uniform vec4 torso;
-      vec2 rot(vec2 d,float a){
-        return mat2(cos(a),sin(a),-sin(a),cos(a))*d;
-      }
       void main(){
         tex=uv;
-        vec2 pos=uv*size;
-        vec2 local=(pos-eyes)/unit;
-        // Keep the face rigid. Spine motion travels from the waist up
-        // through the clavicles, with only a small independent head turn.
-        float side=abs(local.x);
-        float base=1.-smoothstep(.87,1.,uv.y);
-        float spine=1.-smoothstep(1.85,5.55,local.y);
-        float face=1.-smoothstep(1.12,2.12,local.y);
-        float hair=smoothstep(1.1,2.55,side)*(1.-smoothstep(1.3,3.6,local.y));
-        float rib=smoothstep(1.20,2.15,local.y)*(1.-smoothstep(3.45,4.9,local.y));
-        float shoulder=exp(-pow(abs(local.y-2.10)*1.52,2.))*smoothstep(.55,1.7,side);
-        float front=1.-smoothstep(1.25,2.48,side);
-        float fabric=smoothstep(1.9,2.85,local.y)*(1.-smoothstep(3.45,4.95,local.y));
-        float inhale=body.y-.5;
-        vec2 waist=local-vec2(0.,4.85);
-        vec2 delta=spine*(rot(waist,radians(-body.x))-waist);
-        delta+=spine*vec2(torso.x,-torso.y);
-        delta.x+=rib*clamp(local.x,-2.,2.)*inhale*.029;
-        delta.y-=shoulder*(torso.y*.26+inhale*.037);
-        delta.y-=rib*front*inhale*.037;
-        // Delayed motion across the garment, fading into the sleeves.
-        delta+=mix(.62,.83,front)*fabric*torso.zw;
-        // A separate, faster response under the fabric. No scaling of
-        // anatomy and no oscillation in the absence of torso movement.
-        float sternum=smoothstep(1.68,2.73,local.y)*(1.-smoothstep(3.11,4.28,local.y));
-        delta+=sternum*front*recoil;
-        delta+=shoulder*vec2(torso.z*.29,torso.w*.33);
-        vec2 neck=local-vec2(0.,1.46);
-        delta+=face*(rot(neck,radians(-angles.z))-neck+vec2(angles.x,-angles.y)*.009);
-        delta.x+=hair*body.z*.14;
-        // The mesh uses the visible canvas as its texture. Pin its cropped
-        // edges so gestures cannot expose a rectangular transparent seam.
-        vec2 edge=smoothstep(vec2(0.),vec2(.09),min(uv,1.-uv));
-        pos+=delta*unit*base*edge;
-        gl_Position=vec4((pos/size*2.-1.)*vec2(1.,-1.),0.,1.);
+        gl_Position=vec4((position.xy/size*2.-1.)*vec2(1.,-1.),-position.z*.1,1.);
       }`);
     shader(gl.FRAGMENT_SHADER,`#version 300 es
-      precision mediump float;
+      precision highp float;
       uniform sampler2D art;
       in vec2 tex;
       out vec4 color;
@@ -157,39 +103,91 @@
     gl.linkProgram(program);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
-    const points=[],n=48;
-    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-      const l=x/n,r=(x+1)/n,t=y/n,b=(y+1)/n;
-      points.push(l,t,r,t,l,b,r,t,r,b,l,b);
+    function buffer(location,components){
+      const attribute=gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER,attribute);
+      gl.enableVertexAttribArray(location);
+      gl.vertexAttribPointer(location,components,gl.FLOAT,false,0,0);
+      return attribute;
     }
-    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(points),gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    const uv=buffer(0,2),position=buffer(1,3),size=gl.getUniformLocation(program,"size");
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
-    const loc=id=>gl.getUniformLocation(program,id);
-    const size=loc("size"),eyes=loc("eyes"),unit=loc("unit"),angles=loc("angles"),body=loc("body"),torso=loc("torso"),recoil=loc("recoil");
+    let cached,mesh;
     return (image,rig,v,dirty)=>{
       if(gl.isContextLost())return image;
-      if(dirty||view.width!==image.width||view.height!==image.height){
+      const rebuild=!cached||rig.model!==cached.model||rig.x!==cached.x||rig.y!==cached.y||
+        rig.d!==cached.d||view.width!==image.width||view.height!==image.height;
+      if(rebuild){
+        cached=rig;
         if(view.width!==image.width)view.width=image.width;
         if(view.height!==image.height)view.height=image.height;
+        mesh=root.CQPortraitRig.bind(rig,view.width,view.height);
         gl.viewport(0,0,view.width,view.height);
         gl.uniform2f(size,view.width,view.height);
-        gl.uniform2f(eyes,rig.x,rig.y);gl.uniform1f(unit,rig.d);
-        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+        gl.bindBuffer(gl.ARRAY_BUFFER,uv);
+        gl.bufferData(gl.ARRAY_BUFFER,mesh.uv,gl.STATIC_DRAW);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.indices,gl.STATIC_DRAW);
       }
-      gl.uniform3f(angles,v.ParamAngleX||0,v.ParamAngleY||0,v.ParamAngleZ||0);
-      gl.uniform3f(body,v.ParamBodyAngleZ||0,v.ParamBreath??.5,v.ParamHairFront||0);
-      gl.uniform4f(torso,v.shift,v.lift,v.lagX,v.lagY);
-      gl.uniform2f(recoil,v.bustX,v.bustY);
+      if(dirty||rebuild)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+      gl.bindBuffer(gl.ARRAY_BUFFER,position);
+      gl.bufferData(gl.ARRAY_BUFFER,mesh.skin(v),gl.DYNAMIC_DRAW);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLES,0,points.length/2);
+      for(const layer of mesh.layers)gl.drawElements(gl.TRIANGLES,layer.count,gl.UNSIGNED_SHORT,layer.start*2);
       return view;
     };
   }
-  root.CQMotion={animation,createMesh,apply};
+  // WebGL2 may be unavailable on a phone, in private mode or after a GPU
+  // reset. Rasterize the very same triangles in a bounded-size buffer.
+  function software(){
+    const view=document.createElement("canvas"),dst=view.getContext("2d");
+    let mesh,frame,art,cached;
+    const sampler=document.createElement("canvas"),src=sampler.getContext("2d",{willReadFrequently:true});
+    return (image,rig,v,dirty)=>{
+      const scale=Math.min(1,384/Math.max(image.width,image.height));
+      const w=Math.round(image.width*scale),h=Math.round(image.height*scale);
+      if(!cached||cached.model!==rig.model||cached.x!==rig.x||cached.y!==rig.y||
+         cached.d!==rig.d||view.width!==w||view.height!==h){
+        cached=rig;
+        view.width=sampler.width=w;view.height=sampler.height=h;
+        mesh=root.CQPortraitRig.bind({model:rig.model,x:rig.x*scale,y:rig.y*scale,d:rig.d*scale},w,h);
+        frame=dst.createImageData(w,h);dirty=true;
+      }
+      if(dirty){
+        src.globalCompositeOperation="copy";src.drawImage(image,0,0,w,h);
+        art=src.getImageData(0,0,w,h).data;
+      }
+      const {uv,indices}=mesh,pos=mesh.skin(v),out=frame.data;
+      out.fill(0);
+      for(let j=0;j<indices.length;j+=3){
+        const a=indices[j],b=indices[j+1],c=indices[j+2];
+        const x=pos[3*a],y=pos[3*a+1],bx=pos[3*b]-x,by=pos[3*b+1]-y,
+          cx=pos[3*c]-x,cy=pos[3*c+1]-y;
+        const det=bx*cy-by*cx;
+        if(det<=0)continue;
+        const left=Math.max(0,Math.ceil(x+Math.min(0,bx,cx)-.5)),
+          right=Math.min(w-1,Math.floor(x+Math.max(0,bx,cx)-.5)),
+          top=Math.max(0,Math.ceil(y+Math.min(0,by,cy)-.5)),
+          bottom=Math.min(h-1,Math.floor(y+Math.max(0,by,cy)-.5));
+        for(let py=top;py<=bottom;py++)for(let px=left;px<=right;px++){
+          const dx=px+.5-x,dy=py+.5-y;
+          const B=(dx*cy-dy*cx)/det,C=(bx*dy-by*dx)/det,A=1-B-C;
+          if(Math.min(A,B,C)<-1e-6)continue;
+          const u=Math.max(0,Math.min(w-1.001,(A*uv[2*a]+B*uv[2*b]+C*uv[2*c])*w-.5));
+          const t=Math.max(0,Math.min(h-1.001,(A*uv[2*a+1]+B*uv[2*b+1]+C*uv[2*c+1])*h-.5));
+          const ox=Math.floor(u),oy=Math.floor(t),fx=u-ox,fy=t-oy;
+          const p=(py*w+px)*4,k=(oy*w+ox)*4,l=k+w*4;
+          for(let n=0;n<4;n++)out[p+n]=(1-fy)*((1-fx)*art[k+n]+fx*art[k+n+4])+
+            fy*((1-fx)*art[l+n]+fx*art[l+n+4]);
+        }
+      }
+      dst.putImageData(frame,0,0);
+      return view;
+    };
+  }
+  root.CQMotion={animation,createMesh,software,apply};
 })(window);

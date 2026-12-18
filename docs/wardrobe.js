@@ -21,7 +21,9 @@
     {"file":"lucien","name":"路西安","role":"白夜醫師","region":"白夜行館","style":"men"},
     {"file":"rajin","name":"雷真","role":"雷鳴拳師","region":"雷鳴競技場","style":"men"},
     {file:"tina",name:"緹娜",role:"鐘錶修復師",region:"鐘樓學院",style:"women"},
-    {file:"marlene",name:"瑪蓮",role:"燈塔守望長",region:"暮光群島",style:"women"}
+    {file:"marlene",name:"瑪蓮",role:"燈塔守望長",region:"暮光群島",style:"women"},
+    {file:"shion",name:"紫苑",role:"檔案魔導士",region:"星墨書庫",style:"women"},
+    {file:"kohaku",name:"琥珀",role:"飛行信使",region:"赤帆驛站",style:"women"}
   ];
   const tiers=[
     {file:"voyage",name:"冒險裝",goals:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
@@ -35,6 +37,8 @@
   ];
   // IDs are persisted on devices and sent with room snapshots. Existing
   // ranges are immutable, so append new collections after the last range.
+  tiers.push({file:"gala",name:"星夜晚宴",goals:{16:14,17:17}},
+    {file:"festival",name:"夏祭浴衣",goals:{16:22,17:24,18:26,19:28}});
   const looks=[],ids=tiers.map(()=>[]);
   function register(firstHero,lastHero,firstTier,lastTier){
     for(let tier=firstTier;tier<lastTier;tier++){
@@ -63,9 +67,16 @@
   registerVeils(12,16);  // 140..143
   tiers[0].goals.push(0,0);
   register(16,18,0,1); // 144..145, standalone characters
+  tiers[0].goals.push(0,0);
+  tiers[1].goals.push(3,5,2,4);
+  register(18,20,0,1); // 146..147
+  register(16,20,1,2); // 148..151
+  register(16,18,8,9); // 152..153
+  register(16,20,9,10); // 154..157
   const coveredLook=look=>looks[look]?.plain!=null;
   const unveiled=look=>looks[look]?.plain??look;
   function tierName(id,tier){
+    if(id>=16 && tier===1)return ["黃銅巡禮","海風船長","百合行旅","白帆儀仗"][id-16];
     if(id===12 && tier===2)return "夏日競泳";
     if(id>=12 && tier===4)return "兔耳魔術師";
     if(id>=12 && tier===5)return "居家服";
@@ -120,6 +131,8 @@
       16:["給我半拍。整座城都能準時。","這個齒距，漂亮！","嘶，發條咬人。","分秒不差。","倒撥一格行不行？"],
       17:["我守著燈，你放心出航。","留一份給晚歸的人。","沒事，船還穩。","都回來了。這才叫贏。","先清點人數，再談輸贏。"]
     };
+    lines[18]=["這一頁，交給你。","夾在書裡正合適。","啊，紙割到手了。","把你的名字寫在這裡吧。","這一頁，先折起來。"];
+    lines[19]=["飛行郵班，今天也準時！","寄件人是誰呀？","哎呀，亂流！","最後一封也送到了！","抱歉，今天得迫降了。"];
     line.hidden=!lines[idOf(selected)];
     line.textContent=lines[idOf(selected)]?.[moods.indexOf(mood)]||"";
     const zoom=$("expression-preview");
@@ -178,14 +191,15 @@
     return bySeat;
   }
   function illustrate(node,index){
-    if(!allowed(index) || (tierOf(index)>0 && index!==look && node.id!=="outfit-art" && !slides.includes(node)))index=valid(index)?indexOfLook(idOf(index),0):0;
+    if(!allowed(index) || (tierOf(index)>0 && index!==look && node.id!=="outfit-art" && node.id!=="story-art" && !slides.includes(node)))index=valid(index)?indexOfLook(idOf(index),0):0;
     const lead=leads[idOf(index)],tier=tierOf(index);
     const file=artwork(index);
     if(node.dataset.artwork===file)return;
     node.dataset.artwork=file;
-    node.classList.toggle("fashion",tier>=3);
+    node.classList.toggle("fashion",tier>=3&&index<146);
+    node.classList.toggle("lantern",index>=146);
     node.style.setProperty("--scene","url("+artUrl(file)+")");
-    node.style.setProperty("--landscape","url("+artUrl(lead.file+"-voyage.webp")+")");
+    node.style.setProperty("--landscape","url("+artUrl(index>=146?(idOf(index)%2?"skylands.webp":"aurora.webp"):lead.file+"-voyage.webp")+")");
   }
   function drawHome(){
     slides.forEach((el,i)=>illustrate(el,home.outfits[i]));

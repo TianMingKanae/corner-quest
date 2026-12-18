@@ -19,8 +19,18 @@ async function check(){
       await page.click('[data-style-filter="men"]');
       assert.equal(await page.locator("#outfit-roster button:visible").count(),3);
       await page.click('[data-style-filter="women"]');
-      assert.equal(await page.locator("#outfit-roster button:visible").count(),15);
+      assert.equal(await page.locator("#outfit-roster button:visible").count(),17);
       const roster=page.locator("#outfit-roster button");
+      for(const i of [18,19]){
+        await roster.nth(i).click();
+        assert.ok(await page.isVisible("#outfit-festival"));
+        assert.ok(await page.isDisabled("#outfit-festival"));
+        await page.click("#outfit-story");
+        assert.ok(await page.isVisible("#story-art.lantern"));
+        assert.ok((await page.innerText("#story-copy")).length>75);
+        assert.equal(await page.innerText("#story-total"),"20 / 61");
+        await page.click("#story-close");
+      }
       await roster.nth(12).click();
       const quotes=new Set();
       for(const button of await page.locator("#expression-row button").all()){

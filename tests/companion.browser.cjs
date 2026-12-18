@@ -161,7 +161,23 @@ async function check(){
       }
       return checked.length;
     });
-    assert.equal(decoded,18*14);
+    assert.equal(decoded,W.leads.length*14);
+    const cpu=await p.evaluate(async()=>{
+      const gpu=CQMotion.createMesh;
+      const canvas=document.createElement("canvas");
+      canvas.style.cssText="position:fixed;top:0;left:0;width:420px;height:450px";
+      document.body.append(canvas);
+      CQMotion.createMesh=()=>null;
+      const s=CQPortraitStage(canvas);
+      try{
+        s.set(18,146);
+        for(let n=0;n<120&&!canvas.dataset.motion;n++)await new Promise(requestAnimationFrame);
+        s.react("loot");
+        await new Promise(r=>setTimeout(r,150));
+        return [canvas.dataset.motion,canvas.getContext("2d").getImageData(210,140,1,1).data[3]>100];
+      }finally{s.hide();canvas.remove();CQMotion.createMesh=gpu}
+    });
+    assert.deepEqual(cpu,["canvas2d",true]);
     assert.deepEqual(errors,[]);
     console.log("Japanese voice bank, five subtitle languages, "+W.goals.length+" cutouts, cube seats and spectators OK");
   }finally{await browser.close();server.close()}

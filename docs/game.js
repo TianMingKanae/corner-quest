@@ -101,24 +101,9 @@
         })[c],
     );
   let portraits=[];
-  const reactions=window.createReactions();
-  let reactionTimer;
-  const faceClass=id=>window.CQWardrobe.faceClass(portraits[id],reactions.current(id,performance.now()));
-  const portrait = id => `<div class="avatar portrait ${faceClass(id)}" data-emote-seat="${id}" aria-hidden="true"></div>`;
-  function expireReactions(){
-    // Update the portraits in place, preserving the cube rotation, focus and aim.
-    for(const node of document.querySelectorAll("[data-emote-seat]")){
-      const seat=Number(node.dataset.emoteSeat);
-      if(!node.isConnected || portraits[seat]==null)continue;
-      node.className=(node.classList.contains("avatar")?"avatar ":"")+"portrait "+faceClass(seat);
-    }
-    scheduleReactions();
-  }
-  function scheduleReactions(){
-    clearTimeout(reactionTimer);
-    const now=performance.now(),until=reactions.next(now);
-    if(Number.isFinite(until))reactionTimer=setTimeout(expireReactions,Math.ceil(until-now)+12);
-  }
+  // Only the companion acts. Icons always identify the equipped look.
+  const faceClass=id=>window.CQWardrobe.faceClass(portraits[id]);
+  const portrait=id=>'<div class="avatar portrait '+faceClass(id)+'" aria-hidden="true"></div>';
   let state,
     mode = "move",
     selectedWeapon = null,
@@ -332,7 +317,7 @@
   function showNotice(owner,mood,icon,category,title,detail){
     const notice=$("loot-notice"),card=document.createElement("div");
     card.className="loot-card "+mood;
-    const face=window.CQWardrobe.faceClass(portraits[owner.id],mood);
+    const face=faceClass(owner.id);
     card.innerHTML=`<span class="crew-face ${face}" aria-hidden="true"></span>${icon?"<i>"+icon+"</i>":""}<div><small>${escape(owner.name)} · ${category}</small><b>${title}</b><span>${detail}</span></div>`;
     notice.append(card);
     while(notice.children.length>2)notice.firstChild.remove();
@@ -441,8 +426,6 @@
     if(online ? rooms.playing&&!rooms.watching : hasLocalGame&&!rooms.active&&home.hidden)recordMatch();
     portraits=window.CQWardrobe.roster(state.players,!online);
     if(home.hidden)window.CQCompanion.update(state,ownSeat(),portraits);
-    reactions.observe(state,performance.now());
-    scheduleReactions();
     $("style-result").hidden=online && rooms.watching;
     if($("overview").matches(":popover-open"))drawOverview();
     renderInitiative();
@@ -507,7 +490,7 @@
         const label = `${String.fromCharCode(65 + t.x)}${t.y + 1}，${q ? `${q.name}${q.team!=null?"，"+E.teamLabel(q.team):""}，${q.hp} 格生命` : covered ? "未探索卡片" : [t.type,...(t.extra||[])].map(k=>(E.WEAPONS[k]||E.ITEMS[k]).name).join("、")}${canStay?"，原地待機":movable?"，可移動":""}${target ? "，可攻擊" : inRange ? "，射程內" : ""}`;
         if(t.dropped && !q)classes+=" dropped";
         const content = q
-          ? `<span class="portrait ${faceClass(q.id)}" data-emote-seat="${q.id}" aria-hidden="true"></span>${q.team==null?"":`<span class="team-flag team-${q.team}">${String.fromCharCode(65+q.team)}</span>`}`
+          ? `<span class="portrait ${faceClass(q.id)}" aria-hidden="true"></span>${q.team==null?"":`<span class="team-flag team-${q.team}">${String.fromCharCode(65+q.team)}</span>`}`
           : covered
             ? svg("cardback", "card-symbol")
             : t.type === "empty"
@@ -575,8 +558,9 @@
     if (state.over) {
       const winner = state.winner === null ? null : state.players[state.winner];
       $("winner-faces").innerHTML=state.players.map(q=>{
-        const face=reactions.current(q.id,performance.now());
-        return `<span class="result-face ${face}"><i class="crew-face ${window.CQWardrobe.faceClass(portraits[q.id],face)}" aria-hidden="true"></i><b>${face==="win"?"★ ":""}${escape(q.name)}</b></span>`;
+        const won=winner && (winner.id===q.id || (winner.team!=null && winner.team===q.team));
+        const face=won?"win":winner||!q.alive?"loss":"idle";
+        return `<span class="result-face ${face}"><i class="crew-face ${faceClass(q.id)}" aria-hidden="true"></i><b>${face==="win"?"★ ":""}${escape(q.name)}</b></span>`;
       }).join("");
       $("winner-title").textContent = winner
         ? (winner.team!=null?E.victory(winner)+" 獲勝！":`${winner.name}，最後的贏家。`)

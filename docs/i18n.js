@@ -382,6 +382,18 @@
 角色性別|Gender|性別|성별|Género
 緹娜|Tina|ティナ|티나|Tina
 瑪蓮|Marlene|マレーネ|마를렌|Marlene
+紫苑|Shion|紫苑|시온|Shion
+琥珀|Kohaku|琥珀|코하쿠|Kohaku
+檔案魔導士|Archive mage|記録魔導士|기록 마도사|Maga del archivo
+飛行信使|Air courier|空の配達人|하늘 우편배달부|Mensajera aérea
+星墨書庫|Star Ink Archives|星墨書庫|별빛 서고|Archivo Estelar
+赤帆驛站|Red Sail Post|赤帆郵便局|붉은 돛 우체국|Correo de la Vela Roja
+星夜晚宴|Starlit gala|星夜の晩餐|별밤 만찬|Gala estelar
+夏祭浴衣|Festival yukata|夏祭りの浴衣|여름 축제 유카타|Yukata de verano
+黃銅巡禮|Brass parade|真鍮の行進|황동 행진|Desfile de latón
+海風船長|Sea breeze captain|潮風の船長|바닷바람 선장|Capitana de la brisa
+百合行旅|Lily traveler|百合の旅装|백합 여행자|Viajera del lirio
+白帆儀仗|White sail guard|白帆の儀仗兵|흰 돛 의장대|Guardia de vela blanca
 鐘錶修復師|Watch restorer|時計修復師|시계 복원가|Restauradora de relojes
 燈塔守望長|Head lighthouse keeper|灯台長|등대지기장|Jefa del faro
 約有 2% 的蓋牌是陷阱。踩中損失 1 血，護盾可以抵擋。偵察可提前發現陷阱。|About 2% of hidden cards are traps. Stepping on one costs 1 HP unless shielded. Scan to reveal them.|伏せ札の約2%が罠です。踏むとHPが1減ります。盾で防げ、偵察で見つけられます。|숨은 카드의 약 2%가 함정입니다. 밟으면 체력 1을 잃습니다. 방패로 막거나 정찰로 발견할 수 있습니다.|Un 2% de las cartas ocultas son trampas. Pierdes 1 de vida al pisarlas sin escudo. Explora para detectarlas.

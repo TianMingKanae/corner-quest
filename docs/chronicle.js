@@ -75,11 +75,19 @@
     ["前任守望長留下兩盞燈。瑪蓮每晚只點一盞，另一盞收在床下，燈芯一直是乾的。","Her predecessor left two lamps. Marlene lit one each night. Under her bed the second wick stayed dry.","先代が残した灯りは二つ。毎夜一つを灯し、もう一つは寝台の下にしまった。","전임자가 등불 둘을 남겼다. 매일 밤 하나만 켜고 나머지는 침대 밑에 두었다.","Su antecesor dejó dos lámparas. Encendía una cada noche y guardaba la otra bajo la cama."],
     ["緹娜借來半拍寂靜。瑪蓮聽見有人敲鍋沿，聲音比浪還低。原來從底艙的窗口看不見塔頂。","In Tina’s half beat of silence, a spoon rang on a pot below the waves. The tower was invisible from the galley.","半拍の静けさに鍋をたたく音。船底の窓から塔は見えなかった。","반 박자의 고요 속에 솥을 두드리는 소리가 났다. 배 밑창에선 탑이 보이지 않았다.","En el silencio oyó una cuchara contra una olla. Desde la cocina no se veía la torre."],
     ["她把第二盞燈綁在小艇上，划到海霧裡。這一次，她等到鍋沿叮叮響了兩聲才掉頭。","She tied the second lamp to a skiff and rowed into the fog. This time she waited for two chimes before turning home.","もう一つの灯りを小舟に結び霧へ出た。鍋が二度鳴るまで待って引き返した。","남은 등불을 배에 달고 안개로 들어갔다. 두 번의 대답을 듣고서야 돌아섰다.","Ató la otra lámpara al bote y remó hacia la niebla. Esta vez esperó dos repiques antes de virar."],
+    ["寄給拆掉的房子","A Letter to a Demolished House","取り壊した家へ","허물어진 집 앞으로","Carta a una casa derribada"],
+    ["紫苑在星墨書庫值夜，抽屜裡有封信每隔一刻鐘就退回來。收件處寫著「零號渡口，會唱歌的第三級石階」。石階是她親手從地籍簿上刪的。那天拆渡口，工人說底下什麼也沒有，她連鞋都沒換就蓋了章。","On night duty Shion found the same letter back in her drawer every fifteen minutes. It was addressed to the third singing step at Pier Zero. She had struck that very step from the register without even putting on her walking shoes.","夜番の紫苑の引き出しに、十五分おきに同じ手紙が戻る。宛先は「零番桟橋、歌う石段の三段目」。現地へ行く靴も履かず、台帳から消したのは彼女だった。","야간 당직을 서던 시온의 서랍에 십오 분마다 같은 편지가 돌아왔다. ‘0번 부두, 노래하는 돌계단 셋째 칸 앞.’ 현장에 갈 신발조차 신지 않고 대장에서 그 계단을 지운 것은 시온이었다.","Cada cuarto de hora volvía la misma carta al cajón de Shion. Iba dirigida al tercer peldaño cantor del muelle Cero. Ella misma lo había borrado del registro sin siquiera calzarse para ir a verlo."],
+    ["花奈聞過信封，從花房借來一盆鹽菫。花根只往石縫裡的淡水長。紫苑抱著花在廢墟蹲了一夜，直到退潮，根鬚才從盆底垂直指向海面。水下有人吹口哨，曲子走到第三小節就停。她吹了第四節，調子跑得很遠。底下笑了。","Hana sniffed the envelope and lent her a salt violet. Its roots sought fresh water in the cracks. At low tide they pointed straight down. A whistle below broke off at the third bar. Shion whistled the fourth, badly. Someone laughed.","花奈が封筒を嗅ぎ、石の隙間の真水を探す塩すみれを貸してくれた。干潮に根が海を指した。水の下の口笛が三小節で止まる。紫苑が四小節目を外すと、下で笑い声がした。","하나는 봉투 냄새를 맡고 돌 틈의 민물을 찾는 소금제비꽃을 빌려줬다. 썰물에 뿌리가 바다를 가리켰다. 물밑의 휘파람이 셋째 마디에서 멎었다. 시온이 넷째 마디를 틀리자 밑에서 누가 웃었다.","Hana olió el sobre y le prestó una violeta de sal. Sus raíces buscaban agua dulce entre las piedras. Al bajar la marea apuntaron al mar. Un silbido se cortó en el tercer compás. Shion desafinó en el cuarto. Alguien se rio abajo."],
+    ["石階下原來住著替渡船調笛的老人。信裡是女兒教他吹的新歌。紫苑在簿上添了一欄「退潮時才有的地址」，把第一頁交給琥珀。後來她每天繞道去上班。到第三階時總有一雙擦乾的雨靴，左腳裡塞著一張改過的樂譜。","The old man beneath the steps tuned ferry whistles. His daughter had sent him a new tune. Shion gave Kohaku the first page of a new register for low-tide addresses. Now a dry pair of boots waits for her on step three, corrected music tucked into the left one.","石段の下に住む汽笛の調律師に、娘が新曲を送ったのだ。紫苑は「干潮時の住所」の一頁目を琥珀に託した。今は三段目に乾いた長靴が待っている。左には添削された楽譜が入っている。","계단 밑의 뱃고동 조율사에게 딸이 새 곡을 보냈던 것이다. 시온은 ‘썰물 때의 주소’ 첫 장을 코하쿠에게 건넸다. 이제 셋째 칸엔 말린 장화 한 켤레가 기다린다. 왼쪽 장화엔 고친 악보가 꽂혀 있다.","Bajo los peldaños vivía el afinador de sirenas del ferry. Su hija le mandaba una canción. Shion dio a Kohaku la primera hoja del registro de domicilios de bajamar. Ahora la esperan unas botas secas en el tercer peldaño. En la izquierda hay una partitura corregida."],
+    ["不肯落地的郵袋","The Mailbag That Wouldn’t Land","降りたがらない郵袋","내려앉지 않는 우편 가방","La saca que no quería aterrizar"],
+    ["琥珀飛了七年，第一次被郵袋拖上天。剛放進紫苑那張新地址，袋口就鼓成了一面帆。她連人帶靴掛在驛站的風向雞上。底下的學徒忙著記錄風向。她喊了三聲「拿梯子」，學徒認真地把三個字也抄進了氣象簿。","In seven years of flying, Kohaku had never been hauled aloft by her own mailbag. Shion’s address sheet turned it into a sail. Dangling from the weathercock, she shouted for a ladder. The apprentice dutifully wrote that in the weather log too.","飛んで七年、郵袋に持ち上げられたのは初めてだ。紫苑の紙一枚で袋は帆になり、琥珀は風見鶏に引っかかった。「はしご！」見習いはそれも気象日誌に書き取った。","비행 칠 년 만에 처음으로 우편 가방이 코하쿠를 들어 올렸다. 시온의 주소 한 장에 가방이 돛처럼 부풀었다. 풍향계에 매달려 사다리를 외쳤더니 견습생은 그것도 기상 일지에 적었다.","En siete años de vuelo, a Kohaku nunca la había levantado su propia saca. La hoja de Shion la convirtió en vela. Colgada de la veleta, gritó que trajeran una escalera. El aprendiz lo anotó también en el parte meteorológico."],
+    ["從那個高度看下去，霧裡有兩座一樣的燈塔。一座照著白鷺號，另一座照著空海。瑪蓮用燈問她「看得見哪一座」。琥珀摸到袋底那封一直沒敢寄的辭呈。紙上印的驛站，屋頂也有一隻風向雞，頭卻朝著相反的方向。","From up there the fog held two identical lighthouses. One lit the Heron, the other empty water. Marlene flashed a question. Which could she see? At the bottom of the bag was her unsent resignation. The weathercock on its letterhead faced the wrong way.","上空からは霧の中に同じ灯台が二つ見えた。白鷺号を照らす灯と、空の海を照らす灯。マレーネが光で問う。どちらが見える？　袋の底の出しそびれた辞表には、逆を向いた風見鶏が刷られていた。","안갯속에 똑같은 등대가 둘이었다. 하나는 백로호를, 하나는 빈 바다를 비췄다. 마를렌이 불빛으로 어느 쪽이 보이느냐 물었다. 가방 밑에 넣어 둔 사직서에 인쇄된 풍향계는 거꾸로였다.","Desde arriba se veían dos faros iguales. Uno iluminaba al Garza, el otro al mar vacío. Marlene preguntó con destellos cuál veía. En el fondo de la saca seguía su renuncia sin enviar. La veleta del membrete miraba al revés."],
+    ["她把辭呈折成紙飛機，朝第二座燈塔擲去。紙尖穿破倒影，郵袋一下子輕了。白鷺號循著唯一的燈進港時，她在塔頂替瑪蓮扶著燈罩。隔天驛長退回一張濕漉漉的紙，背面批了七天假。琥珀把第一天花在教學徒怎麼架梯子。","She folded her resignation into a plane and pierced the reflection. The bag went slack. As the Heron followed the one true light home, she held the lamp hood for Marlene. Her sodden letter came back with seven days’ leave. On day one she taught the apprentice to set up a ladder.","辞表を紙飛行機にして投げると、鏡像が破れ、袋が軽くなった。白鷺号が一つの灯を頼りに戻る間、琥珀は灯台で傘を支えた。濡れた辞表の裏には七日の休暇。初日は見習いにはしごの掛け方を教えた。","사직서를 종이비행기로 접어 던지자 허상이 찢어지고 가방이 가벼워졌다. 백로호가 하나 남은 불빛을 따라오는 동안 코하쿠는 등갓을 받쳤다. 젖은 사직서 뒷면엔 휴가 칠 일. 첫날은 견습생에게 사다리 놓는 법을 가르쳤다.","Dobló la renuncia en forma de avión y perforó el reflejo. La saca cedió. Mientras el Garza seguía la única luz, sostuvo la pantalla del faro. Su carta empapada volvió con siete días libres. El primero lo dedicó a enseñar al aprendiz a poner una escalera."],
     ["第十三聲鐘沒有再響。白鷺號靠岸時，十八個人從不同方向拉緊同一條纜繩。澪的弟弟跳下船，一眼就認出了她懷裡的藍瓶。「姊，今天早餐換我做吧。」這回花奈記下的香味，是奶油和兩面都沒焦的吐司。","There was no thirteenth chime. As the Egret docked, eighteen people took up the same rope. Mio’s brother spotted the blue bottle in her arms. “Let me make breakfast, Sis.” This time Hana wrote down butter and toast, perfectly golden on both sides.","十三度目の鐘は鳴らなかった。白鷺号が着き十八人が一本の綱を引いた。ミオの青い瓶を見た弟が言った。「姉ちゃん、朝は僕が作るよ」ハナが記した香りはバターと両面きつね色のパンだった。","열세 번째 종은 울리지 않았다. 백로호가 닿자 열여덟 사람이 한 밧줄을 당겼다. 미오가 안은 푸른 병을 본 동생이 말했다. “누나, 오늘 아침은 내가 할게.” 하나가 적은 향은 버터와 양면 다 노릇한 식빵이었다.","No hubo otra campanada. Al atracar la Garza, dieciocho personas tiraron del mismo cabo. El hermano de Mio vio la botella azul en sus brazos. «Hoy preparo yo el desayuno». Hana anotó mantequilla y tostadas, doradas por ambos lados."]
   ];
-  const links=[[2,10],[5,0],[9,0],[13,6],[10,0],[11,1],[8,3],[12,15],
-    [6,17],[2,13],[4,14],[15,5],[7,16],[3,9],[10,15],[11,7],[12,17],[8,0]];
-  const goals=i=>[0,i<16?i+1:i+17,i<16?i+17:35,36];
+  const links=[[2,18],[5,0],[9,0],[13,6],[10,0],[11,1],[8,3],[12,15],
+    [6,17],[2,13],[4,14],[15,5],[7,16],[3,9],[10,15],[11,7],[12,17],[8,0],[10,19],[18,17]];
+  const goals=i=>i>=18?[0,i===18?2:4,i===18?12:16,36]:[0,i<16?i+1:i+17,i<16?i+17:35,36];
   const unlocked=count=>links.reduce((sum,_,i)=>sum+goals(i).slice(0,3).filter(n=>n<=count).length,0)+Number(count>=36);
   if(typeof module!=="undefined"&&module.exports){
     module.exports={pages,links,goals,unlocked};return;
@@ -103,7 +111,8 @@
   const arcs=[
     {name:"零號渡口",ids:[0,2,9,13,3,6],titles:["左腳的靴子","海底的早安","最後一張票"]},
     {name:"留一拍給海",ids:[1,5,11,15,7,12],titles:["另一邊的夏天","隔水合奏","留一拍給海"]},
-    {name:"等一聲回家",ids:[4,10,14,8,16,17],titles:["回音","燈影","歸途"]}
+    {name:"等一聲回家",ids:[4,10,14,8,16,17],titles:["回音","燈影","歸途"]},
+    {name:"失址信箱",ids:[18,19],titles:["夜班","兩座燈塔","低潮郵路"]}
   ];
   const prequels=["南坡二十六戶燈塔","","魚肚白湯屋","長褲號的第一封信","借來的紅花","","","","","欠一場雨","把春天退回去","","","借工船","國王睡著了","","第七隻銅罐","有鉗茶室"];
   const panel=$("story-content"),tools=document.createElement("nav");
@@ -134,15 +143,16 @@
     const lead=wardrobe.leads[id],earned=wardrobe.count,required=goals(id);
     const lang=Math.max(0,["zh-Hant","en","ja","ko","es"].indexOf(document.documentElement.lang));
     const locked=required[index]>earned;
-    const file=wardrobe.artwork(wardrobe.costume(id));
+    const look=wardrobe.costume(id),file=wardrobe.artwork(look);
     const stage=$("story-art");
-    stage.style.backgroundImage="url("+wardrobe.artUrl(file)+")";
-    stage.classList.toggle("poster",!/-(voyage|breeze|prestige)\.webp$/.test(file));
+    wardrobe.illustrate(stage,look);
+    stage.style.backgroundImage=look>=146?"":"url("+wardrobe.artUrl(file)+")";
+    stage.classList.toggle("poster",look>=146||!/-(voyage|breeze|prestige)\.webp$/.test(file));
     $("story-name").textContent=lead.name;
     $("story-origin").textContent=lead.region;
     $("story-job").textContent=lead.role;
     $("story-count").textContent=earned;
-    $("story-total").textContent=unlocked(earned)+" / 55";
+    $("story-total").textContent=unlocked(earned)+" / "+unlocked(36);
     faces.forEach((b,i)=>{
       b.className="crew-face portrait-"+wardrobe.costume(i);
       b.setAttribute("aria-pressed",String(i===id));
@@ -154,7 +164,7 @@
     chapter.dataset.storyText=body.dataset.storyText="";
     const t=window.CQLang.t;
     const arc=arcs.find(a=>a.ids.includes(id));
-    const long=lang===0 && index!==3 && !locked;
+    const long=lang===0 && id<18 && index!==3 && !locked;
     tools.hidden=!long;
     modes.forEach((b,i)=>b.setAttribute("aria-pressed",String(editions[i]===edition)));
     const group=edition==="ensemble" && long;
@@ -172,7 +182,7 @@
       }
     }
     body.textContent=locked?t("再完成 "+(required[index]-earned)+" 場解鎖"):
-      prose || pages[index===3?72:id*4+index+1][lang];
+      prose || pages[index===3?pages.length-1:id*4+index+1][lang];
     if(story){
       bookmark=["cq-reader",wardrobe.reader,edition,id,index].join("-");
       let offset=0;

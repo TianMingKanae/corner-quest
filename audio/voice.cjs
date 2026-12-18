@@ -23,7 +23,9 @@ const cast=[
   ["lucien","jm_kumo","am_michael",.44,.93,1.03],
   ["rajin","jm_kumo","am_fenrir",.48,1.10,.98],
   ["tina","jf_nezumi","bf_alice",.40,1.14,1.035],
-  ["marlene","jf_alpha","af_river",.48,.92,.975]
+  ["marlene","jf_alpha","af_river",.48,.92,.975],
+  ["shion","jf_tebukuro","bf_lily",.35,.962,.96],
+  ["kohaku","jf_gongitsune","af_bella",.38,1.105,1.025]
 ];
 const rate=24000,cache=path.join(dir,"voice-cache");
 fs.mkdirSync(cache,{recursive:true});
