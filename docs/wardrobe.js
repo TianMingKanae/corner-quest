@@ -109,7 +109,7 @@
   const valid=n=>Number.isInteger(n) && n>=0 && n<looks.length;
   const eligible=(n,completed)=>valid(n) && completed>=goals[unveiled(n)];
   // Keep saved IDs and filenames stable while refreshing cached illustrations.
-  const artUrl=file=>file+(file==="claire-voyage.webp"?"?v=cel2":"?v=cel1");
+  const artUrl=file=>file+(file.startsWith("pip-")?"?v=campus":file==="claire-voyage.webp"?"?v=cel2":"?v=cel1");
   function artwork(index){
     const tier=tiers[tierOf(index)];
     if(idOf(index)===20)return "pip-"+(coveredLook(index)?"scarf":["voyage","rain","camp","bakery","hoodie","cloud","stargazer","desert","stars","festival"][tierOf(index)])+".webp";
@@ -140,7 +140,7 @@
   function faceClass(look,type="idle"){
     if(!valid(look))return "portrait-0";
     if(coveredLook(look)&&idOf(look)>=16)return "portrait-"+look+" veiled";
-    if(idOf(look)===20&&type!=="hurt")return "portrait-"+(type==="idle"?look:({loot:229,win:220,loss:226})[type]??look);
+    if(idOf(look)===20&&type!=="hurt")return "portrait-"+(type==="idle"?look:({loot:229,win:225,loss:226})[type]??look);
     return "portrait-"+look+(coveredLook(look)?" veiled":"")+(type==="idle"?"":" reaction hero-"+idOf(look)+" mood-"+type);
   }
   function preview(type){
@@ -153,7 +153,7 @@
     };
     lines[18]=["這一頁，交給你。","夾在書裡正合適。","啊，紙割到手了。","把你的名字寫在這裡吧。","這一頁，先折起來。"];
     lines[19]=["飛行郵班，今天也準時！","寄件人是誰呀？","哎呀，亂流！","最後一封也送到了！","抱歉，今天得迫降了。"];
-    lines[20]=["才不是特地畫給你的。","這個標在紅星旁邊。","痛痛……等我一下。","我就知道我是最快的！","再比一次，這次不算！"];
+    lines[20]=["才不是特地畫給你的。","才、才沒有很高興啦！","不用扶我……等我一下就好。","哼，這點程度當然難不倒我！","再比一次，這次不算！"];
     line.hidden=!lines[idOf(selected)];
     line.textContent=lines[idOf(selected)]?.[moods.indexOf(mood)]||"";
     const zoom=$("expression-preview");

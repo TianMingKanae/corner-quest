@@ -47,7 +47,7 @@
       if(event)track(event);
     }
     function reset(){
-      dynamics.reset();event=undefined;
+      dynamics.reset();event=cueName=undefined;
       phrase=-Infinity;
     }
     function pose(now,hero,blink,mouth,cloth,support,model){
@@ -67,8 +67,21 @@
       const [raise,slope,squint,smile]=e||[0,0,0,0];
       values.ParamEyeLOpen*=1-intensity*squint;
       values.ParamEyeROpen=values.ParamEyeLOpen*(1-(tender?.14:0)*intensity);
-      const base={...values,shift,lift,sorrow:tender?intensity:0,tearTravel:tender?Math.min(1,elapsed*.85):0,downcast:(tender?.029:0)*intensity,
-        tremble:tender?.008*Math.sin(elapsed*35)*intensity:0,raise:raise*intensity,slope:slope*intensity,smile:smile*intensity};
+      // Pip tries to keep a straight face. The proud look is followed
+      // by a delayed glance away; the eye movement leads the head turn.
+      const pulse=(begin,end)=>elapsed>begin&&elapsed<end?Math.sin(Math.PI*(elapsed-begin)/(end-begin))**2:0;
+      const bashful=model.scout&&["start","intro","loot","heal","win","loss","weapon"].includes(cueName);
+      const pride=bashful?pulse(0,.77):0,aside=bashful?pulse(.41,1.94):0;
+      const blush=bashful?pulse(.45,2.45):0;
+      if(bashful){
+        values.ParamAngleZ=(values.ParamAngleZ||0)-2.6*pride+3.2*aside;
+        values.ParamAngleX=(values.ParamAngleX||0)-4.3*aside;
+        values.ParamAngleY=(values.ParamAngleY||0)+2.3*pride-1.7*aside;
+        values.ParamEyeLOpen*=1-.3*pulse(.60,.92);
+        values.ParamEyeROpen*=1-.25*pulse(.62,.94);
+      }
+      const base={...values,shift,lift,pride,aside,blush,sorrow:tender?intensity:0,tearTravel:tender?Math.min(1,elapsed*.85):0,downcast:(tender?.029:0)*intensity,
+        tremble:tender?.008*Math.sin(elapsed*35)*intensity:0,raise:raise*intensity,slope:slope*intensity,smile:smile*intensity+.027*pride-.037*aside};
       return {...base,...dynamics.solve(now,base,model,cloth,support)};
     }
     return {pose,react,reset,speak(){phrase=performance.now()}};

@@ -71,7 +71,7 @@
     if(!banks.has(hero)){
       // Keep at most two decoded characters when passing the device around.
       if(banks.size>=2)banks.delete(banks.keys().next().value);
-      const request=fetch("cq-voice-"+wardrobe.leads[hero].file+".mp3")
+      const request=fetch("cq-voice-"+wardrobe.leads[hero].file+".mp3"+(hero===20?"?v=campus":""))
         .then(r=>{if(!r.ok)throw Error("Voice audio unavailable");return r.arrayBuffer()})
         .then(bytes=>ctx.decodeAudioData(bytes));
       banks.set(hero,request);

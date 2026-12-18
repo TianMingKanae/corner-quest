@@ -103,11 +103,38 @@
   const rad=Math.PI/180,clamp=v=>Math.max(0,Math.min(1,v));
   const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
   const fall=(x,y)=>1-smooth(.12,1,x*x+y*y);
+  // Outer edges of Pip's collar and sleeves, in source-painting pixels
+  // (row, left, right). Each twin tail stops behind its own shoulder.
+  const seams={
+    voyage:[[174,154,245],[201,147,246],[223,114,252],[276,94,291],[355,42,338]],
+    rain:[[179,150,226],[212,123,230],[249,62,285],[287,77,313],[357,40,330]],
+    camp:[[168,160,229],[203,155,228],[228,146,250],[261,70,320],[280,44,333],[357,30,350]],
+    bakery:[[182,164,230],[218,99,251],[270,52,305],[357,33,342]],
+    hoodie:[[10,0,357],[357,0,357]],
+    cloud:[[177,139,226],[208,121,233],[242,82,287],[290,51,306],[357,46,338]],
+    stargazer:[[176,162,242],[218,135,245],[258,85,279],[308,64,324],[357,54,349]],
+    desert:[[180,126,234],[219,116,271],[244,60,310],[312,17,345],[357,0,357]],
+    stars:[[181,154,226],[227,79,273],[265,44,317],[357,11,346]],
+    festival:[[173,141,211],[205,81,227],[251,61,313],[357,26,345]],
+    scarf:[[121,145,225],[161,113,266],[231,84,281],[273,44,311],[357,20,352]]
+  };
+  function hairBoundary(p,x,y,side){
+    if(!p.seam)return 1;
+    const [originX,originY,unit]=p.source,X=originX+x*unit,Y=originY+y*unit;
+    const rows=p.seam,k=side<0?1:2;
+    if(Y<=rows[0][0])return 1;
+    let j=1;
+    while(j<rows.length-1&&rows[j][0]<Y)j++;
+    const a=rows[j-1],b=rows[j],f=clamp((Y-a[0])/(b[0]-a[0]));
+    const boundary=a[k]+(b[k]-a[k])*f;
+    return smooth(0,18,(X-boundary)*side);
+  }
   function profile(id,file,mark){
     const name=file.split("-").pop().split(".")[0],tier=name==="veil"?"dance":name;
     const [sx,sy,w,roll,bias]=mark.fit??fit[tier]?.[id]??fit.voyage[id];
     const [x,y,u,v,m,n]=mark,unit=Math.hypot(u-x,v-y);
     return {id,tier,sx,sy,w,bias,roll:roll*rad,hair:mark.hair??hairLength[id],scout:id===20,soft:[1,3,4,10,11,16,18,20].includes(id),
+      seam:id===20?seams[name]:null,source:[(x+u)/2,(y+v)/2,unit],
       angle:Math.atan2(v-y,u-x),mouth:[(m-(x+u)/2)/unit,(n-(y+v)/2)/unit],
       lipRadius:Math.max(.12,(mark[6]||0)/unit*.5),props:mark.fit?[]:objects[tier]?.[id]||[],veiled:!mark[6],closed:!!mark[9]};
   }
@@ -243,7 +270,7 @@
         const radius=u*u+t*t,fade=1-smooth(.57,1,radius),pin=free(x,y);
         const edge=1-smooth(.75,1,Math.max(Math.abs(u),Math.abs(t)));
         const skull=1-smooth(1.11,1.83,y);
-        const locks=smooth(.89,1.49,Math.abs(x))*smooth(-1.63,-.76,y);
+        const locks=smooth(.89,1.49,Math.abs(x))*smooth(-1.63,-.76,y)*hairBoundary(p,x,y,x<0?-1:1);
         const face=1-smooth(.84,1.61,Math.abs(fx));
         const chin=shortness*face*smooth(.05,1.17,fy)*(1-smooth(1.27,2.13,fy));
         const a=(x-p.sx)*cc+(y-p.sy)*sc,b=-(x-p.sx)*sc+(y-p.sy)*cc;
@@ -360,13 +387,13 @@
             }
             case "bang":dx+=w*v.bangX;dy+=w*v.bangY;break;
             case "brow":{
-              const raise=Math.max(-.069,Math.min(.075,v.brow+(v.raise||0)-u*side*(v.slope||0)));
+              const raise=Math.max(-.069,Math.min(.075,v.brow+(v.raise||0)+side*(v.pride||0)*.032-u*side*(v.slope||0)));
               dy-=raise*w*ca;dx+=raise*w*sa;break;
             }
             case "eye":{
               const open=side===1?(v.ParamEyeROpen??v.ParamEyeLOpen):v.ParamEyeLOpen;
               const lid=p.closed?0:(1-open)*.73*(.021-q.fy);
-              const gaze=p.closed?0:v.gaze;
+              const gaze=p.closed?0:v.gaze-(v.aside||0)*.048;
               dx+=w*(gaze*ca-lid*sa);dy+=w*(gaze*sa+lid*ca+(v.downcast||0));
               break;
             }

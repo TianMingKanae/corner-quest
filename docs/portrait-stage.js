@@ -230,17 +230,17 @@
     "kohaku-veil.webp":[[278,150,350,179,307,209,0,0,"#fac69a"],[0.16,3.17,1.73,-3,0.03],null],
     "shion-gala.webp":[[193,188,265,157,243,222,32,0,"#fac69a"],[1.22,3.04,1.73,6,0.22],null],
     "kohaku-gala.webp":[[271,150,343,182,309,213,32,0,"#fac69a"],[0.36,3.11,1.73,-1,0.06],null],
-    "pip-voyage.webp":[[155,154,207,143,188,186,37,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
-    "pip-rain.webp":[[156,154,208,143,187,185,36,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
-    "pip-camp.webp":[[155,153,208,142,188,185,37,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
-    "pip-bakery.webp":[[156,152,210,142,191,187,42,13,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
-    "pip-hoodie.webp":[[156,161,207,149,189,191,36,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
-    "pip-cloud.webp":[[156,153,206,140,188,182,36,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
-    "pip-stargazer.webp":[[166,137,218,127,209,164,14,0,"#fac69a"],[-0.12,2.97,0,-5,-0.02],[2.96,2.95]],
-    "pip-desert.webp":[[157,158,209,146,192,193,36,10,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
-    "pip-stars.webp":[[156,155,207,143,187,186,36,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
-    "pip-festival.webp":[[143,161,199,148,187,188,35,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
-    "pip-scarf.webp":[[162,160,224,143,195,187,0,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]]};
+    "pip-voyage.webp":[[142,126,186,111,156,150,14,0,"#fac69a"],[1.1,3.67,0,5,0.2],[4.85,4.62]],
+    "pip-rain.webp":[[154,151,204,128,186,174,29,0,"#fac69a"],[0.84,2.82,0,3,0.15],[4.85,4.62]],
+    "pip-camp.webp":[[183,115,239,109,233,136,13,0,"#fac69a"],[0.46,3.15,0,0,0.08],[4.85,4.62]],
+    "pip-bakery.webp":[[154,163,204,151,191,192,12,0,"#fac69a"],[0.86,2.82,0,3,0.15],[4.85,4.62]],
+    "pip-hoodie.webp":[[149,154,200,136,187,180,18,0,"#fac69a"],[0.91,2.82,0,3,0.16],[4.85,4.62]],
+    "pip-cloud.webp":[[150,149,205,126,190,170,31,0,"#fac69a",1],[0.96,2.82,0,4,0.17],[4.85,4.62]],
+    "pip-stargazer.webp":[[182,124,233,117,226,150,12,0,"#fac69a"],[0.52,3.28,0,0,0.09],[4.85,4.62]],
+    "pip-desert.webp":[[152,148,200,126,190,170,33,10,"#fac69a"],[0.74,2.88,0,2,0.13],[4.85,4.62]],
+    "pip-stars.webp":[[146,140,196,115,179,160,27,0,"#fac69a"],[1.21,2.89,0,6,0.22],[4.85,4.62]],
+    "pip-festival.webp":[[138,156,179,143,167,186,12,0,"#fac69a"],[0.74,3.25,0,2,0.13],[4.85,4.62]],
+    "pip-scarf.webp":[[169,152,224,136,192,177,0,0,"#fac69a"],[0.91,2.82,0,3,0.16],[4.85,4.62]]};
   function landmarks(hero,file){
     if(atelier[file]){
       const [points,fit,hair]=atelier[file];
@@ -377,7 +377,7 @@
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     let source,hero,rig,model,clip,lips,awake=false,blink=0,volume=0,timer,frame,mesh,pivot,meter,previous=0;
     let settling=false,cloth=.7,support=0;
-    let hurtUntil=0;
+    let expressionUntil=0;
     function glisten(pose){
       // Small highlights stay attached to the lower eyelids even on tilt.
       const [x,y,u,v]=rig,d=Math.hypot(u-x,v-y);
@@ -425,6 +425,17 @@
       ctx.drawImage(source,0,0);
       const now=performance.now();
       const pose=!reduced.matches&&rig?motion.pose(now,hero,blink,volume,cloth,support,model):null;
+      if(pose?.blush){
+        const [a,b,c,e]=rig,r=Math.hypot(c-a,e-b);
+        ctx.save();ctx.translate((a+c)/2,(b+e)/2);ctx.rotate(model.angle);ctx.scale(r,r*.48);
+        ctx.globalCompositeOperation="source-atop";ctx.globalAlpha=.37*pose.blush;
+        for(const s of [-.59,.59]){
+          const pink=ctx.createRadialGradient(s,.59,0,s,.59,.37);
+          pink.addColorStop(0,"#ff506b");pink.addColorStop(1,"#ff506b00");
+          ctx.fillStyle=pink;ctx.fillRect(s-.38,.2,.76,.78);
+        }
+        ctx.restore();
+      }
       if(pose?.sorrow)glisten(pose);
       if(pose&&lips&&(meter||settling||pose.sorrow)){
         const level=meter||settling?volume:lips.neutral;
@@ -464,8 +475,8 @@
           volume+=(target-volume)*(meter ? .65 : .46);
           if(settling&&Math.abs(target-volume)<.04){settling=false;volume=0}
           paint();
-        }else if(hurtUntil){
-          if(now>=hurtUntil)hurtUntil=0;
+        }else if(expressionUntil){
+          if(now>=expressionUntil)expressionUntil=0;
           paint();
         }else present(now,false);
         previous=now;
@@ -498,7 +509,7 @@
     }
     function set(index,look){
       const wardrobe=root.CQWardrobe,file=wardrobe.artwork(look);
-      hurtUntil=0;awake=true;hero=wardrobe.idOf(look)??index;rig=landmarks(hero,file);
+      expressionUntil=0;awake=true;hero=wardrobe.idOf(look)??index;rig=landmarks(hero,file);
       blink=0;volume=0;meter=null;settling=false;motion.reset();schedule();run();
       if(source?.dataset.file===file){paint();return}
       pivot=null;lips=null;output.clearRect(0,0,canvas.width,canvas.height);
@@ -535,7 +546,8 @@
     document.addEventListener("visibilitychange",reset);
     return {set,talk,rest,react(cue){
       if(awake&&!reduced.matches){
-        if(cue==="hurt"||cue==="low")hurtUntil=performance.now()+1700;
+        if(hero===20)expressionUntil=performance.now()+2500;
+        else if(cue==="hurt"||cue==="low")expressionUntil=performance.now()+1700;
         motion.react(cue);
       }
     },hide(){
