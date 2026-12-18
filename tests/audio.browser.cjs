@@ -95,6 +95,9 @@ async function check(){
         return panel.width>200 && panel.x>=0 && panel.right<=innerWidth && rect("turn-clock").right<=rect("battle-audio").left;
       }));
     }
+    // Let the orientation media query finish rendering the real board before
+    // simulating other scenes, otherwise that render can cancel the new track.
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
     await page.evaluate(()=>CQSound.scene({sides:9,round:1}));
     await scene("鏡海星軌");
     await recorded(63.3);

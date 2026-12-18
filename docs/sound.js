@@ -393,5 +393,8 @@
     window.addEventListener("pagehide",()=>{fadeBand();ctx?.suspend().catch(()=>{});});
     window.addEventListener("pageshow",()=>{if(ctx)activate();});
   }
-  window.CQSound={setup,scene,play};
+  window.CQSound={setup,scene,play,
+    get voiceVolume(){return prefs.muted?0:prefs.effects/100},
+    voiceBus(){activate();return effects}
+  };
 })();

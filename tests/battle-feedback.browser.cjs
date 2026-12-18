@@ -35,11 +35,17 @@ async function check(){
     await watch.goto(invite);await watch.click("#room-watch");
     await watch.waitForSelector("#board .is-current");
     assert.equal(await watch.locator(".stay-option").count(),0);
+    assert.ok(await watch.isHidden("#companion"));
+    assert.equal(await host.getAttribute("#companion","data-seat"),"0");
+    await guest.waitForSelector("#board .is-current");
+    assert.equal(await guest.getAttribute("#companion","data-seat"),"1");
     await host.click('#board [data-x="1"][data-y="0"]');
     const notice=async(p,type)=>{
       const card=p.locator("#loot-notice ."+type);
       await card.waitFor({state:"visible"});
       const r=await card.boundingBox(),v=p.viewportSize();
+      const a=await p.locator("#companion").boundingBox();
+      assert.ok(a && (a.x+a.width<=r.x || a.y+a.height<=r.y),"portrait must yield to notices");
       assert.ok(r.x>0 && v.width-r.x-r.width<25 && v.height-r.y-r.height>40 && v.height-r.y-r.height<90);
     };
     await notice(host,"loot");

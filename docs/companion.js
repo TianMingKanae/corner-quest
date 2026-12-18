@@ -1,0 +1,198 @@
+// One portrait per client. Only the controlled seat drives the portrait and voice.
+(function(){
+  "use strict";
+  const $=id=>document.getElementById(id);
+  const wardrobe=window.CQWardrobe,sound=window.CQSound,lines=window.CQCompanionLines;
+  const large=matchMedia("(min-width:960px)"),rail=document.querySelector(".battle-rail");
+  const station=document.createElement("div"),panel=document.createElement("section");
+  station.id="companion-station";panel.id="companion";panel.hidden=true;
+  panel.dataset.companionText="";
+  panel.innerHTML=`<button type="button" class="companion-scene">
+    <canvas aria-hidden="true"></canvas>
+    <span class="companion-script"><strong></strong><span class="companion-quote" aria-live="polite"></span></span>
+    </button><button type="button" class="companion-voice"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+    <path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="off" d="m16 10 5 5m-5 0 5-5"/></svg></button>`;
+  const scene=panel.querySelector(".companion-scene"),name=panel.querySelector("strong"),
+    quote=panel.querySelector(".companion-quote"),voice=panel.querySelector(".companion-voice");
+  const stage=window.CQPortraitStage(scene.querySelector("canvas"));
+  const controls=document.createElement("div");
+  controls.className="companion-settings";controls.dataset.companionText="";
+  controls.innerHTML='<button type="button"></button><button type="button"></button>';
+  const [toggle,display]=controls.children;
+  $("audio-panel").insertBefore(controls,$("audio-unavailable"));
+  const preview=document.createElement("button");
+  preview.type="button";preview.id="voice-preview";preview.dataset.companionText="";
+  $("wardrobe-close").before(preview);
+  const notice=$("loot-notice"),anchor=document.createComment("notification dock");
+  notice.before(anchor);
+  document.querySelector(".table-right").append(station);
+  function dock(){
+    if(large.matches){
+      station.append(panel,notice);
+    }else{
+      rail.before(panel);anchor.after(notice);
+    }
+  }
+  large.addEventListener("change",dock);dock();
+  function preference(key){try{return localStorage.getItem(key)!=="off"}catch{return true}}
+  function store(key,value){try{localStorage.setItem(key,value?"on":"off")}catch{}}
+  let enabled=preference("cq-portrait"),audible=preference("cq-voice");
+  let actor=null,match,lastLocal,previous,cue="start",lastSound=-Infinity;
+  let version=0,playing,sequence=0,previewHero=-1,previewIndex=0;
+  const banks=new Map();
+  const dialog=()=>cue==="start"?lines.start[actor.hero]:lines.cues[actor.hero][cue];
+  const language=()=>Math.max(0,lines.locale.indexOf(document.documentElement.lang));
+  const text=(...choices)=>choices[language()];
+  const voiceAllowed=()=>audible&&enabled&&sound.voiceVolume>0&&!document.hidden;
+  function labels(){
+    preview.textContent="▷ "+text("日語試聽","Play voice","Oír voz","試聴","음성 듣기");
+    const voices=text("角色語音","Voice","Voz","ボイス","음성");
+    const portrait=text("角色立繪","Portrait","Retrato","立ち絵","초상화");
+    const state=on=>on?text("開","On","Sí","オン","켜짐"):text("關","Off","No","オフ","꺼짐");
+    toggle.textContent=voices+" · "+state(audible);
+    display.textContent=portrait+" · "+state(enabled);
+    voice.setAttribute("aria-label",voices);voice.title=toggle.textContent;
+    toggle.setAttribute("aria-pressed",String(audible));voice.setAttribute("aria-pressed",String(audible));
+    display.setAttribute("aria-pressed",String(enabled));
+    scene.title=text("點一下聽我說話","Tap to hear me","Pulsa para escucharme","タップで話す","눌러서 듣기");
+    panel.setAttribute("aria-label",portrait);
+    if(actor){
+      name.textContent=window.CQLang.t(wardrobe.leads[actor.hero].name);
+      quote.textContent=dialog()[language()];
+    }
+  }
+  function stop(){
+    version++;
+    if(playing){playing.stop();playing=null}
+    preview.removeAttribute("aria-busy");
+    stage.rest();panel.classList.remove("speaking");
+  }
+  function loadBank(ctx,hero){
+    if(!banks.has(hero)){
+      // Keep at most two decoded characters when passing the device around.
+      if(banks.size>=2)banks.delete(banks.keys().next().value);
+      const request=fetch("cq-voice-"+wardrobe.leads[hero].file+".mp3")
+        .then(r=>{if(!r.ok)throw Error("Voice audio unavailable");return r.arrayBuffer()})
+        .then(bytes=>ctx.decodeAudioData(bytes));
+      banks.set(hero,request);
+      request.catch(()=>{if(banks.get(hero)===request)banks.delete(hero)});
+    }
+    return banks.get(hero);
+  }
+  async function talk(sample=false){
+    stop();
+    if(document.hidden||!sound.voiceVolume||(!sample&&(!actor||!voiceAllowed())))return;
+    const ticket=version,hero=sample?wardrobe.selected:actor.hero;
+    const bank=sample?["intro",...Object.keys(lines.cues[hero])]:null;
+    const key=(sample?bank[previewIndex++%bank.length]:cue==="start"?"intro":cue)+hero;
+    const bus=sound.voiceBus();
+    if(!bus||!window.CQVoiceCues?.[key])return;
+    if(sample)preview.setAttribute("aria-busy","true");
+    else lastSound=performance.now();
+    const ctx=bus.context;
+    try{
+      const buffer=await loadBank(ctx,hero);
+      if(ticket!==version)return;
+      if(ctx.state!=="running"||document.hidden||!sound.voiceVolume||
+        (sample?(!$("wardrobe").open||wardrobe.selected!==hero):!voiceAllowed())){stop();return}
+      const [start,length]=window.CQVoiceCues[key];
+      const player=ctx.createBufferSource(),meter=ctx.createAnalyser(),data=new Uint8Array(512);
+      meter.fftSize=data.length;
+      player.buffer=buffer;player.connect(meter);meter.connect(bus);
+      player.onended=()=>{
+        player.disconnect();meter.disconnect();
+        if(ticket===version){playing=null;preview.removeAttribute("aria-busy");stage.rest();panel.classList.remove("speaking")}
+      };
+      player.start(0,start,length);playing=player;
+      if(sample)return;
+      panel.classList.add("speaking");
+      stage.talk(()=>{
+        meter.getByteTimeDomainData(data);
+        let power=0;for(const sample of data)power+=(sample-128)**2;
+        return Math.sqrt(power/data.length)/18;
+      });
+    }catch{
+      if(ticket===version)stop();
+    }
+  }
+  function say(next,manual=false){
+    cue=next;panel.dataset.cue=cue;labels();
+    if(enabled&&!panel.hidden)stage.react(cue);
+    if(!enabled||document.hidden||$("wardrobe").open)return;
+    // Don't speak over another line for routine turn changes or rapid pickups.
+    const elapsed=performance.now()-lastSound;
+    if(manual||cue==="start"||["win","loss","draw","low","hurt"].includes(cue))talk();
+    else if(elapsed>(["wait","ready"].includes(cue)?8000:900))talk();
+    else stop();
+  }
+  function show(){
+    panel.hidden=!enabled||!actor;
+    if(panel.hidden){stop();stage.hide();return}
+    panel.dataset.seat=actor.id;
+    panel.dataset.hero=actor.hero;
+    stage.set(actor.hero,actor.look);
+  }
+  function hide(){
+    actor=previous=match=lastLocal=null;sequence=0;lastSound=-Infinity;show();
+  }
+  function update(state,seat,portraits){
+    const key=state.matchId??state;
+    const fresh=key!==match;
+    if(fresh){hide();match=key}
+    if(state.mode==="local"){
+      if(!state.players[seat]?.bot)lastLocal=seat;
+      seat=lastLocal??state.players.find(p=>!p.bot)?.id;
+    }
+    const p=state.players[seat],look=portraits[seat];
+    if(!p||p.bot||look==null){hide();return}
+    const next={id:p.id,look,hero:wardrobe.idOf(look)};
+    const swapped=!actor||actor.id!==p.id||actor.look!==look;
+    const s={hp:p.hp,armor:p.armor,max:p.maxHp,alive:p.alive,turn:state.turn,
+      weapons:p.weapons.length,bombs:p.items.bomb,items:{...p.items},over:state.over,
+      fog:p.alive&&!!CornerQuest.zoneDistance(CornerQuest.zone(state),p,state)};
+    const old=previous;previous=s;actor=next;
+    if(swapped){stop();show()}
+    if(state.over){
+      if(old?.over&&!swapped)return;
+      const winner=state.players[state.winner];
+      const result=!winner?"draw":winner.id===p.id||CornerQuest.allied(p,winner)?"win":"loss";
+      if(!old){cue=result;panel.dataset.cue=cue;labels()}else say(result);
+      return;
+    }
+    if(swapped){
+      if(fresh&&!state.steps)say("start");else say(!p.alive?"loss":p.id===s.turn?"turn":"wait");
+      return;
+    }
+    if(!s.alive){if(old.alive)say("loss");return}
+    if(s.hp<old.hp)say(s.hp===1?"low":"hurt");
+    else if(s.armor<old.armor)say("shield");
+    else if(s.hp>old.hp||s.max>old.max)say("heal");
+    else if(s.weapons>old.weapons||s.bombs>old.bombs)say("weapon");
+    else if(s.armor>old.armor||Object.keys(s.items).some(k=>s.items[k]>old.items[k]))say("loot");
+    else if(s.fog&&!old.fog)say("fog");
+    else if(old.turn!==s.turn&&s.turn===p.id&&performance.now()-lastSound>5000){
+      if(++sequence%3===1)say("turn",true);else say("ready");
+    }
+  }
+  preview.onclick=()=>{
+    if(previewHero!==wardrobe.selected){previewHero=wardrobe.selected;previewIndex=0}
+    talk(true);
+  };
+  $("wardrobe").addEventListener("close",()=>{if(preview.hasAttribute("aria-busy"))stop()});
+  new MutationObserver(()=>{
+    if(preview.hasAttribute("aria-busy")&&previewHero!==wardrobe.selected)stop();
+  }).observe($("outfit-name"),{childList:true});
+  scene.onclick=()=>{if(actor)say("start",true)};
+  toggle.onclick=voice.onclick=()=>{
+    audible=!audible;store("cq-voice",audible);labels();
+    if(audible&&actor)talk();else stop();
+  };
+  display.onclick=()=>{enabled=!enabled;store("cq-portrait",enabled);labels();show()};
+  new MutationObserver(()=>{stop();labels()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  $("audio-mute").addEventListener("click",()=>queueMicrotask(()=>{if(!voiceAllowed())stop()}));
+  $("effects-volume").addEventListener("input",()=>queueMicrotask(()=>{if(!voiceAllowed())stop()}));
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+  window.addEventListener("pagehide",stop);
+  labels();
+  window.CQCompanion={update,hide};
+})();

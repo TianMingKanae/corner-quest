@@ -398,6 +398,6 @@
   };
   window.CQWardrobe={update,roster,illustrate,faceClass,leads,get equipped(){return look;},
     get reader(){return owner;},get count(){return count;},get selected(){return idOf(selected);},
-    costume:i=>home.outfits[i],artwork,artUrl};
+    costume:i=>home.outfits[i],artwork,artUrl,idOf};
   drawHome();
 })();

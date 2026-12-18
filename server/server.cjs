@@ -5,11 +5,12 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const E = require("../docs/engine.js");
 const assets = new Map(Object.entries({"/":"index.html","/index.html":"index.html","/style.css":"style.css","/game.js":"game.js","/i18n.js":"i18n.js","/engine.js":"engine.js","/rooms.js":"rooms.js","/atlas.svg":"atlas.svg","/adventurers.webp":"adventurers.webp","/adventurers-party.webp":"adventurers-party.webp"}));
-const mime={mp3:"audio/mpeg",html:"text/html",css:"text/css",js:"text/javascript",svg:"image/svg+xml",webp:"image/webp"};
+const mime={json:"application/json",mp3:"audio/mpeg",html:"text/html",css:"text/css",js:"text/javascript",svg:"image/svg+xml",webp:"image/webp"};
 const rooms=new Map();
 assets.set("/online-api.js","online-api.js");
 assets.set("/profile.js","profile.js");
 assets.set("/sound.js","sound.js");
+for(const name of ["companion.css","companion.js","portrait-clips.js","portrait-stage.js","companion-lines.js","voice-cues.js","portrait-motion.js","idle.motion3.json","cheer.motion3.json","hit.motion3.json","bow.motion3.json",...require("../docs/wardrobe.js").leads.map(h=>"cq-voice-"+h.file+".mp3")])assets.set("/"+name,name);
 for(const name of ["tide","sail","orbit","ember","effects"])assets.set("/cq-"+name+".mp3","cq-"+name+".mp3");
 assets.set("/battle.css","battle.css");
 const outfitFiles=["voyage","breeze","prestige","maid","bunny","lounge","lace","dance","veil"].flatMap(tier=>

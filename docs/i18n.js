@@ -700,7 +700,7 @@ CORNER QUEST|CORNER QUEST|コーナークエスト|코너 퀘스트|CORNER QUEST
       fields.set(field,{source,output});
     }
   }
-  const skip='script,style,svg,#language,#room-language,#setup-language,#room-code,#chat-history p,#chat-notices button,[data-story-text]';
+  const skip='script,style,svg,#language,#room-language,#setup-language,#room-code,#chat-history p,#chat-notices button,[data-story-text],[data-companion-text]';
   const namesIn='#initiative,#winner-faces,#overview-roster,.feed-group,.player-name,.current-person,.log-entry,#room-members li,#pack-owner,#pack-title,#hint,#winner-title,#winner-text,#result-summary,#loot-notice,#toast,.tile,#room-error';
   const attrs=["title","aria-label","placeholder"];
   function visit(node){

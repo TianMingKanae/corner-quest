@@ -147,7 +147,7 @@
     hidePawnStatus();
 
     $("loot-notice").replaceChildren();
-    if(!play)sound.scene(null);
+    if(!play){sound.scene(null);window.CQCompanion.hide();}
     home.hidden = play;
     $("play-screen").hidden = !play;
     document.body.classList.toggle("at-home", !play);
@@ -440,6 +440,7 @@
     const online = state.mode === "online";
     if(online ? rooms.playing&&!rooms.watching : hasLocalGame&&!rooms.active&&home.hidden)recordMatch();
     portraits=window.CQWardrobe.roster(state.players,!online);
+    if(home.hidden)window.CQCompanion.update(state,ownSeat(),portraits);
     reactions.observe(state,performance.now());
     scheduleReactions();
     $("style-result").hidden=online && rooms.watching;
