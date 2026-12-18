@@ -124,5 +124,6 @@ test("outfit updates keep seat identity, turn, health and inventory unchanged",(
   assert.equal(run(code,"look",{look:143},guest.token).game.players[1].look,143);
   assert.equal(run(code,"look",{look:145},guest.token).game.players[1].look,145);
   assert.equal(run(code,"look",{look:157},guest.token).game.players[1].look,157);
-  assert.equal(run(code,"look",{look:158},guest.token).game.players[1].look,null);
+  assert.equal(run(code,"look",{look:230},guest.token).game.players[1].look,230);
+  assert.equal(run(code,"look",{look:231},guest.token).game.players[1].look,null);
 });

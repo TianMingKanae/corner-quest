@@ -91,7 +91,16 @@ test("every look has a continuous pose with local face controls and no flipped t
     assert.ok(mark,file);
     const model=profile(id,file,mark),d=41;
     const rig=bind({model,x:150,y:81,d},300,300);
-    const {indices,uv}=rig,body=dynamics();
+    const body=dynamics();
+    const arrays=rig.layers.flatMap(l=>[l.xyz.buffer,l.indices.buffer,l.uv.buffer,l.alpha.buffer]);
+    assert.equal(new Set(arrays).size,arrays.length,"no shared buffers "+file);
+    if(model.scout||!model.w)assert.ok(!rig.layers.some(l=>l.name.startsWith("chest")));
+    else if(!model.props.length)assert.equal(rig.layers.filter(l=>l.name.startsWith("chest")).length,4);
+    for(const l of rig.layers){
+      assert.equal(l.indices.length,l.cols*l.rows*6);
+      assert.equal(l.uv.length,(l.cols+1)*(l.rows+1)*2);
+      assert.ok(l.alpha.some(a=>a>0),file+" "+l.name);
+    }
     for(const layer of rig.layers)layers.add(layer.name);
     const idle={ParamBodyAngleX:0,ParamBodyAngleZ:0,ParamBreath:.5,ParamEyeLOpen:1,
       ParamMouthOpenY:0,shift:0,lift:0};
@@ -102,21 +111,46 @@ test("every look has a continuous pose with local face controls and no flipped t
         ParamAngleX:5*sign,ParamAngleY:3*sign,shift:.091*sign,lift:.09*sign,ParamEyeLOpen:0,
         ParamMouthOpenY:1,raise:.022*sign,slope:.03*sign,smile:.03*sign};
       const pose={...v,...body.solve(sign<0?34:110,v,model,.71,.58)};
-      if(model.w){
+      if(model.w&&!model.scout){
         assert.notDeepEqual(pose.chest[0].lower,pose.chest[0].top);
         assert.notDeepEqual(pose.chest[0].center,pose.chest[1].center);
       }
-      const xyz=rig.skin(pose);
-      assert.equal(indices.length,3*(uv.length-2*(88+96+1)));
-      for(let j=0;j<indices.length;j+=3){
-        const a=indices[j]*3,b=indices[j+1]*3,c=indices[j+2]*3;
-        const area=(xyz[b]-xyz[a])*(xyz[c+1]-xyz[a+1])-(xyz[c]-xyz[a])*(xyz[b+1]-xyz[a+1]);
-        min=Math.min(min,area);
+      const posed=rig.skin(pose);
+      for(const {indices,xyz,name} of posed){
+        for(let j=0;j<indices.length;j+=3){
+          const a=indices[j]*3,b=indices[j+1]*3,c=indices[j+2]*3;
+          const area=(xyz[b]-xyz[a])*(xyz[c+1]-xyz[a+1])-(xyz[c]-xyz[a])*(xyz[b+1]-xyz[a+1]);
+          if(!(area>0)&&min>0)fail.push([file,name,j,area]);
+          min=Math.min(min,area);
+        }
       }
     }
-    if(!(min>0))fail.push([file,min]);
   }
   assert.deepEqual(fail,[]);
   for(const name of ["head","hairL","hairR","fringe","eyeL","eyeR","browL","browR","jaw","nose","spine","coat",
      "neck","shoulderL","shoulderR","chestLUpper","chestRUpper","chestLLower","chestRLower","prop"])assert.ok(layers.has(name),name);
+});
+
+test("moving any individual attachment leaves every other rest mesh intact",()=>{
+  const window={};
+  vm.runInNewContext(read("portrait-rig.js").toString(),{window,Math});
+  const engine=window.CQPortraitRig,model=engine.profile(0,"mio-voyage.webp",[812,104,866,84,854,135,29,20]);
+  const rig=engine.bind({model,x:166,y:89,d:43},330,360);
+  const v={ParamBreath:.5,ParamEyeLOpen:1,ParamMouthOpenY:0,shift:0,lift:0};
+  const pose={...v,...engine.dynamics().solve(0,v,model,.7,.5)};
+  const rest=new Map(rig.skin(pose).map(l=>[l.name,l.xyz.slice()]));
+  assert.equal(rest.size,rig.layers.length);
+  for(const part of rig.layers){
+    const next=rig.skin({...pose,parts:{[part.name]:[.11,-.03,.025]}});
+    for(const l of next){
+      const moved=l.xyz.some((x,i)=>x!==rest.get(l.name)[i]);
+      assert.equal(moved,l===part,part.name+" controlling "+l.name);
+    }
+  }
+  // Freeze the skull and waist, then drive the left lower panel alone.
+  rig.skin(pose);
+  pose.chest[0].lower[1]=.05;
+  const moved=rig.skin(pose).filter(l=>l.xyz.some((x,i)=>x!==rest.get(l.name)[i]));
+  assert.equal(moved.length,1);
+  assert.equal(moved[0].name,"chestLLower");
 });

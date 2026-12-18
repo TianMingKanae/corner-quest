@@ -89,7 +89,7 @@ async function check(){
       let veils=0;
       try{
         for(let i=0;i<count;i++){
-          const file=CQWardrobe.artwork(i),hidden=file.endsWith("-veil.webp");
+          const file=CQWardrobe.artwork(i),hidden=file.endsWith("-veil.webp")||file==="pip-scarf.webp";
           if(hidden)veils++;
           stage.set(CQWardrobe.idOf(i),i);
           const deadline=performance.now()+2000;
@@ -119,7 +119,7 @@ async function check(){
       }
       return {errors,veils};
     },W.goals.length);
-    assert.equal(mouths.veils,16);
+    assert.equal(mouths.veils,21);
     assert.deepEqual(mouths.errors,[]);
     console.log(W.goals.length-mouths.veils+" animated mouths and "+mouths.veils+" unchanged veils OK");
     const report=await p.evaluate(()=>{

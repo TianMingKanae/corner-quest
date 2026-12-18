@@ -73,7 +73,7 @@
   // painting the hair lengths and the shoulder line differ from the face.
   const hairLength=[[4,1.6],[4,1.7],[4.7,4],[2,2.1],[1.7,1.8],[4.2,4.3],
     [4.8,1.55],[2.3,4.1],[4.3,1.76],[1.46,1.1],[4.25,1.6],[4.6,4.2],
-    [1.7,4.65],[1.3,1.42],[1.7,3.7],[1.45,1.29],[1.62,1.66],[3.68,1.8],[1.89,1.35],[4.47,1.67]];
+    [1.7,4.65],[1.3,1.42],[1.7,3.7],[1.45,1.29],[1.62,1.66],[3.68,1.8],[1.89,1.35],[4.47,1.67],[1.74,1.84]];
   // Foreground objects have their own parent transform. Ellipses are
   // [x,y,rx,ry,roll]. Overlapping shapes form one continuous attachment.
   const objects={
@@ -105,11 +105,11 @@
   const fall=(x,y)=>1-smooth(.12,1,x*x+y*y);
   function profile(id,file,mark){
     const name=file.split("-").pop().split(".")[0],tier=name==="veil"?"dance":name;
-    const [sx,sy,w,roll,bias]=fit[tier]?.[id]??fit.voyage[id];
+    const [sx,sy,w,roll,bias]=mark.fit??fit[tier]?.[id]??fit.voyage[id];
     const [x,y,u,v,m,n]=mark,unit=Math.hypot(u-x,v-y);
-    return {id,tier,sx,sy,w,bias,roll:roll*rad,hair:hairLength[id],
+    return {id,tier,sx,sy,w,bias,roll:roll*rad,hair:mark.hair??hairLength[id],scout:id===20,soft:[1,3,4,10,11,16,18,20].includes(id),
       angle:Math.atan2(v-y,u-x),mouth:[(m-(x+u)/2)/unit,(n-(y+v)/2)/unit],
-      lipRadius:Math.max(.12,(mark[6]||0)/unit*.5),props:objects[tier]?.[id]||[],veiled:!mark[6],closed:!!mark[9]};
+      lipRadius:Math.max(.12,(mark[6]||0)/unit*.5),props:mark.fit?[]:objects[tier]?.[id]||[],veiled:!mark[6],closed:!!mark[9]};
   }
 
   // Damped follow-through. Integrate each attachment in its own rest frame.
@@ -151,12 +151,12 @@
         shoulders.push([s*breath*.052+sleeve[0],s*yaw*.24-breath*.041+sleeve[1]]);
         const root=follow("lock"+s,head,-v.lift+s*roll,22,24,.48);
         const tip=follow("tip"+s,head+root[0],-v.lift+root[1]+s*roll,17-reach,13,.85);
-        hair.push({root,tip,wind:(v.ParamHairFront||0)*(.10+.019*reach)+.013*Math.sin(rate*1.8+i*2.6+p.id)});
+        hair.push({root,tip,wind:(v.ParamHairFront||0)*(.064+.013*reach)+.031*Math.sin(rate*1.8+i*2.6+p.id)});
         // Paired surfaces with fixed clavicle roots and sternum seam.
         // Each has separate upper/lower and medial/lateral constraints.
         const anchorX=v.shift+roll*(4.85-p.sy)+.6*yaw+s*breath*.024*span;
         const anchorY=-v.lift+s*roll*span*.56-breath*.036;
-        const gain=span?support*(1-s*p.bias*.3):0;
+        const gain=span&&!p.scout?support*(1-s*p.bias*.3):0;
         const top=follow("upper"+s,anchorX,anchorY,31,36,gain*.47);
         const center=follow("center"+s,anchorX+.4*top[0],anchorY+.5*top[1],23,23,gain);
         const lower=follow("lower"+s,anchorX+.35*center[0],anchorY+.36*center[1],18.5,19,gain*1.08);
@@ -173,119 +173,222 @@
     return {reset,solve};
   }
 
-  // Bake the rest mesh once per illustration and viewport. Adjacent parts
-  // share edge vertices. Each part gets its own indexed triangle range,
-  // without seams, empty underpainting or duplicate outline pixels.
+  // Each attachment owns a local rest grid, index buffer and alpha matte.
+  // A joint passes a transform to its children, never shared vertices.
+  // Coordinates before projection are in interocular units.
   function bind(rig,width,height){
-    const p=rig.model,d=rig.d;
-    const nx=88,ny=96,n=(nx+1)*(ny+1);
-    const C=Math.cos(p.roll),S=Math.sin(p.roll),ca=Math.cos(p.angle),sa=Math.sin(p.angle);
-    const uv=new Float32Array(n*2),xyz=new Float32Array(n*3);
-    const regions=new Map(),nodes=[];
-    const protect=p.props.map(([x,y,w,h,r])=>[x,y,w,h,Math.cos(r*rad),Math.sin(r*rad)]);
-    for(let row=0;row<=ny;row++)for(let col=0;col<=nx;col++){
-      const u=col/nx,v=row/ny,x=(u*width-rig.x)/d,y=(v*height-rig.y)/d;
-      const j=nodes.length;
-      uv[2*j]=u;uv[2*j+1]=v;
-      const fx=x*ca+y*sa,fy=-x*sa+y*ca;
-      const a=(x-p.sx)*C+(y-p.sy)*S,b=-(x-p.sx)*S+(y-p.sy)*C;
-      let prop=0;
-      for(const [cx,cy,rx,ry,c,s] of protect){
-        const dx=x-cx,dy=y-cy;
-        prop=Math.max(prop,1-smooth(.67,1.25,Math.hypot((dx*c+dy*s)/rx,(dy*c-dx*s)/ry)));
+    const p=rig.model,d=rig.d,ca=Math.cos(p.angle),sa=Math.sin(p.angle);
+    const layers=[],left=-rig.x/d,right=(width-rig.x)/d,top=-rig.y/d,bottom=(height-rig.y)/d;
+    const sc=Math.sin(p.roll),cc=Math.cos(p.roll);
+    const masks=p.props.map(([x,y,w,h,r])=>[x,y,w,h,Math.cos(r*rad),Math.sin(r*rad)]);
+    function free(x,y){
+      let amount=1;
+      for(const [a,b,w,h,c,s] of masks){
+        const dx=x-a,dy=y-b;
+        amount=Math.min(amount,smooth(.7,1.32,Math.hypot((dx*c+dy*s)/w,(dy*c-dx*s)/h)));
       }
-      const skin=1-prop,ix=fx>=0?1:0,side=a>=0?1:0,sign=side?1:-1;
-      const head=(1-smooth(1.05,1.94,fy))*skin;
-      const face=fall(fx/1.67,(fy-.06)/1.96)*head;
-      const eyes=fall((Math.abs(fx)-.5)/.41,fy/.244)*skin;
-      const eyebrow=fall((Math.abs(fx)-.5)/.52,(fy+.31)/.24)*skin;
-      const nose=fall(fx/.30,(fy-.37)/.29)*skin;
-      const jaw=fall((x-p.mouth[0])/.77,(y-p.mouth[1])/.57)*skin;
-      const corners=jaw*smooth(.14,.96,Math.abs((x-p.mouth[0])*ca+(y-p.mouth[1])*sa)/p.lipRadius);
-      const pitch=eyebrow*(Math.abs(fx)-.5)*2.5;
-      const fringe=fall(fx/1.22,(fy+.76)/.57)*skin;
-      const lock=smooth(.86,1.67,Math.abs(fx))*(1-smooth(p.hair[ix]*.44,p.hair[ix],y))*skin;
-      const path=smooth(-1.34,p.hair[ix],y);
-      const spine=1-smooth(Math.max(1.62,p.sy-1.55),5.87,y);
-      const rib=smooth(1.16,2.48,y)*(1-smooth(p.sy+.11,p.sy+1.68,y))*skin;
-      const shoulder=fall((Math.abs(x-p.sx*.37)-1.92)/1.49,(y-1.99-.65*S*x)/1.21)*skin;
-      const fabric=skin*smooth(1.69,2.63,y)*(1-smooth(3.61,5.52,y));
-      const span=p.w*(1-sign*p.bias);
-      const r=span?Math.abs(a)/span:0,z=b/(.75+.17*p.w);
-      // The transverse section is a shallow dome. The center line and
-      // the outer contour stay attached to the rib cage through all poses.
-      const radius=(r-.51)**2*3.1+z*z;
-      const mass=span?(1-smooth(.24,1.19,radius))*smooth(0,.24,r)*skin:0;
-      const depth=mass*Math.sqrt(Math.max(0,1-radius*.8))*.48;
-      const top=1-smooth(-.66,-.07,z),lower=smooth(.05,.76,z);
-      const outer=smooth(.56,1,r),inner=1-smooth(.05,.47,r);
-      const suffix=ix?"R":"L";
-      const label=prop>.5?"prop":eyes>.18?"eye"+suffix:eyebrow>.22?"brow"+suffix:
-        nose>.24?"nose":jaw>.27?"jaw":fringe>.37?"fringe":lock>.3?"hair"+suffix:
-        head>.5?"head":mass>.06?(side?"chestR":"chestL")+(z<0?"Upper":"Lower"):
-        shoulder>.3?"shoulder"+(x>0?"R":"L"):fabric>.3?"coat":y<1.95?"neck":"spine";
-      const edge=smooth(0,.114,Math.min(u,1-u,v,1-v));
-      nodes.push({label,x,y,fx,fy,ix,side,sign,spine,rib,prop,face,head,eyes,eyebrow,nose,jaw,corners,pitch,
-        fringe,lock,path,fabric,shoulder,top,lower,outer,inner,depth,mass,edge,
-        z:face*.53+nose*.18+eyes*.04+fringe*.23+depth-lock*.4+prop*.91});
-      if(row&&col){
-        if(!regions.has(label))regions.set(label,[]);
-        regions.get(label).push(j-nx-2,j-nx-1,j-1,j-1,j-nx-1,j);
+      return amount;
+    }
+    const specs=[];
+    function plane(name,joint,cols,rows,cx,cy,rx,ry,angle,pivot,kind,side=0){
+      specs.push({name,joint,cols,rows,cx,cy,rx,ry,angle,pivot,kind,side});
+    }
+    const mid=(left+right)/2,half=(right-left)/2;
+    const hem=Math.max(2.6,bottom+.15);
+    plane("spine","waist",20,13,mid,(hem+1.03)/2,half,(hem-1.03)/2,0,[p.sx,hem],"body");
+    plane("coat","waist",27,15,mid,(hem+2.09)/2,half,(hem-2.09)/2,0,[p.sx,2.09],"fabric");
+    plane("neck","collar",11,14,p.sx*.19,1.71,1.12,.73,p.roll,[p.sx*.31,2.1],"neck");
+    for(const s of [-1,1]){
+      const k=s<0?"L":"R",ax=p.sx*.36+s*1.86,ay=2.33+sc*ax;
+      plane("shoulder"+k,"collar",16+s,13,ax,ay,1.44,1.1,p.roll,[ax-s*.68,ay-.27],"shoulder",s);
+      plane("sleeve"+k,"shoulder"+k,13,19+s,ax+s*.73,ay+1.17,1.06,1.47,p.roll-s*.23,[ax,ay],"sleeve",s);
+      if(p.w>0&&!p.scout){
+        const span=p.w*(1-s*p.bias),dy=.77+.18*p.w;
+        for(const upper of [true,false]){
+          const a=s*.54*span,b=(upper?-.34:.34)*dy;
+          const x=p.sx+a*cc-b*sc,y=p.sy+a*sc+b*cc;
+          plane("chest"+k+(upper?"Upper":"Lower"),"ribs",upper?19:23,upper?13:17,x,y,.59*span,dy*.75,p.roll,
+            [p.sx,p.sy+(upper?-dy:0)],upper?"upper":"lower",s);
+        }
       }
     }
-    const triangles=[],layers=[];
-    for(const [name,indices] of regions){
-      layers.push({name,start:triangles.length,count:indices.length});triangles.push(...indices);
+    // The skull pivots at the neck. The hair pieces extend past that
+    // hinge and swing from knots measured in the individual portrait.
+    const capTop=Math.min(-1.9,top);
+    plane("head","neck",32,25,mid,(capTop+1.85)/2,half,(1.85-capTop)/2,0,[0,1.3],"head");
+    for(const s of [-1,1]){
+      const k=s<0?"L":"R",reach=p.hair[s<0?0:1];
+      const extent=Math.max(1.9,s<0?-left:right);
+      plane("hair"+k,"head",15+s,21+Math.round(reach*2),s*(.79+extent)/2,(reach-1.65)/2,
+        (extent-.79)/2,(reach+1.65)/2,0,[s*1.08,-.94],"hair",s);
+      plane("eye"+k,"head",17,12,s*.5*ca,s*.5*sa,.475,.294,p.angle,[s*.5,0],"eye",s);
+      plane("brow"+k,"head",14,7,s*.5*ca+.32*sa,s*.5*sa-.32*ca,.49,.194,p.angle,[s*.28,-.30],"brow",s);
     }
-    const indices=Uint16Array.from(triangles);
+    plane("nose","head",9,9,-.35*sa,.35*ca,.32,.31,p.angle,[0,.18],"nose");
+    plane(p.veiled?"veil":"jaw","head",p.veiled?19:21,p.veiled?17:13,p.mouth[0],p.mouth[1],
+      p.veiled?1.12:Math.max(.61,p.lipRadius*2.01),p.veiled?.81:.46,p.angle,p.mouth,p.veiled?"veil":"lip");
+    plane("fringe","head",23,13,.79*sa,-.79*ca,1.23,.61,p.angle,[0,-1.31],"bang");
+    masks.forEach(([x,y,w,h,c,s],i)=>plane(i?"prop"+i:"prop","grip",13,17,x,y,1.3*w,1.3*h,Math.atan2(s,c),[x,y],"prop"));
+    const shortness=p.scout ? 0 : p.soft ? .123 : (p.id>=13&&p.id<=15 ? .064 : .091);
+    for(const spec of specs){
+      const {name,cols,rows,cx,cy,rx,ry,angle,kind,side}=spec;
+      const n=(cols+1)*(rows+1),c=Math.cos(angle),s=Math.sin(angle);
+      const uv=new Float32Array(n*2),xyz=new Float32Array(n*3),alpha=new Float32Array(n);
+      const indices=new Uint16Array(cols*rows*6),points=[];
+      let cursor=0;
+      for(let row=0;row<=rows;row++)for(let col=0;col<=cols;col++){
+        const i=row*(cols+1)+col,u=2*col/cols-1,t=2*row/rows-1;
+        const x=cx+u*rx*c-t*ry*s,y=cy+u*rx*s+t*ry*c;
+        const fx=x*ca+y*sa,fy=y*ca-x*sa;
+        const radius=u*u+t*t,fade=1-smooth(.57,1,radius),pin=free(x,y);
+        const edge=1-smooth(.75,1,Math.max(Math.abs(u),Math.abs(t)));
+        const skull=1-smooth(1.11,1.83,y);
+        const locks=smooth(.89,1.49,Math.abs(x))*smooth(-1.63,-.76,y);
+        const face=1-smooth(.84,1.61,Math.abs(fx));
+        const chin=shortness*face*smooth(.05,1.17,fy)*(1-smooth(1.27,2.13,fy));
+        const a=(x-p.sx)*cc+(y-p.sy)*sc,b=-(x-p.sx)*sc+(y-p.sy)*cc;
+        const span=p.w*(1-side*p.bias);
+        const r=span?Math.abs(a)/span:0,z=b/(.77+.18*p.w);
+        const dome=(1-smooth(.17,1.15,(r-.51)**2*3.17+z*z))*smooth(0,.22,r);
+        let opacity=fade;
+        switch(kind){
+          case "body":opacity=smooth(1.04,1.23,y);break;
+          case "fabric":opacity=smooth(2.1,2.75,y)*pin;break;
+          case "head":opacity=(1-smooth(1.46,1.84,y))*pin;break;
+          case "hair":opacity=locks*(1-smooth(.65,1,t))*pin;break;
+          case "upper":case "lower":opacity=edge*pin*smooth(.001,.33,dome);break;
+          case "prop":opacity=1-smooth(.41,.99,radius);break;
+          default:opacity*=pin;
+        }
+        // Trim the crown under the side locks, leaving a narrow overlap.
+        // The loose ends are free to leave the silhouette.
+        if(kind==="head"){
+          const reach=p.hair[x<0?0:1];
+          const along=(2*y+1.65-reach)/(reach+1.65);
+          opacity*=1-smooth(.72,.98,locks*(1-smooth(.65,1,along))*pin);
+        }
+        alpha[i]=opacity;
+        const w=1-smooth(.29,1,radius);
+        const path=smooth(-.96,p.hair[side===1?1:0],y);
+        points.push({x,y,fx,fy,u,t,skull,locks,face,chin,w,path,pin,edge,dome,r,z,
+          start:smooth(.4,1.86,Math.abs(x)),rib:smooth(1.1,2.76,y)*(1-smooth(3.72,5.52,y)),
+          waist:1-smooth(2.01,Math.max(4.85,hem),y),corner:smooth(.13,.97,Math.abs(u*rx)/p.lipRadius)});
+        uv[i*2]=(x*d+rig.x)/width;uv[i*2+1]=(y*d+rig.y)/height;
+        if(row&&col){
+          const tl=i-cols-2,tr=i-cols-1,bl=i-1;
+          indices.set((row+col)%2?[tl,tr,i,tl,i,bl]:[tl,tr,bl,bl,tr,i],cursor);
+          cursor+=6;
+        }
+      }
+      // Omit a panel when it lies entirely behind a foreground object.
+      if(!alpha.some(a=>a>.02))continue;
+      layers.push({...spec,uv,alpha,xyz,indices,points,restArea:4*rx*ry*d*d/(cols*rows)});
+    }
     function skin(v){
-      const {yaw,roll,breath,shoulders,chest,hair}=v;
-      const tilt=-(v.ParamAngleZ||0)*rad,ax=(v.ParamAngleX||0)*.014,ay=(v.ParamAngleY||0)*.014;
-      const yawH=ax+yaw*.51,rx=Math.sin(yawH),ry=Math.cos(yawH)-1;
-      const ar=Math.sin(roll),br=Math.cos(roll)-1,at=Math.sin(tilt),bt=Math.cos(tilt)-1;
-      const blink=p.closed?0:1-v.ParamEyeLOpen;
-      for(let j=0;j<n;j++){
-        const q=nodes[j],{x,y}=q;
-        const sleeve=shoulders[x<p.sx*.37?0:1],strand=hair[q.ix];
-        const h=q.head,f=q.face,t=q.path,r=q.rib;
-        let dx=q.spine*(v.shift+br*x-ar*(y-4.85))+r*(x-p.sx)*breath*.032;
-        let dy=q.spine*(-v.lift+ar*x+br*(y-4.85))-r*breath*.052;
-        dx+=q.shoulder*sleeve[0]+v.lagX*q.fabric*.55;
-        dy+=q.shoulder*sleeve[1]+v.lagY*q.fabric*.65;
-        // Rigid head, projected cheek surface, then separate face planes.
-        dx+=h*(bt*x-at*(y-1.41))+f*(ry*x+rx*.52)+q.nose*.21*rx;
-        dy+=h*(at*x+bt*(y-1.41))-ay*(f*.57+q.nose*.23);
-        const close=q.eyes*blink*.68*(.035-q.fy);
-        const brow=q.eyebrow*Math.max(-.047,Math.min(.047,v.brow+(v.raise||0)))+q.pitch*(v.slope||0)*.59;
-        dx+=q.eyes*v.gaze*ca-close*sa+brow*sa;
-        dy+=q.eyes*v.gaze*sa+close*ca-brow*ca;
-        if(!p.veiled){
-          const smile=q.corners*(v.smile||0);
-          dx+=q.jaw*rx*.11+smile*sa;
-          dy+=q.jaw*(v.ParamMouthOpenY*.016-ay*.095)-smile*ca;
+      const {chest,shoulders,hair,breath}=v;
+      const yaw=v.yaw*.61,roll=v.roll*.33,tip=-(v.ParamAngleZ||0)*rad*.69;
+      const nod=(v.ParamAngleY||0)*.008,turn=(v.ParamAngleX||0)*.011+yaw*.45;
+      const si=Math.sin(tip),co=Math.cos(tip)-1;
+      const collarX=v.shift*.25+roll*1.88,collarY=-v.lift*.21-breath*.043;
+      const hx=collarX+turn*.46,hy=collarY-nod*.43;
+      for(const part of layers){
+        const {xyz,points,kind,side}=part,index=side===1?1:0;
+        const strand=hair[index],arm=shoulders[index],panel=chest[index];
+        const control=v.parts?.[part.name],partX=control?.[0]||0,partY=control?.[1]||0;
+        // Local hinges deliberately have different rest points and drives.
+        // Parent rotation has already been applied to face descendants.
+        const hinges={
+          shoulder:arm[1]*.14+side*breath*.012,
+          sleeve:arm[0]*.15+v.lagX*.23-side*breath*.021,
+          hair:-strand.tip[0]*.096-strand.wind*.106,
+          bang:-v.bangX*.18,neck:tip*.11,
+          upper:panel.top[0]*.079,lower:panel.lower[0]*.089,
+          fabric:v.lagX*.069,prop:-yaw*.14,veil:-v.lagX*.18,
+          brow:-side*(v.slope||0)*.22,lip:v.tremble||0
+        };
+        const rotation=(hinges[kind]||0)+(control?.[2]||0);
+        const sin=Math.sin(rotation),cos=Math.cos(rotation)-1;
+        const [px,py]=part.pivot;
+        for(let i=0;i<points.length;i++){
+          const q=points[i],{x,y,w,u,t}=q;
+          const x0=(v.shift*.25+roll*(3.86-y))*q.waist;
+          const y0=(-v.lift*.21+roll*x*.7)*q.waist-breath*.043*q.rib;
+          let dx=x0,dy=y0,depth=0;
+          // Skull rotation is rigid. Small facial planes use the same
+          // parent joint but their own local expression and parallax.
+          if(part.joint==="head"||kind==="head"||kind==="neck"||kind==="prop"){
+            const influence=kind==="hair"?1-.62*q.path:kind==="neck"||kind==="prop"?q.skull:kind==="head"?q.skull:1;
+            dx+=(hx-x0+co*x-si*(y-1.3)+q.chin*sa)*influence;
+            dy+=(hy-y0+si*x+co*(y-1.3)-q.chin*ca)*influence;
+            depth=.53;
+          }
+          switch(kind){
+            case "body":dx+=(x-p.sx)*breath*.015*q.rib;break;
+            case "fabric":{
+              const hem=smooth(-1,1,t);
+              dx+=v.lagX*hem*.71+yaw*q.rib*.37+(x-p.sx)*breath*.025*q.rib;
+              dy+=v.lagY*hem+breath*.035*hem;
+              break;
+            }
+            case "neck":dy-=w*breath*.018;break;
+            case "shoulder":case "sleeve":{
+              const follow=kind==="sleeve"?1.05+.29*t:.85;
+              dx+=arm[0]*follow+side*breath*.036+yaw*.34;
+              dy+=arm[1]*follow-breath*.054+(kind==="sleeve"?v.lagY*(t+1)*.28:0);
+              break;
+            }
+            case "upper":case "lower":{
+              const {r,z,dome}=q;
+              const upper=kind==="upper",end=upper?panel.top:panel.lower;
+              const split=upper?smooth(-.02,.72,-z):smooth(-.02,.8,z);
+              const out=smooth(.53,1,r),inside=1-smooth(.09,.53,r);
+              const weight=1-out-inside;
+              const xLag=.63*((1-split)*panel.center[0]+split*end[0])+.37*(inside*panel.inner[0]+out*panel.outer[0]+weight*panel.center[0]);
+              const yLag=.71*((1-split)*panel.center[1]+split*end[1])+.29*(inside*panel.inner[1]+out*panel.outer[1]+weight*panel.center[1]);
+              const across=xLag+side*breath*.041*r+panel.clothFold[0]*split*(upper?.15:.68);
+              const rise=yLag-breath*(upper?.087:.048)+panel.clothFold[1]*split*(upper?.12:.78);
+              depth=dome*(.42+.07*breath+.16*yLag);
+              dx+=dome*(across*cc-rise*sc)+yaw*(.28+depth);
+              dy+=dome*(across*sc+rise*cc)-v.lift*depth*.22;
+              break;
+            }
+            case "hair":{
+              const f=q.path;
+              dx+=q.start*(strand.root[0]*(1-f)+(strand.tip[0]+strand.wind)*f);
+              dy+=q.start*(strand.root[1]*(1-f)+strand.tip[1]*f);
+              break;
+            }
+            case "bang":dx+=w*v.bangX;dy+=w*v.bangY;break;
+            case "brow":{
+              const raise=Math.max(-.069,Math.min(.075,v.brow+(v.raise||0)-u*side*(v.slope||0)));
+              dy-=raise*w*ca;dx+=raise*w*sa;break;
+            }
+            case "eye":{
+              const open=side===1?(v.ParamEyeROpen??v.ParamEyeLOpen):v.ParamEyeLOpen;
+              const lid=p.closed?0:(1-open)*.73*(.021-q.fy);
+              const gaze=p.closed?0:v.gaze;
+              dx+=w*(gaze*ca-lid*sa);dy+=w*(gaze*sa+lid*ca+(v.downcast||0));
+              break;
+            }
+            case "nose":dx+=turn*.19*w;dy-=nod*.17*w;break;
+            case "lip":{
+              const corner=(v.smile||0)*q.corner+(v.sorrow||0)*(.038-.096*q.corner);
+              dx+=w*(turn*.09+corner*sa);
+              dy+=w*(v.ParamMouthOpenY*.012-nod*.05-corner*ca+(v.tremble||0));break;
+            }
+            case "veil":dx+=w*v.lagX*(t+1)*.28;dy+=w*v.lagY*.29;break;
+          }
+          const hinge=kind==="hair"?q.start:kind==="fabric"?q.waist:q.w;
+          dx+=hinge*((x-px)*cos-(y-py)*sin);
+          dy+=hinge*((x-px)*sin+(y-py)*cos);
+          xyz[3*i]=(x+dx+partX)*d+rig.x;
+          xyz[3*i+1]=(y+dy+partY)*d+rig.y;
+          xyz[3*i+2]=depth;
         }
-        dx+=q.lock*(strand.root[0]*(1-t)+(strand.tip[0]+strand.wind)*t)+q.fringe*v.bangX;
-        dy+=q.lock*(strand.root[1]*(1-t)+strand.tip[1]*t)+q.fringe*v.bangY;
-        let depth=q.z;
-        if(q.mass>0){
-          const g=chest[q.side],mid=1-q.top-q.lower,across=1-q.outer-q.inner;
-          const wx=(q.top*g.top[0]+mid*g.center[0]+q.lower*g.lower[0])*.61+
-            (q.inner*g.inner[0]+across*g.center[0]+q.outer*g.outer[0])*.39;
-          const wy=(q.top*g.top[1]+mid*g.center[1]+q.lower*g.lower[1])*.69+
-            (q.inner*g.inner[1]+across*g.center[1]+q.outer*g.outer[1])*.31;
-          dx+=q.mass*(wx*C-wy*S+g.clothFold[0]*q.lower);
-          dy+=q.mass*(wx*S+wy*C+g.clothFold[1]*q.lower);
-          depth+=q.depth*(breath*.073+wy*.21);
-        }
-        dx+=yaw*(depth-q.face*.53)*(1-q.prop);
-        dy-=v.lift*q.depth*.15;
-        xyz[3*j]=(x+q.edge*dx)*d+rig.x;
-        xyz[3*j+1]=(y+q.edge*dy)*d+rig.y;
-        xyz[3*j+2]=depth;
       }
-      return xyz;
+      return layers;
     }
-    return {skin,uv,indices,layers};
+    return {skin,layers};
   }
   root.CQPortraitRig={profile,dynamics,bind};
 })(window);

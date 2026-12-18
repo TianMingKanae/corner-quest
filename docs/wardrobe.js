@@ -23,7 +23,8 @@
     {file:"tina",name:"緹娜",role:"鐘錶修復師",region:"鐘樓學院",style:"women"},
     {file:"marlene",name:"瑪蓮",role:"燈塔守望長",region:"暮光群島",style:"women"},
     {file:"shion",name:"紫苑",role:"檔案魔導士",region:"星墨書庫",style:"women"},
-    {file:"kohaku",name:"琥珀",role:"飛行信使",region:"赤帆驛站",style:"women"}
+    {file:"kohaku",name:"琥珀",role:"飛行信使",region:"赤帆驛站",style:"women"},
+    {file:"pip",name:"皮皮",role:"游泳社製圖員",region:"蒲公英大學",style:"women"}
   ];
   const tiers=[
     {file:"voyage",name:"冒險裝",goals:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
@@ -73,15 +74,30 @@
   register(16,20,1,2); // 148..151
   register(16,18,8,9); // 152..153
   register(16,20,9,10); // 154..157
+  // Preserve every pre-atelier ID and give each cast member a complete row.
+  Object.assign(tiers[8].goals,[12,14,16,18,20,22,24,26,13,15,17,19,21,23,25,27,14,17,20,23,19]);
+  Object.assign(tiers[9].goals,[22,24,26,28,30,32,34,36,23,25,27,29,31,33,35,37,22,24,26,28,27]);
+  for(let i=0;i<8;i++)tiers[i].goals[20]=[0,2,5,9,13,16,22,25][i];
+  [[7,10,13,16],[14,18,21,24],[26,28,30,32],[34,36,38,40],[42,44,46,48],[33,36,39,42]]
+    .forEach((row,t)=>row.forEach((n,h)=>tiers[t+2].goals[h+16]=n));
+  register(0,16,8,10);
+  register(16,20,2,8);
+  registerVeils(16,20);
+  register(18,20,8,9);
+  register(20,21,0,10);
+  registerVeils(20,21);
+  const scout=["見習探險服","青蛙雨衣","泳隊訓練服","烘焙圍裙","兔耳連帽衫","雲朵睡衣","觀星斗篷","沙漠探險服","星空洋裝","向日葵浴衣"];
   const coveredLook=look=>looks[look]?.plain!=null;
   const unveiled=look=>looks[look]?.plain??look;
   function tierName(id,tier){
+    if(id===20)return scout[tier];
     if(id>=16 && tier===1)return ["黃銅巡禮","海風船長","百合行旅","白帆儀仗"][id-16];
     if(id===12 && tier===2)return "夏日競泳";
-    if(id>=12 && tier===4)return "兔耳魔術師";
+    if(id>=12 && id<16 && tier===4)return "兔耳魔術師";
     if(id>=12 && tier===5)return "居家服";
+    if(id>=16 && tier===6)return "蕾絲禮服";
     if(id>=12 && tier===6)return "晚宴禮服";
-    if(id>=13 && tier===3)return "管家裝";
+    if(id>=13 && id<16 && tier===3)return "管家裝";
     if(id>=13 && tier===7)return "星砂舞者";
     return tiers[tier].name;
   }
@@ -96,6 +112,7 @@
   const artUrl=file=>file+(file==="claire-voyage.webp"?"?v=cel2":"?v=cel1");
   function artwork(index){
     const tier=tiers[tierOf(index)];
+    if(idOf(index)===20)return "pip-"+(coveredLook(index)?"scarf":["voyage","rain","camp","bakery","hoodie","cloud","stargazer","desert","stars","festival"][tierOf(index)])+".webp";
     return leads[idOf(index)].file+"-"+(coveredLook(index)?"veil":tier.file)+".webp";
   }
   if(typeof module!=="undefined" && module.exports){
@@ -121,6 +138,9 @@
   const expressions=[...document.querySelectorAll("#expression-row button")];
   let filter="women",mood="idle";
   function faceClass(look,type="idle"){
+    if(!valid(look))return "portrait-0";
+    if(coveredLook(look)&&idOf(look)>=16)return "portrait-"+look+" veiled";
+    if(idOf(look)===20&&type!=="hurt")return "portrait-"+(type==="idle"?look:({loot:229,win:220,loss:226})[type]??look);
     return "portrait-"+look+(coveredLook(look)?" veiled":"")+(type==="idle"?"":" reaction hero-"+idOf(look)+" mood-"+type);
   }
   function preview(type){
@@ -133,6 +153,7 @@
     };
     lines[18]=["這一頁，交給你。","夾在書裡正合適。","啊，紙割到手了。","把你的名字寫在這裡吧。","這一頁，先折起來。"];
     lines[19]=["飛行郵班，今天也準時！","寄件人是誰呀？","哎呀，亂流！","最後一封也送到了！","抱歉，今天得迫降了。"];
+    lines[20]=["才不是特地畫給你的。","這個標在紅星旁邊。","痛痛……等我一下。","我就知道我是最快的！","再比一次，這次不算！"];
     line.hidden=!lines[idOf(selected)];
     line.textContent=lines[idOf(selected)]?.[moods.indexOf(mood)]||"";
     const zoom=$("expression-preview");
@@ -259,7 +280,7 @@
     const covered=coveredLook(selected);
     $("veil-toggle").hidden=tiers[tier].file!=="dance";
     $("veil-toggle").setAttribute("aria-pressed",String(covered));
-    $("veil-toggle").querySelector("span").textContent=covered?"摘面紗":"戴面紗";
+    $("veil-toggle").querySelector("span").textContent=id===20?(covered?"放下圍巾":"拉起圍巾"):covered?"摘面紗":"戴面紗";
     preview(mood);
     filters.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.styleFilter===filter)));
     badges.forEach((b,i)=>{

@@ -167,7 +167,85 @@
     "shion-festival.webp":[244,198,311,166,293,238,35,0,"#f1b994"],
     "kohaku-festival.webp":[347,157,420,189,377,235,58,33,"#c47546"]
   };
+  // Source pixels, sternum fit, optional left/right strand lengths.
+  const atelier={"mio-gala.webp":[[227,152,291,132,272,179,32,7,"#fac69a"],[0.75,3.17,1.73,2,0.14],null],
+    "luna-gala.webp":[[201,142,260,120,247,166,31,0,"#fac69a"],[0.53,3.55,1.73,0,0.1],null],
+    "rhea-gala.webp":[[197,153,254,133,238,182,30,0,"#fac69a"],[0.32,3.51,1.73,-1,0.06],null],
+    "iris-gala.webp":[[187,159,246,135,230,184,30,0,"#fac69a"],[0.69,3.26,1.73,2,0.12],null],
+    "faye-gala.webp":[[198,147,249,122,239,173,31,0,"#fac69a"],[0.5,3.88,1.73,0,0.09],null],
+    "selene-gala.webp":[[199,150,257,125,240,176,28,0,"#fac69a"],[0.67,3.44,1.73,1,0.12],null],
+    "nora-gala.webp":[[189,129,246,106,231,157,36,14,"#fac69a"],[1.11,3.86,1.73,5,0.2],null],
+    "rin-gala.webp":[[177,141,238,116,220,168,30,0,"#fac69a"],[0.82,3.43,1.73,3,0.15],null],
+    "vera-gala.webp":[[172,149,224,123,211,180,34,0,"#fac69a"],[0.8,3.76,1.73,2,0.14],null],
+    "astra-gala.webp":[[169,146,227,122,211,176,30,0,"#fac69a"],[0.73,3.52,1.73,2,0.13],null],
+    "hana-gala.webp":[[172,154,234,136,215,185,30,0,"#fac69a"],[0.41,3.25,1.73,-1,0.07],null],
+    "yuki-gala.webp":[[175,152,237,131,221,183,29,0,"#fac69a"],[0.71,3.26,1.73,2,0.13],null],
+    "claire-gala.webp":[[167,152,227,130,210,175,34,9,"#fac69a"],[0.61,3.35,1.73,1,0.11],null],
+    "kael-gala.webp":[[181,131,238,113,224,166,39,7,"#fac69a"],[0.35,3.89,2.12,-1,0.06],null],
+    "lucien-gala.webp":[[170,125,230,109,215,163,36,0,"#fac69a"],[0.34,3.83,2.12,-1,0.06],null],
+    "rajin-gala.webp":[[184,125,239,110,222,160,50,12,"#fac69a"],[0.32,4.1,2.12,-1,0.06],null],
+    "mio-festival.webp":[[228,139,280,118,269,165,29,8,"#fac69a"],[0.59,4.03,1.73,1,0.11],null],
+    "luna-festival.webp":[[191,128,245,110,235,155,29,0,"#fac69a"],[0.68,4.1,1.73,1,0.12],null],
+    "rhea-festival.webp":[[186,141,246,123,228,168,29,8,"#fac69a"],[0.46,3.56,1.73,0,0.08],null],
+    "iris-festival.webp":[[170,131,227,113,217,160,29,0,"#fac69a"],[0.48,3.89,1.73,0,0.09],null],
+    "faye-festival.webp":[[191,133,241,110,233,157,29,0,"#fac69a"],[0.6,4.1,1.73,1,0.11],null],
+    "selene-festival.webp":[[175,133,235,110,214,159,29,0,"#fac69a"],[0.5,3.63,1.73,0,0.09],null],
+    "nora-festival.webp":[[183,120,238,99,228,151,34,18,"#fac69a"],[0.92,4.1,1.73,3,0.17],null],
+    "rin-festival.webp":[[167,128,222,104,206,154,29,0,"#fac69a"],[0.28,3.98,1.73,-2,0.05],null],
+    "vera-festival.webp":[[201,136,259,113,246,168,31,0,"#fac69a"],[0.67,3.69,1.73,1,0.12],null],
+    "astra-festival.webp":[[180,128,238,108,222,160,26,0,"#fac69a"],[0.66,3.86,1.73,1,0.12],null],
+    "hana-festival.webp":[[178,136,238,118,222,168,29,0,"#fac69a"],[0.58,3.64,1.73,1,0.1],null],
+    "yuki-festival.webp":[[175,131,235,113,217,160,26,0,"#fac69a"],[0.48,3.72,1.73,0,0.09],null],
+    "claire-festival.webp":[[173,133,235,112,217,164,31,10,"#fac69a"],[0.54,3.55,1.73,0,0.1],null],
+    "kael-festival.webp":[[183,120,235,102,222,159,31,0,"#fac69a"],[0.39,4.1,2.12,-1,0.07],null],
+    "lucien-festival.webp":[[175,120,230,104,212,157,34,0,"#fac69a"],[0.32,4.1,2.12,-1,0.06],null],
+    "rajin-festival.webp":[[180,131,240,107,224,157,42,10,"#fac69a"],[0.38,3.65,2.12,-1,0.07],null],
+    "tina-prestige.webp":[[207,154,259,131,246,182,30,0,"#fac69a"],[1.21,3.73,1.73,6,0.22],null],
+    "marlene-prestige.webp":[[200,137,256,114,235,166,30,0,"#fac69a"],[0.8,3.79,1.73,2,0.14],null],
+    "shion-prestige.webp":[[176,152,234,127,211,184,24,0,"#fac69a"],[1.03,3.41,1.73,4,0.19],null],
+    "kohaku-prestige.webp":[[242,129,297,155,266,187,40,0,"#fac69a"],[-0.41,3.5,1.73,-7,-0.07],null],
+    "tina-maid.webp":[[206,161,264,139,247,193,30,0,"#fac69a"],[0.91,3.3,1.73,3,0.16],null],
+    "marlene-maid.webp":[[200,144,262,124,238,179,31,0,"#fac69a"],[0.78,3.39,1.73,2,0.14],null],
+    "shion-maid.webp":[[187,164,239,141,224,197,22,0,"#fac69a"],[0.86,3.56,1.73,3,0.15],null],
+    "kohaku-maid.webp":[[243,132,303,159,266,194,40,0,"#fac69a"],[-0.52,3.18,1.73,-8,-0.09],null],
+    "tina-bunny.webp":[[212,199,264,178,246,225,29,0,"#fac69a"],[0.63,2.97,1.73,1,0.11],null],
+    "marlene-bunny.webp":[[196,170,251,152,235,201,29,0,"#fac69a"],[0.68,3.35,1.73,1,0.12],null],
+    "shion-bunny.webp":[[186,196,243,175,228,225,29,0,"#fac69a"],[0.72,2.82,1.73,2,0.13],null],
+    "kohaku-bunny.webp":[[240,168,298,194,258,222,29,0,"#fac69a"],[-0.47,2.82,1.73,-8,-0.08],null],
+    "tina-lounge.webp":[[207,146,261,125,243,172,29,0,"#fac69a"],[0.71,3.78,1.73,2,0.13],null],
+    "marlene-lounge.webp":[[196,120,251,99,235,157,31,0,"#fac69a"],[0.83,4.1,1.73,3,0.15],null],
+    "shion-lounge.webp":[[188,149,243,125,228,178,29,0,"#fac69a"],[0.71,3.63,1.73,2,0.13],null],
+    "kohaku-lounge.webp":[[243,123,295,151,258,172,26,0,"#fac69a"],[-0.32,3.69,1.73,-7,-0.06],null],
+    "tina-lace.webp":[[201,142,254,121,237,166,26,0,"#fac69a"],[1.39,3.92,1.73,7,0.25],null],
+    "marlene-lace.webp":[[190,119,246,101,226,150,27,0,"#fac69a"],[1.07,4.1,1.73,5,0.19],null],
+    "shion-lace.webp":[[183,141,236,117,218,172,23,0,"#fac69a"],[1.58,3.88,1.73,9,0.28],null],
+    "kohaku-lace.webp":[[229,117,282,139,251,171,30,0,"#fac69a"],[0.25,3.95,1.73,-2,0.05],null],
+    "tina-dance.webp":[[203,140,256,120,237,167,26,0,"#fac69a"],[1.57,3.97,1.73,9,0.28],null],
+    "marlene-dance.webp":[[191,123,244,105,226,154,28,0,"#fac69a"],[1.22,4.1,1.73,6,0.22],null],
+    "shion-dance.webp":[[187,140,240,118,221,174,23,0,"#fac69a"],[1.71,3.93,1.73,10,0.31],null],
+    "kohaku-dance.webp":[[233,115,287,138,256,166,29,0,"#fac69a"],[0.25,3.89,1.73,-2,0.05],null],
+    "tina-veil.webp":[[204,190,271,161,249,226,0,0,"#fac69a"],[1.38,3.22,1.73,7,0.25],null],
+    "marlene-veil.webp":[[200,165,272,136,243,199,0,0,"#fac69a"],[0.98,3.35,1.73,4,0.18],null],
+    "shion-veil.webp":[[203,192,271,165,243,231,0,0,"#fac69a"],[1.25,3.17,1.73,6,0.23],null],
+    "kohaku-veil.webp":[[278,150,350,179,307,209,0,0,"#fac69a"],[0.16,3.17,1.73,-3,0.03],null],
+    "shion-gala.webp":[[193,188,265,157,243,222,32,0,"#fac69a"],[1.22,3.04,1.73,6,0.22],null],
+    "kohaku-gala.webp":[[271,150,343,182,309,213,32,0,"#fac69a"],[0.36,3.11,1.73,-1,0.06],null],
+    "pip-voyage.webp":[[155,154,207,143,188,186,37,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
+    "pip-rain.webp":[[156,154,208,143,187,185,36,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
+    "pip-camp.webp":[[155,153,208,142,188,185,37,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
+    "pip-bakery.webp":[[156,152,210,142,191,187,42,13,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
+    "pip-hoodie.webp":[[156,161,207,149,189,191,36,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
+    "pip-cloud.webp":[[156,153,206,140,188,182,36,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
+    "pip-stargazer.webp":[[166,137,218,127,209,164,14,0,"#fac69a"],[-0.12,2.97,0,-5,-0.02],[2.96,2.95]],
+    "pip-desert.webp":[[157,158,209,146,192,193,36,10,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
+    "pip-stars.webp":[[156,155,207,143,187,186,36,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
+    "pip-festival.webp":[[143,161,199,148,187,188,35,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]],
+    "pip-scarf.webp":[[162,160,224,143,195,187,0,0,"#fac69a"],[-0.12,2.82,0,-5,-0.02],[2.96,2.95]]};
   function landmarks(hero,file){
+    if(atelier[file]){
+      const [points,fit,hair]=atelier[file];
+      return Object.assign([...points],{fit,hair});
+    }
     if(lantern[file])return lantern[file];
     const tier=file.split("-").pop().split(".")[0],base=marks[hero];
     if(tier==="voyage")return base;
@@ -181,7 +259,7 @@
   // pixels along the face normal. Never cover the face with a skin swatch.
   function lipLayer(image,id,mark){
     const [x,y,u,v,m,n,w,h]=mark;
-    if(!w)return null; // Veil
+    if(!w)return null; // Face covering
     const angle=Math.atan2(v-y,u-x),cos=Math.cos(angle),sin=Math.sin(angle);
     const smile=h>0&&![8,9,14,17].includes(id)&&!(id===15&&h===4);
     const radius=Math.ceil(w*.85)+3,side=radius*2,S=3,N=side*S;
@@ -299,6 +377,29 @@
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     let source,hero,rig,model,clip,lips,awake=false,blink=0,volume=0,timer,frame,mesh,pivot,meter,previous=0;
     let settling=false,cloth=.7,support=0;
+    let hurtUntil=0;
+    function glisten(pose){
+      // Small highlights stay attached to the lower eyelids even on tilt.
+      const [x,y,u,v]=rig,d=Math.hypot(u-x,v-y);
+      ctx.save();ctx.translate((x+u)/2,(y+v)/2);ctx.rotate(model.angle);ctx.scale(d,d);
+      ctx.globalCompositeOperation="source-atop";
+      for(const side of [-1,1]){
+        const f=pose.sorrow*(side<0?.92:.76);
+        ctx.save();ctx.translate(side*.694,.113);
+        ctx.globalAlpha=f;
+        ctx.beginPath();ctx.ellipse(0,0,.082,.034,-side*.18,0,Math.PI*2);
+        ctx.fillStyle="#d7f6ff";ctx.fill();
+        ctx.fillStyle="#fff";
+        ctx.beginPath();ctx.arc(side*.073,.014,.024,0,Math.PI*2);ctx.fill();
+        if(!model.veiled&&side===1){
+          ctx.fillStyle="rgba(181,224,255,.72)";
+          ctx.beginPath();ctx.ellipse(.057,.018+pose.tearTravel*.26,.034,.03+.031*f,0,0,Math.PI*2);ctx.fill();
+          ctx.beginPath();ctx.arc(.048,.018+pose.tearTravel*.26,.014,0,Math.PI*2);ctx.fillStyle="white";ctx.fill();
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
     function paint(){
       if(!awake||!source?.naturalWidth||!ctx||!output)return;
       const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -311,7 +412,7 @@
       const H=source.naturalHeight,wide=w>h*1.65;
       const cx=rig?(rig[0]+rig[2])/2:clip.center;
       const cy=rig?(rig[1]+rig[3])/2:H*.23;
-      const scale=rig?Math.max(h/H,Math.min(w/(hero>15?580:400),h/(cy*2.85))):h/H;
+      const scale=rig?Math.max(h/H,Math.min(w/(rig.fit?source.naturalWidth:hero>15?580:400),h/(cy*2.85))):h/H;
       const x=w*(wide?.69:.5)-cx*scale;
       const y=Math.min(0,Math.max(h-H*scale,h*.31-cy*scale));
       pivot={model,x:(x+cx*scale)*px,y:(y+cy*scale)*px,
@@ -322,11 +423,17 @@
       ctx.setTransform(canvas.width/w*scale,0,0,canvas.height/h*scale,x*canvas.width/w,y*canvas.height/h);
       ctx.clip(clip.path,"evenodd");
       ctx.drawImage(source,0,0);
-      if(!reduced.matches&&(meter||settling)&&lips)lips(ctx,volume);
+      const now=performance.now();
+      const pose=!reduced.matches&&rig?motion.pose(now,hero,blink,volume,cloth,support,model):null;
+      if(pose?.sorrow)glisten(pose);
+      if(pose&&lips&&(meter||settling||pose.sorrow)){
+        const level=meter||settling?volume:lips.neutral;
+        lips(ctx,level*(1-.87*(pose.sorrow||0)));
+      }
       ctx.restore();
-      present(performance.now(),true);
+      present(now,true,pose);
     }
-    function present(now,dirty){
+    function present(now,dirty,prepared){
       if(!pivot||!awake||!canvas.width||!canvas.height)return;
       let image=layer;
       output.clearRect(0,0,canvas.width,canvas.height);
@@ -335,7 +442,7 @@
           try{mesh=root.CQMotion.createMesh()}catch{mesh=null}
           canvas.dataset.motion=mesh?"motion3":"canvas2d";
         }
-        const pose=motion.pose(now,hero,blink,volume,cloth,support,model);
+        const pose=prepared||motion.pose(now,hero,blink,volume,cloth,support,model);
         if(mesh)image=mesh(layer,pivot,pose,dirty);
         if(image===layer&&pose.chest){
           mesh=root.CQMotion.software();
@@ -356,6 +463,9 @@
           const target=meter?Math.min(1,Math.max(0,meter())):lips.neutral;
           volume+=(target-volume)*(meter ? .65 : .46);
           if(settling&&Math.abs(target-volume)<.04){settling=false;volume=0}
+          paint();
+        }else if(hurtUntil){
+          if(now>=hurtUntil)hurtUntil=0;
           paint();
         }else present(now,false);
         previous=now;
@@ -388,7 +498,7 @@
     }
     function set(index,look){
       const wardrobe=root.CQWardrobe,file=wardrobe.artwork(look);
-      awake=true;hero=wardrobe.idOf(look)??index;rig=landmarks(hero,file);
+      hurtUntil=0;awake=true;hero=wardrobe.idOf(look)??index;rig=landmarks(hero,file);
       blink=0;volume=0;meter=null;settling=false;motion.reset();schedule();run();
       if(source?.dataset.file===file){paint();return}
       pivot=null;lips=null;output.clearRect(0,0,canvas.width,canvas.height);
@@ -423,7 +533,12 @@
     }
     reduced.addEventListener("change",reset);
     document.addEventListener("visibilitychange",reset);
-    return {set,talk,rest,react(cue){if(awake&&!reduced.matches)motion.react(cue)},hide(){
+    return {set,talk,rest,react(cue){
+      if(awake&&!reduced.matches){
+        if(cue==="hurt"||cue==="low")hurtUntil=performance.now()+1700;
+        motion.react(cue);
+      }
+    },hide(){
       awake=false;rest();clearTimeout(timer);cancelAnimationFrame(frame);frame=0;
     }};
   }

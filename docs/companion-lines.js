@@ -22,7 +22,8 @@
       ["給我半拍，就能準時出發！","Half a beat, and we're on time!","¡Medio compás y salimos a tiempo!","あと半拍で、定刻通り！","반 박자만 줘. 제때 출발할게!"],
       ["我守著燈，你放心出航。","I'll keep the light on. Sail safely.","Cuidaré del faro. Buen viaje.","灯りは任せて。安心して行って。","등대는 내가 지킬게. 안심하고 떠나."],
       ["翻開那張沒寫日期的地圖吧。","Open the undated map.","Abre el mapa sin fecha.","日付のない地図を開いて。","날짜가 없는 지도를 펼쳐 봐."],
-      ["飛行郵班，今天也準時！","Air mail, right on time!","¡Correo aéreo, puntual!","空の郵便、今日も定刻！","항공 우편, 오늘도 정시 도착!"]
+      ["飛行郵班，今天也準時！","Air mail, right on time!","¡Correo aéreo, puntual!","空の郵便、今日も定刻！","항공 우편, 오늘도 정시 도착!"],
+      ["地圖我畫的，跟緊了！","My map, my lead. Keep up!","¡Mi mapa, mi ruta! ¡Sígueme!","わたしの地図よ。ついてきて！","내가 그린 지도야. 따라와!"]
     ],
     cues:[
     // mio
@@ -342,7 +343,8 @@
       draw:["同時降落，漂亮！","Perfect simultaneous landing!","¡Aterrizaje simultáneo perfecto!","同時に着陸、見事！","동시 착륙, 멋지다!"],
       wait:["在這裡等順風。","Waiting for a tailwind.","Esperando viento a favor.","ここで追い風を待つよ。","여기서 순풍을 기다릴게."],
       ready:["收件人，準備簽收！","Get ready to sign!","¡Prepárate para firmar!","受け取りのサイン、お願い！","수령 서명 부탁해!"]
-    }
+    },
+    {"turn":["換我了，看好喔。","Watch my next move.","Mira cómo lo hago.","わたしの番。見てなさい！","내 차례야. 잘 봐!"],"loot":["才、才沒那麼高興啦。","I'm not THAT excited!","¡Tampoco me emociona tanto!","べ、べつに嬉しくないし。","벼, 별로 기쁘지도 않아."],"weapon":["這下要追上我可難了。","Good luck catching me now.","Ahora sí que no me alcanzas.","もう追いつけないよ。","이젠 못 따라올걸."],"heal":["謝啦。只說這一次喔。","Thanks. I’ll only say it once.","Gracias. No lo voy a repetir.","ありがと。一度だけよ。","고마워. 한 번만 말할 거야."],"hurt":["痛……我自己能站起來。","Ow… I can get up myself.","Ay… puedo levantarme sola.","いたっ。ひとりで立てるよ。","아야… 혼자 일어날 수 있어."],"low":["我還游得完最後一趟！","I have one lap left in me!","¡Me queda una vuelta!","まだ泳げるもん！","한 바퀴 더 돌 수 있어!"],"shield":["還好，剛剛有擋住。","Whew. Blocked that one.","Uf. Lo bloqueé.","ふう、間に合った。","휴, 막아 냈어."],"fog":["看浮標，別看霧。","Eyes on the buoy, not the fog.","Mira la boya, no la niebla.","ブイを見失わないで。","부표를 놓치지 마."],"win":["看吧！我就知道我最快。","Told you I was fastest!","¡Te dije que era la más rápida!","ほらね、わたしが一番！","봤지? 내가 제일 빠르다니까!"],"loss":["只差一點……再比一次！","So close… Race me again!","Por poco… ¡Otra carrera!","あと少し。もう一回勝負よ！","아깝다… 한 번 더 겨루자!"],"draw":["居然同時碰壁？","We touched the wall together?","¿Tocamos a la vez?","同時にゴール？","동시에 도착했다고?"],"wait":["停一下，調整呼吸。","Pause. Catch your breath.","Pausa. Respira.","息を整えて。","잠깐, 숨을 고르자."],"ready":["泳鏡戴好了，隨時都行！","Goggles on. I’m ready!","Gafas listas. ¡Vamos!","ゴーグルよし、いつでもいいよ！","물안경도 썼어. 준비 끝!"]}
     ]
   };
   if(typeof module!=="undefined"&&module.exports)module.exports=lines;

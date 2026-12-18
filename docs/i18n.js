@@ -387,6 +387,22 @@
 檔案魔導士|Archive mage|記録魔導士|기록 마도사|Maga del archivo
 飛行信使|Air courier|空の配達人|하늘 우편배달부|Mensajera aérea
 星墨書庫|Star Ink Archives|星墨書庫|별빛 서고|Archivo Estelar
+皮皮|Pip|ピピ|피피|Pip
+蒲公英大學|Dandelion University|たんぽぽ大学|민들레 대학교|Universidad Diente de León
+游泳社製圖員|Swim club cartographer|水泳部の地図係|수영부 지도 담당|Cartógrafa del club de natación
+見習探險服|Scout jacket|探検服|탐험복|Chaqueta de exploración
+青蛙雨衣|Frog raincoat|カエルの雨具|개구리 우비|Impermeable de rana
+泳隊訓練服|Swim team jacket|水泳部ジャージ|수영부 재킷|Chaqueta del equipo
+烘焙圍裙|Baking apron|お菓子作りのエプロン|제빵 앞치마|Delantal de repostería
+兔耳連帽衫|Bunny hoodie|うさ耳パーカー|토끼 후드티|Sudadera de conejo
+雲朵睡衣|Cloud pajamas|雲のパジャマ|구름 잠옷|Pijama de nubes
+觀星斗篷|Stargazer cape|星見のマント|별 관측 망토|Capa astral
+沙漠探險服|Desert trek|砂漠の探検服|사막 탐험복|Expedición al desierto
+星空洋裝|Starry dress|星空のワンピース|별빛 원피스|Vestido de estrellas
+向日葵浴衣|Sunflower yukata|ひまわりの浴衣|해바라기 유카타|Yukata de girasoles
+拉起圍巾|Raise scarf|マフラーを上げる|목도리 올리기|Subir la bufanda
+放下圍巾|Lower scarf|マフラーを下げる|목도리 내리기|Bajar la bufanda
+蕾絲禮服|Lace gown|レースドレス|레이스 드레스|Vestido de encaje
 赤帆驛站|Red Sail Post|赤帆郵便局|붉은 돛 우체국|Correo de la Vela Roja
 星夜晚宴|Starlit gala|星夜の晩餐|별밤 만찬|Gala estelar
 夏祭浴衣|Festival yukata|夏祭りの浴衣|여름 축제 유카타|Yukata de verano

@@ -34,15 +34,15 @@
     }
   }
   function animation(){
-    let event,started=0,phrase=-Infinity;
+    let cueName,event,started=0,phrase=-Infinity;
     const dynamics=root.CQPortraitRig.dynamics();
     const cues={hurt:"hit",low:"hit",shield:"hit",loss:"bow",loot:"cheer",weapon:"cheer",
       win:"cheer",heal:"cheer",start:"cheer",turn:"cheer"};
     // Expression envelopes are local to the speaking illustration.
     // [brow raise, brow slope, eyelid narrowing, corner lift, hold]
-    const expressions={cheer:[.035,.017,.21,.034,.88],hit:[-.045,-.07,.74,-.02,.39],bow:[-.029,.056,.48,-.032,1.28]};
+    const expressions={cheer:[.035,.017,.21,.034,.88],hit:[.008,.04,.63,-.044,.8],bow:[-.029,.056,.48,-.032,1.28]};
     function react(cue){
-      event=cues[cue];
+      cueName=cue;event=cues[cue];
       started=performance.now();
       if(event)track(event);
     }
@@ -61,12 +61,14 @@
       values.ParamBreath=breath+.5;
       const shift=(values.ParamBodyAngleX||0)*.013;
       const lift=(values.ParamBodyAngleY||0)*.019+.108*breath;
-      const e=expressions[event],elapsed=(now-started)*.001;
+      const tender=model.soft&&event==="hit"&&cueName!=="shield";
+      const e=tender?[.031,.087,.35,-.063,1.68]:expressions[event],elapsed=(now-started)*.001;
       const intensity=e&&elapsed>0&&elapsed<e[4]?Math.sin(Math.PI*Math.pow(elapsed/e[4],.66))**2:0;
       const [raise,slope,squint,smile]=e||[0,0,0,0];
       values.ParamEyeLOpen*=1-intensity*squint;
-      values.ParamEyeROpen=values.ParamEyeLOpen;
-      const base={...values,shift,lift,raise:raise*intensity,slope:slope*intensity,smile:smile*intensity};
+      values.ParamEyeROpen=values.ParamEyeLOpen*(1-(tender?.14:0)*intensity);
+      const base={...values,shift,lift,sorrow:tender?intensity:0,tearTravel:tender?Math.min(1,elapsed*.85):0,downcast:(tender?.029:0)*intensity,
+        tremble:tender?.008*Math.sin(elapsed*35)*intensity:0,raise:raise*intensity,slope:slope*intensity,smile:smile*intensity};
       return {...base,...dynamics.solve(now,base,model,cloth,support)};
     }
     return {pose,react,reset,speak(){phrase=performance.now()}};
@@ -88,56 +90,76 @@
     shader(gl.VERTEX_SHADER,`#version 300 es
       layout(location=0) in vec2 uv;
       layout(location=1) in vec3 position;
+      layout(location=2) in float alpha;
+      out float coverage;
       uniform vec2 size;
       out vec2 tex;
       void main(){
-        tex=uv;
+        tex=uv;coverage=alpha;
         gl_Position=vec4((position.xy/size*2.-1.)*vec2(1.,-1.),-position.z*.1,1.);
       }`);
     shader(gl.FRAGMENT_SHADER,`#version 300 es
       precision highp float;
       uniform sampler2D art;
       in vec2 tex;
+      in float coverage;
       out vec4 color;
-      void main(){color=texture(art,tex);}`);
+      void main(){if(any(lessThan(tex,vec2(0.)))||any(greaterThan(tex,vec2(1.))))discard;
+        color=texture(art,tex)*coverage;}`);
     gl.linkProgram(program);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
-    function buffer(location,components){
-      const attribute=gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER,attribute);
-      gl.enableVertexAttribArray(location);
-      gl.vertexAttribPointer(location,components,gl.FLOAT,false,0,0);
-      return attribute;
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    function upload(slot,count,array){
+      const buf=gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+      gl.bufferData(gl.ARRAY_BUFFER,array,slot===1?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(slot);
+      gl.vertexAttribPointer(slot,count,gl.FLOAT,false,0,0);
+      return buf;
     }
-    const uv=buffer(0,2),position=buffer(1,3),size=gl.getUniformLocation(program,"size");
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
+    function attach(layer){
+      const vao=gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      const xy=upload(0,2,layer.uv),pos=upload(1,3,layer.xyz),mask=upload(2,1,layer.alpha),index=gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,layer.indices,gl.STATIC_DRAW);
+      return {draw(){
+        gl.bindVertexArray(vao);
+        gl.bindBuffer(gl.ARRAY_BUFFER,pos);
+        gl.bufferSubData(gl.ARRAY_BUFFER,0,layer.xyz);
+        gl.drawElements(gl.TRIANGLES,layer.indices.length,gl.UNSIGNED_SHORT,0);
+      },release(){
+        gl.deleteVertexArray(vao);
+        for(const buf of [xy,pos,mask,index])gl.deleteBuffer(buf);
+      }};
+    }
+    const size=gl.getUniformLocation(program,"size");
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
-    let cached,mesh;
+    let cached,mesh,batch=[];
     return (image,rig,v,dirty)=>{
       if(gl.isContextLost())return image;
       const rebuild=!cached||rig.model!==cached.model||rig.x!==cached.x||rig.y!==cached.y||
         rig.d!==cached.d||view.width!==image.width||view.height!==image.height;
       if(rebuild){
+        for(const gpu of batch)gpu.release();
         cached=rig;
         if(view.width!==image.width)view.width=image.width;
         if(view.height!==image.height)view.height=image.height;
         mesh=root.CQPortraitRig.bind(rig,view.width,view.height);
         gl.viewport(0,0,view.width,view.height);
         gl.uniform2f(size,view.width,view.height);
-        gl.bindBuffer(gl.ARRAY_BUFFER,uv);
-        gl.bufferData(gl.ARRAY_BUFFER,mesh.uv,gl.STATIC_DRAW);
-        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.indices,gl.STATIC_DRAW);
+        batch=mesh.layers.map(attach);
       }
       if(dirty||rebuild)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
-      gl.bindBuffer(gl.ARRAY_BUFFER,position);
-      gl.bufferData(gl.ARRAY_BUFFER,mesh.skin(v),gl.DYNAMIC_DRAW);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      for(const layer of mesh.layers)gl.drawElements(gl.TRIANGLES,layer.count,gl.UNSIGNED_SHORT,layer.start*2);
+      const layers=mesh.skin(v);
+      for(let i=0;i<batch.length;i++)if(!v.solo||v.solo.has(layers[i].name))batch[i].draw();
       return view;
     };
   }
@@ -161,10 +183,13 @@
         src.globalCompositeOperation="copy";src.drawImage(image,0,0,w,h);
         art=src.getImageData(0,0,w,h).data;
       }
-      const {uv,indices}=mesh,pos=mesh.skin(v),out=frame.data;
+      const out=frame.data;
       out.fill(0);
-      for(let j=0;j<indices.length;j+=3){
+      for(const {uv,indices,xyz:pos,alpha,name} of mesh.skin(v)){
+        if(v.solo&&!v.solo.has(name))continue;
+        for(let j=0;j<indices.length;j+=3){
         const a=indices[j],b=indices[j+1],c=indices[j+2];
+        if(!alpha[a]&&!alpha[b]&&!alpha[c])continue;
         const x=pos[3*a],y=pos[3*a+1],bx=pos[3*b]-x,by=pos[3*b+1]-y,
           cx=pos[3*c]-x,cy=pos[3*c+1]-y;
         const det=bx*cy-by*cx;
@@ -177,12 +202,18 @@
           const dx=px+.5-x,dy=py+.5-y;
           const B=(dx*cy-dy*cx)/det,C=(bx*dy-by*dx)/det,A=1-B-C;
           if(Math.min(A,B,C)<-1e-6)continue;
-          const u=Math.max(0,Math.min(w-1.001,(A*uv[2*a]+B*uv[2*b]+C*uv[2*c])*w-.5));
-          const t=Math.max(0,Math.min(h-1.001,(A*uv[2*a+1]+B*uv[2*b+1]+C*uv[2*c+1])*h-.5));
+          const fx0=A*uv[2*a]+B*uv[2*b]+C*uv[2*c],fy0=A*uv[2*a+1]+B*uv[2*b+1]+C*uv[2*c+1];
+          if(fx0<0||fy0<0||fx0>1||fy0>1)continue;
+          const u=Math.max(0,Math.min(w-1.001,fx0*w-.5)),t=Math.max(0,Math.min(h-1.001,fy0*h-.5));
           const ox=Math.floor(u),oy=Math.floor(t),fx=u-ox,fy=t-oy;
           const p=(py*w+px)*4,k=(oy*w+ox)*4,l=k+w*4;
-          for(let n=0;n<4;n++)out[p+n]=(1-fy)*((1-fx)*art[k+n]+fx*art[k+n+4])+
-            fy*((1-fx)*art[l+n]+fx*art[l+n+4]);
+          const read=n=>(1-fy)*((1-fx)*art[k+n]+fx*art[k+n+4])+fy*((1-fx)*art[l+n]+fx*art[l+n+4]);
+          const weight=read(3)*(alpha[a]*A+alpha[b]*B+alpha[c]*C);
+          if(weight<=0)continue;
+          const keep=(1-weight/255)*out[p+3],opacity=keep+weight;
+          for(let n=0;n<3;n++)out[p+n]=(read(n)*weight+out[p+n]*keep)/opacity;
+          out[p+3]=opacity;
+        }
         }
       }
       dst.putImageData(frame,0,0);
