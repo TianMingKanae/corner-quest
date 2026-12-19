@@ -123,7 +123,8 @@
   const valid=n=>Number.isInteger(n) && n>=0 && n<looks.length;
   const eligible=(n,completed)=>valid(n) && completed>=goals[unveiled(n)];
   // Keep saved IDs and filenames stable while refreshing cached illustrations.
-  const artUrl=file=>file+(file.startsWith("pip-")?"?v=campus":(file==="claire-voyage.webp"||file==="brinna-dive.webp")?"?v=cel2":"?v=cel1");
+  const artUrl=file=>file+(/-(voyage|horizon)\.webp$/.test(file)?"?v=voyage3":
+    file.startsWith("pip-")?"?v=campus":file==="brinna-dive.webp"?"?v=cel2":"?v=cel1");
   function artwork(index){
     const tier=tiers[tierOf(index)];
     if(idOf(index)===21)return "brinna-"+(coveredLook(index)?"scarf":["voyage","breeze","dive","smith","rabbit","sleep","winter","sand","gala","festival","silk"][tierOf(index)])+".webp";
@@ -235,11 +236,14 @@
     if(node.dataset.artwork===file)return;
     node.dataset.artwork=file;
     node.classList.toggle("fashion",tier>=3&&index<146);
-    node.classList.toggle("lantern",index>=146);
+    const voyage=tier===0&&lead.file!=="brinna";
+    node.classList.toggle("lantern",voyage||index>=146);
+    node.classList.toggle("voyage",voyage);
     node.classList.toggle("brinna",idOf(index)===21);
     node.classList.toggle("moonlit",!!tiers[tier].titles);
     node.style.setProperty("--scene","url("+artUrl(file)+")");
-    node.style.setProperty("--landscape","url("+artUrl(index>=146?(idOf(index)%2?"skylands.webp":"aurora.webp"):lead.file+"-voyage.webp")+")");
+    const landscape=lead.file==="brinna"?"skylands.webp":lead.file+"-horizon.webp";
+    node.style.setProperty("--landscape","url("+artUrl(landscape)+")");
   }
   function drawHome(){
     slides.forEach((el,i)=>illustrate(el,home.outfits[i]));

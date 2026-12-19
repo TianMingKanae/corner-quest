@@ -154,8 +154,8 @@
     const look=wardrobe.costume(id),file=wardrobe.artwork(look);
     const stage=$("story-art");
     wardrobe.illustrate(stage,look);
-    stage.style.backgroundImage=look>=146?"":"url("+wardrobe.artUrl(file)+")";
-    stage.classList.toggle("poster",look>=146||!/-(voyage|breeze|prestige)\.webp$/.test(file));
+    stage.style.backgroundImage=stage.classList.contains("lantern")?"":"url("+wardrobe.artUrl(file)+")";
+    stage.classList.toggle("poster",stage.classList.contains("lantern")||!/-(breeze|prestige)\.webp$/.test(file));
     $("story-name").textContent=lead.name;
     $("story-origin").textContent=lead.region;
     $("story-job").textContent=lead.role;

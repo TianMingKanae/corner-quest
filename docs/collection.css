@@ -23,10 +23,6 @@ html .book-cover {background:#12172f;box-shadow:0 2px #d5a666,0 18px 28px #130d3
 .panorama,.panorama i,.panorama::after {position:absolute;inset:0}
 .panorama i {background:var(--scene) 75% top/cover no-repeat;opacity:0;transition:opacity 1.25s}
 .panorama i.current {opacity:1}
-.panorama i:nth-child(1){--scene:url(mio-voyage.webp?v=cel1)}
-.panorama i:nth-child(2){--scene:url(luna-voyage.webp?v=cel1)}
-.panorama i:nth-child(3){--scene:url(rhea-voyage.webp?v=cel1)}
-.panorama i:nth-child(4){--scene:url(iris-voyage.webp?v=cel1)}
 .panorama::after {content:"";background:linear-gradient(90deg,#08132deb 0%,#101a3bc2 33%,#101a3b89 45%,transparent 67%),linear-gradient(transparent 80%,#0b112a63)}
 html .book-cover::after {display:none}
 .book-cover .cover-kicker {display:flex;align-items:center;gap:12px;color:#ffd999}
@@ -1152,4 +1148,40 @@ html #loot-notice .hurt {border-color:#fa917c;background:linear-gradient(120deg,
   .panorama i.lantern.brinna{background-position:center top,center;background-size:auto 110%,cover}
   #wardrobe #outfit-art.brinna{background-position:right 3% top,center,center;background-size:auto min(100%,72vw),cover,cover}
   #outfit-roster{grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+
+/* The default cast uses transparent, individually framed portraits. */
+.portrait-0{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:0%}
+.portrait-1{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:16.66667%;--portrait-y:0%}
+.portrait-2{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:0%}
+.portrait-3{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:50%;--portrait-y:0%}
+.portrait-4{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:0%}
+.portrait-5{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:83.33333%;--portrait-y:0%}
+.portrait-6{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:0%}
+.portrait-7{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:50%}
+.portrait-56{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:16.66667%;--portrait-y:50%}
+.portrait-57{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:50%}
+.portrait-58{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:50%;--portrait-y:50%}
+.portrait-59{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:50%}
+.portrait-108{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:83.33333%;--portrait-y:50%}
+.portrait-109{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:50%}
+.portrait-110{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:100%}
+.portrait-111{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:16.66667%;--portrait-y:100%}
+.portrait-144{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:100%}
+.portrait-145{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:50%;--portrait-y:100%}
+.portrait-146{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:100%}
+.portrait-147{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:83.33333%;--portrait-y:100%}
+.portrait-220{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:100%}
+.panorama i.voyage {
+  background:var(--scene) 89% top/auto 121% no-repeat,var(--landscape) center/cover no-repeat
+}
+#wardrobe #outfit-art.voyage,#chronicle #story-art.voyage {
+  background-position:center top,center,center;
+  background-size:auto 99%,cover,cover
+}
+#chronicle #story-art.voyage{background-size:auto 106%,cover,cover}
+@media(max-width:760px) {
+  .panorama i.voyage{background-position:center top,center;background-size:auto 126%,cover}
+  #wardrobe #outfit-art.voyage{background-position:right 2% top,center,center;background-size:auto 108%,cover,cover}
+  #chronicle #story-art.voyage{background-position:right 12% top,center,center;background-size:auto 167%,cover,cover}
 }

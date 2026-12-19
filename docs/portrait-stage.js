@@ -2,26 +2,8 @@
 (function(root){
   "use strict";
   // left eye, right eye, mouth centre, smile width, original mouth height, skin
-  const marks=[
-    [812,104,866,84,854,135,29,20,"#ffb997"],
-    [794,106,850,84,836,130,29,0,"#f8cdc7"],
-    [773,107,823,87,814,131,35,13,"#df8d5b"],
-    [788,116,840,93,826,138,29,0,"#fad0ae"],
-    [793,120,842,98,834,141,28,0,"#e9a679"],
-    [779,130,837,107,820,158,26,0,"#f5c0b4"],
-    [754,96,812,76,797,126,40,27,"#f7bd90"],
-    [785,116,842,93,824,145,29,0,"#f5b39b"],
-    [761,96,804,73,792,119,29,8,"#f1ad92"],
-    [786,100,836,78,822,126,25,0,"#c37c55"],
-    [777,114,828,96,812,141,25,0,"#ffccb4"],
-    [791,102,839,81,828,131,24,0,"#f7cbbc"],
-    [814,119,871,97,857,141,34,15,"#ffc49c"],
-    [771,75,812,63,803,103,32,6,"#d98c62"],
-    [774,83,818,71,808,112,30,0,"#efd1b9"],
-    [787,76,827,64,816,101,36,7,"#b57250"],
-    [710,188,791,150,772,223,46,34,"#f3ab79"],
-    [770,139,853,115,824,186,42,8,"#ec9b77"]
-  ];
+  // Original costume sheets use a shared skin sample per actor.
+  const skin=["#ffb997","#f8cdc7","#df8d5b","#fad0ae","#e9a679","#f5c0b4","#f7bd90","#f5b39b","#f1ad92","#c37c55","#ffccb4","#f7cbbc","#ffc49c","#d98c62","#efd1b9","#b57250","#f3ab79","#ec9b77"];
   // Costume marks are relative to the face reference window. Final optional
   // flag preserves the painted eyelids for poses with eyes shut or winking.
   const poses={
@@ -154,8 +136,6 @@
   };
   // Native transparent sprites from the Lantern Festival atlas.
   const lantern={
-    "shion-voyage.webp":[225,220,305,185,277,269,34,0,"#f4b998"],
-    "kohaku-voyage.webp":[350,171,431,203,386,253,62,35,"#bd6d3d"],
     "tina-breeze.webp":[264,208,345,176,326,246,43,32,"#f1af84"],
     "marlene-breeze.webp":[285,176,364,155,335,223,38,0,"#f2ad89"],
     "shion-breeze.webp":[227,221,305,185,283,267,42,20,"#f4b998"],
@@ -169,6 +149,27 @@
   };
   // Source pixels, sternum fit, optional left/right strand lengths.
   const atelier={
+    "mio-voyage.webp":[[614,305,718,280,686,374,57,35,"#ffb997"],[-0.08,3.7,1.68,-4,0.14],[3.6,1.61]],
+    "luna-voyage.webp":[[606,298,682,295,644,373,39,0,"#f8cdc7"],[0.28,4.31,1.85,6,0.25],[5.8,2.01]],
+    "rhea-voyage.webp":[[546,263,642,233,610,318,69,22,"#df8d5b"],[0.33,3.45,1.68,-7,0.13],[4.2,5.42]],
+    "iris-voyage.webp":[[509,293,615,289,566,364,61,0,"#fad0ae"],[0.07,3.9,1.84,0,0],[5.5,5.3]],
+    "faye-voyage.webp":[[477,289,567,249,555,339,65,0,"#e9a679"],[0.52,3.52,1.65,7,0.11],[2.03,2.46]],
+    "selene-voyage.webp":[[495,380,587,344,558,430,50,0,"#f5c0b4"],[0.52,3.57,1.72,-5,0.12],[4.73,5.07]],
+    "nora-voyage.webp":[[443,277,562,240,530,351,94,56,"#f7bd90"],[0.27,3.39,1.59,7,0.09],[4.52,2.63]],
+    "rin-voyage.webp":[[362,307,460,288,416,376,47,0,"#f5b39b"],[-0.44,4.13,1.47,-8,-0.23],[2.3,5.9]],
+    "vera-voyage.webp":[[500,240,596,197,566,300,72,0,"#f1ad92"],[-0.26,3.76,1.71,-8,-0.21],[3.43,3.12]],
+    "astra-voyage.webp":[[510,257,612,228,573,325,57,0,"#c37c55"],[-0.51,3.51,1.48,-6,-0.27],[1.63,1.48]],
+    "hana-voyage.webp":[[604,259,704,224,675,321,49,0,"#ffccb4"],[-0.41,3.81,1.36,-7,-0.19],[5.87,3.65]],
+    "yuki-voyage.webp":[[522,296,613,260,605,355,44,0,"#f7cbbc"],[-0.06,3.8,1.46,2,0.12],[5.85,5.21]],
+    "claire-voyage.webp":[[418,338,548,297,512,402,85,35,"#ffc49c"],[0.14,3.44,0,6,0],[2.6,5.6]],
+    "kael-voyage.webp":[[463,235,553,208,533,299,75,11,"#d98c62"],[-0.18,3.38,0,-3,0],[1.42,1.56]],
+    "lucien-voyage.webp":[[469,206,561,185,536,273,66,0,"#efd1b9"],[-0.21,3.47,0,-1,0],[1.89,4.44]],
+    "rajin-voyage.webp":[[449,226,541,201,517,289,95,15,"#b57250"],[0.16,3.62,0,-3,0],[1.49,1.24]],
+    "tina-voyage.webp":[[468,326,590,289,550,393,82,39,"#f3ab79"],[0.44,3.42,0,4,0],[2.17,1.89]],
+    "marlene-voyage.webp":[[562,252,673,227,627,323,64,0,"#ec9b77"],[0.25,3.38,1.53,6,0.19],[3.23,1.61]],
+    "shion-voyage.webp":[[438,303,537,258,501,364,46,0,"#f4b998"],[0.08,3.53,1.49,-4,-0.09],[2.15,1.96]],
+    "kohaku-voyage.webp":[[579,269,690,313,626,381,90,46,"#bd6d3d"],[-0.51,3.35,1.41,5,0.19],[4.8,1.9]],
+    "pip-voyage.webp":[[434,275,526,241,466,328,25,0,"#fac69a"],[0.72,3.7,0,6,0],[5.67,5.9]],
     "brinna-voyage.webp":[[320,226,398,215,368,274,48,0,"#ffccb3"],[0.63,3.58,0,1,0],[2.65,4]],
     "brinna-breeze.webp":[[487,189,559,187,525,239,46,5,"#ffcfb6"],[0.03,3.4,0,0,0],[5.3,3.8]],
     "brinna-dive.webp":[[507,194,576,184,549,239,41,0,"#ffcfb6"],[0.02,3.23,0,2,0],[5.77,4.42]],
@@ -268,7 +269,6 @@
     "kohaku-veil.webp":[[278,150,350,179,307,209,0,0,"#fac69a"],[0.16,3.17,1.73,-3,0.03],null],
     "shion-gala.webp":[[193,188,265,157,243,222,32,0,"#fac69a"],[1.22,3.04,1.73,6,0.22],null],
     "kohaku-gala.webp":[[271,150,343,182,309,213,32,0,"#fac69a"],[0.36,3.11,1.73,-1,0.06],null],
-    "pip-voyage.webp":[[142,126,186,111,156,150,14,0,"#fac69a"],[1.1,3.67,0,5,0.2],[4.85,4.62]],
     "pip-rain.webp":[[154,151,204,128,186,174,29,0,"#fac69a"],[0.84,2.82,0,3,0.15],[4.85,4.62]],
     "pip-camp.webp":[[183,115,239,109,233,136,13,0,"#fac69a"],[0.46,3.15,0,0,0.08],[4.85,4.62]],
     "pip-bakery.webp":[[154,163,204,151,191,192,12,0,"#fac69a"],[0.86,2.82,0,3,0.15],[4.85,4.62]],
@@ -285,13 +285,12 @@
       return Object.assign([...points],{fit,hair});
     }
     if(lantern[file])return lantern[file];
-    const tier=file.split("-").pop().split(".")[0],base=marks[hero];
-    if(tier==="voyage")return base;
+    const tier=file.split("-").pop().split(".")[0];
     const veil=tier==="veil",pose=poses[veil?"dance":tier]?.[hero];
     if(!pose)return null;
     const [x,y,u,v,m,n,w,h,closed]=pose;
     const origin=tier==="prestige"||tier==="breeze"?700:135;
-    return [x+origin,y,u+origin,v,m+origin,n,veil?0:w,h,base[8],!veil&&closed];
+    return [x+origin,y,u+origin,v,m+origin,n,veil?0:w,h,skin[hero],!veil&&closed];
   }
   // The landmarks above are in the original painting. Articulate the lip
   // pixels along the face normal. Never cover the face with a skin swatch.
@@ -522,20 +521,21 @@
       const cy=rig?(rig[1]+rig[3])/2:H*.23;
       // Frame tall illustrations by eye spacing so raised arms do not shrink the face.
       const fullHeight=rig&&/-(silk|regatta)\.webp$/.test(source.dataset.file);
+      const expedition=rig&&hero!==21&&model.tier==="voyage";
       const locksmith=hero===21&&rig;
       // Let the face move off center just enough to keep the working hand and prop in view.
       const reach=locksmith&&({winter:815,silk:1024})[model.tier];
-      const framing=locksmith?Math.max(reach||690,model.source[2]*7.8):fullHeight?
+      const framing=expedition?Math.max(800,model.source[2]*7.15):locksmith?Math.max(reach||690,model.source[2]*7.8):fullHeight?
         Math.hypot(rig[2]-rig[0],rig[3]-rig[1])*6.4:rig?.fit?source.naturalWidth:hero>15?580:400;
       // Leave room for the lower edge of the moving surface in the
       // tighter chat layout. Keep the same crop throughout a gesture.
       const tall=fullHeight&&model?.mobility;
       const limit=tall?h*.94/(cy+model.source[2]*(model.sy+.66*model.height)):Infinity;
-      const cropHeight=locksmith?Math.max(cy*3.35,model.source[2]*8.6):cy*2.85;
+      const cropHeight=expedition?Math.max(760,cy*3.04,model.source[2]*7.26):locksmith?Math.max(cy*3.35,model.source[2]*8.6):cy*2.85;
       const scale=rig?Math.max(h/H,Math.min(w/framing,h/cropHeight,limit)):h/H;
       const offset=tall?Math.max(-.115*w,Math.min(.115*w,model.sx*model.source[2]*scale*.44)):0;
       const focus=reach?source.naturalWidth-reach*.5:
-        locksmith?cx+Math.max(-framing*.12,Math.min(framing*.12,source.naturalWidth*.5-cx)):cx;
+        (expedition||locksmith)?cx+Math.max(-framing*.12,Math.min(framing*.12,source.naturalWidth*.5-cx)):cx;
       const x=w*(wide?.69:.5)-focus*scale-offset;
       const y=Math.min(0,Math.max(h-H*scale,h*.31-cy*scale));
       pivot={model,x:(x+cx*scale)*px,y:(y+cy*scale)*px,

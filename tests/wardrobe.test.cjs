@@ -134,3 +134,16 @@ test("moonlit and regatta looks retain their own character, unlock and home sele
   assert.deepEqual(W.readHome({outfits},null,48).outfits,outfits);
   assert.deepEqual(W.readHome({outfits},null,0).outfits,W.leads.map((_,id)=>W.indexOfLook(id,0)));
 });
+
+test("each original adventure outfit has an HD alpha portrait and an independent backdrop",()=>{
+  const read=file=>fs.readFileSync(path.join(__dirname,"../docs",file));
+  for(const look of W.atGoal(0)){
+    const file=W.artwork(look),data=read(file);
+    assert.equal(data.toString("ascii",12,16),"VP8X",file);
+    assert.ok(data[20]&16,"missing transparency in "+file);
+    assert.equal(data.readUIntLE(24,3)+1,1024,file);
+    assert.equal(data.readUIntLE(27,3)+1,1536,file);
+    if(file!=="brinna-voyage.webp")
+      assert.equal(read(file.replace("-voyage","-horizon")).toString("ascii",8,12),"WEBP");
+  }
+});

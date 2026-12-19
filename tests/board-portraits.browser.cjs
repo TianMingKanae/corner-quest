@@ -1,10 +1,10 @@
 // Run with Node, playwright-core and Chrome installed.
-const {chromium}=require("playwright-core");
+const {chromium,firefox}=require("playwright-core");
 const assert=require("node:assert/strict");
 const {startServer}=require("../server/server.cjs");
 
 async function check(){
-  const browser=await chromium.launch({channel:"chrome"});
+  const browser=await (process.argv[2]==="firefox"?firefox.launch():chromium.launch({channel:"chrome"}));
   const server=startServer(0);
   try{
     await new Promise(resolve=>server.once("listening",resolve));
@@ -47,8 +47,10 @@ async function check(){
         return styles;
       }finally{sample.remove();}
     });
+    const W=require("../docs/wardrobe.js");
+    const voyage=new Set(W.atGoal(0).filter(i=>W.artwork(i)!=="brinna-voyage.webp"));
     for(const [id,style] of actual.entries()){
-      const expected=id>=256?["/brinna-faces.webp","400% 300%"]:id>=231?["/moonlit-faces.webp","500% 500%"]:id>=158?["/atelier-idle.webp","1000% 800%"]:id>=146?["/lantern-idle.webp","400% 300%"]:id===108||id>=144?["/harbor-idle.webp","300% 100%"]:id<56?["/crew.webp","800% 700%"]:
+      const expected=voyage.has(id)?["/voyage-faces.webp","700% 300%"]:id>=256?["/brinna-faces.webp","400% 300%"]:id>=231?["/moonlit-faces.webp","500% 500%"]:id>=158?["/atelier-idle.webp","1000% 800%"]:id>=146?["/lantern-idle.webp","400% 300%"]:id===108||id>=144?["/harbor-idle.webp","300% 100%"]:id<56?["/crew.webp","800% 700%"]:
         id<84?["/encore.webp","400% 700%"]:
         id<96?["/dancers.webp","400% 300%"]:
         id<108?["/veiled.webp","400% 300%"]:["/cast4.webp","400% 900%"];
