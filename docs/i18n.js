@@ -404,6 +404,63 @@
 放下圍巾|Lower scarf|マフラーを下げる|목도리 내리기|Bajar la bufanda
 蕾絲禮服|Lace gown|レースドレス|레이스 드레스|Vestido de encaje
 赤帆驛站|Red Sail Post|赤帆郵便局|붉은 돛 우체국|Correo de la Vela Roja
+這題還要想？我都算完兩種解法了。|Still thinking? I found two solutions.|まだ考えてるの？もう二通り解けたわ。|아직 고민해? 난 벌써 두 가지나 풀었어.|¿Sigues pensando? Ya tengo dos soluciones.
+才、才沒有很開心。再來一個嘛！|I-it's no big deal. One more!|べ、別に嬉しくないわ。もう一つ！|기, 기쁜 건 아니야. 하나 더!|N-no es para tanto. ¡Otra más!
+偷襲學姊？這科你等著重修吧。|Ambushing me? You're retaking this class.|先輩に不意打ち？再履修ね。|선배를 기습해? 넌 재수강이야.|¿Me atacas por sorpresa? Vas a repetir curso.
+猜我讓了你幾步？嘻，零步。|Guess your head start. Heh, zero.|何歩譲ったと思う？ふふ、ゼロよ。|몇 수 봐줬게? 후후, 하나도 안 봐줬지.|¿Cuánta ventaja te di? Je, ninguna.
+剛才是示範錯誤解法。再一局！|That was how not to do it. Rematch!|今のは悪い見本よ。もう一戦！|방금은 오답 시범이야. 한 판 더!|Era un ejemplo de cómo fallar. ¡Otra!
+給我半拍。整座城都能準時。|Half a beat and the whole city runs on time.|半拍あれば、街中の時計を合わせられるよ。|반 박자면 온 도시의 시계를 맞춰.|En medio compás pongo la ciudad en hora.
+這個齒距，漂亮！|Perfect gear spacing!|見事な歯車のかみ合わせ！|이 톱니 간격, 완벽해!|¡Qué engranaje tan preciso!
+嘶，發條咬人。|Ouch, that spring bites.|いたっ、ぜんまいに噛まれた。|앗, 태엽에 물렸어.|Ay, el resorte muerde.
+分秒不差。|Right on the second.|一秒の狂いもないね。|한 치의 오차도 없어.|Ni un segundo de desfase.
+倒撥一格行不行？|Can we turn it back one tick?|一目盛りだけ戻せる？|한 칸만 되돌리면 안 돼?|¿Retrocedemos un tic?
+我守著燈，你放心出航。|I'll tend the light. Sail on.|灯は私が守る。安心して出航して。|등대는 내가 지킬게. 안심하고 떠나.|Yo cuido el faro. Zarpa sin miedo.
+留一份給晚歸的人。|Save some for the late arrivals.|遅く帰る人の分も取っておこう。|늦게 오는 사람 몫도 남겨 두자.|Guarda algo para quien llegue tarde.
+沒事，船還穩。|We're fine. The ship is steady.|大丈夫、船は安定してる。|괜찮아, 배는 안정적이야.|Todo bien. El barco sigue firme.
+都回來了。這才叫贏。|Everyone's back. That's a win.|全員帰還。これが勝利よ。|다 돌아왔어. 이게 승리지.|Todos a salvo. Eso es ganar.
+先清點人數，再談輸贏。|Count heads first. Scores can wait.|勝敗より先に、点呼よ。|승패보다 인원 확인이 먼저야.|Contemos a la tripulación antes de hablar del resultado.
+這一頁，交給你。|This page is yours.|このページは、あなたに。|이 페이지는 네게 맡길게.|Esta página es tuya.
+夾在書裡正合適。|A perfect bookmark.|しおりにぴったりね。|책갈피로 딱이야.|Perfecto para marcar la página.
+啊，紙割到手了。|Ow, a paper cut.|あっ、紙で指を切った。|앗, 종이에 손을 베었어.|Ay, me corté con el papel.
+把你的名字寫在這裡吧。|Write your name here.|ここに名前を書いて。|여기에 이름을 적어 줘.|Escribe aquí tu nombre.
+這一頁，先折起來。|Let's mark this page for later.|このページ、折っておこう。|이 페이지는 접어 두자.|Doblemos esta página por ahora.
+飛行郵班，今天也準時！|Air mail, on time as always!|航空便、今日も定刻どおり！|항공 우편, 오늘도 정시 도착!|¡Correo aéreo, puntual como siempre!
+寄件人是誰呀？|Who's it from?|差出人は誰かな？|누가 보냈지?|¿Quién lo envía?
+哎呀，亂流！|Whoa, turbulence!|わっ、乱気流！|앗, 난기류다!|¡Vaya, turbulencias!
+最後一封也送到了！|Last letter delivered!|最後の一通も届けたよ！|마지막 편지도 배달 완료!|¡Última carta entregada!
+抱歉，今天得迫降了。|Sorry, emergency landing today.|ごめん、今日は不時着だ。|미안, 오늘은 비상 착륙이야.|Perdón, toca aterrizar de emergencia.
+才不是特地畫給你的。|I didn't draw it just for you.|別にあなたのために描いたわけじゃないよ。|딱히 널 위해 그린 건 아니야.|No lo dibujé solo para ti.
+才、才沒有很高興啦！|I-I'm not that excited!|べ、別にはしゃいでないよ！|벼, 별로 신난 거 아니야!|¡N-no me hace tanta ilusión!
+不用扶我……等我一下就好。|I'm fine… just give me a moment.|手は貸さなくていいよ…少し待って。|안 부축해도 돼… 잠깐만 기다려.|No me ayudes… solo dame un momento.
+哼，這點程度當然難不倒我！|Hmph, that was easy!|ふん、これくらい朝飯前！|흥, 이 정도는 식은 죽 먹기야!|¡Bah, esto era facilísimo!
+再比一次，這次不算！|Rematch! That didn't count!|もう一回！今のはなし！|다시 해! 이번 건 무효야!|¡Otra vez! ¡Esta no cuenta!
+月下薄紗|Moonlit Veils|月下の薄絹|달빛 비단|Velos de luna
+港灣夜宴|Harbor Soirée|港の夜会|항구의 야회|Gala del puerto
+潮聲微光|Tidal Gleam|潮騒の光|물결의 빛|Brillo de marea
+霜華落肩|Falling Frost|肩に舞う霜|어깨 위의 서리|Escarcha al vuelo
+焰砂流金|Amber Dunes|琥珀の砂丘|호박빛 사구|Dunas de ámbar
+晴空儀仗|Sky Parade|空の祝祭|창공의 행진|Desfile celeste
+楓影回眸|Maple Glance|紅葉のまなざし|단풍빛 눈길|Mirada de otoño
+弦月幻舞|Crescent Dance|三日月の舞|초승달의 춤|Danza creciente
+蜜金商路|Honeygold|蜂蜜色の航路|꿀빛 항로|Ruta de miel
+夜櫻流影|Midnight Sakura|夜桜の影|밤벚꽃 그림자|Cerezo nocturno
+紅薔薇之吻|Rose Kiss|薔薇の口づけ|장미의 입맞춤|Beso de rosa
+日輪金環|Solar Halo|太陽の輪|태양의 고리|Halo solar
+花露初綻|Petal Dew|花の雫|꽃잎 이슬|Rocío floral
+月湖琴音|Moonlake Melody|月湖の調べ|달빛 호수의 선율|Melodía del lago
+星圖圓舞曲|Astral Waltz|星図のワルツ|별자리 왈츠|Vals astral
+赤帆夜航|Crimson Passage|紅帆の夜航|붉은 돛의 항해|Travesía carmesí
+白夜銀潮|Silver Tide|白夜の銀波|백야의 파도|Marea de plata
+雷光紫電|Violet Thunder|紫電の閃き|보랏빛 천둥|Trueno violeta
+琥珀時光|Amber Hour|琥珀の時間|호박빛 시간|Hora de ámbar
+遠洋燈火|Beacon at Sea|沖の灯火|먼바다의 등불|Faro de ultramar
+翡翠星簾|Jade Stars|翡翠の星簾|비취빛 별|Estrellas de jade
+驕陽迴旋|Solar Pirouette|陽光の旋舞|햇살의 회전무|Giro solar
+星海航圖|Star Atlas|星海の海図|별바다 지도|Atlas estelar
+緋紅海盜|Rose Corsair|紅の海賊|진홍의 해적|Corsaria escarlata
+潮汐金冠|Tidal Crown|潮の王冠|밀물의 왕관|Corona de mareas
+午夜提督|Midnight Admiral|真夜中の提督|한밤의 제독|Almirante nocturna
+蝕月星紗|Lunar Eclipse|月蝕の星衣|월식의 별빛|Eclipse lunar
 星夜晚宴|Starlit gala|星夜の晩餐|별밤 만찬|Gala estelar
 夏祭浴衣|Festival yukata|夏祭りの浴衣|여름 축제 유카타|Yukata de verano
 黃銅巡禮|Brass parade|真鍮の行進|황동 행진|Desfile de latón

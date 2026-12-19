@@ -39,7 +39,11 @@
   // IDs are persisted on devices and sent with room snapshots. Existing
   // ranges are immutable, so append new collections after the last range.
   tiers.push({file:"gala",name:"星夜晚宴",goals:{16:14,17:17}},
-    {file:"festival",name:"夏祭浴衣",goals:{16:22,17:24,18:26,19:28}});
+    {file:"festival",name:"夏祭浴衣",goals:{16:22,17:24,18:26,19:28}},
+    {file:"silk",name:"月下薄紗",goals:[28,30,31,32,33,34,35,37,38,39,40,41,36,42,43,44,29,45,47,46,48],
+      titles:["潮聲微光","霜華落肩","焰砂流金","晴空儀仗","楓影回眸","弦月幻舞","蜜金商路","夜櫻流影","紅薔薇之吻","日輪金環","花露初綻","月湖琴音","星圖圓舞曲","赤帆夜航","白夜銀潮","雷光紫電","琥珀時光","遠洋燈火","翡翠星簾","驕陽迴旋","星海航圖"]},
+    {file:"regatta",name:"港灣夜宴",goals:{8:16,9:24,17:32,18:40},
+      titles:{8:"緋紅海盜",9:"潮汐金冠",17:"午夜提督",18:"蝕月星紗"}});
   const looks=[],ids=tiers.map(()=>[]);
   function register(firstHero,lastHero,firstTier,lastTier){
     for(let tier=firstTier;tier<lastTier;tier++){
@@ -86,10 +90,14 @@
   register(18,20,8,9);
   register(20,21,0,10);
   registerVeils(20,21);
+  register(0,21,10,11);  // 231..251, one moonlit look per hero
+  register(8,10,11,12);  // 252..253
+  register(17,19,11,12); // 254..255
   const scout=["見習探險服","青蛙雨衣","泳隊訓練服","烘焙圍裙","兔耳連帽衫","雲朵睡衣","觀星斗篷","沙漠探險服","星空洋裝","向日葵浴衣"];
   const coveredLook=look=>looks[look]?.plain!=null;
   const unveiled=look=>looks[look]?.plain??look;
   function tierName(id,tier){
+    if(tiers[tier].titles)return tiers[tier].name;
     if(id===20)return scout[tier];
     if(id>=16 && tier===1)return ["黃銅巡禮","海風船長","百合行旅","白帆儀仗"][id-16];
     if(id===12 && tier===2)return "夏日競泳";
@@ -112,7 +120,7 @@
   const artUrl=file=>file+(file.startsWith("pip-")?"?v=campus":file==="claire-voyage.webp"?"?v=cel2":"?v=cel1");
   function artwork(index){
     const tier=tiers[tierOf(index)];
-    if(idOf(index)===20)return "pip-"+(coveredLook(index)?"scarf":["voyage","rain","camp","bakery","hoodie","cloud","stargazer","desert","stars","festival"][tierOf(index)])+".webp";
+    if(idOf(index)===20&&!tier.titles)return "pip-"+(coveredLook(index)?"scarf":["voyage","rain","camp","bakery","hoodie","cloud","stargazer","desert","stars","festival"][tierOf(index)])+".webp";
     return leads[idOf(index)].file+"-"+(coveredLook(index)?"veil":tier.file)+".webp";
   }
   if(typeof module!=="undefined" && module.exports){
@@ -219,6 +227,7 @@
     node.dataset.artwork=file;
     node.classList.toggle("fashion",tier>=3&&index<146);
     node.classList.toggle("lantern",index>=146);
+    node.classList.toggle("moonlit",!!tiers[tier].titles);
     node.style.setProperty("--scene","url("+artUrl(file)+")");
     node.style.setProperty("--landscape","url("+artUrl(index>=146?(idOf(index)%2?"skylands.webp":"aurora.webp"):lead.file+"-voyage.webp")+")");
   }
@@ -276,7 +285,8 @@
     $("outfit-region").textContent=lead.region;
     $("outfit-name").textContent=lead.name;
     $("outfit-role").textContent=lead.role;
-    $("outfit-label").textContent=tierName(id,tier);
+    const title=tiers[tier].titles?.[id];
+    $("outfit-label").textContent=tierName(id,tier)+(title?" · "+title:"");
     const covered=coveredLook(selected);
     $("veil-toggle").hidden=tiers[tier].file!=="dance";
     $("veil-toggle").setAttribute("aria-pressed",String(covered));

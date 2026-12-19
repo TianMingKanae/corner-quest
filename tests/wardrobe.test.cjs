@@ -37,13 +37,13 @@ test("dancers and face veils unlock together with matching expression rows",()=>
     }
     assert.equal(W.artwork(veil),W.artwork(dancer).replace("-dance","-veil"));
   }
-  for(let id=0;id<231;id++){
+  for(let id=0;id<256;id++){
     const file=W.artwork(id);
     assert.equal(fs.readFileSync(path.join(__dirname,"../docs",file)).toString("ascii",8,12),"WEBP");
     files.add(file);
   }
-  assert.equal(files.size,231);
-  for(const invalid of [-1,231,null,1.5,"99"])assert.equal(W.eligible(invalid,48),false);
+  assert.equal(files.size,256);
+  for(const invalid of [-1,256,null,1.5,"99"])assert.equal(W.eligible(invalid,48),false);
 });
 
 test("cover selection migrates old outfits and never mixes characters or keeps locked looks",()=>{
@@ -103,16 +103,34 @@ test("each of the original 18 heroes has a distinct 10000-Han route without summ
   }
 });
 
-test("each actor has all ten collections plus an alternate face covering",()=>{
+test("each actor has all eleven shared collections plus an alternate face covering",()=>{
   for(let id=0;id<21;id++){
-    const row=W.tiers.map((_,t)=>W.indexOfLook(id,t));
-    assert.equal(row.length,10);
+    const row=W.tiers.slice(0,11).map((_,t)=>W.indexOfLook(id,t));
+    assert.equal(row.length,11);
     row.forEach((look,t)=>{
       assert.equal(W.idOf(look),id);assert.equal(W.tierOf(look),t);
       assert.ok(W.eligible(look,48));assert.ok(Number.isInteger(W.goals[look]));
     });
     assert.equal(W.idOf(W.veils[id]),id);
     assert.equal(W.goals[W.veils[id]],W.goals[row[7]]);
-    assert.equal(new Set([...row,W.veils[id]].map(W.artwork)).size,11);
+    assert.equal(new Set([...row,W.veils[id]].map(W.artwork)).size,12);
   }
+});
+
+test("moonlit and regatta looks retain their own character, unlock and home selection",()=>{
+  const captains=[8,9,17,18];
+  const outfits=W.leads.map(({file},id)=>{
+    const silk=W.indexOfLook(id,10),regatta=W.indexOfLook(id,11),offset=captains.indexOf(id);
+    assert.equal(silk,231+id);
+    assert.equal(W.artwork(silk),file+"-silk.webp");
+    assert.equal(regatta,offset<0?undefined:252+offset);
+    if(regatta!==undefined){
+      assert.equal(W.artwork(regatta),file+"-regatta.webp");
+      assert.equal(W.goals[regatta],16+offset*8);
+    }
+    return regatta??silk;
+  });
+  assert.equal(new Set(W.goals.slice(231,252)).size,21);
+  assert.deepEqual(W.readHome({outfits},null,48).outfits,outfits);
+  assert.deepEqual(W.readHome({outfits},null,0).outfits,W.leads.map((_,id)=>W.indexOfLook(id,0)));
 });

@@ -168,7 +168,33 @@
     "kohaku-festival.webp":[347,157,420,189,377,235,58,33,"#c47546"]
   };
   // Source pixels, sternum fit, optional left/right strand lengths.
-  const atelier={"mio-gala.webp":[[227,152,291,132,272,179,32,7,"#fac69a"],[0.75,3.17,1.73,2,0.14],null],
+  const atelier={
+    "mio-silk.webp":[[446,309,550,268,531,364,65,0,"#ffbb94"],[1.37,3.88,1.86,3,0.12],[5.5,1.75]],
+    "luna-silk.webp":[[500,302,600,258,585,346,62,0,"#ffcdbf"],[1.9,3.77,1.83,1,0.12],[5.7,2.4]],
+    "rhea-silk.webp":[[468,355,585,311,558,416,74,0,"#f59469"],[0.66,3.5,1.57,-4,0.06],[4.6,4.2]],
+    "iris-silk.webp":[[475,320,572,276,547,371,61,0,"#ffbd9a"],[1.14,3.95,2.14,4,0.05],[5.2,3.8]],
+    "faye-silk.webp":[[445,254,537,213,514,304,58,0,"#ffc293"],[2.26,4.1,1.53,5,0.17],[2.17,1.69]],
+    "selene-silk.webp":[[452,386,537,318,542,414,59,0,"#fed1b8"],[2.08,3.54,1.87,-6,0.13],[5.6,5.4]],
+    "nora-silk.webp":[[418,259,521,214,500,312,74,0,"#ffc89d"],[1.82,4.05,1.67,4,0.14],[6.2,1.86]],
+    "rin-silk.webp":[[418,319,507,279,480,370,53,0,"#ffc4a0"],[-0.63,3.73,1.47,5,-0.24],[2.25,5.6]],
+    "vera-silk.webp":[[371,279,489,221,475,337,75,0,"#f9b390"],[1.23,3.75,1.65,0,0.12],[4.5,2]],
+    "astra-silk.webp":[[437,353,538,305,512,397,62,0,"#cf764d"],[1.5,3.43,1.78,5,0.12],[1.65,1.7]],
+    "hana-silk.webp":[[439,278,532,227,519,332,57,0,"#ffc7ab"],[2.65,4.33,1.69,3,0.19],[4.6,2.7]],
+    "yuki-silk.webp":[[450,268,542,220,529,319,57,0,"#ffcdc1"],[2.38,4.15,1.67,6,0.13],[5.8,3.6]],
+    "claire-silk.webp":[[417,304,529,269,492,356,66,0,"#ffbe9f"],[1.01,3.35,0,3,0.12],[2.7,3.5]],
+    "kael-silk.webp":[[392,216,476,181,465,269,72,8,"#d8906d"],[-0.38,4.18,2.06,-3,0.1],[1.7,1.4]],
+    "lucien-silk.webp":[[395,216,487,182,471,276,68,0,"#ffccad"],[0.49,4.1,2.12,3,0.04],[1.72,2.6]],
+    "rajin-silk.webp":[[425,235,515,198,500,286,86,0,"#cb724c"],[0.54,4.17,2.09,2,0.05],[1.42,1.5]],
+    "tina-silk.webp":[[453,319,564,271,535,365,55,0,"#ffba94"],[0.64,3.55,0,2,0.12],[1.65,1.6]],
+    "marlene-silk.webp":[[416,303,509,257,479,360,54,0,"#eca076"],[0.44,3.34,1.35,9,0.2],[1.8,2.75]],
+    "shion-silk.webp":[[370,308,456,249,444,355,56,0,"#ffbd99"],[-0.23,3.59,1.86,3,0.07],[1.9,2.6]],
+    "kohaku-silk.webp":[[519,313,612,361,562,405,56,0,"#d67c4d"],[1.8,3.85,1.69,-3,0.15],[4.3,1.7]],
+    "pip-silk.webp":[[435,299,552,255,502,344,30,0,"#ffd1b2"],[0.28,3.28,0,2,0.12],[4.99,5.26]],
+    "vera-regatta.webp":[[440,246,533,205,506,297,69,0,"#fcc49a"],[1.36,4.1,1.87,0,0.15],[5.5,2.3]],
+    "astra-regatta.webp":[[444,265,543,223,514,315,59,0,"#d4835b"],[0.92,3.72,1.96,2,0.1],[1.5,1.45]],
+    "marlene-regatta.webp":[[481,287,580,253,547,344,56,0,"#f3a479"],[1.02,4.12,2.1,4,0.14],[5,2.7]],
+    "shion-regatta.webp":[[443,249,529,207,500,298,45,0,"#ffc39c"],[1.15,4.1,1.98,2,0.1],[1.45,1.35]],
+    "mio-gala.webp":[[227,152,291,132,272,179,32,7,"#fac69a"],[0.75,3.17,1.73,2,0.14],null],
     "luna-gala.webp":[[201,142,260,120,247,166,31,0,"#fac69a"],[0.53,3.55,1.73,0,0.1],null],
     "rhea-gala.webp":[[197,153,254,133,238,182,30,0,"#fac69a"],[0.32,3.51,1.73,-1,0.06],null],
     "iris-gala.webp":[[187,159,246,135,230,184,30,0,"#fac69a"],[0.69,3.26,1.73,2,0.12],null],
@@ -418,7 +444,7 @@
     return draw;
   }
   // Lighter fabrics settle slightly later than structured coats.
-  const drape={voyage:.58,breeze:.82,prestige:.76,maid:.71,bunny:.6,lounge:.91,lace:.86,dance:1,veil:1,gala:.57,festival:.67};
+  const drape={voyage:.58,breeze:.82,prestige:.76,maid:.71,bunny:.6,lounge:.91,lace:.86,dance:1,veil:1,gala:.57,festival:.67,silk:.9,regatta:.72};
   // Response of the torso in adult portraits, damped by stiffer clothing.
   // Other poses use the shared spine, shoulders and fabric rig alone.
   const response={mio:.58,luna:.55,rhea:.66,iris:.57,faye:.48,selene:.65,nora:.61,
@@ -486,7 +512,10 @@
       const H=source.naturalHeight,wide=w>h*1.65;
       const cx=rig?(rig[0]+rig[2])/2:clip.center;
       const cy=rig?(rig[1]+rig[3])/2:H*.23;
-      const scale=rig?Math.max(h/H,Math.min(w/(rig.fit?source.naturalWidth:hero>15?580:400),h/(cy*2.85))):h/H;
+      // Frame tall illustrations by eye spacing so raised arms do not shrink the face.
+      const framing=rig&&/-(silk|regatta)\.webp$/.test(source.dataset.file)?
+        Math.hypot(rig[2]-rig[0],rig[3]-rig[1])*6.4:rig?.fit?source.naturalWidth:hero>15?580:400;
+      const scale=rig?Math.max(h/H,Math.min(w/framing,h/(cy*2.85))):h/H;
       const x=w*(wide?.69:.5)-cx*scale;
       const y=Math.min(0,Math.max(h-H*scale,h*.31-cy*scale));
       pivot={model,x:(x+cx*scale)*px,y:(y+cy*scale)*px,
