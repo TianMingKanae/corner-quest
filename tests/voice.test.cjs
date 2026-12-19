@@ -154,3 +154,58 @@ test("moving any individual attachment leaves every other rest mesh intact",()=>
   assert.equal(moved.length,1);
   assert.equal(moved[0].name,"chestLLower");
 });
+
+test("rib surfaces are independently driven, attached at the edges and joined at the equator",()=>{
+  const window={};
+  vm.runInNewContext(read("portrait-rig.js").toString(),{window,Math});
+  vm.runInNewContext(read("portrait-stage.js").toString().replace("root.CQPortraitStage=create;","root.getMark=landmarks;"),{window});
+  const engine=window.CQPortraitRig;
+  const modelFor=i=>engine.profile(W.idOf(i),W.artwork(i),window.getMark(W.idOf(i),W.artwork(i)));
+  for(let i=0;i<W.goals.length;i++){
+    if([12,13,14,15,16,20].includes(W.idOf(i)))assert.equal(modelFor(i).mobility,0);
+  }
+  assert.equal(modelFor(248).mobility,0); // looking back, shoulder in foreground
+  const model=modelFor(239),rig=engine.bind({model,x:150,y:67,d:36},300,300);
+  const body=engine.dynamics();
+  const neutral={ParamBreath:.5,ParamEyeLOpen:1,ParamMouthOpenY:0,shift:0,lift:0};
+  const kick={...neutral,lift:.15,shift:.04,ParamBodyAngleZ:-1.3};
+  body.solve(0,neutral,model,.9,.65);
+  const pose={...kick,...body.solve(33,kick,model,.9,.65)};
+  const [left,right]=pose.surfaces;
+  assert.notEqual(left.y.buffer,right.y.buffer);
+  assert.equal(left.y.length,81);
+  assert.ok(Math.abs(left.y[40])>.025);
+  assert.ok(Math.abs(left.y[22])<Math.abs(left.y[58]));
+  for(let j=0;j<9;j++){
+    for(const index of [j,72+j,9*j,9*j+8])assert.equal(left.y[index],0);
+  }
+  const rest=new Map(rig.skin(pose).map(l=>[l.name,l.xyz.slice()]));
+  left.y[40]+=.028;
+  const moved=rig.skin(pose).filter(l=>l.xyz.some((q,i)=>q!==rest.get(l.name)[i]));
+  assert.deepEqual(Array.from(moved,l=>l.name),["chestLUpper","chestLLower"]);
+  for(const side of ["L","R"]){
+    const part=kind=>rig.layers.find(l=>l.name==="chest"+side+kind);
+    const a=part("Upper"),b=part("Lower");
+    assert.equal(a.cols,b.cols);
+    assert.equal(a.cols*a.rows,32*18);
+    for(const [key,stride] of [["xyz",3],["uv",2],["alpha",1]]){
+      const len=stride*(a.cols+1);
+      assert.deepEqual(a[key].slice(-len),b[key].slice(0,len),key+" seam");
+    }
+  }
+  body.solve(60,neutral,model,.9,.65);
+  assert.ok(body.solve(1060,neutral,model,.9,.65).surfaces[0].y.every(v=>v===0));
+  const simulate=hz=>{
+    const solver=engine.dynamics(),samples=[];
+    for(let n=0;n<=2*hz;n++){
+      const t=n/hz,drive={...neutral,lift:t<.4?.14*Math.sin(t*Math.PI/.4)**2:0};
+      const s=solver.solve(1000*t,drive,model,.9,.65);
+      if(n%(hz/10)===0)samples.push(s.surfaces[0].y[40]);
+    }
+    assert.ok(Math.max(...samples)>.02&&Math.min(...samples)<-.02);
+    assert.ok(Math.abs(samples.at(-1))<.0001);
+    return samples;
+  };
+  const reference=simulate(120);
+  for(const hz of [20,30,60])simulate(hz).forEach((value,i)=>assert.ok(Math.abs(value-reference[i])<.012));
+});

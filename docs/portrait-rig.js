@@ -2,7 +2,7 @@
 // origin is the midpoint of the eyes. Angles are in screen coordinates.
 (function(root){
   "use strict";
-  // Each entry is [sternum X, Y, projected half width, roll, foreshortening].
+  // Each entry is [sternum X, Y, projected half width, roll, foreshortening, optional half height].
   // A positive final value makes the left (near) side broader. A zero
   // span denotes a back-facing or fully occluded chest.
   const fit={
@@ -102,7 +102,6 @@
   };
   const rad=Math.PI/180,clamp=v=>Math.max(0,Math.min(1,v));
   const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
-  const fall=(x,y)=>1-smooth(.12,1,x*x+y*y);
   // Outer edges of Pip's collar and sleeves, in source-painting pixels
   // (row, left, right). Each twin tail stops behind its own shoulder.
   const seams={
@@ -129,11 +128,74 @@
     const boundary=a[k]+(b[k]-a[k])*f;
     return smooth(0,18,(X-boundary)*side);
   }
+  // The two projected surfaces share the rib cage, never simulation state.
+  // A zero response leaves only the ordinary shoulder and costume animation.
+  const mobility={0:.58,1:.55,2:.66,3:.57,4:.48,5:.65,6:.61,7:.47,8:.73,9:.75,
+    10:.52,11:.53,17:.68,18:.53,19:.63};
+  const grid=9;
+  function surface(){
+    // Material coordinates run from sternum to side, collar to lower edge.
+    // Outer ring stays attached. The two halves meet on the same solver row.
+    const size=grid*grid;
+    const x=new Float32Array(size),y=new Float32Array(size);
+    const vx=new Float32Array(size),vy=new Float32Array(size);
+    const nodes=[];
+    for(let row=1;row<grid-1;row++)for(let col=1;col<grid-1;col++){
+      const u=col/(grid-1),t=row/(grid-1),r=(2*u-1)**2+(2*t-1)**2;
+      if(r>=1)continue;
+      const free=smooth(0,.34,t)*smooth(0,.34,u)*(1-smooth(.46,1,r));
+      nodes.push({i:row*grid+col,u,t,free});
+    }
+    let last;
+    function advance(dt,ax,ay,roll,span,side,cloth,gain){
+      const prev=last;
+      last={ax,ay,roll};
+      if(!prev||dt<=0||!gain)return {x,y};
+      const steps=Math.ceil(dt*180),h=dt/steps;
+      const dx=(ax-prev.ax)/steps,dy=(ay-prev.ay)/steps,tilt=(roll-prev.roll)/steps;
+      const tension=1-cloth,stiffness=1+side*.025+Math.max(0,1.6-span)*.1;
+      const shear=92+104*tension;
+      for(let step=0;step<steps;step++){
+        // Drive in the local moving frame. Sample all neighbours before
+        // applying velocities so reversing traversal cannot bias a side.
+        for(const {i,u,t,free} of nodes){
+          const coupling=free*gain*(.76+.78*t);
+          x[i]-=(dx-tilt*(t-.5)*1.8)*coupling;
+          y[i]-=(dy+side*tilt*(u-.5)*span)*coupling;
+        }
+        for(const {i,t,u} of nodes){
+          const omega=(21-9*t+3*(1-u)+9*tension)*stiffness;
+          const damping=omega*(.94+.52*tension+.27*(1-t));
+          const sx=x[i-1]+x[i+1]+x[i-grid]+x[i+grid]-4*x[i];
+          const sy=y[i-1]+y[i+1]+y[i-grid]+y[i+grid]-4*y[i];
+          vx[i]+=h*(shear*sx-omega*omega*1.23*x[i]-damping*vx[i]);
+          vy[i]+=h*(shear*sy-omega*omega*y[i]-damping*vy[i]);
+        }
+        for(const {i} of nodes){
+          x[i]+=vx[i]*h;
+          y[i]+=vy[i]*h;
+        }
+      }
+      return {x,y};
+    }
+    return {advance};
+  }
+  // Precompute material coordinates once per vertex, including the seam.
+  function weights(r,z){
+    const x=clamp(r)*(grid-1),y=clamp((z+1)/2)*(grid-1);
+    const col=Math.min(grid-2,Math.floor(x)),row=Math.min(grid-2,Math.floor(y));
+    const u=x-col,v=y-row;
+    return {offset:row*grid+col,a:(1-u)*(1-v),b:u*(1-v),c:(1-u)*v,e:u*v};
+  }
+  function sample(values,{offset:i,a,b,c,e}){
+    return a*values[i]+b*values[i+1]+c*values[i+grid]+e*values[i+grid+1];
+  }
   function profile(id,file,mark){
     const name=file.split("-").pop().split(".")[0],tier=name==="veil"?"dance":name;
-    const [sx,sy,w,roll,bias]=mark.fit??fit[tier]?.[id]??fit.voyage[id];
+    const [sx,sy,width,roll,bias,height=.69+.19*width]=mark.fit??fit[tier]?.[id]??fit.voyage[id];
     const [x,y,u,v,m,n]=mark,unit=Math.hypot(u-x,v-y);
-    return {id,tier,sx,sy,w,bias,roll:roll*rad,hair:mark.hair??hairLength[id],scout:id===20,soft:[1,3,4,10,11,16,18,20].includes(id),
+    const response=mobility[id]||0,w=response?width:0;
+    return {id,tier,sx,sy,w,bias,height,mobility:w?response:0,roll:roll*rad,hair:mark.hair??hairLength[id],scout:id===20,soft:[1,3,4,10,11,16,18,20].includes(id),
       seam:id===20?seams[name]:null,source:[(x+u)/2,(y+v)/2,unit],
       angle:Math.atan2(v-y,u-x),mouth:[(m-(x+u)/2)/unit,(n-(y+v)/2)/unit],
       lipRadius:Math.max(.12,(mark[6]||0)/unit*.5),props:mark.fit?[]:objects[tier]?.[id]||[],veiled:!mark[6],closed:!!mark[9]};
@@ -143,11 +205,13 @@
   // Targets are interpolated over a frame, so a missed frame is not a kick.
   function dynamics(){
     const states=new Map();
-    let prev;
-    function reset(){states.clear();prev=undefined}
+    let prev,owner,grids;
+    function reset(){states.clear();prev=owner=grids=undefined}
     function solve(now,v,p,cloth,support){
       const dt=(now-prev)/1000;
-      if(!Number.isFinite(dt)||dt<0||dt>.2)reset();
+      if(owner!==p||!Number.isFinite(dt)||dt<0||dt>.2)reset();
+      owner=p;
+      if(p.w&&!grids)grids=[surface(),surface()];
       prev=now;
       function follow(key,x,y,frequency,damping,strength){
         const old=states.get(key);
@@ -170,7 +234,7 @@
       const yaw=(v.ParamBodyAngleX||0)*.010,rate=now/1000;
       const neck=v.shift+roll*3.34,head=neck-(v.ParamAngleZ||0)*.024;
       const [lagX,lagY]=follow("coat",v.shift+2*roll,-v.lift,21-5*cloth,20,cloth*.79);
-      const hair=[],shoulders=[],chest=[];
+      const hair=[],shoulders=[],chest=[],surfaces=[];
       for(const s of [-1,1]){
         const i=s===1?1:0,reach=p.hair[i],span=p.w*(1-s*p.bias);
         const y=-v.lift+s*roll*1.55-breath*.031;
@@ -179,11 +243,13 @@
         const root=follow("lock"+s,head,-v.lift+s*roll,22,24,.48);
         const tip=follow("tip"+s,head+root[0],-v.lift+root[1]+s*roll,17-reach,13,.85);
         hair.push({root,tip,wind:(v.ParamHairFront||0)*(.064+.013*reach)+.031*Math.sin(rate*1.8+i*2.6+p.id)});
+        if(!p.w)continue;
         // Paired surfaces with fixed clavicle roots and sternum seam.
         // Each has separate upper/lower and medial/lateral constraints.
         const anchorX=v.shift+roll*(4.85-p.sy)+.6*yaw+s*breath*.024*span;
         const anchorY=-v.lift+s*roll*span*.56-breath*.036;
-        const gain=span&&!p.scout?support*(1-s*p.bias*.3):0;
+        const gain=support*(1-s*p.bias*.3);
+        surfaces.push(grids[i].advance(dt,anchorX,anchorY,roll,span,s,cloth,gain));
         const top=follow("upper"+s,anchorX,anchorY,31,36,gain*.47);
         const center=follow("center"+s,anchorX+.4*top[0],anchorY+.5*top[1],23,23,gain);
         const lower=follow("lower"+s,anchorX+.35*center[0],anchorY+.36*center[1],18.5,19,gain*1.08);
@@ -193,7 +259,7 @@
         chest.push({top,center,lower,outer,inner,clothFold});
       }
       const [bangX,bangY]=follow("fringe",head,-v.lift,25,22,.53);
-      return {lagX,lagY,yaw,roll,shoulders,chest,hair,bangX,bangY,breath,
+      return {lagX,lagY,yaw,roll,shoulders,chest,surfaces,hair,bangX,bangY,breath,
         gaze:Math.sin(rate*.89+p.id)*.012+yaw*.18,
         brow:(v.ParamAngleY||0)*.011+breath*.009};
     }
@@ -216,9 +282,9 @@
       }
       return amount;
     }
-    const specs=[];
+    const specs=[],panels=[];
     function plane(name,joint,cols,rows,cx,cy,rx,ry,angle,pivot,kind,side=0){
-      specs.push({name,joint,cols,rows,cx,cy,rx,ry,angle,pivot,kind,side});
+      (joint==="ribs"?panels:specs).push({name,joint,cols,rows,cx,cy,rx,ry,angle,pivot,kind,side});
     }
     const mid=(left+right)/2,half=(right-left)/2;
     const hem=Math.max(2.6,bottom+.15);
@@ -230,12 +296,14 @@
       plane("shoulder"+k,"collar",16+s,13,ax,ay,1.44,1.1,p.roll,[ax-s*.68,ay-.27],"shoulder",s);
       plane("sleeve"+k,"shoulder"+k,13,19+s,ax+s*.73,ay+1.17,1.06,1.47,p.roll-s*.23,[ax,ay],"sleeve",s);
       if(p.w>0&&!p.scout){
-        const span=p.w*(1-s*p.bias),dy=.77+.18*p.w;
+        const span=p.w*(1-s*p.bias),dy=p.height;
+        // Join two 32 x 18 grids on their common equator. Identical U
+        // sampling and a common pivot keep both rows welded at any zoom.
         for(const upper of [true,false]){
-          const a=s*.54*span,b=(upper?-.34:.34)*dy;
+          const a=s*.5*span,b=(upper?-.5:.5)*dy;
           const x=p.sx+a*cc-b*sc,y=p.sy+a*sc+b*cc;
-          plane("chest"+k+(upper?"Upper":"Lower"),"ribs",upper?19:23,upper?13:17,x,y,.59*span,dy*.75,p.roll,
-            [p.sx,p.sy+(upper?-dy:0)],upper?"upper":"lower",s);
+          plane("chest"+k+(upper?"Upper":"Lower"),"ribs",32,18,x,y,.5*span,.5*dy,p.roll,
+            [p.sx,p.sy],upper?"upper":"lower",s);
         }
       }
     }
@@ -255,11 +323,15 @@
     plane(p.veiled?"veil":"jaw","head",p.veiled?19:21,p.veiled?17:13,p.mouth[0],p.mouth[1],
       p.veiled?1.12:Math.max(.61,p.lipRadius*2.01),p.veiled?.81:.46,p.angle,p.mouth,p.veiled?"veil":"lip");
     plane("fringe","head",23,13,.79*sa,-.79*ca,1.23,.61,p.angle,[0,-1.31],"bang");
+    // Broad hair and sleeve patches extend over the torso in side views.
+    // Composite the fitted surface above those patches but behind held props.
+    specs.push(...panels);
     masks.forEach(([x,y,w,h,c,s],i)=>plane(i?"prop"+i:"prop","grip",13,17,x,y,1.3*w,1.3*h,Math.atan2(s,c),[x,y],"prop"));
     const shortness=p.scout ? 0 : p.soft ? .123 : (p.id>=13&&p.id<=15 ? .064 : .091);
     for(const spec of specs){
       const {name,cols,rows,cx,cy,rx,ry,angle,kind,side}=spec;
       const n=(cols+1)*(rows+1),c=Math.cos(angle),s=Math.sin(angle);
+      const panel=kind==="upper"||kind==="lower";
       const uv=new Float32Array(n*2),xyz=new Float32Array(n*3),alpha=new Float32Array(n);
       const indices=new Uint16Array(cols*rows*6),points=[];
       let cursor=0;
@@ -268,22 +340,19 @@
         const x=cx+u*rx*c-t*ry*s,y=cy+u*rx*s+t*ry*c;
         const fx=x*ca+y*sa,fy=y*ca-x*sa;
         const radius=u*u+t*t,fade=1-smooth(.57,1,radius),pin=free(x,y);
-        const edge=1-smooth(.75,1,Math.max(Math.abs(u),Math.abs(t)));
         const skull=1-smooth(1.11,1.83,y);
         const locks=smooth(.89,1.49,Math.abs(x))*smooth(-1.63,-.76,y)*hairBoundary(p,x,y,x<0?-1:1);
         const face=1-smooth(.84,1.61,Math.abs(fx));
         const chin=shortness*face*smooth(.05,1.17,fy)*(1-smooth(1.27,2.13,fy));
-        const a=(x-p.sx)*cc+(y-p.sy)*sc,b=-(x-p.sx)*sc+(y-p.sy)*cc;
-        const span=p.w*(1-side*p.bias);
-        const r=span?Math.abs(a)/span:0,z=b/(.77+.18*p.w);
-        const dome=(1-smooth(.17,1.15,(r-.51)**2*3.17+z*z))*smooth(0,.22,r);
+        const r=(1+side*u)*.5,z=(t+(kind==="upper"?-1:1))*.5;
+        const dome=panel?(1-smooth(.08,1,u*u+z*z))*smooth(0,.22,r)*pin:0;
         let opacity=fade;
         switch(kind){
           case "body":opacity=smooth(1.04,1.23,y);break;
           case "fabric":opacity=smooth(2.1,2.75,y)*pin;break;
           case "head":opacity=(1-smooth(1.46,1.84,y))*pin;break;
           case "hair":opacity=locks*(1-smooth(.65,1,t))*pin;break;
-          case "upper":case "lower":opacity=edge*pin*smooth(.001,.33,dome);break;
+          case "upper":case "lower":opacity=pin*smooth(.002,.16,dome);break;
           case "prop":opacity=1-smooth(.41,.99,radius);break;
           default:opacity*=pin;
         }
@@ -297,7 +366,8 @@
         alpha[i]=opacity;
         const w=1-smooth(.29,1,radius);
         const path=smooth(-.96,p.hair[side===1?1:0],y);
-        points.push({x,y,fx,fy,u,t,skull,locks,face,chin,w,path,pin,edge,dome,r,z,
+        points.push({x,y,fx,fy,u,t,skull,locks,face,chin,w,path,pin,dome,r,z,
+          blend:panel?weights(r,z):null,hem:panel?smooth(2.09,hem,y):0,
           start:smooth(.4,1.86,Math.abs(x)),rib:smooth(1.1,2.76,y)*(1-smooth(3.72,5.52,y)),
           waist:1-smooth(2.01,Math.max(4.85,hem),y),corner:smooth(.13,.97,Math.abs(u*rx)/p.lipRadius)});
         uv[i*2]=(x*d+rig.x)/width;uv[i*2+1]=(y*d+rig.y)/height;
@@ -329,7 +399,6 @@
           sleeve:arm[0]*.15+v.lagX*.23-side*breath*.021,
           hair:-strand.tip[0]*.096-strand.wind*.106,
           bang:-v.bangX*.18,neck:tip*.11,
-          upper:panel.top[0]*.079,lower:panel.lower[0]*.089,
           fabric:v.lagX*.069,prop:-yaw*.14,veil:-v.lagX*.18,
           brow:-side*(v.slope||0)*.22,lip:v.tremble||0
         };
@@ -365,18 +434,29 @@
               break;
             }
             case "upper":case "lower":{
-              const {r,z,dome}=q;
-              const upper=kind==="upper",end=upper?panel.top:panel.lower;
-              const split=upper?smooth(-.02,.72,-z):smooth(-.02,.8,z);
-              const out=smooth(.53,1,r),inside=1-smooth(.09,.53,r);
-              const weight=1-out-inside;
-              const xLag=.63*((1-split)*panel.center[0]+split*end[0])+.37*(inside*panel.inner[0]+out*panel.outer[0]+weight*panel.center[0]);
-              const yLag=.71*((1-split)*panel.center[1]+split*end[1])+.29*(inside*panel.inner[1]+out*panel.outer[1]+weight*panel.center[1]);
-              const across=xLag+side*breath*.041*r+panel.clothFold[0]*split*(upper?.15:.68);
-              const rise=yLag-breath*(upper?.087:.048)+panel.clothFold[1]*split*(upper?.12:.78);
-              depth=dome*(.42+.07*breath+.16*yLag);
-              dx+=dome*(across*cc-rise*sc)+yaw*(.28+depth);
-              dy+=dome*(across*sc+rise*cc)-v.lift*depth*.22;
+              // Both render patches use the same displacement field. Vertical
+              // edge controls vanish on the shared boundary, including roll.
+              const {r,z,dome,blend,hem}=q,surface=v.surfaces[index];
+              const inside=1-smooth(.14,.49,r),out=smooth(.51,.9,r);
+              const end=z<0?panel.top:panel.lower,split=smooth(0,.75,Math.abs(z));
+              const edgeX=(panel.inner[0]-panel.center[0])*inside+(panel.outer[0]-panel.center[0])*out;
+              const edgeY=(panel.inner[1]-panel.center[1])*inside+(panel.outer[1]-panel.center[1])*out;
+              const fold=smooth(.12,.81,z);
+              const lx=sample(surface.x,blend)+.22*edgeX+.33*split*end[0]+.31*fold*panel.clothFold[0];
+              const ly=sample(surface.y,blend)+.25*edgeY+.43*split*end[1]+.42*fold*panel.clothFold[1];
+              const projection=1-side*p.bias;
+              const compression=ly*(.5-r)*.44;
+              const across=side*breath*.043*r+side*compression+lx;
+              const rise=ly-breath*(.086-.025*z)+z*side*lx*.16;
+              // Match the coat's transform at the perimeter. Restrict the
+              // displacement on strongly foreshortened poses to avoid folds.
+              const rx=Math.min(.128,part.rx*.23),ry=Math.min(.158,part.ry*.29);
+              const du=rx*Math.tanh(across*projection/rx),dv=ry*Math.tanh(rise/ry);
+              depth=dome*(.42+.08*breath+.17*dv);
+              dx+=v.lagX*hem*.71+yaw*q.rib*.37+(x-p.sx)*breath*.025*q.rib;
+              dy+=v.lagY*hem+breath*.035*hem;
+              dx+=dome*(du*cc-dv*sc)+yaw*depth*.62;
+              dy+=dome*(du*sc+dv*cc)-v.lift*depth*.13;
               break;
             }
             case "hair":{
