@@ -261,7 +261,6 @@
       }
       const [bangX,bangY]=follow("fringe",head,-v.lift,25,22,.53);
       return {lagX,lagY,yaw,roll,shoulders,chest,surfaces,hair,bangX,bangY,breath,
-        gaze:Math.sin(rate*.89+p.id)*.012+yaw*.18,
         brow:(v.ParamAngleY||0)*.011+breath*.009};
     }
     return {reset,solve};
@@ -477,8 +476,8 @@
               // cover the pupil with a dark shape, even in the static pose.
               const line=v.joy?-.036+.24*u*u:v.fallen?.065-.21*u*u:.021;
               const lid=p.closed?0:(1-open)*((v.fallen||v.joy)?.84:.73)*(line-q.fy);
-              const gaze=p.closed||v.fallen?0:v.gaze-(v.aside||0)*.048;
-              dx+=w*(gaze*ca-lid*sa);dy+=w*(gaze*sa+lid*ca+(v.downcast||0));
+              // Keep the painted gaze relative to the face as the head moves.
+              dx-=w*lid*sa;dy+=w*(lid*ca+(v.downcast||0));
               break;
             }
             case "nose":dx+=turn*.19*w;dy-=nod*.17*w;break;

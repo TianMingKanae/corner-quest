@@ -160,3 +160,21 @@ test("each remastered skin keeps its own sharp, transparent portrait and matchin
     assert.equal(scope.window.CQClips[file][2],"M0,0H1024V1536H0Z",file);
   }
 });
+
+test("each character has both tilt directions and keeps that direction across reactions",()=>{
+  const scope={window:{}};
+  const src=fs.readFileSync(path.join(__dirname,"../docs/portrait-stage.js"),"utf8");
+  require("node:vm").runInNewContext(src.replace("root.CQPortraitStage=create;","root.readPose=landmarks;"),scope);
+  const slopes=W.leads.map(()=>new Set());
+  for(const i of W.goals.keys()){
+    const hero=W.idOf(i),file=W.artwork(i);
+    const [x,y,u,v]=scope.window.readPose(hero,file);
+    const angle=Math.atan2(v-y,u-x)*180/Math.PI*(W.reflected(i)?-1:1);
+    if(Math.abs(Math.round(angle))>6)slopes[hero].add(Math.sign(angle));
+    for(const mood of ["idle","loot","win","hurt","loss"]){
+      assert.equal(W.faceClass(i,mood).split(" ").includes("reflected"),W.reflected(i),file);
+    }
+    if(W.veils[hero]===i)assert.equal(W.reflected(i),W.reflected(W.indexOfLook(hero,W.tierOf(i))),file);
+  }
+  slopes.forEach((s,hero)=>assert.equal(s.size,2,W.leads[hero].file));
+});

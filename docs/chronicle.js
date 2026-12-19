@@ -162,7 +162,7 @@
     $("story-count").textContent=earned;
     $("story-total").textContent=unlocked(earned)+" / "+unlocked(36);
     faces.forEach((b,i)=>{
-      b.className="crew-face portrait-"+wardrobe.costume(i);
+      b.className="crew-face "+wardrobe.faceClass(wardrobe.costume(i));
       b.setAttribute("aria-pressed",String(i===id));
     });
     tabs.forEach((b,i)=>{

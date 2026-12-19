@@ -85,7 +85,7 @@ window.setupRooms=function({onChange,onExit,onLeave,notify,onLoot,onChat}){
     $("room-members").replaceChildren(...room.members.map(m=>{
       const li=document.createElement("li");li.textContent=m.name+(m.seat===room.seat?"（你）":"");
       const face=document.createElement("span");
-      face.className="portrait portrait-"+portraits[m.seat];face.setAttribute("aria-hidden","true");li.prepend(face);
+      face.className="portrait "+window.CQWardrobe.faceClass(portraits[m.seat]);face.setAttribute("aria-hidden","true");li.prepend(face);
       if(m.bot && m.strategy){
         const tag=document.createElement("b");tag.className="difficulty";
         tag.textContent=window.CQArt.level(m.strategy);li.append(tag);

@@ -427,7 +427,7 @@ html:is([lang=en],[lang=es]) .book-cover h1 {letter-spacing:.015em;font-size:cla
 #wardrobe #outfit-zoom {position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:14px;cursor:zoom-in;border:0;background:none;color:#fff;z-index:1}
 #wardrobe #outfit-zoom:focus-visible {outline-offset:-4px}
 #outfit-zoom svg {padding:7px;border:1px solid #ffe1a79c;background:#081831ba;box-sizing:content-box;border-radius:50%}
-#outfit-view {padding:0;border:1px solid #ffe3b4a6;border-radius:12px;color:white;background:#101932;max-width:96vw;max-height:94dvh;overflow:hidden}
+#outfit-view {width:fit-content;padding:0;border:1px solid #ffe3b4a6;border-radius:12px;color:white;background:#101932;max-width:96vw;max-height:94dvh;overflow:hidden}
 #outfit-view img {display:block;max-width:95vw;max-height:93dvh;object-fit:contain;cursor:zoom-out}
 #outfit-view button {position:absolute;right:10px;top:10px;width:36px;height:36px;border:1px solid #ead4b1aa;background:#14213ce0;color:white;border-radius:50%;cursor:pointer;font-size:23px}
 #outfit-view::backdrop {background:#050c20dc}
@@ -501,7 +501,7 @@ html:is([lang=en],[lang=es]) .book-cover h1 {letter-spacing:.015em;font-size:cla
 html #winner-dialog .winner-art {width:50px;height:50px;margin:0 auto 10px}
 @media(prefers-reduced-motion:no-preference){
   #expression-preview:not([hidden]) {animation:portrait-in .28s ease-out}
-  @keyframes portrait-in{from{opacity:.3;scale:.95}to{opacity:1;scale:1}}
+  @keyframes portrait-in{from{opacity:.3;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
 }
 @media(max-width:1050px){
   .scene-bar button {width:21px}
@@ -945,9 +945,9 @@ html #loot-notice .hurt {border-color:#fa917c;background:linear-gradient(120deg,
 :is(#play-screen,#room-members) .portrait.reaction:is(.hero-18,.hero-19),.crew-face.reaction:is(.hero-18,.hero-19){
   background-image:url(lantern-faces.webp);background-size:400% 200%
 }
-.panorama i.lantern{background:var(--scene) right 4% bottom/auto 99% no-repeat,var(--landscape) center/cover}
+.panorama i.lantern{background:var(--base-pose,var(--scene)) right 4% bottom/auto 99% no-repeat,var(--landscape) center/cover}
 #wardrobe #outfit-art.lantern,#chronicle #story-art.lantern{
-  background:var(--scene) center top/cover no-repeat,linear-gradient(135deg,#16244333,#73443c66),var(--landscape) center/cover
+  background:var(--base-pose,var(--scene)) center top/cover no-repeat,linear-gradient(135deg,#16244333,#73443c66),var(--landscape) center/cover
 }
 @media(max-width:700px){
   .panorama i.lantern{background-position:center bottom,center;background-size:auto 90%,cover}
@@ -1060,31 +1060,31 @@ html #loot-notice .hurt {border-color:#fa917c;background:linear-gradient(120deg,
 @media(max-width:760px){#story-roster{grid-template-columns:repeat(11,minmax(0,1fr))}}
 
 /* Shared moonlit collection and the four regatta specials. */
-.portrait-231{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:0%;--portrait-y:0%;--frame:#ffe1ad}
-.portrait-232{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:25%;--portrait-y:0%;--frame:#ffe1ad}
-.portrait-233{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:50%;--portrait-y:0%;--frame:#ffe1ad}
-.portrait-234{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:75%;--portrait-y:0%;--frame:#ffe1ad}
-.portrait-235{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:100%;--portrait-y:0%;--frame:#ffe1ad}
-.portrait-236{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:0%;--portrait-y:25%;--frame:#ffe1ad}
-.portrait-237{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:25%;--portrait-y:25%;--frame:#ffe1ad}
-.portrait-238{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:50%;--portrait-y:25%;--frame:#ffe1ad}
-.portrait-239{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:75%;--portrait-y:25%;--frame:#ffe1ad}
-.portrait-240{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:100%;--portrait-y:25%;--frame:#ffe1ad}
-.portrait-241{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:0%;--portrait-y:50%;--frame:#ffe1ad}
-.portrait-242{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:25%;--portrait-y:50%;--frame:#ffe1ad}
-.portrait-243{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:50%;--portrait-y:50%;--frame:#ffe1ad}
-.portrait-244{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:75%;--portrait-y:50%;--frame:#ffe1ad}
-.portrait-245{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:100%;--portrait-y:50%;--frame:#ffe1ad}
-.portrait-246{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:0%;--portrait-y:75%;--frame:#ffe1ad}
-.portrait-247{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:25%;--portrait-y:75%;--frame:#ffe1ad}
-.portrait-248{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:50%;--portrait-y:75%;--frame:#ffe1ad}
-.portrait-249{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:75%;--portrait-y:75%;--frame:#ffe1ad}
-.portrait-250{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:100%;--portrait-y:75%;--frame:#ffe1ad}
-.portrait-251{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:0%;--portrait-y:100%;--frame:#ffe1ad}
-.portrait-252{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:25%;--portrait-y:100%;--frame:#ffe1ad}
-.portrait-253{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:50%;--portrait-y:100%;--frame:#ffe1ad}
-.portrait-254{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:75%;--portrait-y:100%;--frame:#ffe1ad}
-.portrait-255{--faces:url(moonlit-faces.webp);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:100%;--portrait-y:100%;--frame:#ffe1ad}
+.portrait-231{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:0%;--portrait-y:0%;--frame:#ffe1ad}
+.portrait-232{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:25%;--portrait-y:0%;--frame:#ffe1ad}
+.portrait-233{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:50%;--portrait-y:0%;--frame:#ffe1ad}
+.portrait-234{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:75%;--portrait-y:0%;--frame:#ffe1ad}
+.portrait-235{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:100%;--portrait-y:0%;--frame:#ffe1ad}
+.portrait-236{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:0%;--portrait-y:25%;--frame:#ffe1ad}
+.portrait-237{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:25%;--portrait-y:25%;--frame:#ffe1ad}
+.portrait-238{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:50%;--portrait-y:25%;--frame:#ffe1ad}
+.portrait-239{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:75%;--portrait-y:25%;--frame:#ffe1ad}
+.portrait-240{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:100%;--portrait-y:25%;--frame:#ffe1ad}
+.portrait-241{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:0%;--portrait-y:50%;--frame:#ffe1ad}
+.portrait-242{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:25%;--portrait-y:50%;--frame:#ffe1ad}
+.portrait-243{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:50%;--portrait-y:50%;--frame:#ffe1ad}
+.portrait-244{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:75%;--portrait-y:50%;--frame:#ffe1ad}
+.portrait-245{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:100%;--portrait-y:50%;--frame:#ffe1ad}
+.portrait-246{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:0%;--portrait-y:75%;--frame:#ffe1ad}
+.portrait-247{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:25%;--portrait-y:75%;--frame:#ffe1ad}
+.portrait-248{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:50%;--portrait-y:75%;--frame:#ffe1ad}
+.portrait-249{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:75%;--portrait-y:75%;--frame:#ffe1ad}
+.portrait-250{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:100%;--portrait-y:75%;--frame:#ffe1ad}
+.portrait-251{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:0%;--portrait-y:100%;--frame:#ffe1ad}
+.portrait-252{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:25%;--portrait-y:100%;--frame:#ffe1ad}
+.portrait-253{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:50%;--portrait-y:100%;--frame:#ffe1ad}
+.portrait-254{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:75%;--portrait-y:100%;--frame:#ffe1ad}
+.portrait-255{--faces:url(moonlit-faces.webp?v=look1);--portrait-cols:500%;--portrait-rows:500%;--portrait-x:100%;--portrait-y:100%;--frame:#ffe1ad}
 .panorama i.moonlit{background-position:right 8% top,center;background-size:auto 133%,cover}
 #wardrobe #outfit-art.moonlit,#chronicle #story-art.moonlit{
   background-position:center top,center,center;
@@ -1126,18 +1126,18 @@ html #loot-notice .hurt {border-color:#fa917c;background:linear-gradient(120deg,
   :root:is([lang=en],[lang=es]) #wardrobe #outfit-roster button{font-size:10px}
 }
 
-.portrait-256{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:0%;--frame:#ffdfa9}
-.portrait-257{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:0%;--frame:#ffdfa9}
-.portrait-258{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:0%;--frame:#ffdfa9}
-.portrait-259{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:0%;--frame:#ffdfa9}
-.portrait-260{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:50%;--frame:#ffdfa9}
-.portrait-261{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:50%;--frame:#ffdfa9}
-.portrait-262{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:50%;--frame:#ffdfa9}
-.portrait-263{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:50%;--frame:#ffdfa9}
-.portrait-264{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:100%;--frame:#ffdfa9}
-.portrait-265{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:100%;--frame:#ffdfa9}
-.portrait-266{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:100%;--frame:#ffdfa9}
-.portrait-267{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:100%;--frame:#ffdfa9}
+.portrait-256{--faces:url(brinna-faces.webp?v=look1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:0%;--frame:#ffdfa9}
+.portrait-257{--faces:url(brinna-faces.webp?v=look1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:0%;--frame:#ffdfa9}
+.portrait-258{--faces:url(brinna-faces.webp?v=look1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:0%;--frame:#ffdfa9}
+.portrait-259{--faces:url(brinna-faces.webp?v=look1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:0%;--frame:#ffdfa9}
+.portrait-260{--faces:url(brinna-faces.webp?v=look1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:50%;--frame:#ffdfa9}
+.portrait-261{--faces:url(brinna-faces.webp?v=look1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:50%;--frame:#ffdfa9}
+.portrait-262{--faces:url(brinna-faces.webp?v=look1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:50%;--frame:#ffdfa9}
+.portrait-263{--faces:url(brinna-faces.webp?v=look1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:50%;--frame:#ffdfa9}
+.portrait-264{--faces:url(brinna-faces.webp?v=look1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:100%;--frame:#ffdfa9}
+.portrait-265{--faces:url(brinna-faces.webp?v=look1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:100%;--frame:#ffdfa9}
+.portrait-266{--faces:url(brinna-faces.webp?v=look1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:100%;--frame:#ffdfa9}
+.portrait-267{--faces:url(brinna-faces.webp?v=look1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:100%;--frame:#ffdfa9}
 .panorama i.lantern.brinna{background-position:right 6% top,center;background-size:auto 123%,cover}
 #wardrobe #outfit-art.brinna,#chronicle #story-art.brinna{
   background-position:center top,center,center;
@@ -1151,29 +1151,29 @@ html #loot-notice .hurt {border-color:#fa917c;background:linear-gradient(120deg,
 }
 
 /* The default cast uses transparent, individually framed portraits. */
-.portrait-0{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:0%}
-.portrait-1{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:16.66667%;--portrait-y:0%}
-.portrait-2{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:0%}
-.portrait-3{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:50%;--portrait-y:0%}
-.portrait-4{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:0%}
-.portrait-5{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:83.33333%;--portrait-y:0%}
-.portrait-6{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:0%}
-.portrait-7{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:50%}
-.portrait-56{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:16.66667%;--portrait-y:50%}
-.portrait-57{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:50%}
-.portrait-58{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:50%;--portrait-y:50%}
-.portrait-59{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:50%}
-.portrait-108{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:83.33333%;--portrait-y:50%}
-.portrait-109{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:50%}
-.portrait-110{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:100%}
-.portrait-111{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:16.66667%;--portrait-y:100%}
-.portrait-144{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:100%}
-.portrait-145{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:50%;--portrait-y:100%}
-.portrait-146{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:100%}
-.portrait-147{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:83.33333%;--portrait-y:100%}
-.portrait-220{--faces:url(voyage-faces.webp);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:100%}
+.portrait-0{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:0%}
+.portrait-1{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:16.66667%;--portrait-y:0%}
+.portrait-2{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:0%}
+.portrait-3{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:50%;--portrait-y:0%}
+.portrait-4{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:0%}
+.portrait-5{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:83.33333%;--portrait-y:0%}
+.portrait-6{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:0%}
+.portrait-7{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:50%}
+.portrait-56{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:16.66667%;--portrait-y:50%}
+.portrait-57{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:50%}
+.portrait-58{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:50%;--portrait-y:50%}
+.portrait-59{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:50%}
+.portrait-108{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:83.33333%;--portrait-y:50%}
+.portrait-109{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:50%}
+.portrait-110{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:100%}
+.portrait-111{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:16.66667%;--portrait-y:100%}
+.portrait-144{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:100%}
+.portrait-145{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:50%;--portrait-y:100%}
+.portrait-146{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:100%}
+.portrait-147{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:83.33333%;--portrait-y:100%}
+.portrait-220{--faces:url(voyage-faces.webp?v=look1);--portrait-cols:700%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:100%}
 .panorama i.voyage {
-  background:var(--scene) 89% top/auto 121% no-repeat,var(--landscape) center/cover no-repeat
+  background:var(--base-pose,var(--scene)) 89% top/auto 121% no-repeat,var(--landscape) center/cover no-repeat
 }
 #wardrobe #outfit-art.voyage,#chronicle #story-art.voyage {
   background-position:center top,center,center;
@@ -1193,213 +1193,233 @@ html #loot-notice .hurt {border-color:#fa917c;background:linear-gradient(120deg,
   display:block;width:100%;height:100%;object-fit:contain
 }
 /* Remastered wardrobe portraits keep the same permanent look IDs. */
-.portrait-8:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:0%}
-.portrait-9:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:0%}
-.portrait-10:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:0%}
-.portrait-11:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:0%}
-.portrait-12:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:0%}
-.portrait-13:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:0%}
-.portrait-14:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:0%}
-.portrait-15:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:0%}
-.portrait-16:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:0%}
-.portrait-17:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:0%}
-.portrait-18:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:5%}
-.portrait-19:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:5%}
-.portrait-20:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:5%}
-.portrait-21:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:5%}
-.portrait-22:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:5%}
-.portrait-23:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:5%}
-.portrait-24:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:5%}
-.portrait-25:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:5%}
-.portrait-26:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:5%}
-.portrait-27:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:5%}
-.portrait-28:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:10%}
-.portrait-29:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:10%}
-.portrait-30:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:10%}
-.portrait-31:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:10%}
-.portrait-32:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:10%}
-.portrait-33:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:10%}
-.portrait-34:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:10%}
-.portrait-35:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:10%}
-.portrait-36:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:10%}
-.portrait-37:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:10%}
-.portrait-38:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:15%}
-.portrait-39:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:15%}
-.portrait-40:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:15%}
-.portrait-41:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:15%}
-.portrait-42:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:15%}
-.portrait-43:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:15%}
-.portrait-44:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:15%}
-.portrait-45:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:15%}
-.portrait-46:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:15%}
-.portrait-47:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:15%}
-.portrait-48:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:20%}
-.portrait-49:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:20%}
-.portrait-50:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:20%}
-.portrait-51:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:20%}
-.portrait-52:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:20%}
-.portrait-53:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:20%}
-.portrait-54:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:20%}
-.portrait-55:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:20%}
-.portrait-60:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:20%}
-.portrait-61:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:20%}
-.portrait-62:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:25%}
-.portrait-63:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:25%}
-.portrait-64:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:25%}
-.portrait-65:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:25%}
-.portrait-66:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:25%}
-.portrait-67:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:25%}
-.portrait-68:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:25%}
-.portrait-69:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:25%}
-.portrait-70:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:25%}
-.portrait-71:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:25%}
-.portrait-72:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:30%}
-.portrait-73:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:30%}
-.portrait-74:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:30%}
-.portrait-75:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:30%}
-.portrait-76:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:30%}
-.portrait-77:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:30%}
-.portrait-78:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:30%}
-.portrait-79:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:30%}
-.portrait-80:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:30%}
-.portrait-81:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:30%}
-.portrait-82:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:35%}
-.portrait-83:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:35%}
-.portrait-84:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:35%}
-.portrait-85:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:35%}
-.portrait-86:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:35%}
-.portrait-87:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:35%}
-.portrait-88:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:35%}
-.portrait-89:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:35%}
-.portrait-90:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:35%}
-.portrait-91:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:35%}
-.portrait-92:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:40%}
-.portrait-93:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:40%}
-.portrait-94:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:40%}
-.portrait-95:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:40%}
-.portrait-96:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:40%}
-.portrait-97:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:40%}
-.portrait-98:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:40%}
-.portrait-99:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:40%}
-.portrait-100:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:40%}
-.portrait-101:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:40%}
-.portrait-102:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:45%}
-.portrait-103:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:45%}
-.portrait-104:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:45%}
-.portrait-105:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:45%}
-.portrait-106:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:45%}
-.portrait-107:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:45%}
-.portrait-112:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:45%}
-.portrait-113:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:45%}
-.portrait-114:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:45%}
-.portrait-115:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:45%}
-.portrait-116:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:50%}
-.portrait-117:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:50%}
-.portrait-118:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:50%}
-.portrait-119:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:50%}
-.portrait-120:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:50%}
-.portrait-121:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:50%}
-.portrait-122:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:50%}
-.portrait-123:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:50%}
-.portrait-124:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:50%}
-.portrait-125:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:50%}
-.portrait-126:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:55%}
-.portrait-127:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:55%}
-.portrait-128:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:55%}
-.portrait-129:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:55%}
-.portrait-130:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:55%}
-.portrait-131:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:55%}
-.portrait-132:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:55%}
-.portrait-133:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:55%}
-.portrait-134:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:55%}
-.portrait-135:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:55%}
-.portrait-136:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:60%}
-.portrait-137:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:60%}
-.portrait-138:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:60%}
-.portrait-139:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:60%}
-.portrait-140:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:60%}
-.portrait-141:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:60%}
-.portrait-142:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:60%}
-.portrait-143:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:60%}
-.portrait-148:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:60%}
-.portrait-149:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:60%}
-.portrait-150:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:65%}
-.portrait-151:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:65%}
-.portrait-152:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:65%}
-.portrait-153:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:65%}
-.portrait-154:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:65%}
-.portrait-155:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:65%}
-.portrait-156:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:65%}
-.portrait-157:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:65%}
-.portrait-158:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:65%}
-.portrait-159:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:65%}
-.portrait-160:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:70%}
-.portrait-161:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:70%}
-.portrait-162:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:70%}
-.portrait-163:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:70%}
-.portrait-164:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:70%}
-.portrait-165:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:70%}
-.portrait-166:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:70%}
-.portrait-167:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:70%}
-.portrait-168:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:70%}
-.portrait-169:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:70%}
-.portrait-170:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:75%}
-.portrait-171:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:75%}
-.portrait-172:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:75%}
-.portrait-173:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:75%}
-.portrait-174:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:75%}
-.portrait-175:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:75%}
-.portrait-176:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:75%}
-.portrait-177:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:75%}
-.portrait-178:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:75%}
-.portrait-179:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:75%}
-.portrait-180:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:80%}
-.portrait-181:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:80%}
-.portrait-182:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:80%}
-.portrait-183:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:80%}
-.portrait-184:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:80%}
-.portrait-185:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:80%}
-.portrait-186:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:80%}
-.portrait-187:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:80%}
-.portrait-188:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:80%}
-.portrait-189:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:80%}
-.portrait-190:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:85%}
-.portrait-191:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:85%}
-.portrait-192:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:85%}
-.portrait-193:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:85%}
-.portrait-194:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:85%}
-.portrait-195:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:85%}
-.portrait-196:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:85%}
-.portrait-197:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:85%}
-.portrait-198:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:85%}
-.portrait-199:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:85%}
-.portrait-200:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:90%}
-.portrait-201:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:90%}
-.portrait-202:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:90%}
-.portrait-203:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:90%}
-.portrait-204:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:90%}
-.portrait-205:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:90%}
-.portrait-206:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:90%}
-.portrait-207:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:90%}
-.portrait-208:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:90%}
-.portrait-209:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:90%}
-.portrait-210:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:95%}
-.portrait-211:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:95%}
-.portrait-212:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:95%}
-.portrait-213:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:95%}
-.portrait-214:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:95%}
-.portrait-215:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:95%}
-.portrait-216:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:95%}
-.portrait-217:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:95%}
-.portrait-218:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:95%}
-.portrait-219:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:95%}
-.portrait-221:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:100%}
-.portrait-222:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:100%}
-.portrait-223:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:100%}
-.portrait-224:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:100%}
-.portrait-225:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:100%}
-.portrait-226:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:100%}
-.portrait-227:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:100%}
-.portrait-228:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:100%}
-.portrait-229:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:100%}
-.portrait-230:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=seams1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:100%}
+.portrait-8:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:0%}
+.portrait-9:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:0%}
+.portrait-10:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:0%}
+.portrait-11:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:0%}
+.portrait-12:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:0%}
+.portrait-13:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:0%}
+.portrait-14:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:0%}
+.portrait-15:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:0%}
+.portrait-16:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:0%}
+.portrait-17:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:0%}
+.portrait-18:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:5%}
+.portrait-19:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:5%}
+.portrait-20:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:5%}
+.portrait-21:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:5%}
+.portrait-22:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:5%}
+.portrait-23:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:5%}
+.portrait-24:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:5%}
+.portrait-25:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:5%}
+.portrait-26:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:5%}
+.portrait-27:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:5%}
+.portrait-28:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:10%}
+.portrait-29:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:10%}
+.portrait-30:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:10%}
+.portrait-31:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:10%}
+.portrait-32:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:10%}
+.portrait-33:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:10%}
+.portrait-34:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:10%}
+.portrait-35:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:10%}
+.portrait-36:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:10%}
+.portrait-37:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:10%}
+.portrait-38:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:15%}
+.portrait-39:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:15%}
+.portrait-40:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:15%}
+.portrait-41:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:15%}
+.portrait-42:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:15%}
+.portrait-43:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:15%}
+.portrait-44:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:15%}
+.portrait-45:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:15%}
+.portrait-46:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:15%}
+.portrait-47:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:15%}
+.portrait-48:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:20%}
+.portrait-49:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:20%}
+.portrait-50:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:20%}
+.portrait-51:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:20%}
+.portrait-52:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:20%}
+.portrait-53:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:20%}
+.portrait-54:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:20%}
+.portrait-55:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:20%}
+.portrait-60:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:20%}
+.portrait-61:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:20%}
+.portrait-62:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:25%}
+.portrait-63:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:25%}
+.portrait-64:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:25%}
+.portrait-65:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:25%}
+.portrait-66:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:25%}
+.portrait-67:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:25%}
+.portrait-68:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:25%}
+.portrait-69:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:25%}
+.portrait-70:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:25%}
+.portrait-71:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:25%}
+.portrait-72:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:30%}
+.portrait-73:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:30%}
+.portrait-74:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:30%}
+.portrait-75:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:30%}
+.portrait-76:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:30%}
+.portrait-77:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:30%}
+.portrait-78:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:30%}
+.portrait-79:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:30%}
+.portrait-80:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:30%}
+.portrait-81:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:30%}
+.portrait-82:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:35%}
+.portrait-83:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:35%}
+.portrait-84:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:35%}
+.portrait-85:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:35%}
+.portrait-86:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:35%}
+.portrait-87:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:35%}
+.portrait-88:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:35%}
+.portrait-89:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:35%}
+.portrait-90:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:35%}
+.portrait-91:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:35%}
+.portrait-92:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:40%}
+.portrait-93:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:40%}
+.portrait-94:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:40%}
+.portrait-95:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:40%}
+.portrait-96:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:40%}
+.portrait-97:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:40%}
+.portrait-98:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:40%}
+.portrait-99:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:40%}
+.portrait-100:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:40%}
+.portrait-101:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:40%}
+.portrait-102:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:45%}
+.portrait-103:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:45%}
+.portrait-104:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:45%}
+.portrait-105:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:45%}
+.portrait-106:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:45%}
+.portrait-107:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:45%}
+.portrait-112:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:45%}
+.portrait-113:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:45%}
+.portrait-114:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:45%}
+.portrait-115:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:45%}
+.portrait-116:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:50%}
+.portrait-117:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:50%}
+.portrait-118:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:50%}
+.portrait-119:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:50%}
+.portrait-120:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:50%}
+.portrait-121:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:50%}
+.portrait-122:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:50%}
+.portrait-123:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:50%}
+.portrait-124:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:50%}
+.portrait-125:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:50%}
+.portrait-126:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:55%}
+.portrait-127:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:55%}
+.portrait-128:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:55%}
+.portrait-129:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:55%}
+.portrait-130:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:55%}
+.portrait-131:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:55%}
+.portrait-132:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:55%}
+.portrait-133:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:55%}
+.portrait-134:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:55%}
+.portrait-135:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:55%}
+.portrait-136:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:60%}
+.portrait-137:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:60%}
+.portrait-138:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:60%}
+.portrait-139:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:60%}
+.portrait-140:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:60%}
+.portrait-141:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:60%}
+.portrait-142:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:60%}
+.portrait-143:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:60%}
+.portrait-148:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:60%}
+.portrait-149:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:60%}
+.portrait-150:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:65%}
+.portrait-151:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:65%}
+.portrait-152:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:65%}
+.portrait-153:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:65%}
+.portrait-154:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:65%}
+.portrait-155:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:65%}
+.portrait-156:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:65%}
+.portrait-157:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:65%}
+.portrait-158:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:65%}
+.portrait-159:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:65%}
+.portrait-160:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:70%}
+.portrait-161:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:70%}
+.portrait-162:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:70%}
+.portrait-163:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:70%}
+.portrait-164:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:70%}
+.portrait-165:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:70%}
+.portrait-166:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:70%}
+.portrait-167:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:70%}
+.portrait-168:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:70%}
+.portrait-169:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:70%}
+.portrait-170:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:75%}
+.portrait-171:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:75%}
+.portrait-172:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:75%}
+.portrait-173:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:75%}
+.portrait-174:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:75%}
+.portrait-175:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:75%}
+.portrait-176:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:75%}
+.portrait-177:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:75%}
+.portrait-178:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:75%}
+.portrait-179:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:75%}
+.portrait-180:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:80%}
+.portrait-181:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:80%}
+.portrait-182:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:80%}
+.portrait-183:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:80%}
+.portrait-184:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:80%}
+.portrait-185:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:80%}
+.portrait-186:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:80%}
+.portrait-187:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:80%}
+.portrait-188:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:80%}
+.portrait-189:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:80%}
+.portrait-190:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:85%}
+.portrait-191:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:85%}
+.portrait-192:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:85%}
+.portrait-193:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:85%}
+.portrait-194:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:85%}
+.portrait-195:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:85%}
+.portrait-196:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:85%}
+.portrait-197:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:85%}
+.portrait-198:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:85%}
+.portrait-199:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:85%}
+.portrait-200:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:90%}
+.portrait-201:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:90%}
+.portrait-202:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:90%}
+.portrait-203:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:90%}
+.portrait-204:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:90%}
+.portrait-205:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:90%}
+.portrait-206:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:90%}
+.portrait-207:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:90%}
+.portrait-208:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:90%}
+.portrait-209:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:90%}
+.portrait-210:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:95%}
+.portrait-211:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:95%}
+.portrait-212:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:95%}
+.portrait-213:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:95%}
+.portrait-214:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:95%}
+.portrait-215:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:95%}
+.portrait-216:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:95%}
+.portrait-217:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:95%}
+.portrait-218:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:95%}
+.portrait-219:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:95%}
+.portrait-221:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:0%;--portrait-y:100%}
+.portrait-222:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:11.111111%;--portrait-y:100%}
+.portrait-223:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:22.222222%;--portrait-y:100%}
+.portrait-224:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:33.333333%;--portrait-y:100%}
+.portrait-225:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:44.444444%;--portrait-y:100%}
+.portrait-226:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:55.555556%;--portrait-y:100%}
+.portrait-227:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:66.666667%;--portrait-y:100%}
+.portrait-228:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:77.777778%;--portrait-y:100%}
+.portrait-229:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:88.888889%;--portrait-y:100%}
+.portrait-230:is(.crew-face,.portrait){--faces:url(costume-faces.webp?v=look1);--portrait-cols:1000%;--portrait-rows:2100%;--portrait-x:100%;--portrait-y:100%}
+
+/* Only the cutout changes direction. Keep the scenery, gradients and type in place. */
+.crew-face.reflected,.portrait.reflected,#outfit-view img.reflected {scale:-1 1}
+.lantern.reflected {--base-pose:none;isolation:isolate}
+.panorama i.lantern.reflected::before,
+#outfit-art.lantern.reflected::before,#story-art.lantern.reflected::after {
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background-image:var(--scene);background-size:inherit;background-repeat:no-repeat;
+  background-position:center top;scale:-1 1
+}
+.panorama i.voyage.reflected::before {background-position:11% top}
+.panorama i.moonlit.reflected::before {background-position:8% top}
+.panorama i.brinna.reflected::before {background-position:6% top}
+@media(max-width:760px){
+  .panorama i.lantern.reflected::before {background-position:center top}
+  #wardrobe #outfit-art.voyage.reflected::before {background-position:2% top}
+  #wardrobe #outfit-art.moonlit.reflected::before {background-position:8% top}
+  #wardrobe #outfit-art.brinna.reflected::before {background-position:3% top}
+  #chronicle #story-art.voyage.reflected::after {background-position:12% top}
+}

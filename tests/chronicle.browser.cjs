@@ -15,6 +15,16 @@ async function check(){
       page.setDefaultTimeout(5500);
       await page.goto("http://127.0.0.1:"+server.address().port);
       await page.click("#wardrobe-open");
+      await page.click("#outfit-zoom");
+      const full=page.locator("#outfit-view img");
+      await full.evaluate(img=>img.decode());
+      assert.ok(await full.evaluate(img=>{
+        const dialog=img.closest("dialog");
+        const preview=document.querySelector("#outfit-art");
+        return dialog.scrollWidth<=dialog.clientWidth+1 && dialog.scrollHeight<=dialog.clientHeight+1 &&
+          getComputedStyle(img).scale.startsWith("-1")===preview.classList.contains("reflected");
+      }),"Full portrait fits and faces the same way as its preview");
+      await page.keyboard.press("Escape");
       assert.equal(await page.locator("[data-style-filter]").count(),2);
       await page.click('[data-style-filter="men"]');
       assert.equal(await page.locator("#outfit-roster button:visible").count(),3);

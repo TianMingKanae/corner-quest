@@ -34,6 +34,7 @@ async function check(){
         for(let id=0;id<268;id++){
           sample.className="portrait "+window.CQWardrobe.faceClass(id);
           const style=getComputedStyle(sample);
+          if(style.scale.startsWith("-1")!==window.CQWardrobe.reflected(id))throw Error("Board direction "+id);
           const url=style.backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
           if(!url)throw Error("Missing board portrait "+id);
           if(!files.has(url)){

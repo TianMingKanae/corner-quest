@@ -68,15 +68,13 @@
       const [raise,slope,squint,smile]=e||[0,0,0,0];
       values.ParamEyeLOpen*=1-intensity*squint;
       values.ParamEyeROpen=values.ParamEyeLOpen*(1-(tender?.14:0)*intensity);
-      // Pip tries to keep a straight face. The proud look is followed
-      // by a delayed glance away; the eye movement leads the head turn.
+      // Pip hides a proud smile with a small nod, keeping eye contact.
       const pulse=(begin,end)=>elapsed>begin&&elapsed<end?Math.sin(Math.PI*(elapsed-begin)/(end-begin))**2:0;
       const bashful=!injured&&model.scout&&["start","intro","loot","heal","win","weapon"].includes(cueName);
       const pride=bashful?pulse(0,.77):0,aside=bashful?pulse(.41,1.94):0;
       const blush=bashful?pulse(.45,2.45):0;
       if(bashful){
         values.ParamAngleZ=(values.ParamAngleZ||0)-2.6*pride+3.2*aside;
-        values.ParamAngleX=(values.ParamAngleX||0)-4.3*aside;
         values.ParamAngleY=(values.ParamAngleY||0)+2.3*pride-1.7*aside;
         values.ParamEyeLOpen*=1-.3*pulse(.60,.92);
         values.ParamEyeROpen*=1-.25*pulse(.62,.94);
