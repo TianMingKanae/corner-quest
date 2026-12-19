@@ -448,18 +448,6 @@
       shade.addColorStop(0,"#211936");shade.addColorStop(1,"#30245100");
       ctx.fillStyle=shade;ctx.globalAlpha=fell?.43:low?.26:.065+.085*impact;
       ctx.fillRect(-1.25,-1.25,2.5,2.5);
-      if(fell&&!model.closed){
-        // Close the painted iris with a tapered eyelash. The eye mesh
-        // compresses the middle of this arc on the closed lid.
-        for(const side of [-1,1]){
-          ctx.save();ctx.translate(side*.5,.022);ctx.scale(side,1);
-          ctx.globalAlpha=.97;ctx.fillStyle="#352437";
-          ctx.beginPath();ctx.moveTo(-.26,.018);
-          ctx.bezierCurveTo(-.15,-.086,.079,-.082,.294,-.098);
-          ctx.bezierCurveTo(.156,.136,-.12,.163,-.26,.018);
-          ctx.fill();ctx.restore();
-        }
-      }
       ctx.restore();
       glisten({sorrow:(model.soft?1:.68)*(fell?.94:low?.86:.33+.6*impact),
         tearTravel:fell||low?1:.4+.35*impact});
@@ -538,14 +526,14 @@
     }
     function present(now,dirty,prepared){
       if(!pivot||!awake||!canvas.width||!canvas.height)return;
-      let image=layer;
+      let image=layer,pose=prepared;
       output.clearRect(0,0,canvas.width,canvas.height);
       if((prepared||!reduced.matches)&&rig&&canvas.isConnected){
         if(mesh===undefined){
           try{mesh=root.CQMotion.createMesh()}catch{mesh=null}
           canvas.dataset.motion=mesh?"motion3":"canvas2d";
         }
-        const pose=prepared||motion.pose(now,hero,blink,volume,cloth,support,model,health,impactAt(now));
+        pose??=motion.pose(now,hero,blink,volume,cloth,support,model,health,impactAt(now));
         if(mesh)image=mesh(layer,pivot,pose,dirty);
         if(image===layer&&pose.chest){
           mesh=root.CQMotion.software();
@@ -554,6 +542,18 @@
         }
       }
       output.drawImage(image,0,0,canvas.width,canvas.height);
+      if(pose?.lids){
+        output.save();
+        output.lineCap=output.lineJoin="round";
+        output.strokeStyle="#392436";
+        output.lineWidth=pivot.d*.034;
+        for(const points of pose.lids){
+          output.beginPath();
+          points.forEach(([x,y],i)=>output[i?"lineTo":"moveTo"](x*canvas.width,y*canvas.height));
+          output.stroke();
+        }
+        output.restore();
+      }
     }
     let blinkStart=-Infinity;
     function tick(now){

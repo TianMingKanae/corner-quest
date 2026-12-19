@@ -88,6 +88,7 @@
       if(injured){
         const strain=fallen?1:Math.max(condition==="low"?.72:.32,impact);
         const open=fallen?0:1-strain*(model.soft?.44:.59);
+        base.fallen=fallen;
         base.ParamEyeLOpen=Math.min(values.ParamEyeLOpen,open);
         base.ParamEyeROpen=Math.min(values.ParamEyeROpen,open*(1-.11*strain));
         base.ParamAngleY=(values.ParamAngleY||0)-(fallen?10:3*strain);
@@ -104,6 +105,18 @@
       return {...base,...dynamics.solve(now,base,model,cloth,support)};
     }
     return {pose,react,reset,speak(){phrase=performance.now()}};
+  }
+
+  // Export just the centre row of the two *closed* lids in screen space.
+  // A fine antialiased lash follows the projected vertices, never the iris.
+  function lids(layers,width,height){
+    return layers.filter(l=>l.kind==="eye").map(({cols,rows,xyz})=>{
+      const row=Math.floor(rows/2)*(cols+1);
+      return Array.from({length:10},(_,n)=>{
+        const j=(row+Math.floor(cols/2)+n-4)*3;
+        return [xyz[j]/width,xyz[j+1]/height];
+      });
+    });
   }
 
   // Project the articulated mesh into the actual portrait frame. Each
@@ -191,6 +204,7 @@
       if(dirty||rebuild)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
       gl.clear(gl.COLOR_BUFFER_BIT);
       const layers=mesh.skin(v);
+      if(v.fallen)v.lids=lids(layers,view.width,view.height);
       for(let i=0;i<batch.length;i++)if(!v.solo||v.solo.has(layers[i].name))batch[i].draw();
       return view;
     };
@@ -217,7 +231,9 @@
       }
       const out=frame.data;
       out.fill(0);
-      for(const {uv,indices,xyz:pos,alpha,name} of mesh.skin(v)){
+      const layers=mesh.skin(v);
+      if(v.fallen)v.lids=lids(layers,w,h);
+      for(const {uv,indices,xyz:pos,alpha,name} of layers){
         if(v.solo&&!v.solo.has(name))continue;
         for(let j=0;j<indices.length;j+=3){
         const a=indices[j],b=indices[j+1],c=indices[j+2];

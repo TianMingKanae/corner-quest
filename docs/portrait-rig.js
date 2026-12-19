@@ -392,8 +392,11 @@
             }
             case "eye":{
               const open=side===1?(v.ParamEyeROpen??v.ParamEyeLOpen):v.ParamEyeLOpen;
-              const lid=p.closed?0:(1-open)*.73*(.021-q.fy);
-              const gaze=p.closed?0:v.gaze-(v.aside||0)*.048;
+              // Bring the two painted lids together on a shallow arc. Do not
+              // cover the pupil with a dark shape, even in the static pose.
+              const line=v.fallen?.05-.18*u*u:.021;
+              const lid=p.closed&&!v.fallen?0:(1-open)*(v.fallen?.84:.73)*(line-q.fy);
+              const gaze=p.closed||v.fallen?0:v.gaze-(v.aside||0)*.048;
               dx+=w*(gaze*ca-lid*sa);dy+=w*(gaze*sa+lid*ca+(v.downcast||0));
               break;
             }

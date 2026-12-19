@@ -109,7 +109,7 @@ test("every look has a continuous pose with local face controls and no flipped t
     for(const sign of [-1,1]){
       const v={...idle,ParamBodyAngleX:7*sign,ParamBodyAngleZ:2*sign,ParamAngleZ:3*sign,
         ParamAngleX:5*sign,ParamAngleY:3*sign,shift:.091*sign,lift:.09*sign,ParamEyeLOpen:0,
-        ParamMouthOpenY:1,raise:.022*sign,slope:.03*sign,smile:.03*sign};
+        fallen:sign===1,downcast:sign===1?.024:0,ParamMouthOpenY:1,raise:.022*sign,slope:.03*sign,smile:.03*sign};
       const pose={...v,...body.solve(sign<0?34:110,v,model,.71,.58)};
       if(model.w&&!model.scout){
         assert.notDeepEqual(pose.chest[0].lower,pose.chest[0].top);

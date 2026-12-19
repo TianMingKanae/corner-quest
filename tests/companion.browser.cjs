@@ -176,6 +176,31 @@ async function check(){
         reset:panel.dataset.condition==="idle"&&read()===idle};
     });
     assert.deepEqual(health,{distinct:4,staysLow:true,recovered:true,repeatsLoss:true,stillDown:true,rejoined:true,reset:true});
+    // The reduced-motion path must still close both eye meshes. An iris
+    // painted over an open eye can otherwise pass a whole-canvas comparison.
+    const closed=await p.evaluate(async()=>{
+      const original=CQMotion.createMesh;
+      const canvas=document.createElement("canvas");
+      canvas.style.cssText="position:fixed;top:0;left:0;width:250px;height:260px";
+      document.body.append(canvas);
+      const rows=[];
+      CQMotion.createMesh=()=>{
+        const render=CQMotion.software();
+        return (art,rig,v,dirty)=>{
+          const out=render(art,rig,v,dirty);
+          rows.push([v.ParamEyeLOpen,v.ParamEyeROpen,v.lids?.length]);
+          return out;
+        };
+      };
+      const stage=CQPortraitStage(canvas);
+      try{
+        stage.set(0,0,"loss");
+        await new Promise(requestAnimationFrame);
+        stage.rest();
+        return rows.at(-1);
+      }finally{stage.hide();canvas.remove();CQMotion.createMesh=original}
+    });
+    assert.deepEqual(closed,[0,0,2]);
     await p.emulateMedia({reducedMotion:"no-preference"});
     const decoded=await p.evaluate(async()=>{
       const ctx=CQSound.voiceBus().context;
