@@ -640,7 +640,7 @@ html #winner-dialog .winner-art {width:50px;height:50px;margin:0 auto 10px}
 #cycle-scene{order:10}
 #cast-total {font:600 12px system-ui;color:#ffdb92}
 #wardrobe .outfit-body {gap:9px}
-#outfit-roster {grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+#outfit-roster {grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
 #wardrobe #outfit-roster button{font-size:11px;letter-spacing:0;padding:3px 2px;gap:3px}
 #outfit-roster small {font-size:9px;padding:0 2px}
 #wardrobe #outfit-roster button span{line-height:1.25}
@@ -1060,7 +1060,7 @@ html #loot-notice .hurt {border-color:#fa917c;background:linear-gradient(120deg,
 .hero-19{--hurt-x:100.000000%;--hurt-y:80%}
 .hero-20{--hurt-x:0.000000%;--hurt-y:100%}
 #wardrobe .crew-face.reaction.mood-hurt:not(.veiled){background:#262d4d url(atelier-hurt.webp?v=campus) var(--hurt-x) var(--hurt-y)/400% 600% no-repeat}
-#story-roster{grid-template-columns:repeat(21,minmax(0,1fr))}
+#story-roster{grid-template-columns:repeat(22,minmax(0,1fr))}
 @media(max-width:760px){#story-roster{grid-template-columns:repeat(11,minmax(0,1fr))}}
 
 /* Shared moonlit collection and the four regatta specials. */
@@ -1128,4 +1128,28 @@ html #loot-notice .hurt {border-color:#fa917c;background:linear-gradient(120deg,
   #wardrobe #outfit-art.moonlit{background-size:auto min(105%,76vw),cover,cover}
   :root:is([lang=en],[lang=es]) #wardrobe #outfit-roster{grid-template-columns:repeat(6,minmax(0,1fr))}
   :root:is([lang=en],[lang=es]) #wardrobe #outfit-roster button{font-size:10px}
+}
+
+.portrait-256{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:0%;--frame:#ffdfa9}
+.portrait-257{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:0%;--frame:#ffdfa9}
+.portrait-258{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:0%;--frame:#ffdfa9}
+.portrait-259{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:0%;--frame:#ffdfa9}
+.portrait-260{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:50%;--frame:#ffdfa9}
+.portrait-261{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:50%;--frame:#ffdfa9}
+.portrait-262{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:50%;--frame:#ffdfa9}
+.portrait-263{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:50%;--frame:#ffdfa9}
+.portrait-264{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:100%;--frame:#ffdfa9}
+.portrait-265{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:100%;--frame:#ffdfa9}
+.portrait-266{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:100%;--frame:#ffdfa9}
+.portrait-267{--faces:url(brinna-faces.webp);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:100%;--frame:#ffdfa9}
+.panorama i.lantern.brinna{background-position:right 6% top,center;background-size:auto 123%,cover}
+#wardrobe #outfit-art.brinna,#chronicle #story-art.brinna{
+  background-position:center top,center,center;
+  background-size:auto calc(100% - 88px),cover,cover
+}
+#chronicle #story-art.brinna{background-size:contain,cover,cover}
+@media(max-width:760px){
+  .panorama i.lantern.brinna{background-position:center top,center;background-size:auto 110%,cover}
+  #wardrobe #outfit-art.brinna{background-position:right 3% top,center,center;background-size:auto min(100%,72vw),cover,cover}
+  #outfit-roster{grid-template-columns:repeat(7,minmax(0,1fr))}
 }

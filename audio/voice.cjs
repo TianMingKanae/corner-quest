@@ -26,7 +26,8 @@ const cast=[
   ["marlene","jf_alpha","af_river",.48,.92,.975],
   ["shion","jf_tebukuro","bf_lily",.35,.962,.96],
   ["kohaku","jf_gongitsune","af_bella",.38,1.105,1.025],
-  ["pip","jf_nezumi","af_heart",.27,1.08,1.061]
+  ["pip","jf_nezumi","af_heart",.27,1.08,1.061],
+  ["brinna","jf_alpha","af_kore",.29,1.07,1.036]
 ];
 const rate=24000,cache=path.join(dir,"voice-cache");
 fs.mkdirSync(cache,{recursive:true});
@@ -39,7 +40,9 @@ function speaker(id,length){
   return samples.get(id).subarray(length*256,(length+1)*256);
 }
 async function build(){
-  const phrases=cast.flatMap((_,i)=>[["intro"+i,i,lines.start[i][ja]],
+  const selected=process.argv[2]?.startsWith("--actor=")?process.argv[2].slice(8):null;
+  if(selected&&!cast.some(c=>c[0]===selected))throw Error("Unknown actor");
+  const phrases=cast.flatMap(([name],i)=>selected&&selected!==name?[]:[["intro"+i,i,lines.start[i][ja]],
     ...Object.entries(lines.cues[i]).map(([key,l])=>[key+i,i,l[ja]])]);
   // Avoid ambiguous kanji readings for interjections, counters and names.
   const reading=text=>text.replace("風に","かぜに").replace("痛っ","いたっ")
@@ -54,11 +57,11 @@ async function build(){
     "import sys,json;from misaki.ja import JAG2P;g=JAG2P();print(json.dumps([g(t) for t in json.load(sys.stdin)]))"],
     {input:JSON.stringify(phrases.map(p=>reading(p[2]))),env:{...process.env,PYTHONUTF8:"1"}})).map(p=>p.replaceAll("β","w"));
   let model;
-  const cues={};
+  let cues={};
   for(const [voice,[name,a,b,mix,tempo,pitch]] of cast.entries()){
     const clips=[];
     let offset=0;
-    if(process.argv[2]&&voice%3!==Number(process.argv[2]))continue;
+    if(selected?name!==selected:process.argv[2]&&voice%3!==Number(process.argv[2]))continue;
     for(const [i,[key,owner,text]] of phrases.entries()){
       if(owner!==voice)continue;
       const signature=require("node:crypto").createHash("sha256").update(JSON.stringify([cast[voice],ipa[i]])).digest("hex");
@@ -99,6 +102,11 @@ async function build(){
     }
     execFileSync(process.env.FFMPEG||"ffmpeg",["-v","error","-y","-f","f32le","-ar",String(rate),"-ac","1","-i","pipe:0","-b:a","64k","docs/cq-voice-"+name+".mp3"],{input:Buffer.concat(clips)});
   }
-  if(!process.argv[2])fs.writeFileSync("docs/voice-cues.js","window.CQVoiceCues="+JSON.stringify(cues)+";\n");
+  if(selected){
+    const window={};
+    require("node:vm").runInNewContext(fs.readFileSync("docs/voice-cues.js","utf8"),{window});
+    cues={...window.CQVoiceCues,...cues};
+  }
+  if(!process.argv[2]||selected)fs.writeFileSync("docs/voice-cues.js","window.CQVoiceCues="+JSON.stringify(cues)+";\n");
 }
 build().catch(e=>{console.error(e);process.exitCode=1});

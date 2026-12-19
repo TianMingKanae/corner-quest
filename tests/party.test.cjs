@@ -125,10 +125,10 @@ test("outfit updates keep seat identity, turn, health and inventory unchanged",(
   assert.equal(run(code,"look",{look:145},guest.token).game.players[1].look,145);
   assert.equal(run(code,"look",{look:157},guest.token).game.players[1].look,157);
   assert.equal(run(code,"look",{look:230},guest.token).game.players[1].look,230);
-  for(const look of [231,251,252,255]){
+  for(const look of [231,251,252,255,256,267]){
     assert.equal(run(code,"look",{look},guest.token).game.players[1].look,look);
   }
-  assert.equal(run(code,"look",{look:256},guest.token).game.players[1].look,null);
+  assert.equal(run(code,"look",{look:268},guest.token).game.players[1].look,null);
 });
 
 test("old live rooms finish in full fog, with the same outcome for both seats and spectators",()=>{

@@ -24,7 +24,8 @@
     {file:"marlene",name:"瑪蓮",role:"燈塔守望長",region:"暮光群島",style:"women"},
     {file:"shion",name:"紫苑",role:"檔案魔導士",region:"星墨書庫",style:"women"},
     {file:"kohaku",name:"琥珀",role:"飛行信使",region:"赤帆驛站",style:"women"},
-    {file:"pip",name:"皮皮",role:"游泳社製圖員",region:"蒲公英大學",style:"women"}
+    {file:"pip",name:"皮皮",role:"游泳社製圖員",region:"蒲公英大學",style:"women"},
+    {file:"brinna",name:"布琳娜",role:"矮人鎖匠",region:"晶礦城",style:"women"}
   ];
   const tiers=[
     {file:"voyage",name:"冒險裝",goals:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
@@ -93,11 +94,16 @@
   register(0,21,10,11);  // 231..251, one moonlit look per hero
   register(8,10,11,12);  // 252..253
   register(17,19,11,12); // 254..255
+  [0,2,5,1,10,13,17,21,25,31,39].forEach((goal,i)=>tiers[i].goals[21]=goal);
+  tiers[10].titles[21]="翠晶星幕";
+  register(21,22,0,11);  // 256..266
+  registerVeils(21,22);  // 267
   const scout=["見習探險服","青蛙雨衣","泳隊訓練服","烘焙圍裙","兔耳連帽衫","雲朵睡衣","觀星斗篷","沙漠探險服","星空洋裝","向日葵浴衣"];
   const coveredLook=look=>looks[look]?.plain!=null;
   const unveiled=look=>looks[look]?.plain??look;
   function tierName(id,tier){
     if(tiers[tier].titles)return tiers[tier].name;
+    if(id===21)return ["鎖匠旅裝","地圖尋路","競泳連身泳裝","晶礦工坊","雪兔信差","雲朵睡衣","霜晶斗篷","砂海旅裝","紅寶石晚宴","藤花浴衣"][tier];
     if(id===20)return scout[tier];
     if(id>=16 && tier===1)return ["黃銅巡禮","海風船長","百合行旅","白帆儀仗"][id-16];
     if(id===12 && tier===2)return "夏日競泳";
@@ -120,6 +126,7 @@
   const artUrl=file=>file+(file.startsWith("pip-")?"?v=campus":file==="claire-voyage.webp"?"?v=cel2":"?v=cel1");
   function artwork(index){
     const tier=tiers[tierOf(index)];
+    if(idOf(index)===21)return "brinna-"+(coveredLook(index)?"scarf":["voyage","breeze","dive","smith","rabbit","sleep","winter","sand","gala","festival","silk"][tierOf(index)])+".webp";
     if(idOf(index)===20&&!tier.titles)return "pip-"+(coveredLook(index)?"scarf":["voyage","rain","camp","bakery","hoodie","cloud","stargazer","desert","stars","festival"][tierOf(index)])+".webp";
     return leads[idOf(index)].file+"-"+(coveredLook(index)?"veil":tier.file)+".webp";
   }
@@ -148,6 +155,7 @@
   function faceClass(look,type="idle"){
     if(!valid(look))return "portrait-0";
     if(coveredLook(look)&&idOf(look)>=16)return "portrait-"+look+" veiled";
+    if(idOf(look)===21)return "portrait-"+({loot:260,hurt:262,win:264,loss:265}[type]??look);
     if(idOf(look)===20&&type!=="hurt")return "portrait-"+(type==="idle"?look:({loot:229,win:225,loss:226})[type]??look);
     return "portrait-"+look+(coveredLook(look)?" veiled":"")+(type==="idle"?"":" reaction hero-"+idOf(look)+" mood-"+type);
   }
@@ -162,6 +170,7 @@
     lines[18]=["這一頁，交給你。","夾在書裡正合適。","啊，紙割到手了。","把你的名字寫在這裡吧。","這一頁，先折起來。"];
     lines[19]=["飛行郵班，今天也準時！","寄件人是誰呀？","哎呀，亂流！","最後一封也送到了！","抱歉，今天得迫降了。"];
     lines[20]=["才不是特地畫給你的。","才、才沒有很高興啦！","不用扶我……等我一下就好。","哼，這點程度當然難不倒我！","再比一次，這次不算！"];
+    lines[21]=["三百年的手藝。要計時嗎？","咔噠！比你快吧？","痛！可別刮到我的鑰匙。","哼，說好輸的人請客喔。","再來！剛才只是暖身。"];
     line.hidden=!lines[idOf(selected)];
     line.textContent=lines[idOf(selected)]?.[moods.indexOf(mood)]||"";
     const zoom=$("expression-preview");
@@ -227,6 +236,7 @@
     node.dataset.artwork=file;
     node.classList.toggle("fashion",tier>=3&&index<146);
     node.classList.toggle("lantern",index>=146);
+    node.classList.toggle("brinna",idOf(index)===21);
     node.classList.toggle("moonlit",!!tiers[tier].titles);
     node.style.setProperty("--scene","url("+artUrl(file)+")");
     node.style.setProperty("--landscape","url("+artUrl(index>=146?(idOf(index)%2?"skylands.webp":"aurora.webp"):lead.file+"-voyage.webp")+")");
@@ -290,7 +300,7 @@
     const covered=coveredLook(selected);
     $("veil-toggle").hidden=tiers[tier].file!=="dance";
     $("veil-toggle").setAttribute("aria-pressed",String(covered));
-    $("veil-toggle").querySelector("span").textContent=id===20?(covered?"放下圍巾":"拉起圍巾"):covered?"摘面紗":"戴面紗";
+    $("veil-toggle").querySelector("span").textContent=(id===20 || id===21)?(covered?"放下圍巾":"拉起圍巾"):covered?"摘面紗":"戴面紗";
     preview(mood);
     filters.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.styleFilter===filter)));
     badges.forEach((b,i)=>{

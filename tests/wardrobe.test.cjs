@@ -12,7 +12,7 @@ test("saved looks retain character and tier through both roster expansions",()=>
     assert.equal(W.tierOf(existing),t);
   }
   assert.equal(W.cap,48);
-  assert.equal(W.atGoal(0).length,21);
+  assert.equal(W.atGoal(0).length,22);
   for(let count=1;count<=48;count++)assert.ok(W.atGoal(count).length>0);
   for(let id=0;id<W.goals.length;id++){
     assert.equal(W.eligible(id,0),W.tierOf(id)===0);
@@ -37,13 +37,13 @@ test("dancers and face veils unlock together with matching expression rows",()=>
     }
     assert.equal(W.artwork(veil),W.artwork(dancer).replace("-dance","-veil"));
   }
-  for(let id=0;id<256;id++){
+  for(let id=0;id<W.goals.length;id++){
     const file=W.artwork(id);
     assert.equal(fs.readFileSync(path.join(__dirname,"../docs",file)).toString("ascii",8,12),"WEBP");
     files.add(file);
   }
-  assert.equal(files.size,256);
-  for(const invalid of [-1,256,null,1.5,"99"])assert.equal(W.eligible(invalid,48),false);
+  assert.equal(files.size,268);
+  for(const invalid of [-1,268,null,1.5,"99"])assert.equal(W.eligible(invalid,48),false);
 });
 
 test("cover selection migrates old outfits and never mixes characters or keeps locked looks",()=>{
@@ -67,9 +67,9 @@ test("cover selection migrates old outfits and never mixes characters or keeps l
   assert.equal(W.readHome({fixed:true,order:[32]},null,0).order.length,8);
 });
 
-test("the chronicle has 21 connected paths, five languages and one shared finale",()=>{
+test("the chronicle has 22 connected paths, five languages and one shared finale",()=>{
   const S=require("../docs/chronicle.js");
-  assert.equal(S.pages.length,85);
+  assert.equal(S.pages.length,89);
   for(const row of S.pages){
     assert.equal(row.length,5);
     assert.ok(row.every(s=>s.trim()));
@@ -83,8 +83,8 @@ test("the chronicle has 21 connected paths, five languages and one shared finale
     const available=S.links.flatMap((others,i)=>S.goals(i).slice(0,3)).filter(g=>g<=n);
     assert.equal(S.unlocked(n),available.length+Number(n>=36));
   }
-  assert.equal(S.unlocked(0),21);
-  assert.equal(S.unlocked(36),64);
+  assert.equal(S.unlocked(0),22);
+  assert.equal(S.unlocked(36),67);
 });
 
 test("each of the original 18 heroes has a distinct 10000-Han route without summaries or the shared ending",()=>{
@@ -104,7 +104,7 @@ test("each of the original 18 heroes has a distinct 10000-Han route without summ
 });
 
 test("each actor has all eleven shared collections plus an alternate face covering",()=>{
-  for(let id=0;id<21;id++){
+  for(let id=0;id<W.leads.length;id++){
     const row=W.tiers.slice(0,11).map((_,t)=>W.indexOfLook(id,t));
     assert.equal(row.length,11);
     row.forEach((look,t)=>{
@@ -121,7 +121,7 @@ test("moonlit and regatta looks retain their own character, unlock and home sele
   const captains=[8,9,17,18];
   const outfits=W.leads.map(({file},id)=>{
     const silk=W.indexOfLook(id,10),regatta=W.indexOfLook(id,11),offset=captains.indexOf(id);
-    assert.equal(silk,231+id);
+    assert.equal(silk,id===21?266:231+id);
     assert.equal(W.artwork(silk),file+"-silk.webp");
     assert.equal(regatta,offset<0?undefined:252+offset);
     if(regatta!==undefined){

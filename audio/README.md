@@ -27,13 +27,13 @@ python audio/export.py
 
 ## 角色立繪與日語語音
 
-點立繪重播登場台詞，在造型衣櫥按「日語試聽」依序試聽該角色的台詞。角色語音音量跟隨音效，總靜音也會關閉試聽。遊戲有 18 組合成聲線，分別混合兩種說話者的聲音向量並調整語速與音域。每位角色的 14 句日語台詞都配有五種語言字幕。對局時只解碼所需的角色音檔，最多保留兩份解碼結果。
+點立繪重播登場台詞，在造型衣櫥按「日語試聽」依序試聽該角色的台詞。角色語音音量跟隨音效，總靜音也會關閉試聽。遊戲有 22 組合成聲線，分別混合兩種說話者的聲音向量並調整語速與音域。每位角色的 14 句日語台詞都配有五種語言字幕。對局時只解碼所需的角色音檔，最多保留兩份解碼結果。
 
 ### 重新產生素材
 
 在專案根目錄執行 `npm install --prefix out/runtime onnxruntime-node@1.20.1 sharp@0.35.6 esbuild@0.28.2`。建置用權重放在 `out/runtime`，不用隨遊戲發行。
 
-- 語音使用 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) 的 config.json、[Kokoro ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) 的 onnx/model_quantized.onnx 及 voices 目錄中 audio/voice.cjs 列出的 .bin 檔。檔案都直接放在 out/runtime。使用 Python 3.12 與 misaki[ja]==0.7.4、unidic-lite、FFmpeg，可用 CQ_PYTHON 和 FFMPEG 指定路徑。執行 `node audio/voice.cjs` 更新 docs/cq-voice-*.mp3 及 docs/voice-cues.js。合成快取依台詞發音與聲線設定保存，更換權重時應先移出 out/runtime/voice-cache。
+- 語音使用 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) 的 config.json、[Kokoro ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) 的 onnx/model_quantized.onnx 及 voices 目錄中 audio/voice.cjs 列出的 .bin 檔。檔案都直接放在 out/runtime。使用 Python 3.12 與 misaki[ja]==0.7.4、unidic-lite、FFmpeg，可用 CQ_PYTHON 和 FFMPEG 指定路徑。執行 `node audio/voice.cjs` 更新 docs/cq-voice-*.mp3 及 docs/voice-cues.js。單獨更新布琳娜可用 `node audio/voice.cjs --actor=brinna`。合成快取依台詞發音與聲線設定保存，更換權重時應先移出 out/runtime/voice-cache。
 - 輪廓使用 [anime-seg](https://huggingface.co/skytnt/anime-seg) 的 1024 像素 ONNX 模型，命名為 geometry.onnx。執行 `node scripts/portrait-clips.cjs` 更新 docs/portrait-clips.js。更換原畫後也需要校準 docs/portrait-stage.js 的座標。
 
 ### 動作與驗證

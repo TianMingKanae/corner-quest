@@ -81,6 +81,11 @@
         values.ParamEyeLOpen*=1-.3*pulse(.60,.92);
         values.ParamEyeROpen*=1-.25*pulse(.62,.94);
       }
+      // Keep Brinna upright, including during the cheer and hit gestures.
+      if(hero===21){
+        values.ParamAngleZ=(values.ParamAngleZ||0)*.15;
+        values.ParamBodyAngleZ=(values.ParamBodyAngleZ||0)*.35;
+      }
       const base={...values,shift,lift,pride,aside,blush,sorrow:tender?intensity:0,tearTravel:tender?Math.min(1,elapsed*.85):0,downcast:(tender?.029:0)*intensity,
         tremble:tender?.008*Math.sin(elapsed*35)*intensity:0,raise:raise*intensity,slope:slope*intensity,smile:smile*intensity+.027*pride-.037*aside};
       // Health is independent of voice cues. Keep an injured expression

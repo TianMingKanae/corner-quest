@@ -387,6 +387,25 @@
 檔案魔導士|Archive mage|記録魔導士|기록 마도사|Maga del archivo
 飛行信使|Air courier|空の配達人|하늘 우편배달부|Mensajera aérea
 星墨書庫|Star Ink Archives|星墨書庫|별빛 서고|Archivo Estelar
+布琳娜|Brinna|ブリンナ|브린나|Brinna
+矮人鎖匠|Dwarf locksmith|ドワーフの鍵師|드워프 자물쇠공|Cerrajera enana
+晶礦城|Crystal Hollow|水晶鉱都|수정 광산 도시|Ciudad de Cristal
+鎖匠旅裝|Locksmith’s cape|鍵師の旅装|자물쇠공의 망토|Capa de cerrajera
+地圖尋路|Pathfinder|地図を頼りに|지도 탐험|Cartógrafa
+競泳連身泳裝|Racing suit|競泳水着|경기용 수영복|Bañador deportivo
+晶礦工坊|Gem workshop|水晶工房|수정 공방|Taller de cristal
+雪兔信差|Snow courier|雪うさぎの配達人|눈토끼 배달부|Correo de nieve
+雲朵睡衣|Cloud pajamas|雲のパジャマ|구름 잠옷|Pijama de nubes
+霜晶斗篷|Frost mantle|霜のマント|서리 망토|Manto de escarcha
+砂海旅裝|Dune walker|砂海の旅装|사막 여행복|Viaje por las dunas
+紅寶石晚宴|Ruby ball|ルビーの夜会|루비 무도회|Baile de rubíes
+藤花浴衣|Wisteria yukata|藤の浴衣|등꽃 유카타|Yukata de glicinas
+翠晶星幕|Emerald sky|翠晶の星空|비취 별하늘|Cielo esmeralda
+三百年的手藝。要計時嗎？|Three centuries of practice. Want to time me?|三百年の腕前よ。時計、持った？|삼백 년 경력이야. 시간 재 볼래?|Tres siglos de práctica. ¿Me tomas el tiempo?
+咔噠！比你快吧？|Click! Beat you again.|カチッ。ほら、わたしの勝ち！|딸깍! 또 내가 이겼지?|¡Clic! Te gané otra vez.
+痛！可別刮到我的鑰匙。|Ow! Watch the key!|いたっ！鍵に傷がつくでしょ。|아야! 열쇠에 흠집 나잖아.|¡Ay! ¡Cuidado con la llave!
+哼，說好輸的人請客喔。|Hah! Loser buys dinner, remember?|ふふん、負けた方のおごりね。|흥, 지는 쪽이 사기로 했지?|¡Ja! Quien pierde invita.
+再來！剛才只是暖身。|Again! I was warming up.|もう一度！今のは準備運動よ。|다시! 방금은 몸풀기였어.|¡Otra! Solo estaba calentando.
 皮皮|Pip|ピピ|피피|Pip
 蒲公英大學|Dandelion University|たんぽぽ大学|민들레 대학교|Universidad Diente de León
 游泳社製圖員|Swim club cartographer|水泳部の地図係|수영부 지도 담당|Cartógrafa del club de natación

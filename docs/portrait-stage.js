@@ -169,6 +169,18 @@
   };
   // Source pixels, sternum fit, optional left/right strand lengths.
   const atelier={
+    "brinna-voyage.webp":[[320,226,398,215,368,274,48,0,"#ffccb3"],[0.63,3.58,0,1,0],[2.65,4]],
+    "brinna-breeze.webp":[[487,189,559,187,525,239,46,5,"#ffcfb6"],[0.03,3.4,0,0,0],[5.3,3.8]],
+    "brinna-dive.webp":[[507,194,576,184,549,239,41,0,"#ffcfb6"],[0.02,3.23,0,2,0],[5.77,4.42]],
+    "brinna-smith.webp":[[489,277,564,259,526,327,30,0,"#ffceb5"],[-0.48,3.66,0,3,0],[5.1,3.82]],
+    "brinna-rabbit.webp":[[257,275,324,271,292,334,39,24,"#ffccb5"],[1.11,3.24,0,-5,0],[2.25,3.58]],
+    "brinna-sleep.webp":[[466,279,556,261,520,328,49,0,"#ffccb2"],[-0.05,3.7,0,1,0],[5.3,3.16]],
+    "brinna-winter.webp":[[648,208,705,198,692,252,28,5,"#ffcfba"],[-0.31,3.6,0,2,0],[3.32,4.61]],
+    "brinna-sand.webp":[[486,189,559,187,524,239,52,13,"#ffcfb6"],[0.03,3.25,0,0,0],[5.25,4.08]],
+    "brinna-gala.webp":[[487,193,559,192,525,246,48,19,"#ffcfb6"],[0.03,3.14,0,0,0],[5.32,3.86]],
+    "brinna-festival.webp":[[420,198,489,196,452,248,15,4,"#ffcfbd"],[0.45,3.53,0,-4,0],[2.8,4.58]],
+    "brinna-silk.webp":[[576,233,632,217,614,271,35,0,"#ffd1ba"],[0.49,3.83,0,-8,0],[4.5,2.57]],
+    "brinna-scarf.webp":[[486,189,559,187,524,239,0,0,"#ffcfb6"],[0.03,3.25,0,0,0],[5.25,4.08]],
     "mio-silk.webp":[[446,309,550,268,531,364,65,0,"#ffbb94"],[1.37,4.15,1.73,7,0.12,0.96],[5.5,1.75]],
     "luna-silk.webp":[[500,302,600,258,585,346,62,0,"#ffcdbf"],[1.85,3.9,1.81,-1,0.1,1.07],[5.7,2.4]],
     "rhea-silk.webp":[[468,355,585,311,558,416,74,0,"#f59469"],[0.71,3.48,1.41,-6,0.04,0.96],[4.6,4.2]],
@@ -510,15 +522,21 @@
       const cy=rig?(rig[1]+rig[3])/2:H*.23;
       // Frame tall illustrations by eye spacing so raised arms do not shrink the face.
       const fullHeight=rig&&/-(silk|regatta)\.webp$/.test(source.dataset.file);
-      const framing=fullHeight?
+      const locksmith=hero===21&&rig;
+      // Let the face move off center just enough to keep the working hand and prop in view.
+      const reach=locksmith&&({winter:815,silk:1024})[model.tier];
+      const framing=locksmith?Math.max(reach||690,model.source[2]*7.8):fullHeight?
         Math.hypot(rig[2]-rig[0],rig[3]-rig[1])*6.4:rig?.fit?source.naturalWidth:hero>15?580:400;
       // Leave room for the lower edge of the moving surface in the
       // tighter chat layout. Keep the same crop throughout a gesture.
       const tall=fullHeight&&model?.mobility;
       const limit=tall?h*.94/(cy+model.source[2]*(model.sy+.66*model.height)):Infinity;
-      const scale=rig?Math.max(h/H,Math.min(w/framing,h/(cy*2.85),limit)):h/H;
+      const cropHeight=locksmith?Math.max(cy*3.35,model.source[2]*8.6):cy*2.85;
+      const scale=rig?Math.max(h/H,Math.min(w/framing,h/cropHeight,limit)):h/H;
       const offset=tall?Math.max(-.115*w,Math.min(.115*w,model.sx*model.source[2]*scale*.44)):0;
-      const x=w*(wide?.69:.5)-cx*scale-offset;
+      const focus=reach?source.naturalWidth-reach*.5:
+        locksmith?cx+Math.max(-framing*.12,Math.min(framing*.12,source.naturalWidth*.5-cx)):cx;
+      const x=w*(wide?.69:.5)-focus*scale-offset;
       const y=Math.min(0,Math.max(h-H*scale,h*.31-cy*scale));
       pivot={model,x:(x+cx*scale)*px,y:(y+cy*scale)*px,
         d:rig?Math.hypot(rig[2]-rig[0],rig[3]-rig[1])*scale*px:h*.12*px};

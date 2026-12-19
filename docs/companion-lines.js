@@ -23,7 +23,8 @@
       ["我守著燈，你放心出航。","I'll keep the light on. Sail safely.","Cuidaré del faro. Buen viaje.","灯りは任せて。安心して行って。","등대는 내가 지킬게. 안심하고 떠나."],
       ["翻開那張沒寫日期的地圖吧。","Open the undated map.","Abre el mapa sin fecha.","日付のない地図を開いて。","날짜가 없는 지도를 펼쳐 봐."],
       ["飛行郵班，今天也準時！","Air mail, right on time!","¡Correo aéreo, puntual!","空の郵便、今日も定刻！","항공 우편, 오늘도 정시 도착!"],
-      ["才、才不是特地為你畫的地圖！","D-don’t think I drew this map just for you!","¡N-no dibujé este mapa solo para ti!","べ、別にあんたのために描いたんじゃないからね！","따, 딱히 널 위해 그린 지도는 아니거든!"]
+      ["才、才不是特地為你畫的地圖！","D-don’t think I drew this map just for you!","¡N-no dibujé este mapa solo para ti!","べ、別にあんたのために描いたんじゃないからね！","따, 딱히 널 위해 그린 지도는 아니거든!"],
+      ["三百年的手藝。要計時嗎？","Three centuries of practice. Want to time me?","Tres siglos de práctica. ¿Me tomas el tiempo?","三百年の腕前よ。時計、持った？","삼백 년 경력이야. 시간 재 볼래?"]
     ],
     cues:[
     // mio
@@ -344,7 +345,23 @@
       wait:["在這裡等順風。","Waiting for a tailwind.","Esperando viento a favor.","ここで追い風を待つよ。","여기서 순풍을 기다릴게."],
       ready:["收件人，準備簽收！","Get ready to sign!","¡Prepárate para firmar!","受け取りのサイン、お願い！","수령 서명 부탁해!"]
     },
-    {"turn":["換我了，看好喔。","Watch my next move.","Mira cómo lo hago.","わたしの番。見てなさい！","내 차례야. 잘 봐!"],"loot":["才、才沒那麼高興啦。","I'm not THAT excited!","¡Tampoco me emociona tanto!","べ、べつに嬉しくないし。","벼, 별로 기쁘지도 않아."],"weapon":["這下要追上我可難了。","Good luck catching me now.","Ahora sí que no me alcanzas.","もう追いつけないよ。","이젠 못 따라올걸."],"heal":["只准說一次喔……謝謝。","I’m only saying it once… thanks.","Solo lo diré una vez… gracias.","一度しか言わないわよ。ありがと。","딱 한 번만 말할게… 고마워."],"hurt":["痛……我自己能站起來。","Ow… I can get up myself.","Ay… puedo levantarme sola.","いたっ。ひとりで立てるよ。","아야… 혼자 일어날 수 있어."],"low":["我還游得完最後一趟！","I have one lap left in me!","¡Me queda una vuelta!","まだ泳げるもん！","한 바퀴 더 돌 수 있어!"],"shield":["還好，剛剛有擋住。","Whew. Blocked that one.","Uf. Lo bloqueé.","ふう、間に合った。","휴, 막아 냈어."],"fog":["看浮標，別看霧。","Eyes on the buoy, not the fog.","Mira la boya, no la niebla.","ブイを見失わないで。","부표를 놓치지 마."],"win":["看吧！我就知道我最快。","Told you I was fastest!","¡Te dije que era la más rápida!","ほらね、わたしが一番！","봤지? 내가 제일 빠르다니까!"],"loss":["只差一點……再比一次！","So close… Race me again!","Por poco… ¡Otra carrera!","あと少し。もう一回勝負よ！","아깝다… 한 번 더 겨루자!"],"draw":["居然同時碰壁？","We touched the wall together?","¿Tocamos a la vez?","同時にゴール？","동시에 도착했다고?"],"wait":["停一下，調整呼吸。","Pause. Catch your breath.","Pausa. Respira.","息を整えて。","잠깐, 숨을 고르자."],"ready":["泳鏡戴好了，隨時都行！","Goggles on. I’m ready!","Gafas listas. ¡Vamos!","ゴーグルよし、いつでもいいよ！","물안경도 썼어. 준비 끝!"]}
+    {"turn":["換我了，看好喔。","Watch my next move.","Mira cómo lo hago.","わたしの番。見てなさい！","내 차례야. 잘 봐!"],"loot":["才、才沒那麼高興啦。","I'm not THAT excited!","¡Tampoco me emociona tanto!","べ、べつに嬉しくないし。","벼, 별로 기쁘지도 않아."],"weapon":["這下要追上我可難了。","Good luck catching me now.","Ahora sí que no me alcanzas.","もう追いつけないよ。","이젠 못 따라올걸."],"heal":["只准說一次喔……謝謝。","I’m only saying it once… thanks.","Solo lo diré una vez… gracias.","一度しか言わないわよ。ありがと。","딱 한 번만 말할게… 고마워."],"hurt":["痛……我自己能站起來。","Ow… I can get up myself.","Ay… puedo levantarme sola.","いたっ。ひとりで立てるよ。","아야… 혼자 일어날 수 있어."],"low":["我還游得完最後一趟！","I have one lap left in me!","¡Me queda una vuelta!","まだ泳げるもん！","한 바퀴 더 돌 수 있어!"],"shield":["還好，剛剛有擋住。","Whew. Blocked that one.","Uf. Lo bloqueé.","ふう、間に合った。","휴, 막아 냈어."],"fog":["看浮標，別看霧。","Eyes on the buoy, not the fog.","Mira la boya, no la niebla.","ブイを見失わないで。","부표를 놓치지 마."],"win":["看吧！我就知道我最快。","Told you I was fastest!","¡Te dije que era la más rápida!","ほらね、わたしが一番！","봤지? 내가 제일 빠르다니까!"],"loss":["只差一點……再比一次！","So close… Race me again!","Por poco… ¡Otra carrera!","あと少し。もう一回勝負よ！","아깝다… 한 번 더 겨루자!"],"draw":["居然同時碰壁？","We touched the wall together?","¿Tocamos a la vez?","同時にゴール？","동시에 도착했다고?"],"wait":["停一下，調整呼吸。","Pause. Catch your breath.","Pausa. Respira.","息を整えて。","잠깐, 숨을 고르자."],"ready":["泳鏡戴好了，隨時都行！","Goggles on. I’m ready!","Gafas listas. ¡Vamos!","ゴーグルよし、いつでもいいよ！","물안경도 썼어. 준비 끝!"]},
+    // brinna
+    {
+      turn:["讓你先走三步也行。","I'll even give you three steps.","Te regalo tres pasos.","三歩ぐらい、先にどうぞ。","세 걸음쯤은 먼저 가도 돼."],
+      loot:["咔噠！比你快吧？","Click! Beat you again.","¡Clic! Te gané otra vez.","カチッ。ほら、わたしの勝ち！","딸깍! 또 내가 이겼지?"],
+      weapon:["這把，我親自磨過。","I honed this one myself.","La afilé yo misma.","これはわたしが研いだの。","이건 내가 직접 갈았어."],
+      heal:["才、才沒在等你幫忙呢。","I wasn't waiting for you to help.","N-no esperaba que me ayudaras.","べ、別に助けを待ってないし。","도, 도와주길 기다린 건 아니거든."],
+      hurt:["痛！可別刮到我的鑰匙。","Ow! Watch the key!","¡Ay! ¡Cuidado con la llave!","いたっ！鍵に傷がつくでしょ。","아야! 열쇠에 흠집 나잖아."],
+      low:["還有最後一把鑰匙。","I have one key left.","Me queda una llave.","最後の鍵がまだあるわ。","마지막 열쇠가 남았어."],
+      shield:["這道鎖你開不了。","You'll never pick this lock.","No abrirás esta cerradura.","この錠は開けられないよ。","이 자물쇠는 못 열걸."],
+      fog:["跟著我，手別放開。","Follow me. Hold on tight.","Sígueme. No me sueltes.","ついてきて。手、離さないで。","따라와. 손 놓지 마."],
+      win:["哼，說好輸的人請客喔。","Hah! Loser buys dinner, remember?","¡Ja! Quien pierde invita.","ふふん、負けた方のおごりね。","흥, 지는 쪽이 사기로 했지?"],
+      loss:["再來！剛才只是暖身。","Again! I was warming up.","¡Otra! Solo estaba calentando.","もう一度！今のは準備運動よ。","다시! 방금은 몸풀기였어."],
+      draw:["平手？那就比開鎖吧。","A tie? Let's race to pick a lock.","¿Empate? Desempatemos abriendo cerraduras.","引き分け？じゃあ鍵開け勝負！","무승부? 그럼 자물쇠 열기로 겨루자!"],
+      wait:["噓，聽鎖芯的聲音。","Shh. Listen to the tumblers.","Chist. Escucha el mecanismo.","しっ、錠の音を聞いて。","쉿, 자물쇠 소리를 들어 봐."],
+      ready:["你數到三就好。","Just count to three.","Solo cuenta hasta tres.","三つ数えてて。","셋까지만 세 봐."]
+    }
     ]
   };
   if(typeof module!=="undefined"&&module.exports)module.exports=lines;
