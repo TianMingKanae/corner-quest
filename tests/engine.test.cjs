@@ -337,7 +337,7 @@ test("polygon spawns, saved games, map boundaries and final zone",()=>{
       if(t.type!=="rock"&&!reachable.has(t)){reachable.add(t);queue.push(t);}
     }
     assert.ok(s.players.every(p=>reachable.has(E.tileAt(s,p.x,p.y))));
-    assert.ok(queue.some(t=>E.zoneDistance(s.stormPlan.at(-1),t)===0));
+    assert.ok(queue.some(t=>E.zoneDistance(s.stormPlan.at(-2),t,s)===0));
     for(let i=0;i<sides;i++){assert.equal(s.turn,i);E.action(s,{type:"pass"});}
     assert.equal(s.round,2);
   }

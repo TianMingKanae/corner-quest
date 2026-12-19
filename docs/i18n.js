@@ -358,9 +358,9 @@
 傳送與跳步|Teleport and leap|転移とジャンプ|순간이동과 도약|Teletransporte y salto
 傳送可抵達 4 格內已翻開、無人無物的空地。跳步可往上下左右跳整整 2 格，中間的牌與石頭保持原狀。若落點是蓋牌，只翻開落點；翻到石頭會留在原地。兩種道具每次消耗一個與一回合。|Teleport to a revealed, empty square within 4 steps. Leap exactly 2 squares in a straight line over the middle card or rock. Reveal only the destination; landing on a hidden rock leaves you in place. Each use costs one item and one turn.|転移は4マス以内の公開済みの空き地へ。ジャンプは縦横にちょうど2マス、途中は飛び越えます。着地先だけ公開し、岩ならその場に留まります。各1個と1ターンを消費します。|순간이동은 4칸 이내의 공개된 빈칸으로 갑니다. 도약은 상하좌우 정확히 2칸을 뛰며 중간 카드는 건드리지 않습니다. 착지점만 공개하고 바위면 제자리에 남습니다. 둘 다 아이템 하나와 한 턴을 씁니다.|Teletranspórtate a una casilla vacía y descubierta a 4 pasos o menos. Salta 2 casillas en línea recta por encima de una carta o roca. Solo revelas el destino. Si hay una roca oculta al aterrizar, te quedas donde estabas. Cada uso consume un objeto y un turno.
 霧區與回合時間|Fog and turn time|霧と制限時間|안개와 제한 시간|Niebla y tiempo de turno
-新局的最終安全區隨機落在可到達的地點。每次只縮一側一格，虛線預告下一批霧區。每輪開始時，圈外玩家直接失去 1 血。最終安全區不再縮小，20 輪後仍未分勝負則平手。每回合有 5 秒準備與 30 秒行動，可提前出手，逾時自動換人。|The final zone is randomly chosen on reachable ground. One edge shrinks at a time. Dashed tiles warn you. Outside players lose 1 HP each round. The final zone lasts 20 rounds before a draw. Each turn allows 5 seconds to prepare and 30 to act. Act early or pass on timeout.|到達可能な場所に最終安全地帯を抽選。片側ずつ1マス縮小し、破線で予告します。各ラウンドの開始時、圏外はHPを1失います。最終地帯で20ラウンド経過すると引き分け。各ターンは準備5秒と行動30秒。早めに行動でき、時間切れはパス。|도달 가능한 곳에 최종 안전 구역이 정해집니다. 한 번에 한쪽이 한 칸 줄며 점선으로 예고합니다. 매 라운드 시작 시 구역 밖은 체력 1을 잃습니다. 최종 구역에서 20라운드가 지나면 무승부입니다. 준비 5초와 행동 30초가 주어지며 일찍 행동할 수 있고 시간 초과 시 턴이 넘어갑니다.|La zona final se elige al azar en terreno accesible. El área se reduce por un lado cada vez. Las líneas discontinuas avisan del avance. Fuera de la zona pierdes 1 punto de vida por ronda. Tras 20 rondas en la zona final, la partida termina en empate. Tienes 5 segundos para prepararte y 30 para actuar. Puedes actuar antes. Si se agota el tiempo, pasas el turno.
+最後的安全格會隨機落在可到達的地方。虛線預告下一波霧區。平面地圖縮到 2×2 後，每輪依序剩 2 格、1 格、0 格。立體地圖也會縮到最後 1 格，再變成全圖霧區。每輪開始時，霧區內的玩家直接失去 1 血。每回合有 5 秒準備與 30 秒行動，可提前出手，逾時自動換人。|The last safe tile is chosen at random on reachable ground. Dashes mark the next fog wave. After 2×2, the safe area shrinks to 2 tiles, then 1, then 0 on successive rounds. Cubes also shrink to one safe tile before the fog covers every face. Players in fog lose 1 HP at the start of each round. Each turn allows 5 seconds to prepare and 30 to act. Act early or pass on timeout.|最後の安全マスは到達できる場所からランダムに決まります。破線は次の霧の範囲です。平面では2×2の後、毎ラウンド2マス、1マス、0マスと縮小します。立体でも最後の1マスが消えると全域が霧に覆われます。各ラウンド開始時に霧の中でHPを1失います。各ターンは準備5秒と行動30秒。早めに行動でき、時間切れはパスです。|마지막 안전 칸은 도달 가능한 곳에서 무작위로 정해집니다. 점선은 다음 안개 구역입니다. 평면 맵은 2×2 이후 매 라운드 2칸, 1칸, 0칸으로 줄어듭니다. 입체 맵도 마지막 한 칸이 사라지면 모든 면이 안개에 덮입니다. 매 라운드 시작 시 안개 속 플레이어는 체력 1을 잃습니다. 각 턴은 준비 5초와 행동 30초이며 일찍 행동할 수 있고 시간 초과 시 턴이 넘어갑니다.|La última casilla segura se elige al azar entre las accesibles. Las líneas discontinuas marcan el próximo avance de la niebla. Tras llegar a 2×2, quedan 2 casillas seguras, luego 1 y luego 0 en rondas sucesivas. En el cubo también queda una última casilla antes de que la niebla cubra todas las caras. Al inicio de cada ronda, los jugadores en la niebla pierden 1 PV. Tienes 5 segundos de preparación y 30 para actuar. Puedes actuar antes. Si se agota el tiempo, pasas el turno.
 空手時|Starting unarmed|素手のとき|맨손일 때|Empiezas sin armas
-點背包裡的武器，再點射程內的對手攻擊。地圖與生還玩家手中的武器和炸彈全部用盡時，以平手結束。|Select a weapon in your pack, then an opponent in range. If the board and all survivors run out of weapons and bombs, the match is a draw.|バッグの武器を選び、射程内の相手を押すと攻撃します。盤上と生存者の武器・爆弾がすべて尽きると引き分けです。|가방에서 무기를 고른 뒤 사거리 안의 상대를 눌러 공격하세요. 게임판과 생존자의 무기와 폭탄이 모두 떨어지면 무승부입니다.|Elige un arma en la mochila y luego un rival a tu alcance. Si no quedan armas ni bombas en el tablero ni entre los supervivientes, hay empate.
+點背包裡的武器，再點射程內的對手攻擊。武器和炸彈用盡後仍可移動、待機或使用道具。最後的玩家同時出局才算平手。|Select a weapon in your pack, then an opponent in range. Without weapons or bombs you can still move, wait or use items. A draw occurs only if the last survivors fall together.|バッグで武器を選び、射程内の相手を押して攻撃します。武器や爆弾がなくても移動、待機、アイテムの使用ができます。最後の生存者が同時に倒れた場合のみ引き分けです。|가방에서 무기를 고른 뒤 사거리 안의 상대를 눌러 공격하세요. 무기와 폭탄이 없어도 이동, 대기, 아이템 사용이 가능합니다. 마지막 생존자들이 동시에 탈락할 때만 무승부입니다.|Elige un arma en la mochila y luego un rival a tu alcance. Sin armas ni bombas aún puedes moverte, esperar o usar objetos. Solo hay empate si los últimos supervivientes caen a la vez.
 生命已滿|Full health|HP満タン|체력 최대|Vida completa
 取消施法|Cancel|解除|취소|Cancelar
 這題還要想？我都算完兩種解法了。|Still thinking? I’ve solved it twice already.|まだ考えてるの？もう二通り解けたよ。|아직도 고민해? 난 벌써 두 가지로 풀었는데.|¿Aún pensando? Ya lo resolví de dos maneras.
@@ -508,7 +508,7 @@
 尚有 {0} 輪|{0} rounds left|あと{0}ラウンド|{0}라운드 남음|Quedan {0} rondas
 虛線格將進入霧區|Dashed squares will fill with fog|破線のマスが霧に入ります|점선 칸에 안개가 들어옵니다|La niebla cubrirá las casillas marcadas
 最終安全區|Final safe zone|最終安全地帯|최종 안전 구역|Zona segura final
-第 {0} 輪仍未分勝負則平手|Draw if undecided by round {0}|第{0}ラウンドで未決着なら引き分け|{0}라운드까지 미결이면 무승부|Empate si nadie gana en la ronda {0}
+所有人每輪扣 1 血|Everyone loses 1 HP per round|毎ラウンド全員のHPが1減少|매 라운드 모두 체력 1 감소|Todos pierden 1 PV por ronda
 {0}，剩餘 {1}，{2}|{0}, {1} left. {2}|{0}、残り{1}。{2}|{0}, 남은 수량 {1}. {2}|{0}, quedan {1}. {2}
 傷害 {0} / 射程 {1} 格|Damage {0} / Range {1}|ダメージ{0} / 射程{1}マス|피해 {0} / 사거리 {1}칸|Daño {0} / Alcance {1}
 未探索卡片|Unexplored card|未探索の札|미탐험 카드|Carta oculta
@@ -551,13 +551,12 @@
 {0} 獲得護盾，目前護甲 {1}。|{0} gained a shield. Armor: {1}.|{0}が盾を獲得。現在の防御は{1}。|{0}이 방패를 얻었습니다. 현재 방어력 {1}.|{0} obtuvo un escudo. Ahora tiene {1} de armadura.
 {0} 踩中陷阱，受到 1 點傷害。|{0} stepped on a trap and lost 1 HP.|{0}が罠を踏み1ダメージ。|{0}이 함정을 밟아 피해 1을 받았습니다.|{0} cayó en una trampa y perdió 1 de vida.
 {0} 拾取了{1}。|{0} picked up {1}.|{0}が{1}を拾った。|{0}: {1} 획득.|{0} recogió {1}.
-最終安全區維持了 20 輪，本局平手。|Twenty rounds in the final zone. Draw.|最終地帯で20ラウンド経過。引き分け。|최종 구역에서 20라운드 경과. 무승부.|Han pasado 20 rondas en la zona final. Empate.
+全圖進入霧區！每輪所有玩家失去 1 血。|Fog covers the board! Everyone loses 1 HP per round.|全域が霧に覆われた！毎ラウンド全員のHPが1減ります。|맵 전체가 안개에 덮였습니다! 매 라운드 모두 체력 1을 잃습니다.|¡La niebla cubre todo el tablero! Todos pierden 1 PV por ronda.
 安全區縮小了！|The safe zone has shrunk!|安全地帯が縮小！|안전 구역이 줄었습니다!|¡La zona segura se ha reducido!
 {0} 在霧區失去 1 血。|{0} lost 1 HP in the fog.|{0}が霧でHPを1失った。|{0}이 안개 속에서 체력 1을 잃었습니다.|{0} perdió 1 de vida en la niebla.
 {0} 在霧區被淘汰。|{0} was lost in the fog.|{0}が霧の中で脱落。|{0}이 안개 속에서 탈락했습니다.|{0} se perdió en la niebla.
 {0} 獲勝！|{0} wins!|{0}の勝利！|{0} 승리!|¡Gana {0}!
 霧區吞沒最後的玩家，本局平手。|The fog took the last survivors. Draw.|最後の生存者が霧にのまれ、引き分け。|마지막 생존자가 안개에 휩쓸려 무승부입니다.|La niebla se llevó a los últimos supervivientes. Empate.
-武器與炸彈已耗盡，本局平手。|No weapons or bombs remain. Draw.|武器と爆弾が尽き、引き分け。|무기와 폭탄 소진. 무승부.|No quedan armas ni bombas. Empate.
 最後的爆炸讓所有人同歸於盡。|No one survived the final blast.|最後の爆発で全員が脱落。|마지막 폭발로 전원이 탈락했습니다.|Nadie sobrevivió a la última explosión.
 對局已結束，開始新的冒險吧。|Game over. Start a new adventure.|対局は終了しました。新しい冒険を始めましょう。|게임이 끝났습니다. 새 모험을 시작하세요.|Partida terminada. Inicia una nueva aventura.
 還沒有這把武器。|You don't have that weapon.|その武器を持っていません。|그 무기를 보유하지 않았습니다.|No tienes esa arma.

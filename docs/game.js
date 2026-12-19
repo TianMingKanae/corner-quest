@@ -455,11 +455,14 @@
       (_, i) => `<span>${vertical?String.fromCharCode(65+i):i+1}</span>`,
     ).join("");
     $("board").style.gridTemplateColumns = `repeat(${columns},minmax(0,1fr))`;
-    const bounds=E.zone(state),nextShrink=state.round<8?8:8+4*(Math.floor((state.round-8)/4)+1);
-    const final=bounds.left===Math.floor((state.width-1)/2)&&bounds.top===Math.floor((state.height-1)/2);
-    $("storm-note").textContent=state.round<8?"安全區完整 · 第 8 輪首次縮圈":(bounds.right<0?"全圖濃霧":final?"最終安全區 · 第 "+nextShrink+" 輪全圖起霧":"下次縮圈：第 "+nextShrink+" 輪")+" · 圈外每輪扣 1 血";
-    const upcoming=state.stormPlan?.find(stage=>stage.round>state.round);
-    if(state.stormPlan)$("storm-note").textContent=upcoming?"第 "+upcoming.round+" 輪縮圈 · 尚有 "+(upcoming.round-state.round)+" 輪 · 虛線格將進入霧區":"最終安全區 · 第 "+(state.stormPlan.at(-1).round+20)+" 輪仍未分勝負則平手";
+    const bounds=E.zone(state);
+    const legacyRound=state.round<8?8:8+4*(Math.floor((state.round-8)/4)+1);
+    const upcoming=state.stormPlan?state.stormPlan.find(stage=>stage.round>state.round):
+      {...E.zone(state,legacyRound),round:legacyRound};
+    $("storm-note").textContent=bounds.right<0?"全圖濃霧 · 所有人每輪扣 1 血":
+      !upcoming?"最終安全區 · 圈外每輪扣 1 血":
+      upcoming.right<0?"第 "+upcoming.round+" 輪全圖起霧 · 所有人每輪扣 1 血":
+      "第 "+upcoming.round+" 輪縮圈 · 尚有 "+(upcoming.round-state.round)+" 輪 · 虛線格將進入霧區";
     const tileMarkup = state.tiles
       .map((t) => {
         if(t.type==="void")return '<span class="board-void" aria-hidden="true"></span>';

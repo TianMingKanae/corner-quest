@@ -88,6 +88,8 @@ async function check(){
     assert.equal(await host.locator(".stay-option").count(),0);
     await host.click('#board [data-player="1"]');
     await notice(guest,"hurt");
+    assert.equal(await guest.getAttribute("#companion","data-condition"),"low");
+    assert.equal(await host.getAttribute("#companion","data-condition"),"idle");
     assert.match(await guest.innerText("#loot-notice"),/−2/);
     for(const p of pages){
       await p.waitForSelector('#board [data-player="1"].is-current');

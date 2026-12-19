@@ -101,12 +101,13 @@ test("cube drops wrap along surface seams, never across the unfolded atlas",()=>
 test("new flat and cube matches keep an opening grace period and accelerate late",()=>{
   for(const shape of [4,5,6,7,8,9]){
     const s=E.createGame(null,null,"local",seeded(73),6,shape);
-    const plan=s.stormPlan;
+    const closing=shape===9?2:3;
+    const plan=s.stormPlan.slice(0,-closing);
     assert.equal(plan[1].round,11);
     const gaps=plan.slice(1).map((step,i)=>step.round-plan[i].round);
     assert.deepEqual(gaps,gaps.map((_,i)=>i===0?10:4-Math.floor(4*i/gaps.length)));
     for(let seed=0;seed<15;seed++){
-      const stages=E.createGame(null,null,"local",seeded(seed+400),6,shape).stormPlan;
+      const stages=E.createGame(null,null,"local",seeded(seed+400),6,shape).stormPlan.slice(0,-closing);
       assert.deepEqual(stages.slice(1).map((t,i)=>t.round-stages[i].round),
         stages.slice(1).map((_,i)=>i===0?10:4-Math.floor(4*i/(stages.length-1))));
     }
@@ -160,5 +161,52 @@ test("each attack publishes its own sound before the used item is consumed",()=>
     attack(s);
     assert.deepEqual(s.sounds,[key]);
     assert.equal(p.weapon,null);
+  }
+});
+
+test("final safe tiles disappear every round, including across cube seams",()=>{
+  for(const shape of [4,5,6,7,8,9])for(let seed=1;seed<=20;seed++){
+    const s=E.createGame(null,null,"solo",seeded(seed),2+seed%7,shape);
+    const stages=s.stormPlan.slice(shape===9?-3:-4);
+    const safe=zone=>s.tiles.filter(t=>t.type!=="void"&&!E.zoneDistance(zone,t,s));
+    assert.deepEqual(stages.map(z=>safe(z).length),shape===9?[5,1,0]:[4,2,1,0]);
+    for(let i=1;i<stages.length;i++){
+      assert.equal(stages[i].round,stages[i-1].round+1);
+      assert.ok(safe(stages[i]).every(t=>safe(stages[i-1]).includes(t)));
+    }
+    assert.notEqual(safe(stages.at(-2))[0].type,"rock");
+    assert.equal(safe(E.zone(s,stages.at(-1).round+30)).length,0);
+  }
+});
+
+test("the last tile closes and health settles an unarmed standoff, even with shields",()=>{
+  for(const shape of [4,7,9])for(const equal of [true,false]){
+    const s=E.createGame(12,8,"local",seeded(9),2,shape);
+    const [a,b]=s.players,final=s.stormPlan.at(-1);
+    for(const t of s.tiles)if(t.type!=="void")t.type="empty";
+    const last=s.tiles.find(t=>!E.zoneDistance(s.stormPlan.at(-2),t,s));
+    Object.assign(a,{x:last.x,y:last.y,hp:equal?2:3});
+    Object.assign(b,{hp:2,armor:4});
+    s.round=final.round-1;
+    const pass=()=>assert.ok(E.action(s,{type:"pass"}).ok);
+    pass();assert.equal(s.over,false);pass();
+    assert.deepEqual([s.round,a.hp,b.hp,b.armor],[final.round,equal?1:2,1,4]);
+    assert.ok(s.sounds.includes("fog"));
+    pass();pass();
+    assert.equal(s.over,true);
+    assert.equal(s.winner,equal?null:0);
+    assert.equal(s.sounds.includes("fog"),false);
+  }
+});
+
+test("older saves already in the last safe area get a warning and only one closing sequence",()=>{
+  for(const shape of [4,9]){
+    const s=E.createGame(12,8,"local",seeded(34),2,shape),len=s.stormPlan.length;
+    const count=shape===9?2:3;
+    s.stormPlan.splice(-count);
+    s.round=s.stormPlan.at(-1).round+18;
+    const next=E.restoreGame(JSON.parse(JSON.stringify(s)));
+    assert.equal(next.stormPlan.at(-1).round,s.round+count);
+    assert.equal(E.restoreGame(next).stormPlan.length,len);
   }
 });

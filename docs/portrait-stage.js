@@ -361,6 +361,58 @@
       ctx.globalCompositeOperation="source-atop";
       ctx.drawImage(frames.get(step),-radius,-radius,side,side);ctx.restore();
     }
+    // An open, painted smile cannot become a frown by scaling it shut.
+    // Sample the skin beside this particular mouth in face-local coordinates,
+    // then animate a downturned contour on the same jaw plane as normal speech.
+    let restPlate;
+    function relaxed(){
+      const sheet=document.createElement("canvas");
+      sheet.width=sheet.height=N;
+      const g=sheet.getContext("2d"),out=g.createImageData(N,N);
+      const halfWidth=w*.58+1.5,halfHeight=Math.max(w*.22,h*.58+2,4.5);
+      // Median sampling avoids dragging the nose, chin or outlines into the lip.
+      const tones=[[],[],[]];
+      for(let j=0;j<64;j++){
+        const a=2*Math.PI*j/64;
+        const col=Math.round(N/2+S*Math.cos(a)*halfWidth*1.05);
+        const row=Math.round(N/2+S*Math.sin(a)*halfHeight*1.15);
+        const offset=(row*N+col)*4;
+        if(pixels[offset+3]>240)tones.forEach((t,i)=>t.push(pixels[offset+i]));
+      }
+      const skin=tones.map(t=>t.sort((a,b)=>a-b)[t.length>>1]);
+      if(!skin[0])return sheet;
+      for(let row=0;row<N;row++)for(let col=0;col<N;col++){
+        const i=(row*N+col)*4;
+        const a=Math.abs((col+.5-N/2)/S/halfWidth),b=Math.abs((row+.5-N/2)/S/halfHeight);
+        const r=(a**3+b**3)**(1/3);
+        if(r>=1.27)continue;
+        for(let k=0;k<3;k++)out.data[i+k]=skin[k];
+        out.data[i+3]=255*Math.min(1,(1.27-r)/.32);
+      }
+      g.putImageData(out,0,0);
+      return sheet;
+    }
+    draw.injured=(ctx,open,fallen,impact)=>{
+      restPlate??=relaxed();
+      const unit=Math.hypot(u-x,v-y),span=Math.max(unit*.14,Math.min(w*.4,unit*.24));
+      ctx.save();ctx.translate(m,n);ctx.rotate(angle);
+      ctx.globalCompositeOperation="source-atop";
+      ctx.drawImage(restPlate,-radius,-radius,side,side);
+      const gap=unit*(Math.min(1,open)*.145+impact*.043);
+      const arch=span*(fallen?.19:.17);
+      ctx.lineCap="round";ctx.lineJoin="round";
+      ctx.beginPath();ctx.moveTo(-span,arch*.58);
+      ctx.quadraticCurveTo(-span*.12,-1.36*arch-gap*.56,span,arch*.53);
+      if(gap>unit*.008){
+        ctx.quadraticCurveTo(span*.03,-1.22*arch+1.42*gap,-span,arch*.58);
+        ctx.fillStyle="#832f3c";ctx.fill();
+      }
+      ctx.lineWidth=unit*.026;ctx.strokeStyle="#6c3032";ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-span*.27,arch*.9+gap*.74);
+      ctx.lineTo(span*.22,arch*.9+gap*.74);
+      ctx.lineWidth=unit*.023;ctx.strokeStyle="rgba(255,222,196,.63)";ctx.stroke();
+      ctx.restore();
+    };
     // Narrow, tooth-bearing smiles also stretch above their resting height.
     draw.neutral=smile?(h<=8 ? .625 : 1):0;
     return draw;
@@ -377,7 +429,41 @@
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     let source,hero,rig,model,clip,lips,awake=false,blink=0,volume=0,timer,frame,mesh,pivot,meter,previous=0;
     let settling=false,cloth=.7,support=0;
-    let expressionUntil=0;
+    let expressionUntil=0,health="idle",hitAt=-Infinity;
+    function condition(next){
+      if(health===next)return;
+      health=next;hitAt=-Infinity;
+      paint();
+    }
+    function impactAt(now){
+      const elapsed=now-hitAt;
+      return reduced.matches?0:Math.max(0,Math.min(1,(2900-elapsed)/820));
+    }
+    function distress(impact){
+      const [x,y,u,v]=rig,d=Math.hypot(u-x,v-y);
+      const fell=health==="loss",low=health==="low";
+      ctx.save();ctx.translate((x+u)/2,(y+v)/2);ctx.rotate(model.angle);ctx.scale(d,d);
+      ctx.globalCompositeOperation="source-atop";
+      const shade=ctx.createRadialGradient(0,-.14,0,0,-.14,1.21);
+      shade.addColorStop(0,"#211936");shade.addColorStop(1,"#30245100");
+      ctx.fillStyle=shade;ctx.globalAlpha=fell?.43:low?.26:.065+.085*impact;
+      ctx.fillRect(-1.25,-1.25,2.5,2.5);
+      if(fell&&!model.closed){
+        // Close the painted iris with a tapered eyelash. The eye mesh
+        // compresses the middle of this arc on the closed lid.
+        for(const side of [-1,1]){
+          ctx.save();ctx.translate(side*.5,.022);ctx.scale(side,1);
+          ctx.globalAlpha=.97;ctx.fillStyle="#352437";
+          ctx.beginPath();ctx.moveTo(-.26,.018);
+          ctx.bezierCurveTo(-.15,-.086,.079,-.082,.294,-.098);
+          ctx.bezierCurveTo(.156,.136,-.12,.163,-.26,.018);
+          ctx.fill();ctx.restore();
+        }
+      }
+      ctx.restore();
+      glisten({sorrow:(model.soft?1:.68)*(fell?.94:low?.86:.33+.6*impact),
+        tearTravel:fell||low?1:.4+.35*impact});
+    }
     function glisten(pose){
       // Small highlights stay attached to the lower eyelids even on tilt.
       const [x,y,u,v]=rig,d=Math.hypot(u-x,v-y);
@@ -424,7 +510,9 @@
       ctx.clip(clip.path,"evenodd");
       ctx.drawImage(source,0,0);
       const now=performance.now();
-      const pose=!reduced.matches&&rig?motion.pose(now,hero,blink,volume,cloth,support,model):null;
+      // Reduced motion keeps a single static facial pose, even on mute.
+      const pose=rig&&(!reduced.matches||health!=="idle")?
+        motion.pose(reduced.matches?0:now,hero,blink,volume,cloth,support,model,health,impactAt(now),reduced.matches):null;
       if(pose?.blush){
         const [a,b,c,e]=rig,r=Math.hypot(c-a,e-b);
         ctx.save();ctx.translate((a+c)/2,(b+e)/2);ctx.rotate(model.angle);ctx.scale(r,r*.48);
@@ -436,8 +524,12 @@
         }
         ctx.restore();
       }
-      if(pose?.sorrow)glisten(pose);
-      if(pose&&lips&&(meter||settling||pose.sorrow)){
+      if(rig&&health!=="idle"){
+        const impact=impactAt(now);
+        lips?.injured(ctx,meter?volume:0,health==="loss",impact);
+        distress(impact);
+      }else if(pose&&lips&&(meter||settling||pose.sorrow)){
+        if(pose.sorrow)glisten(pose);
         const level=meter||settling?volume:lips.neutral;
         lips(ctx,level*(1-.87*(pose.sorrow||0)));
       }
@@ -448,12 +540,12 @@
       if(!pivot||!awake||!canvas.width||!canvas.height)return;
       let image=layer;
       output.clearRect(0,0,canvas.width,canvas.height);
-      if(!reduced.matches&&rig&&canvas.isConnected){
+      if((prepared||!reduced.matches)&&rig&&canvas.isConnected){
         if(mesh===undefined){
           try{mesh=root.CQMotion.createMesh()}catch{mesh=null}
           canvas.dataset.motion=mesh?"motion3":"canvas2d";
         }
-        const pose=prepared||motion.pose(now,hero,blink,volume,cloth,support,model);
+        const pose=prepared||motion.pose(now,hero,blink,volume,cloth,support,model,health,impactAt(now));
         if(mesh)image=mesh(layer,pivot,pose,dirty);
         if(image===layer&&pose.chest){
           mesh=root.CQMotion.software();
@@ -507,7 +599,8 @@
       if(!rig[6])return;
       settling=false;meter=level;run();
     }
-    function set(index,look){
+    function set(index,look,initial="idle"){
+      health=initial;hitAt=-Infinity;
       const wardrobe=root.CQWardrobe,file=wardrobe.artwork(look);
       expressionUntil=0;awake=true;hero=wardrobe.idOf(look)??index;rig=landmarks(hero,file);
       blink=0;volume=0;meter=null;settling=false;motion.reset();schedule();run();
@@ -544,11 +637,13 @@
     }
     reduced.addEventListener("change",reset);
     document.addEventListener("visibilitychange",reset);
-    return {set,talk,rest,react(cue){
+    return {set,condition,talk,rest,react(cue){
       if(awake&&!reduced.matches){
-        if(hero===20)expressionUntil=performance.now()+2500;
-        else if(cue==="hurt"||cue==="low")expressionUntil=performance.now()+1700;
-        motion.react(cue);
+        if(cue==="hurt"||cue==="low"){
+          hitAt=performance.now();expressionUntil=hitAt+2900;
+        }else if(hero===20)expressionUntil=Math.max(expressionUntil,performance.now()+2500);
+        motion.react(health==="loss"?"loss":cue);
+        paint();
       }
     },hide(){
       awake=false;rest();clearTimeout(timer);cancelAnimationFrame(frame);frame=0;

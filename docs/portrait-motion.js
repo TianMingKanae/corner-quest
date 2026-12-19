@@ -50,10 +50,10 @@
       dynamics.reset();event=cueName=undefined;
       phrase=-Infinity;
     }
-    function pose(now,hero,blink,mouth,cloth,support,model){
+    function pose(now,hero,blink,mouth,cloth,support,model,condition="idle",impact=0,still=false){
       const values={ParamMouthOpenY:mouth,ParamEyeLOpen:1-blink,ParamEyeROpen:1-blink};
-      apply(values,track("idle"),now*.001*(.9+hero%6*.036)+hero*.41);
-      if(event)apply(values,track(event),Math.max(0,(now-started)*.001));
+      if(!still)apply(values,track("idle"),now*.001*(.9+hero%6*.036)+hero*.41);
+      if(!still&&event)apply(values,track(event),Math.max(0,(now-started)*.001));
       // One small intake per phrase. Audio amplitude drives only the lips.
       const t=Math.max(0,(now-phrase)*.001);
       const intake=t<1.5?Math.sin(Math.PI*.5*Math.min(t/.26,(1.5-t)/1.24))**2:0;
@@ -61,6 +61,7 @@
       values.ParamBreath=breath+.5;
       const shift=(values.ParamBodyAngleX||0)*.013;
       const lift=(values.ParamBodyAngleY||0)*.019+.108*breath;
+      const injured=condition!=="idle",fallen=condition==="loss";
       const tender=model.soft&&event==="hit"&&cueName!=="shield";
       const e=tender?[.031,.087,.35,-.063,1.68]:expressions[event],elapsed=(now-started)*.001;
       const intensity=e&&elapsed>0&&elapsed<e[4]?Math.sin(Math.PI*Math.pow(elapsed/e[4],.66))**2:0;
@@ -70,7 +71,7 @@
       // Pip tries to keep a straight face. The proud look is followed
       // by a delayed glance away; the eye movement leads the head turn.
       const pulse=(begin,end)=>elapsed>begin&&elapsed<end?Math.sin(Math.PI*(elapsed-begin)/(end-begin))**2:0;
-      const bashful=model.scout&&["start","intro","loot","heal","win","loss","weapon"].includes(cueName);
+      const bashful=!injured&&model.scout&&["start","intro","loot","heal","win","weapon"].includes(cueName);
       const pride=bashful?pulse(0,.77):0,aside=bashful?pulse(.41,1.94):0;
       const blush=bashful?pulse(.45,2.45):0;
       if(bashful){
@@ -82,6 +83,24 @@
       }
       const base={...values,shift,lift,pride,aside,blush,sorrow:tender?intensity:0,tearTravel:tender?Math.min(1,elapsed*.85):0,downcast:(tender?.029:0)*intensity,
         tremble:tender?.008*Math.sin(elapsed*35)*intensity:0,raise:raise*intensity,slope:slope*intensity,smile:smile*intensity+.027*pride-.037*aside};
+      // Health is independent of voice cues. Keep an injured expression
+      // through turn changes, lip sync, muting, and long pauses after defeat.
+      if(injured){
+        const strain=fallen?1:Math.max(condition==="low"?.72:.32,impact);
+        const open=fallen?0:1-strain*(model.soft?.44:.59);
+        base.ParamEyeLOpen=Math.min(values.ParamEyeLOpen,open);
+        base.ParamEyeROpen=Math.min(values.ParamEyeROpen,open*(1-.11*strain));
+        base.ParamAngleY=(values.ParamAngleY||0)-(fallen?10:3*strain);
+        base.ParamAngleZ=(values.ParamAngleZ||0)+(fallen?4:1.3*strain);
+        base.lift-=fallen?.25:.06*strain;
+        base.downcast=.024*strain;
+        base.raise=.039*strain;
+        base.slope=.08*strain;
+        base.smile=0;
+        base.sorrow=0; // the dedicated lip track supplies the frown
+        base.tremble=.007*impact*Math.sin(35*elapsed);
+      }
+      if(still)dynamics.reset();
       return {...base,...dynamics.solve(now,base,model,cloth,support)};
     }
     return {pose,react,reset,speak(){phrase=performance.now()}};

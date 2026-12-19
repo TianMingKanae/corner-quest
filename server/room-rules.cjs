@@ -69,6 +69,7 @@ function snapshot(room,me){
         rooms.set(key,room);return json(201,{...snapshot(room,me),token:me.token});
       }
       const room=rooms.get(code);if(!room)fail(404,"房間已關閉或代碼錯誤。");
+      if(room.game && E.completeStorm(room.game))room.revision++;
       refreshPresence(rooms,room,authorization,now);
       if(!rooms.has(code))return json(410,{error:"房間已關閉。"});
       if(op==="watch"){

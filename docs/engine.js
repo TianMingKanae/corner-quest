@@ -424,6 +424,7 @@
       pool.splice(Math.floor(rng()*pool.length),1)[0].type="trap";
     }
     s.stormPlan=planStorm(s,rng);
+    completeStorm(s);
     log(s, count+" 位冒險者已抵達。翻開第一張卡吧！", "discovery");
     return s;
   }
@@ -568,6 +569,26 @@
     }
     return plan;
   }
+  // Extend both generated plans and ongoing pre-update matches. New plans
+  // close one edge per round, leaving one reachable tile before total fog.
+  function completeStorm(s) {
+    const plan=s.stormPlan,last=plan?.at(-1);
+    if(!last || last.right<0 || s.over)return false;
+    let round=Math.max(s.round,last.round);
+    if(last.radius!=null){
+      plan.push({...last,round:++round,radius:0});
+    }else{
+      // The original planner anchors the square at a reachable tile.
+      // Keep the longer axis of its previous shrink for the penultimate step.
+      const {left,top}=last;
+      const prior=plan.at(-2);
+      const horizontal=prior && (prior.top!==top||prior.bottom!==last.bottom);
+      plan.push({...last,round:++round,...(horizontal?{right:left}:{bottom:top})});
+      plan.push({round:++round,left,top,right:left,bottom:top});
+    }
+    plan.push({round:++round,left:s.width,right:-1,top:s.height,bottom:-1});
+    return true;
+  }
   // Old saves without a plan use the original fixed schedule.
   function zone(s,round=s.round){
     if(s.stormPlan)return s.stormPlan.findLast(stage=>stage.round<=round)||s.stormPlan[0];
@@ -578,6 +599,7 @@
     return {left:x,right:s.width-1-x,top:y,bottom:s.height-1-y};
   }
   function zoneDistance(bounds,t,s){
+    if(bounds.right<0)return 1; // Equal danger everywhere, including on folded faces.
     if(bounds.radius!=null&&s?.cubeDepths)return Math.max(0,s.cubeDepths[t.y*s.width+t.x]-bounds.radius);
     return Math.max(0,bounds.left-t.x,t.x-bounds.right)+Math.max(0,bounds.top-t.y,t.y-bounds.bottom);
   }
@@ -600,8 +622,8 @@
         s.round++;
         if(s.round>=8){
           const bounds=zone(s),previous=zone(s,s.round-1);
-          if(s.stormPlan && s.round>=s.stormPlan.at(-1).round+20){s.over=true;s.winner=null;log(s,"最終安全區維持了 20 輪，本局平手。");return;}
-          if(["left","right","top","bottom","radius"].some(k=>bounds[k]!==previous[k]))log(s,"安全區縮小了！","danger");
+          if(bounds.right<0 && previous.right>=0)log(s,"全圖進入霧區！每輪所有玩家失去 1 血。","danger");
+          else if(["left","right","top","bottom","radius"].some(k=>bounds[k]!==previous[k]))log(s,"安全區縮小了！","danger");
           for(const p of s.players)if(p.alive&&zoneDistance(bounds,p,s)){
             p.hp=Math.max(0,p.hp-1);p.alive=p.hp>0;
             if(!p.alive)scatter(s,p,rng);
@@ -616,17 +638,9 @@
   function finish(s,rng) {
     s.steps++;
     const alive = s.players.filter((p) => p.alive);
-    const exhausted =
-      alive.length > 1 &&
-      !alive.some((p) => p.weapons.length || p.items.bomb) &&
-      !s.tiles.some((t) => WEAPONS[t.type] || t.type === "bomb" || t.extra?.some(k=>WEAPONS[k]||k==="bomb"));
-    if (lastSide(alive) || exhausted) {
+    if (lastSide(alive)) {
       s.over = true;
-      s.winner = alive.length && lastSide(alive) ? alive[0].id : null;
-      if (exhausted && !lastSide(alive)) {
-        log(s, "武器與炸彈已耗盡，本局平手。");
-        return;
-      }
+      s.winner = alive[0]?.id ?? null;
       log(
         s,
         alive.length
@@ -978,7 +992,9 @@
       if (!s.over) seedMobilityCards(s, rng);
       s.version = 3;
     }
-    return validSave(s) ? s : null;
+    if(!validSave(s))return null;
+    completeStorm(s);
+    return s;
   }
   function validSave(s) {
     try {
@@ -1033,7 +1049,7 @@
     }
   }
   const api = {
-    randomizeMatch,step,zone,zoneDistance,advanceTurn,MAX_PLAYERS,SHAPES,
+    randomizeMatch,step,zone,zoneDistance,completeStorm,advanceTurn,MAX_PLAYERS,SHAPES,
     BOARD,recommendedSize,allied,lastSide,teamLabel,victory,
     rangeLabel,
     inWeaponRange,

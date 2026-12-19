@@ -20,7 +20,7 @@
 .companion-voice svg{width:18px;height:18px}
 .companion-voice[aria-pressed=true] .off,.companion-voice[aria-pressed=false] .on{display:none}
 #companion:is([data-cue=low],[data-cue=hurt]) strong{color:#ffab85}
-#companion[data-cue=loss] canvas{filter:saturate(.48)}
+#companion[data-condition=loss] canvas{filter:saturate(.45) brightness(.88)}
 .companion-settings{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 #audio-panel .companion-settings button{font-size:13px}
 #audio-panel .companion-settings [aria-pressed=true]{background:#dca85624;color:#ffe3a7;border-color:#dcb777}

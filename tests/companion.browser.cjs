@@ -140,6 +140,43 @@ async function check(){
       return [first,second,bot,hurt,weapon,panel.hidden,spoken.length];
     });
     assert.deepEqual(report,["0","1","1","low","weapon",true,6]);
+
+    // Check the canvas itself in reduced-motion mode, where no audio,
+    // idle motion or random blinks can make two identical faces look different.
+    await p.emulateMedia({reducedMotion:"reduce"});
+    const health=await p.evaluate(async()=>{
+      const state=CornerQuest.createGame(12,8,"online",Math.random,3,4);
+      state.matchId="health";state.turn=1;
+      const panel=document.querySelector("#companion"),actor=state.players[0];
+      const update=()=>CQCompanion.update(structuredClone(state),0,[0,1,2]);
+      const canvas=panel.querySelector("canvas");
+      const read=()=>canvas.toDataURL();
+      update();
+      const art=new Image();art.src=CQWardrobe.artUrl(CQWardrobe.artwork(0));await art.decode();
+      await new Promise(requestAnimationFrame);
+      const idle=read();
+      actor.hp=2;update();
+      const hurt=read();
+      actor.hp=1;update();
+      const low=read();
+      actor.items.bomb++;update();
+      const staysLow=low===read()&&panel.dataset.condition==="low";
+      actor.hp=actor.maxHp;update();
+      const recovered=read()===idle;
+      actor.hp=0;actor.alive=false;update();
+      const loss=read();
+      panel.querySelector(".companion-scene").click();
+      const repeatsLoss=panel.dataset.cue==="loss";
+      state.turn=2;update();state.over=true;state.winner=null;update();
+      const stillDown=read()===loss&&panel.dataset.condition==="loss";
+      CQCompanion.hide();update();
+      const rejoined=read()===loss;
+      state.matchId="rematch";state.over=false;actor.alive=true;actor.hp=3;update();
+      return {distinct:new Set([idle,hurt,low,loss]).size,staysLow,recovered,repeatsLoss,stillDown,rejoined,
+        reset:panel.dataset.condition==="idle"&&read()===idle};
+    });
+    assert.deepEqual(health,{distinct:4,staysLow:true,recovered:true,repeatsLoss:true,stillDown:true,rejoined:true,reset:true});
+    await p.emulateMedia({reducedMotion:"no-preference"});
     const decoded=await p.evaluate(async()=>{
       const ctx=CQSound.voiceBus().context;
       const lines=CQCompanionLines;

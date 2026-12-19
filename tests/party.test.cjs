@@ -127,3 +127,30 @@ test("outfit updates keep seat identity, turn, health and inventory unchanged",(
   assert.equal(run(code,"look",{look:230},guest.token).game.players[1].look,230);
   assert.equal(run(code,"look",{look:231},guest.token).game.players[1].look,null);
 });
+
+test("old live rooms finish in full fog, with the same outcome for both seats and spectators",()=>{
+  for(const shape of [4,9]){
+    const rooms=new Map();
+    const run=(code,op,data={},token)=>handle(rooms,{code,op,data,authorization:"Bearer "+token,now:10000}).data;
+    const host=run(null,null,{shape}),code=host.code,guest=run(code,"join");
+    run(code,"start",{},host.token);
+    const game=rooms.get(code).game;
+    game.stormPlan.splice(shape===9?-2:-3);
+    game.round=game.stormPlan.at(-1).round+19;
+    const before=rooms.get(code).revision;
+    const after=run(code,"watch");
+    assert.equal(after.revision,before+1);
+    assert.equal(after.game.stormPlan.at(-1).right,-1);
+    assert.equal(run(code,null,{},host.token).revision,after.revision);
+    const last=game.stormPlan.at(-1).round;
+    game.round=last-1;
+    game.players[1].hp=1;
+    for(const player of [host,guest])run(code,"action",{step:game.steps,action:{type:"pass"}},player.token);
+    for(const snapshot of [run(code,"watch"),run(code,null,{},host.token),run(code,null,{},guest.token)]){
+      assert.equal(snapshot.game.round,last);
+      assert.equal(snapshot.game.winner,0);
+      assert.deepEqual(snapshot.game.players.map(p=>p.hp),[2,0]);
+      assert.equal(snapshot.deadline,null);
+    }
+  }
+});

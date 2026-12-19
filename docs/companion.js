@@ -37,7 +37,8 @@
   function preference(key){try{return localStorage.getItem(key)!=="off"}catch{return true}}
   function store(key,value){try{localStorage.setItem(key,value?"on":"off")}catch{}}
   let enabled=preference("cq-portrait"),audible=preference("cq-voice");
-  let actor=null,match,lastLocal,previous,cue="start",lastSound=-Infinity;
+  const snapshots=new Map();
+  let actor=null,match,lastLocal,cue="start",lastSound=-Infinity;
   let version=0,playing,sequence=0,previewHero=-1,previewIndex=0;
   const banks=new Map();
   const dialog=()=>cue==="start"?lines.start[actor.hero]:lines.cues[actor.hero][cue];
@@ -130,10 +131,10 @@
     if(panel.hidden){stop();stage.hide();return}
     panel.dataset.seat=actor.id;
     panel.dataset.hero=actor.hero;
-    stage.set(actor.hero,actor.look);
+    stage.set(actor.hero,actor.look,actor.condition);
   }
   function hide(){
-    actor=previous=match=lastLocal=null;sequence=0;lastSound=-Infinity;show();
+    snapshots.clear();actor=match=lastLocal=null;sequence=0;lastSound=-Infinity;show();
   }
   function update(state,seat,portraits){
     const key=state.matchId??state;
@@ -145,13 +146,19 @@
     }
     const p=state.players[seat],look=portraits[seat];
     if(!p||p.bot||look==null){hide();return}
-    const next={id:p.id,look,hero:wardrobe.idOf(look)};
+    const condition=!p.alive?"loss":state.over?"idle":p.hp===1?"low":p.hp<p.maxHp?"hurt":"idle";
+    const next={id:p.id,look,hero:wardrobe.idOf(look),condition};
     const swapped=!actor||actor.id!==p.id||actor.look!==look;
     const s={hp:p.hp,armor:p.armor,max:p.maxHp,alive:p.alive,turn:state.turn,
       weapons:p.weapons.length,bombs:p.items.bomb,items:{...p.items},over:state.over,
       fog:p.alive&&!!CornerQuest.zoneDistance(CornerQuest.zone(state),p,state)};
-    const old=previous;previous=s;actor=next;
+    // Track each seat across hot-seat turns. Never compare two different
+    // players' HP or reset an injury when only the outfit changes.
+    const old=snapshots.get(p.id);
+    snapshots.set(p.id,s);actor=next;
+    panel.dataset.condition=condition;
     if(swapped){stop();show()}
+    else if(!panel.hidden)stage.condition(condition);
     if(state.over){
       if(old?.over&&!swapped)return;
       const winner=state.players[state.winner];
@@ -159,13 +166,14 @@
       if(!old){cue=result;panel.dataset.cue=cue;labels()}else say(result);
       return;
     }
+    if(!s.alive){if(swapped||old?.alive)say("loss");return}
+    if(old && s.hp<old.hp){say(s.hp===1?"low":"hurt");return}
     if(swapped){
-      if(fresh&&!state.steps)say("start");else say(!p.alive?"loss":p.id===s.turn?"turn":"wait");
+      if(s.hp===1)say("low");
+      else if(fresh&&!state.steps)say("start");else say(p.id===s.turn?"turn":"wait");
       return;
     }
-    if(!s.alive){if(old.alive)say("loss");return}
-    if(s.hp<old.hp)say(s.hp===1?"low":"hurt");
-    else if(s.armor<old.armor)say("shield");
+    if(s.armor<old.armor)say("shield");
     else if(s.hp>old.hp||s.max>old.max)say("heal");
     else if(s.weapons>old.weapons||s.bombs>old.bombs)say("weapon");
     else if(s.armor>old.armor||Object.keys(s.items).some(k=>s.items[k]>old.items[k]))say("loot");
@@ -182,7 +190,7 @@
   new MutationObserver(()=>{
     if(preview.hasAttribute("aria-busy")&&previewHero!==wardrobe.selected)stop();
   }).observe($("outfit-name"),{childList:true});
-  scene.onclick=()=>{if(actor)say("start",true)};
+  scene.onclick=()=>{if(actor)say(actor.condition==="idle"?"start":actor.condition,true)};
   toggle.onclick=voice.onclick=()=>{
     audible=!audible;store("cq-voice",audible);labels();
     if(audible&&actor)talk();else stop();
