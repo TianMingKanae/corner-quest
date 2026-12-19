@@ -147,3 +147,16 @@ test("each original adventure outfit has an HD alpha portrait and an independent
       assert.equal(read(file.replace("-voyage","-horizon")).toString("ascii",8,12),"WEBP");
   }
 });
+test("each remastered skin keeps its own sharp, transparent portrait and matching cutout",()=>{
+  const scope={window:{}};
+  const read=file=>fs.readFileSync(path.join(__dirname,"../docs",file));
+  require("node:vm").runInNewContext(read("portrait-clips.js").toString(),scope);
+  for(const [id] of W.goals.entries()){
+    const file=W.artwork(id),data=read(file);
+    assert.equal(data.toString("ascii",12,16),"VP8X",file);
+    assert.ok(data[20]&16,"missing transparency in "+file);
+    assert.equal(data.readUIntLE(24,3)+1,1024,file);
+    assert.equal(data.readUIntLE(27,3)+1,1536,file);
+    assert.equal(scope.window.CQClips[file][2],"M0,0H1024V1536H0Z",file);
+  }
+});

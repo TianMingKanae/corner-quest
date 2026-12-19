@@ -176,6 +176,40 @@ async function check(){
         reset:panel.dataset.condition==="idle"&&read()===idle};
     });
     assert.deepEqual(health,{distinct:4,staysLow:true,recovered:true,repeatsLoss:true,stillDown:true,rejoined:true,reset:true});
+    // Static swatches and the live companion must use the same face, even
+    // with sound disabled, reduced motion and repeated online snapshots.
+    const moods=await p.evaluate(async()=>{
+      const state=CornerQuest.createGame(12,8,"online",Math.random,3,4);
+      state.matchId="facial-reactions";state.turn=0;
+      const panel=document.querySelector("#companion"),hero=state.players[0];
+      const canvas=panel.querySelector("canvas"),read=()=>canvas.toDataURL();
+      const update=()=>CQCompanion.update(structuredClone(state),0,[0,1,2]);
+      update();
+      await CQPortraitStage.faces(0);
+      await new Promise(requestAnimationFrame);
+      const neutral=read();
+      hero.items.bomb++;update();
+      const loot=read();update();
+      const held=read()===loot&&canvas.dataset.expression==="loot";
+      hero.hp--;update();
+      const hurt=read();
+      state.over=true;state.winner=0;update();
+      const win=read();update();
+      const victory=win===read()&&canvas.dataset.expression==="win";
+      CQCompanion.hide();update();
+      const restored=win===read();
+      state.matchId="facial-loss";state.winner=1;update();
+      const loss=read();
+      const dropped=canvas.dataset.expression==="loss";
+      CQCompanion.hide();
+      const bad=[];
+      for(const look of [...CQWardrobe.leads.map((_,i)=>CQWardrobe.costume(i)),96,158,221,230,267]){
+        const frames=await CQPortraitStage.faces(look);
+        if(new Set(Object.values(frames).map(c=>c.toDataURL())).size!==5)bad.push(look);
+      }
+      return {held,victory,restored,dropped,bad,unique:new Set([neutral,loot,hurt,win,loss]).size};
+    });
+    assert.deepEqual(moods,{held:true,victory:true,restored:true,dropped:true,bad:[],unique:5});
     // The reduced-motion path must still close both eye meshes. An iris
     // painted over an open eye can otherwise pass a whole-canvas comparison.
     const closed=await p.evaluate(async()=>{

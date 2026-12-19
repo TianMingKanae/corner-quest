@@ -61,7 +61,7 @@
       values.ParamBreath=breath+.5;
       const shift=(values.ParamBodyAngleX||0)*.013;
       const lift=(values.ParamBodyAngleY||0)*.019+.108*breath;
-      const injured=condition!=="idle",fallen=condition==="loss";
+      const fallen=condition==="loss",injured=fallen||condition==="low"||condition==="hurt";
       const tender=model.soft&&event==="hit"&&cueName!=="shield";
       const e=tender?[.031,.087,.35,-.063,1.68]:expressions[event],elapsed=(now-started)*.001;
       const intensity=e&&elapsed>0&&elapsed<e[4]?Math.sin(Math.PI*Math.pow(elapsed/e[4],.66))**2:0;
@@ -105,6 +105,17 @@
         base.smile=0;
         base.sorrow=0; // the dedicated lip track supplies the frown
         base.tremble=.007*impact*Math.sin(35*elapsed);
+      }
+      if(condition==="loot"){
+        base.ParamEyeLOpen=(1-blink)*1.17;
+        base.ParamEyeROpen=(1-blink)*1.17;
+        base.raise=.075;base.slope=.035;base.blush=.6;
+        base.smile=0;base.sorrow=0;
+      }else if(condition==="win"){
+        base.joy=true;
+        base.ParamEyeLOpen=base.ParamEyeROpen=0;
+        base.raise=.049;base.slope=.024;base.blush=.88;
+        base.smile=.012;base.sorrow=0;
       }
       if(still)dynamics.reset();
       return {...base,...dynamics.solve(now,base,model,cloth,support)};
@@ -209,7 +220,7 @@
       if(dirty||rebuild)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
       gl.clear(gl.COLOR_BUFFER_BIT);
       const layers=mesh.skin(v);
-      if(v.fallen)v.lids=lids(layers,view.width,view.height);
+      if(v.fallen||v.joy)v.lids=lids(layers,view.width,view.height);
       for(let i=0;i<batch.length;i++)if(!v.solo||v.solo.has(layers[i].name))batch[i].draw();
       return view;
     };
@@ -237,7 +248,7 @@
       const out=frame.data;
       out.fill(0);
       const layers=mesh.skin(v);
-      if(v.fallen)v.lids=lids(layers,w,h);
+      if(v.fallen||v.joy)v.lids=lids(layers,w,h);
       for(const {uv,indices,xyz:pos,alpha,name} of layers){
         if(v.solo&&!v.solo.has(name))continue;
         for(let j=0;j<indices.length;j+=3){

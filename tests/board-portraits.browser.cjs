@@ -49,11 +49,12 @@ async function check(){
     });
     const W=require("../docs/wardrobe.js");
     const voyage=new Set(W.atGoal(0).filter(i=>W.artwork(i)!=="brinna-voyage.webp"));
+    const costumeIds=W.goals.map((_,i)=>i).filter(i=>i<231&&!voyage.has(i));
     for(const [id,style] of actual.entries()){
-      const expected=voyage.has(id)?["/voyage-faces.webp","700% 300%"]:id>=256?["/brinna-faces.webp","400% 300%"]:id>=231?["/moonlit-faces.webp","500% 500%"]:id>=158?["/atelier-idle.webp","1000% 800%"]:id>=146?["/lantern-idle.webp","400% 300%"]:id===108||id>=144?["/harbor-idle.webp","300% 100%"]:id<56?["/crew.webp","800% 700%"]:
-        id<84?["/encore.webp","400% 700%"]:
-        id<96?["/dancers.webp","400% 300%"]:
-        id<108?["/veiled.webp","400% 300%"]:["/cast4.webp","400% 900%"];
+      const expected=voyage.has(id)?["/voyage-faces.webp","700% 300%"]:
+        id>=256?["/brinna-faces.webp","400% 300%"]:
+        id>=231?["/moonlit-faces.webp","500% 500%"]:
+        ["/costume-faces.webp","1000% "+Math.ceil(costumeIds.length/10)*100+"%"];
       assert.deepEqual(style,expected,"Board portrait "+id);
     }
     console.log("Verified 268 board portraits");

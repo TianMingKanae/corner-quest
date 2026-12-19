@@ -123,8 +123,7 @@
   const valid=n=>Number.isInteger(n) && n>=0 && n<looks.length;
   const eligible=(n,completed)=>valid(n) && completed>=goals[unveiled(n)];
   // Keep saved IDs and filenames stable while refreshing cached illustrations.
-  const artUrl=file=>file+(/-(voyage|horizon)\.webp$/.test(file)?"?v=voyage3":
-    file.startsWith("pip-")?"?v=campus":file==="brinna-dive.webp"?"?v=cel2":"?v=cel1");
+  const artUrl=file=>file+"?v=seams1";
   function artwork(index){
     const tier=tiers[tierOf(index)];
     if(idOf(index)===21)return "brinna-"+(coveredLook(index)?"scarf":["voyage","breeze","dive","smith","rabbit","sleep","winter","sand","gala","festival","silk"][tierOf(index)])+".webp";
@@ -160,6 +159,23 @@
     if(idOf(look)===20&&type!=="hurt")return "portrait-"+(type==="idle"?look:({loot:229,win:225,loss:226})[type]??look);
     return "portrait-"+look+(coveredLook(look)?" veiled":"")+(type==="idle"?"":" reaction hero-"+idOf(look)+" mood-"+type);
   }
+  let faceRequest=0;
+  function renderFaces(look,type){
+    const request=++faceRequest;
+    const slots=expressions.map(b=>b.querySelector("i"));
+    const large=$("expression-preview");
+    for(const node of [...slots,large])node.replaceChildren();
+    window.CQPortraitStage?.faces(look).then(frames=>{
+      if(!frames||request!==faceRequest)return;
+      slots.forEach((slot,i)=>slot.replaceChildren(frames[moods[i]]));
+      if(type!=="idle"){
+        const canvas=document.createElement("canvas"),frame=frames[type];
+        canvas.width=frame.width;canvas.height=frame.height;
+        canvas.getContext("2d").drawImage(frame,0,0);
+        large.replaceChildren(canvas);
+      }
+    }).catch(()=>{}); // Retain the square thumbnails if the illustration is offline.
+  }
   function preview(type){
     mood=type;
     const line=$("outfit-quote");
@@ -177,6 +193,7 @@
     const zoom=$("expression-preview");
     zoom.hidden=mood==="idle";
     zoom.className="crew-face "+faceClass(selected,mood);
+    renderFaces(selected,type);
     expressions.forEach((btn,i)=>{
       btn.setAttribute("aria-pressed",String(mood===moods[i]));
       btn.querySelector("i").className="crew-face "+faceClass(selected,moods[i]);
@@ -235,10 +252,9 @@
     const file=artwork(index);
     if(node.dataset.artwork===file)return;
     node.dataset.artwork=file;
-    node.classList.toggle("fashion",tier>=3&&index<146);
-    const voyage=tier===0&&lead.file!=="brinna";
-    node.classList.toggle("lantern",voyage||index>=146);
-    node.classList.toggle("voyage",voyage);
+    const portrait=idOf(index)!==21&&!tiers[tier].titles;
+    node.classList.add("lantern");
+    node.classList.toggle("voyage",portrait);
     node.classList.toggle("brinna",idOf(index)===21);
     node.classList.toggle("moonlit",!!tiers[tier].titles);
     node.style.setProperty("--scene","url("+artUrl(file)+")");

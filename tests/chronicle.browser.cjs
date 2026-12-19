@@ -38,11 +38,19 @@ async function check(){
         quotes.add(await page.innerText("#outfit-quote"));
       }
       assert.equal(quotes.size,5);
+      await page.waitForSelector("#expression-preview canvas");
+      assert.equal(await page.locator("#expression-row canvas").count(),5);
+      assert.equal(await page.locator("#expression-preview canvas").evaluate(c=>c.width),384);
+      await page.locator("#expression-row button").first().click();
+      assert.ok(await page.isHidden("#expression-preview"));
       await roster.nth(17).click();
       await page.click("#outfit-story");
       assert.equal(await page.innerText("#story-name"),"瑪蓮");
       assert.ok((await page.innerText("#story-copy")).length>2000);
       const panel=page.locator("#story-content");
+      // Let the reader restore its previous bookmark on the first frame
+      // before simulating a new scroll, including on Firefox.
+      await page.evaluate(()=>new Promise(requestAnimationFrame));
       await panel.evaluate(el=>el.scrollTop=360);
       await page.waitForTimeout(250);
       await page.click("#story-close");

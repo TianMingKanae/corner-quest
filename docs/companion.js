@@ -146,7 +146,10 @@
     }
     const p=state.players[seat],look=portraits[seat];
     if(!p||p.bot||look==null){hide();return}
-    const condition=!p.alive?"loss":state.over?"idle":p.hp===1?"low":p.hp<p.maxHp?"hurt":"idle";
+    const winner=state.over&&state.players[state.winner];
+    const result=!winner?"draw":winner.id===p.id||CornerQuest.allied(p,winner)?"win":"loss";
+    const condition=winner?result:!p.alive?"loss":state.over?"idle":
+      p.hp===1?"low":p.hp<p.maxHp?"hurt":"idle";
     const next={id:p.id,look,hero:wardrobe.idOf(look),condition};
     const swapped=!actor||actor.id!==p.id||actor.look!==look;
     const s={hp:p.hp,armor:p.armor,max:p.maxHp,alive:p.alive,turn:state.turn,
@@ -161,8 +164,6 @@
     else if(!panel.hidden)stage.condition(condition);
     if(state.over){
       if(old?.over&&!swapped)return;
-      const winner=state.players[state.winner];
-      const result=!winner?"draw":winner.id===p.id||CornerQuest.allied(p,winner)?"win":"loss";
       if(!old){cue=result;panel.dataset.cue=cue;labels()}else say(result);
       return;
     }
