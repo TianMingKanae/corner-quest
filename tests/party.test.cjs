@@ -128,14 +128,14 @@ test("outfit updates keep seat identity, turn, health and inventory unchanged",(
   for(const look of [231,251,252,255,256,267]){
     assert.equal(run(code,"look",{look},guest.token).game.players[1].look,look);
   }
-  for(let look=268;look<334;look++){
+  for(let look=268;look<394;look++){
     const update=run(code,"look",{look},guest.token);
     assert.equal(update.game.players[1].look,look);
     assert.equal(update.members[1].look,look);
     assert.equal(update.game.players[0].look,55);
     assert.equal(update.deadline,start.deadline);
   }
-  for(const look of [334,-1,333.1,"333",null]){
+  for(const look of [394,-1,393.1,"333",null]){
     assert.equal(run(code,"look",{look},guest.token).game.players[1].look,null);
   }
 });

@@ -338,6 +338,66 @@
     "kohaku-aegis.webp":[[616,308,715,330,662,405,71,39,"#bd6d3d"],[-1.4,3.65,0,0,0],[4.8,1.9]],
     "pip-aegis.webp":[[444,312,553,306,494,381,24,0,"#fac69a"],[0.14,3.65,0,0,0],[5.67,5.9]],
     "brinna-aegis.webp":[[443,311,547,285,507,368,63,0,"#ffccb3"],[0.23,3.65,0,0,0],[2.65,4]],
+    "sana-voyage.webp":[[511,329,626,315,583,413,72,0,"#efb482"],[-0.49,3.7,0,0,0],[6,1.9]],
+    "elio-voyage.webp":[[484,221,593,229,538,323,94,11,"#d18b5b"],[-0.24,3.7,0,0,0],[1.65,1.45]],
+    "lyra-voyage.webp":[[485,277,613,254,583,363,60,0,"#ffd6be"],[-0.28,3.7,0,0,0],[2.28,2.12]],
+    "zarek-voyage.webp":[[446,225,551,215,510,311,91,0,"#b57559"],[0.13,3.7,0,0,0],[1.53,1.58]],
+    "sana-frost.webp":[[514,297,607,287,574,365,59,0,"#efb482"],[-0.52,3.7,0,0,0],[6,1.9]],
+    "elio-frost.webp":[[541,216,629,227,584,305,80,9,"#d18b5b"],[-0.82,3.7,0,0,0],[1.65,1.45]],
+    "lyra-frost.webp":[[504,240,605,224,583,308,51,0,"#ffd6be"],[-0.42,3.7,0,0,0],[2.28,2.12]],
+    "zarek-frost.webp":[[476,210,556,194,527,273,74,0,"#b57559"],[-0.05,3.7,0,0,0],[1.53,1.58]],
+    "sana-bistro.webp":[[491,294,589,290,544,366,60,0,"#efb482"],[-0.29,3.7,0,0,0],[6,1.9]],
+    "elio-bistro.webp":[[488,227,584,230,536,314,86,9,"#d18b5b"],[-0.25,3.7,0,0,0],[1.65,1.45]],
+    "lyra-bistro.webp":[[474,239,584,234,535,317,56,0,"#ffd6be"],[-0.15,3.7,0,0,0],[2.28,2.12]],
+    "zarek-bistro.webp":[[476,201,563,198,524,273,75,0,"#b57559"],[-0.09,3.7,0,0,0],[1.53,1.58]],
+    "sana-aegis.webp":[[520,296,610,287,578,365,57,0,"#efb482"],[-0.59,3.7,0,0,0],[6,1.9]],
+    "elio-aegis.webp":[[572,216,656,227,616,305,75,9,"#d18b5b"],[-1.2,3.7,0,0,0],[1.65,1.45]],
+    "lyra-aegis.webp":[[510,237,610,219,589,303,50,0,"#ffd6be"],[-0.47,3.7,0,0,0],[2.28,2.12]],
+    "zarek-aegis.webp":[[539,201,619,209,578,278,71,0,"#b57559"],[-0.83,3.7,0,0,0],[1.53,1.58]],
+    "sana-breeze.webp":[[560,320,668,314,626,402,65,0,"#efb482"],[-0.94,3.7,0,0,0],[6,1.9]],
+    "elio-breeze.webp":[[504,212,605,219,554,305,84,9,"#d18b5b"],[-0.42,3.7,0,0,0],[1.65,1.45]],
+    "lyra-breeze.webp":[[510,269,625,249,596,347,56,0,"#ffd6be"],[-0.48,3.7,0,0,0],[2.28,2.12]],
+    "zarek-breeze.webp":[[504,224,602,212,563,300,84,0,"#b57559"],[-0.42,3.7,0,0,0],[1.53,1.58]],
+    "sana-prestige.webp":[[501,320,617,315,563,404,63,0,"#efb482"],[-0.4,3.7,0,0,0],[6,1.9]],
+    "elio-prestige.webp":[[485,218,586,219,538,306,83,8,"#d18b5b"],[-0.23,3.7,0,0,0],[1.65,1.45]],
+    "lyra-prestige.webp":[[468,270,593,263,541,356,63,0,"#ffd6be"],[-0.15,3.7,0,0,0],[2.28,2.12]],
+    "zarek-prestige.webp":[[486,221,584,216,541,302,84,0,"#b57559"],[-0.23,3.7,0,0,0],[1.53,1.58]],
+    "sana-maid.webp":[[510,320,614,315,572,404,63,0,"#efb482"],[-0.48,3.7,0,0,0],[6,1.9]],
+    "elio-maid.webp":[[492,215,592,218,542,306,83,9,"#d18b5b"],[-0.3,3.7,0,0,0],[1.65,1.45]],
+    "lyra-maid.webp":[[503,282,611,261,587,354,51,0,"#ffd6be"],[-0.41,3.7,0,0,0],[2.28,2.12]],
+    "zarek-maid.webp":[[471,225,568,212,532,300,83,0,"#b57559"],[-0.08,3.7,0,0,0],[1.53,1.58]],
+    "sana-bunny.webp":[[542,351,647,341,610,426,62,0,"#efb482"],[-0.78,3.7,0,0,0],[6,1.9]],
+    "elio-bunny.webp":[[536,288,631,303,580,378,78,6,"#d18b5b"],[-0.74,3.7,0,0,0],[1.65,1.45]],
+    "lyra-bunny.webp":[[560,327,665,324,625,404,50,0,"#ffd6be"],[-0.96,3.7,0,0,0],[2.28,2.12]],
+    "zarek-bunny.webp":[[479,351,571,342,537,427,85,11,"#b57559"],[-0.14,3.7,0,0,0],[1.53,1.58]],
+    "sana-lounge.webp":[[491,345,596,342,550,426,63,0,"#efb482"],[-0.3,3.7,0,0,0],[6,1.9]],
+    "elio-lounge.webp":[[498,282,599,282,551,369,84,0,"#d18b5b"],[-0.36,3.7,0,0,0],[1.65,1.45]],
+    "lyra-lounge.webp":[[482,324,595,318,548,402,54,0,"#ffd6be"],[-0.23,3.7,0,0,0],[2.28,2.12]],
+    "zarek-lounge.webp":[[482,275,577,272,535,356,81,0,"#b57559"],[-0.18,3.7,0,0,0],[1.53,1.58]],
+    "sana-lace.webp":[[536,345,637,344,595,426,59,0,"#efb482"],[-0.74,3.7,0,0,0],[6,1.9]],
+    "elio-lace.webp":[[517,284,613,284,569,372,83,5,"#d18b5b"],[-0.55,3.7,0,0,0],[1.65,1.45]],
+    "lyra-lace.webp":[[504,324,608,306,580,395,51,0,"#ffd6be"],[-0.42,3.7,0,0,0],[2.28,2.12]],
+    "zarek-lace.webp":[[465,276,562,269,521,356,80,0,"#b57559"],[-0.02,3.7,0,0,0],[1.53,1.58]],
+    "sana-dance.webp":[[518,306,620,296,583,383,62,0,"#efb482"],[-0.56,3.7,0,0,0],[6,1.9]],
+    "elio-dance.webp":[[521,221,619,227,569,311,81,8,"#d18b5b"],[-0.59,3.7,0,0,0],[1.65,1.45]],
+    "lyra-dance.webp":[[500,249,604,230,577,318,54,0,"#ffd6be"],[-0.38,3.7,0,0,0],[2.28,2.12]],
+    "zarek-dance.webp":[[452,219,547,210,510,294,80,0,"#b57559"],[0.13,3.7,0,0,0],[1.53,1.58]],
+    "sana-gala.webp":[[482,303,587,299,542,384,65,0,"#efb482"],[-0.21,3.7,0,0,0],[6,1.9]],
+    "elio-gala.webp":[[489,222,593,224,542,314,80,8,"#d18b5b"],[-0.28,3.7,0,0,0],[1.65,1.45]],
+    "lyra-gala.webp":[[470,242,583,236,535,320,60,0,"#ffd6be"],[-0.13,3.7,0,0,0],[2.28,2.12]],
+    "zarek-gala.webp":[[471,221,569,212,530,297,81,0,"#b57559"],[-0.08,3.7,0,0,0],[1.53,1.58]],
+    "sana-festival.webp":[[504,309,607,297,572,383,62,0,"#efb482"],[-0.42,3.7,0,0,0],[6,1.9]],
+    "elio-festival.webp":[[494,222,590,228,541,312,81,8,"#d18b5b"],[-0.31,3.7,0,0,0],[1.65,1.45]],
+    "lyra-festival.webp":[[494,246,599,224,574,315,54,0,"#ffd6be"],[-0.32,3.7,0,0,0],[2.28,2.12]],
+    "zarek-festival.webp":[[491,218,586,210,550,296,75,0,"#b57559"],[-0.28,3.7,0,0,0],[1.53,1.58]],
+    "sana-silk.webp":[[510,311,611,296,577,383,62,5,"#efb482"],[-0.47,3.7,0,0,0],[6,1.9]],
+    "elio-silk.webp":[[506,204,598,207,552,286,76,7,"#d18b5b"],[-0.43,3.7,0,0,0],[1.65,1.45]],
+    "lyra-silk.webp":[[443,257,551,236,527,326,62,0,"#ffd6be"],[0.14,3.7,0,0,0],[2.28,2.12]],
+    "zarek-silk.webp":[[476,214,566,197,535,282,76,0,"#b57559"],[-0.1,3.7,0,0,0],[1.53,1.58]],
+    "sana-veil.webp":[[489,309,586,296,553,383,0,0,"#efb482"],[-0.26,3.7,0,0,0],[6,1.9]],
+    "elio-veil.webp":[[509,225,610,230,560,315,0,0,"#d18b5b"],[-0.47,3.7,0,0,0],[1.65,1.45]],
+    "lyra-veil.webp":[[473,257,581,236,553,326,0,0,"#ffd6be"],[-0.14,3.7,0,0,0],[2.28,2.12]],
+    "zarek-veil.webp":[[438,225,535,207,501,296,0,0,"#b57559"],[0.26,3.7,0,0,0],[1.53,1.58]],
   };
   function landmarks(hero,file){
     const row=atelier[file];
@@ -544,7 +604,7 @@
   const drape={voyage:.58,breeze:.82,prestige:.76,maid:.71,bunny:.6,lounge:.91,lace:.86,dance:1,veil:1,gala:.57,festival:.67,silk:.9,regatta:.72};
   function create(canvas,preview=false){
     const layer=document.createElement("canvas"),ctx=layer.getContext("2d"),output=canvas.getContext("2d");
-    const motion=root.CQMotion.animation(),galleryView=canvas.id==="outfit-motion";
+    const motion=root.CQMotion.animation(),galleryView=canvas.id==="outfit-motion",panelView=canvas.id==="scene-motion";
     const reduced=preview?{matches:true}:matchMedia("(prefers-reduced-motion: reduce)");
     let source,hero,rig,model,clip,lips,awake=false,blink=0,volume=0,timer,frame,mesh,pivot,meter,previous=0;
     let lidSkin;
@@ -680,7 +740,7 @@
       const mood=face();
       canvas.dataset.expression=mood;
       if(!w||!h)return;
-      const px=preview?1:Math.min(2,Math.max(galleryView&&mesh!==null?1.45:1,devicePixelRatio||1));
+      const px=preview?1:panelView?Math.min(1.25,1400/w,devicePixelRatio||1):Math.min(2,Math.max(galleryView&&mesh!==null?1.45:1,devicePixelRatio||1));
       if(canvas.width!==Math.round(w*px))canvas.width=Math.round(w*px);
       if(canvas.height!==Math.round(h*px))canvas.height=Math.round(h*px);
       if(layer.width!==canvas.width)layer.width=canvas.width;
@@ -707,7 +767,17 @@
         (expedition||locksmith)?cx+Math.max(-framing*.12,Math.min(framing*.12,source.naturalWidth*.5-cx)):cx;
       let x=preview?w*.5-cx*scale:w*(wide?(reflectOutput?.31:.69):.5)-focus*scale-offset;
       let y=preview?h*.42-cy*scale:Math.min(0,Math.max(h-H*scale,h*.31-cy*scale));
-      if(galleryView){
+      if(panelView){
+        // Keep the scene and the static poster aligned during loading and crossfades.
+        const style=getComputedStyle(canvas.parentElement);
+        const size=style.backgroundSize.split(",")[0],position=style.backgroundPositionX.split(",")[0];
+        const pct=parseFloat(size.split(" ")[1]);
+        scale=Number.isFinite(pct)?h*pct/100/H:Math.max(w/source.naturalWidth,h/H);
+        const edge=position.startsWith("right")?1-parseFloat(position.slice(5))/100:parseFloat(position)/100;
+        const align=Number.isFinite(edge)?edge:.5;
+        x=(w-source.naturalWidth*scale)*(reflectOutput?1-align:align);
+        y=0;
+      }else if(galleryView){
         // Match the full-length wardrobe illustration, including its mobile offset.
         const narrow=matchMedia("(max-width:760px)").matches;
         const height=fullHeight?(narrow?Math.min(h-70,innerWidth*.72):h-100):
@@ -791,7 +861,7 @@
       output.save();
       if(reflectOutput)output.setTransform(-1,0,0,1,canvas.width,0);
       output.drawImage(image,0,0,canvas.width,canvas.height);
-      if(galleryView&&source.dataset.file===canvas.parentElement?.dataset.artwork)canvas.parentElement.classList.add("in-motion");
+      if((galleryView||panelView)&&source.dataset.file===canvas.parentElement?.dataset.artwork)canvas.parentElement.classList.add("in-motion");
       if(pose?.lids&&!model.closed){
         output.save();output.globalAlpha=pose.lidCover;
         for(const points of pose.lids){
@@ -889,6 +959,8 @@
         // The preview slots already share the direction of their thumbnail.
         reflectOutput=!preview&&wardrobe.reflected(name===file?look:wardrobe.indexOfLook(hero,0));
         image.dataset.file=name;
+        if(model&&!preview)root.CQLiveActor?.attach(model,name,canvas,
+          ()=>source===image&&image.dataset.file===name,()=>{if(awake)paint()});
         cloth=drape[name.split("-").pop().split(".")[0]]??.7;
         support=(model?.mobility||0)*cloth;
         image.onload=()=>{
@@ -929,7 +1001,7 @@
       }
     },hide(){
       clearReward();awake=false;rest();clearTimeout(timer);cancelAnimationFrame(frame);frame=0;
-      if(galleryView)canvas.parentElement?.classList.remove("in-motion");
+      if(galleryView||panelView)canvas.parentElement?.classList.remove("in-motion");
     }};
   }
   // Reuse one static rig for all five swatches. Render from the worn outfit

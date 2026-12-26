@@ -47,11 +47,15 @@ async function check(){
     });
     await page.click("#wardrobe-open");
     const people=await page.evaluate(()=>CQWardrobe.leads);
-    assert.equal(people.length,22);
+    assert.equal(people.length,26);
     for(const [i,lead] of people.entries()){
       await page.click('[data-style-filter="'+lead.style+'"]');
       await page.locator("#outfit-roster button").nth(i).click();
       await page.waitForFunction(i=>document.querySelector("#outfit-art.in-motion canvas")?.dataset.hero===String(i),i);
+      await page.waitForFunction(file=>{
+        const node=document.getElementById("outfit-motion");
+        return node.dataset.live2d==="moc3"&&node.dataset.moc===file+"-voyage.moc3";
+      },lead.file);
       const animated=await page.evaluate(()=>{
         const canvas=document.getElementById("outfit-motion");
         window.before=canvas.toDataURL();heard.length=0;
@@ -67,6 +71,8 @@ async function check(){
       },i).catch(async e=>{throw Error(lead.file+" "+JSON.stringify(await page.evaluate(i=>[stats.get(i),heard],i))+" "+e.message)});
       assert.ok(await page.evaluate(()=>before!==document.getElementById("outfit-motion").toDataURL()),lead.file);
     }
+    await page.click('[data-style-filter="women"]');
+    await page.locator("#outfit-roster button").nth(21).click();
     await page.click("#outfit-silk");
     await page.waitForSelector('#outfit-art.in-motion[data-artwork="brinna-silk.webp"]');
     const unique=await page.evaluate(async()=>new Set(Object.values(await CQPortraitStage.faces(266)).map(c=>c.toDataURL())).size);
@@ -81,7 +87,7 @@ async function check(){
     await page.waitForSelector("#outfit-art.in-motion");
     await page.click("#wardrobe-close");
     assert.deepEqual(errors,[]);
-    console.log(engine,"22 animated actors with voice, signature, moving frames and lip signal. Brinna 266 moods, pause and reduced motion OK");
+    console.log(engine,"26 animated actors with voice, signature, moving frames and lip signal. Brinna 266 moods, pause and reduced motion OK");
   }finally{await browser.close();server.close()}
 }
 check().catch(error=>{console.error(error);process.exitCode=1});

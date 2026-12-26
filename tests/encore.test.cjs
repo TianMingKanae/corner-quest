@@ -20,8 +20,8 @@ function sameKeys(object,expected,label){
   assert.deepEqual(Object.keys(object).sort(),expected.slice().sort(),label);
 }
 
-test("both Encore libraries expose the same 22 actors to browsers and Node",()=>{
-  assert.equal(leads.length,22);
+test("both Encore libraries expose the same 26 actors to browsers and Node",()=>{
+  assert.equal(leads.length,26);
   assert.deepEqual(script("encore-west.js","CQEncoreWest"),west);
   assert.deepEqual(script("encore-east.js","CQEncoreEast"),east);
   sameKeys(west,leads.slice(0,11).map((_,i)=>String(i)),"west roster");
@@ -54,7 +54,7 @@ test("each event has three different Japanese takes and five localized subtitles
       }
     }
   }
-  assert.equal(seen.size,924);
+  assert.equal(seen.size,1092);
 });
 
 // Both voice builders output mono 24 kHz MPEG-2 Layer III with an Info frame.
@@ -70,7 +70,7 @@ function bankSeconds(bytes,file){
   return bytes.readUInt32BE(info+8)*576/24000;
 }
 
-test("44 voice files cover all 308 original and 616 Encore cue ranges",()=>{
+test("52 voice files cover all 364 original and 728 Encore cue ranges",()=>{
   const voice=script("voice-cues.js","CQVoiceCues");
   const encore=script("encore-cues.js","CQEncoreCues");
   assert.deepEqual(encore,require("../docs/encore-cues.js"));
@@ -96,5 +96,5 @@ test("44 voice files cover all 308 original and 616 Encore cue ranges",()=>{
       assert.ok(tail>=0&&tail<.5,name+" unexpected tail "+tail);
     }
   }
-  assert.equal(files.size,44);
+  assert.equal(files.size,52);
 });

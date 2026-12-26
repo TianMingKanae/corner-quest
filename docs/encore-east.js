@@ -638,6 +638,70 @@
         ["鑰匙在我手裡，想要嗎？","I've got the key. Want it?","Tengo la llave. ¿La quieres?","鍵ならここよ。欲しい？","열쇠는 여기 있어. 갖고 싶어?"],
         ["開門囉，跟緊點！","Opening up. Stay close!","Abro la puerta. ¡No te separes!","開けるわよ。ちゃんとついてきて！","문 연다. 바짝 따라와!"]
       ]
+    },
+    22:{
+      intro:[["今天由我帶路。","I'll guide you today.","Hoy te guío yo.","今日は私が道案内。","오늘은 제가 안내할게요."],["認得這片楓葉嗎？","Know this maple leaf?","¿Reconoces esta hoja de arce?","このもみじ、覚えてる？","이 단풍잎 기억나요?"]],
+      turn:[["走苔蘚那邊。","Take the mossy path.","Por el sendero de musgo.","苔の道を行こう。","이끼 길로 가요."],["換我探路了。","My turn to scout.","Me toca explorar.","先を見てくるね。","제가 앞을 살필게요."]],
+      loot:[["落葉底下有東西。","Something under the leaves.","Hay algo bajo las hojas.","落ち葉の下に何かある。","낙엽 밑에 뭐가 있어요."],["帶回林間小屋吧。","Back to the cabin it goes.","Para la cabaña del bosque.","小屋に持って帰ろう。","오두막에 가져가요."]],
+      weapon:[["好輕，像根枝條。","Light as a twig.","Ligera como una ramita.","小枝みたいに軽い。","잔가지처럼 가벼워요."],["先看清楚再出手。","Look twice before striking.","Mira bien antes de atacar.","よく見てから狙うよ。","잘 보고 조준할게요."]],
+      heal:[["耳朵暖回來了。","My ears are warm again.","Ya se me calientan las orejas.","耳まで温まった。","귀까지 따뜻해졌어요."],["又能跑了！","I can run again!","¡Ya puedo correr!","また走れるよ！","다시 달릴 수 있어요!"]],
+      hurt:[["等一下，讓我喘口氣。","Let me catch my breath.","Déjame respirar un momento.","待って、息を整えるね。","잠깐 숨 좀 고를게요."],["別踩到我的鈴鐺！","Watch my bell!","¡No pises mi cascabel!","鈴を踏まないで！","방울 밟지 마세요!"]],
+      low:[["腿有點發抖。","My legs are shaking.","Me tiemblan las piernas.","足が震えてる。","다리가 떨려요."],["得趕快找到泉水。","We need that spring, fast.","Urge encontrar el manantial.","早く泉を探さなきゃ。","어서 샘을 찾아야 해요."]],
+      shield:[["就像躲在樹後。","Like hiding behind a tree.","Como tras un árbol.","木の陰みたいだね。","나무 뒤에 숨은 것 같아요."],["只掉了幾片葉子。","Just a few leaves fell.","Solo cayeron unas hojas.","葉っぱが散っただけ。","잎 몇 장만 떨어졌어요."]],
+      fog:[["聽，鳥全安靜了。","Listen. The birds fell silent.","Escucha. Callaron las aves.","鳥の声が消えた。","새소리가 사라졌어요."],["快往高處走！","Uphill, quickly!","¡Deprisa, cuesta arriba!","急いで高い所へ！","어서 높은 곳으로 가요!"]],
+      win:[["這聲鈴，送給你。","This chime's for you.","Este tintineo es para ti.","この鈴の音は君に。","이 방울 소리는 당신을 위해서예요."],["我們一起回到家了。","We made it home together.","Volvimos juntos a casa.","一緒に帰れたね。","함께 집에 돌아왔어요."]],
+      loss:[["鈴鐺怎麼沒聲音了？","Why is my bell silent?","¿Por qué no suena el cascabel?","鈴が鳴らないの。","왜 방울이 안 울리죠?"],["下次從北坡走吧。","North slope next time.","La próxima, por el norte.","次は北の坂から。","다음엔 북쪽 비탈로 가요."]],
+      draw:[["同時抵達了呢。","We got here together.","Llegamos a la vez.","同時に着いたね。","동시에 도착했네요."],["一人分半顆蘋果吧。","Half an apple each.","Media manzana para cada uno.","りんごを半分ずつね。","사과를 반씩 나눠요."]],
+      wait:[["我在白樺樹下等。","I'll wait by the birch.","Espero junto al abedul.","白樺の下で待ってる。","자작나무 아래서 기다릴게요."],["噓，有小鹿。","Shh, a fawn.","Chist, un cervatillo.","しっ、子鹿がいる。","쉿, 아기 사슴이에요."]],
+      ready:[["我記住這個岔路了。","I'll remember this fork.","Recordaré esta bifurcación.","この分かれ道、覚えたよ。","이 갈림길은 기억했어요."],["鈴聲一響就走。","When the bell rings, go.","Sal al sonar el cascabel.","鈴が鳴ったら行こう。","방울이 울리면 출발해요."]]
+    },
+    23:{
+      intro:[["雲上來的修帆師報到。","Sailmaker from the clouds, reporting in.","Velero de las nubes, presente.","雲の上の帆職人だ。","구름 위에서 온 돛장이야."],["我的翅膀今天休假。","My wings have the day off.","Mis alas descansan hoy.","今日は翼も休みさ。","오늘은 날개도 쉬는 날이야."]],
+      turn:[["換個角度吃風。","Catch the wind at an angle.","Tomemos el viento de costado.","斜めに風を受けよう。","비스듬히 바람을 받자."],["我先去桅頂。","I'll take the masthead.","Voy a la cofa.","先にマストへ登るよ。","먼저 돛대에 오를게."]],
+      loot:[["塞進工具袋吧。","Into the tool bag.","A la bolsa de herramientas.","道具袋に入れよう。","공구 주머니에 넣자."],["比撿到金線還好！","Better than gold thread!","¡Mejor que hilo de oro!","金の糸よりいいね！","금실보다 좋은데!"]],
+      weapon:[["順風，瞄穩。","Tailwind. Steady aim.","Viento a favor. Apunta bien.","追い風だ、狙いを定めろ。","순풍이야, 잘 겨눠."],["這重量我喜歡。","I like the heft.","Me gusta el peso.","この重さ、好きだな。","이 무게감 마음에 들어."]],
+      heal:[["肩膀能動了！","Shoulder's moving again!","¡Ya muevo el hombro!","肩が動くぞ！","어깨가 움직여!"],["活過來啦，謝了。","Back in business. Thanks.","Ya reviví, gracias.","生き返った、ありがと。","살았다, 고마워."]],
+      hurt:[["剛縫好的耶！","I just fixed that!","¡Lo acabo de coser!","縫ったばかりだぞ！","방금 꿰맸는데!"],["喂，別碰那根羽毛。","Hey, not that feather.","Oye, esa pluma no.","おい、その羽根はよせ。","야, 그 깃털은 건들지 마."]],
+      low:[["還能撐到港口嗎？","Can we make port?","¿Llegaremos al puerto?","港まで持つかな？","항구까지 버틸까?"],["誰有備用帆？","Anyone have a spare sail?","¿Alguien tiene otra vela?","予備の帆、あるか？","예비 돛 있는 사람?"]],
+      shield:[["讓它滑過去就好。","Let it slide off.","Que resbale.","受け流せばいい。","흘려보내면 돼."],["一針都沒鬆。","Not a stitch loose.","Ni un punto suelto.","ほつれ一つないぜ。","한 땀도 안 풀렸어."]],
+      fog:[["霧太重，先收帆。","Thick fog. Reef the sail.","Niebla densa. Recoge la vela.","霧が濃い、帆を畳め。","안개가 짙어, 돛을 접어."],["抓著這條纜繩走。","Follow this rope.","Sigue este cabo.","このロープを伝え。","이 밧줄을 따라가."]],
+      win:[["看吧，補丁也能贏。","See? Patches win too.","¿Ves? Ganamos con remiendos.","継ぎはぎでも勝てるさ。","기운 돛으로도 이기지."],["今天搭船免費！","Free rides today!","¡Hoy se viaja gratis!","今日は乗せてやるよ、ただで！","오늘은 뱃삯 공짜야!"]],
+      loss:[["帆破了，回去補吧。","Torn sail. Back to the shop.","Vela rota. Al taller.","破れた帆を直しに帰ろう。","찢어진 돛을 고치러 가자."],["抱歉，沒趕上。","Sorry I was too late.","Perdona, llegué tarde.","悪い、間に合わなかった。","미안해, 늦었어."]],
+      draw:[["都借了同一陣風嘛。","We rode the same gust.","Nos llevó la misma ráfaga.","同じ風に乗ったからな。","같은 바람을 탔으니까."],["再比一次逆風的？","Race upwind next?","¿Otra contra el viento?","次は向かい風で勝負か？","다음은 맞바람으로 겨룰까?"]],
+      wait:[["別急，線還沒穿好。","Easy. Still threading the needle.","Calma, sigo enhebrando.","待て、まだ針に糸が通らない。","잠깐, 아직 실을 못 꿰었어."],["雲比我們跑得快。","Clouds are faster than us.","Nos adelantan las nubes.","雲に追い越されたぞ。","구름이 우릴 앞질렀어."]],
+      ready:[["船長，等你下令！","Your orders, Captain!","¡A tus órdenes, capitán!","船長、合図をくれ！","선장, 신호를 줘!"],["現在可以升帆了。","Ready to hoist.","Ya podemos izar la vela.","もう帆を上げていいぞ。","이제 돛을 올려."]]
+    },
+    24:{
+      intro:[["浪花在問你的名字。","The foam asks your name.","La espuma pregunta tu nombre.","波があなたの名を聞いています。","파도가 당신 이름을 묻네요."],["先讓貝殼說完吧。","Let the shell finish.","Deja que hable la concha.","貝の話を最後まで聞いて。","조개의 말을 끝까지 들어요."]],
+      turn:[["潮水說，往前。","The tide says, forward.","La marea dice que avancemos.","潮が進めと言っています。","조수가 앞으로 가래요."],["趁浪退的時候。","While the wave recedes.","Mientras baja la ola.","波が引くうちに。","파도가 빠지는 사이에요."]],
+      loot:[["海底寄來的禮物。","A gift from the seafloor.","Un regalo del fondo marino.","海の底からの贈り物ね。","바닷속에서 온 선물이네요."],["聽起來很值錢。","Sounds expensive.","Suena caro.","高そうな音ですね。","비싼 소리가 나요."]],
+      weapon:[["我懂它的用法了。","I see how this works.","Ya sé cómo usarla.","使い方が分かりました。","사용법을 알겠어요."],["這句話有點重喔。","These words carry weight.","Estas palabras pesan.","少し重い言葉ですよ。","좀 무거운 말이에요."]],
+      heal:[["像喝了一口月光。","A sip of moonlight.","Un sorbo de luz de luna.","月の光を飲んだみたい。","달빛을 마신 것 같아요."],["又能聽見細浪了。","I hear the ripples again.","Vuelvo a oír las olas.","さざ波がまた聞こえます。","잔물결 소리가 다시 들려요."]],
+      hurt:[["剛才那句，好刺耳。","That sounded harsh.","Qué palabras tan duras.","今のは耳に刺さりました。","방금 말은 귀를 찌르네요."],["珍珠掉了一顆。","I lost a pearl.","Perdí una perla.","真珠が一粒落ちたわ。","진주 한 알이 떨어졌어요."]],
+      low:[["讓我浮出水面。","Let me surface.","Déjame salir a respirar.","水面に上がらせて。","수면 위로 올라갈게요."],["請靠近點，我聽不清。","Come closer. I can't hear.","Acércate, no te oigo bien.","そばに来て、聞き取れないの。","가까이 와 줘요, 잘 안 들려요."]],
+      shield:[["浪替我接住了。","The waves caught it.","La ola paró el golpe.","波が受け止めてくれた。","파도가 대신 받아 줬어요."],["那句就不翻了。","I'll leave that untranslated.","Eso no lo traduzco.","そこは訳しません。","그 말은 번역하지 않을래요."]],
+      fog:[["別把回音當成出口。","An echo isn't an exit.","El eco no es una salida.","こだまを出口と間違えないで。","메아리를 출구로 착각하지 마요."],["此處水流不對。","Wrong current here.","Esta corriente es extraña.","ここの流れは変です。","여기 물살이 이상해요."]],
+      win:[["這一次我聽見歡呼了。","This time I hear cheers.","Esta vez oigo vítores.","今度は歓声が聞こえます。","이번엔 환호가 들려요."],["勝利，不用翻譯吧？","Victory needs no translation.","La victoria no se traduce.","勝利に通訳はいらないでしょう？","승리엔 통역이 필요 없죠?"]],
+      loss:[["原來是再見啊。","So it meant goodbye.","Quería decir adiós.","さよなら、だったのね。","작별 인사였군요."],["請替我保管這顆貝殼。","Keep this shell for me.","Guárdame esta concha.","この貝を預かってください。","이 조개를 맡아 주세요."]],
+      draw:[["我們的聲音重疊了。","Our voices overlapped.","Se mezclaron nuestras voces.","声が重なりましたね。","목소리가 겹쳤네요."],["潮水暫時不作答。","The tide holds its answer.","La marea guarda silencio.","潮は答えを保留しました。","조수가 답을 미뤘어요."]],
+      wait:[["浪與浪之間也有話。","Even waves speak in pauses.","Entre olas también hay palabras.","波の間にも言葉があります。","파도 사이에도 말이 있어요."],["這段沉默很美。","Such a lovely silence.","Qué silencio tan hermoso.","きれいな静けさですね。","고요함이 참 아름답네요."]],
+      ready:[["潮位剛好。","Perfect tide level.","La marea está perfecta.","ちょうどいい潮の高さです。","딱 좋은 물높이예요."],["你說吧，我在聽。","Go ahead. I'm listening.","Habla, te escucho.","どうぞ、聞いていますよ。","말해 봐요, 듣고 있어요."]]
+    },
+    25:{
+      intro:[["札雷克，打鐵的。","Zarek. Smith.","Zarek, herrero.","鍛冶屋のザレクだ。","대장장이 자레크다."],["聽說這裡有隕鐵。","Heard there's star iron here.","Dicen que aquí hay hierro estelar.","ここに隕鉄があると聞いた。","여기에 운철이 있다더군."]],
+      turn:[["鐵還紅著呢。","The iron's still red.","El hierro aún está rojo.","鉄はまだ赤い。","아직 쇠가 붉다."],["這一步我來踩穩。","I'll plant my feet here.","Pisaré firme aquí.","ここで踏ん張るぞ。","여기서 버티겠다."]],
+      loot:[["收工後拿來試試。","I'll test it after work.","Lo probaré al salir.","仕事の後で試そう。","일 끝나면 시험해 보자."],["小東西，大用處。","Small but useful.","Pequeño pero útil.","小さいが役に立つ。","작아도 쓸모 있군."]],
+      weapon:[["哪個師傅打的？","Who forged this?","¿Quién la forjó?","誰が打ったんだ？","누가 벼린 거지?"],["先聽聽鋼的聲音。","Listen to the steel.","Escucha el acero.","鋼の音を聞け。","강철 소리를 들어라."]],
+      heal:[["這下手穩了。","Hands are steady again.","Ya tengo pulso firme.","手の震えが止まった。","이제 손이 안 떨린다."],["又能掄錘了。","I can swing again.","Ya puedo martillar.","また槌を振れるな。","다시 망치를 휘두르겠군."]],
+      hurt:[["差點削到角。","Nearly took a horn.","Casi me cortas el cuerno.","角が欠けるところだ。","뿔이 깨질 뻔했어."],["這道裂痕有點深。","That's a deep crack.","Qué grieta tan honda.","このひびは深いな。","이 금은 좀 깊군."]],
+      low:[["再挨一下就要碎了。","One more hit and I break.","Otro golpe y me rompo.","次で砕けるぞ。","한 번 더 맞으면 부서진다."],["我得先冷卻一下。","I need to cool down.","Tengo que enfriarme.","少し冷やさないとな。","조금 식혀야겠다."]],
+      shield:[["鋼比你硬。","Steel's tougher.","El acero es más duro.","鋼の方が硬い。","강철이 더 단단하지."],["聽見那一聲了嗎？","Hear that ring?","¿Oíste cómo resonó?","今の響き、聞いたか？","방금 울림 들었나?"]],
+      fog:[["霧裡連火星都看不見。","Can't see sparks in this fog.","Ni las chispas se ven.","霧で火花も見えん。","안개 때문에 불꽃도 안 보인다."],["跟著錘聲出去。","Follow the hammer out.","Sigue los martillazos.","槌の音を頼りに出ろ。","망치 소리를 따라 나가라."]],
+      win:[["回去給你打一枚勳章。","I'll forge you a medal.","Te forjaré una medalla.","帰ったら勲章を作ってやる。","돌아가면 훈장을 만들어 주마."],["徒弟得請我喝酒了。","My apprentice owes me a drink.","Mi aprendiz me debe una copa.","弟子に一杯おごらせるか。","제자한테 한잔 얻어먹어야겠군."]],
+      loss:[["沒看出那道裂縫。","Missed that fracture.","No vi la fisura.","あの傷を見落としたか。","저 흠을 놓쳤군."],["回爐重打吧。","Back to the forge.","Volvamos a la fragua.","炉に戻して打ち直すか。","다시 달궈 벼려야겠군."]],
+      draw:[["火候不分上下。","Evenly tempered.","Mismo temple.","焼き加減は互角だ。","쇠를 달군 솜씨가 비슷하군."],["一起收工，如何？","Call it a day together?","¿Cerramos juntos?","一緒に店を閉めるか？","같이 마무리할까?"]],
+      wait:[["好鋼急不得。","Good steel takes time.","El buen acero lleva tiempo.","いい鋼には時間が要る。","좋은 강철엔 시간이 든다."],["趁現在磨一下。","Time to sharpen it.","Aprovecho para afilar.","今のうちに研ぐか。","지금 갈아 두지."]],
+      ready:[["爐溫夠了。","Hot enough now.","Ya está caliente.","炉の温度は十分だ。","화로 온도는 충분하다."],["看準了就叫我。","Call when it's lined up.","Avísame al apuntar.","狙いが決まったら呼べ。","조준하면 불러라."]]
     }
   };
   if(typeof module!=="undefined"&&module.exports)module.exports=lines;

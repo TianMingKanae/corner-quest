@@ -5,7 +5,7 @@ const path=require("node:path");
 const W=require("../docs/wardrobe.js");
 const encore=["frost","bistro","aegis"];
 const firstEncore=268;
-const totalLooks=334;
+const totalLooks=394;
 
 test("saved looks retain character and tier through both roster expansions",()=>{
   for(let t=0;t<7;t++)for(let hero=0;hero<12;hero++){
@@ -15,7 +15,7 @@ test("saved looks retain character and tier through both roster expansions",()=>
     assert.equal(W.tierOf(existing),t);
   }
   assert.equal(W.cap,48);
-  assert.equal(W.atGoal(0).length,22);
+  assert.equal(W.atGoal(0).length,26);
   for(let count=1;count<=48;count++)assert.ok(W.atGoal(count).length>0);
   for(let id=0;id<W.goals.length;id++){
     assert.equal(W.eligible(id,0),W.tierOf(id)===0);
@@ -70,9 +70,9 @@ test("cover selection migrates old outfits and never mixes characters or keeps l
   assert.equal(W.readHome({fixed:true,order:[32]},null,0).order.length,8);
 });
 
-test("the chronicle has 22 connected paths, five languages and one shared finale",()=>{
+test("the chronicle has 26 connected paths, five languages and one shared finale",()=>{
   const S=require("../docs/chronicle.js");
-  assert.equal(S.pages.length,89);
+  assert.equal(S.pages.length,105);
   for(const row of S.pages){
     assert.equal(row.length,5);
     assert.ok(row.every(s=>s.trim()));
@@ -86,23 +86,27 @@ test("the chronicle has 22 connected paths, five languages and one shared finale
     const available=S.links.flatMap((others,i)=>S.goals(i).slice(0,3)).filter(g=>g<=n);
     assert.equal(S.unlocked(n),available.length+Number(n>=36));
   }
-  assert.equal(S.unlocked(0),22);
-  assert.equal(S.unlocked(36),67);
+  assert.equal(S.unlocked(0),26);
+  assert.equal(S.unlocked(36),79);
 });
 
-test("each of the original 18 heroes has a distinct 10000-Han route without summaries or the shared ending",()=>{
+test("each of the 26 heroes has a distinct 10000-Han route without summaries or the shared ending",()=>{
   const scope={window:{}};
   require("node:vm").runInNewContext(require("node:fs").readFileSync(require.resolve("../docs/stories.js"),"utf8"),scope);
-  const {personal,ensemble}=scope.window.CQStories;
+  const {personal,ensemble,finale}=scope.window.CQStories;
+  assert.equal(Object.keys(personal).length,26);
+  assert.equal(Object.keys(ensemble).length,26);
+  assert.ok(finale.match(/\p{Script=Han}/gu).length>2000);
   const unique=new Set();
-  for(let i=0;i<18;i++){
+  for(let i=0;i<26;i++){
     const parts=[...personal[i],...ensemble[i]];
     assert.equal(parts.length,6);
     for(const part of parts){
       assert.ok(part.length>200 && !unique.has(part));
       unique.add(part);
     }
-    assert.ok(parts.join("").match(/\p{Script=Han}/gu).length>=10000,"short route "+i);
+    const body=i<18?parts:parts.map(p=>p.replace(/^〈.+?〉\s*/,""));
+    assert.ok(body.join("").match(/\p{Script=Han}/gu).length>=10000,"short route "+i);
   }
 });
 
@@ -120,17 +124,17 @@ test("each actor keeps the eleven original shared collections and alternate face
   }
 });
 
-test("all 22 actors unlock three new collections without changing saved looks",()=>{
-  assert.equal(W.leads.length,22);
+test("all 26 actors unlock three new collections without changing saved looks",()=>{
+  assert.equal(W.leads.length,26);
   assert.equal(W.goals.length,totalLooks);
   assert.deepEqual(W.tiers.slice(12).map(t=>t.file),encore);
-  assert.equal(W.veils.length,22);
-  assert.ok(W.veils.every(id=>id<firstEncore));
+  assert.equal(W.veils.length,26);
+  assert.ok(W.veils.every((id,i)=>i<22?id<firstEncore:id===390+i-22));
   const base=W.leads.map((_,hero)=>W.indexOfLook(hero,0));
   for(const [batch,name] of encore.entries()){
     const tier=12+batch;
     const outfits=W.leads.map(({file},hero)=>{
-      const id=firstEncore+22*batch+hero,goal=W.goals[id];
+      const id=hero<22?firstEncore+22*batch+hero:338+4*batch+hero-22,goal=W.goals[id];
       assert.equal(W.indexOfLook(hero,tier),id);
       assert.equal(W.idOf(id),hero);
       assert.equal(W.tierOf(id),tier);
@@ -153,7 +157,7 @@ test("moonlit and regatta looks retain their own character, unlock and home sele
   const captains=[8,9,17,18];
   const outfits=W.leads.map(({file},id)=>{
     const silk=W.indexOfLook(id,10),regatta=W.indexOfLook(id,11),offset=captains.indexOf(id);
-    assert.equal(silk,id===21?266:231+id);
+    assert.equal(silk,id>=22?386+id-22:id===21?266:231+id);
     assert.equal(W.artwork(silk),file+"-silk.webp");
     assert.equal(regatta,offset<0?undefined:252+offset);
     if(regatta!==undefined){
@@ -193,7 +197,7 @@ test("each remastered skin keeps its own sharp, transparent portrait and matchin
     assert.equal(scope.window.CQClips[file][2],"M0,0H1024V1536H0Z",file);
     if(id>=firstEncore)unique.add(require("node:crypto").createHash("sha256").update(data).digest("hex"));
   }
-  assert.equal(unique.size,66,"each new look must use its own illustration");
+  assert.equal(unique.size,126,"each new look must use its own illustration");
 });
 
 test("each character has both tilt directions and keeps that direction across reactions",()=>{

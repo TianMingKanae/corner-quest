@@ -64,7 +64,7 @@
   const sprite=("sword bow spear axe crossbow wand dart ring hammer fire arbalest longbow "+
     "flip flip2 flip3 move move2 weapon pickup shield heal scan rock jump teleport trap bomb fog drop start "+
     "click equip turn pass hit tick last chat win loss draw").split(" ");
-  const cast="mio luna rhea iris faye selene nora rin vera astra hana yuki claire kael lucien rajin tina marlene shion kohaku pip brinna".split(" ");
+  const cast="mio luna rhea iris faye selene nora rin vera astra hana yuki claire kael lucien rajin tina marlene shion kohaku pip brinna sana elio lyra zarek".split(" ");
   sprite.push(...cast.map(file=>"hero-"+file));
   const prefs={music:34,effects:55,speech:65,muted:false,score:"auto"};
   const catalogue={auto:"隨場景切換",classic:"經典配樂",...recordings,
@@ -84,7 +84,7 @@
   let sceneId="harbor",currentSource,request,cache,samples,loadingFX,flip=0,foot=0;
   const unavailable=new Set();
   async function readAudio(id,signal){
-    const res=await fetch("cq-"+id+".mp3"+(id==="effects"?"?v=echo1":""),{signal});
+    const res=await fetch("cq-"+id+".mp3"+(id==="effects"?"?v=cw1":""),{signal});
     if(!res.ok)throw Error("Audio unavailable");
     const bytes=await res.arrayBuffer();
     return await new Promise((resolve,reject)=>ctx.decodeAudioData(bytes,resolve,reject));

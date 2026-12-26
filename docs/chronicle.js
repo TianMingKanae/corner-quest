@@ -91,11 +91,27 @@
     ["晶礦城的矮人鎖匠布琳娜，三百歲生日那天，把一把沒鑰匙的銅鎖掛上門。「誰開得比我快，往後一年的早餐都算我的。」皮皮把剛畫好的水道圖攤在桌上，指著一扇沉進海裡的鐵門。「比這把，敢不敢？」布琳娜把嘴裡的吐司嚥下去。「先說好，我不吃葡萄乾。」","On her three hundredth birthday, Brinna, the dwarf locksmith of Crystal Hollow, hung a keyless brass lock on her door. “Beat my time and breakfast is on me for a year.” Pip unrolled a chart and tapped a submerged iron gate. “How about this one?” Brinna swallowed her toast. “Fine. Just so you know, I hate raisins.”","水晶鉱都のドワーフの鍵師ブリンナは、三百歳の誕生日に鍵のない真鍮の錠を店先に掛けた。「わたしより早く開けたら、一年分の朝ご飯をおごるわ」ピピが水路図を広げ、海に沈んだ鉄門を指した。「こっちでもいい？」ブリンナはトーストを飲み込んだ。「先に言っとくけど、干しぶどうは嫌いよ」","수정 광산 도시의 드워프 자물쇠공 브린나는 삼백 번째 생일을 맞아 열쇠 없는 황동 자물쇠를 문에 걸었다. “나보다 빨리 열면 일 년 동안 아침은 내가 살게.” 피피가 지도를 펴서 바닷속 철문을 짚었다. “이걸로 해도 돼?” 브린나가 토스트를 삼켰다. “미리 말해 두는데, 난 건포도 싫어해.”","El día que cumplió trescientos años, Brinna, la cerrajera enana de Ciudad de Cristal, colgó un candado de latón sin llave en su puerta. «Si me ganas, te pago el desayuno un año». Pip abrió un plano y señaló una compuerta sumergida. «¿Te atreves con esta?». Brinna tragó la tostada. «Te aviso que no me gustan las pasas»."],
     ["退潮只給她們七分鐘。緹娜一按錶，布琳娜便聽見鎖裡有兩聲咔噠。第一聲是彈簧，第二聲卻從門後傳來。她立刻停手，敲了三下。門後也回了三下。「慢了喔。」皮皮說。「閉嘴，幫我把繩子綁緊。」她解下腰帶，繞過皮皮凍得發抖的手。","Low tide gave them seven minutes. As Tina started the watch, Brinna heard two clicks. The first was a spring. The second came from behind the gate. She stopped and tapped three times. Three taps answered. “You’re losing time,” said Pip. “Quiet. Tie this tight.” She looped her belt around Pip’s trembling hands.","干潮は七分。ティナが時計を押すと、カチッと二度鳴った。一度目はばね。二度目は扉の向こうだ。ブリンナは手を止めて三度たたいた。返事も三度。「遅れてるよ」「静かに。これをしっかり結んで」ブリンナはベルトを外し、寒さで震えるピピの手に巻いた。","썰물은 7분뿐이었다. 티나가 초시계를 누르자 딸깍 소리가 두 번 났다. 처음은 용수철, 다음은 문 너머였다. 브린나가 세 번 두드리자 똑같이 세 번 돌아왔다. “늦겠는데?” “조용히 해. 이거 꽉 묶어 줘.” 브린나는 허리띠를 풀어 추위에 떠는 피피의 손에 감았다.","Tenían siete minutos de marea baja. Tina puso en marcha el reloj. Brinna oyó dos chasquidos. El primero era un muelle. El segundo venía de detrás de la puerta. Dio tres golpes. Le contestaron con otros tres. «Pierdes tiempo», dijo Pip. «Calla. Ata esto bien». Le envolvió las manos temblorosas con su cinturón."],
     ["門才開了一條縫，受困的郵差就把信袋推了出來。布琳娜先抓住了他的手。緹娜的錶停在七分零三秒。隔天，布琳娜的工坊多了一張早餐桌，桌上三份吐司，全都沒有葡萄乾。「慢了三秒算我輸。」她把椅子踢到皮皮面前。「明天也要來，少一天都不行。」","Through the crack, a stranded postman pushed out his mailbag. Brinna took his hand first. Tina’s watch read seven minutes and three seconds. Next morning there was a table in the shop with three plates of toast. No raisins. “Three seconds over. I lose.” She nudged a chair toward Pip. “You’d better show up tomorrow. Every day, mind you.”","隙間から閉じ込められた郵便屋が鞄を差し出した。ブリンナが先につかんだのは彼の手だった。七分三秒。翌朝、工房に食卓が増え、干しぶどう抜きのトーストが三皿並んだ。「三秒遅れ。わたしの負けね」ピピの前に椅子を押しやる。「明日も来なさいよ。一日も休んじゃだめだからね」","틈 사이로 갇혀 있던 우편배달부가 가방을 밀어냈다. 브린나는 그의 손부터 잡았다. 기록은 7분 3초. 이튿날 공방에는 식탁이 생겼다. 건포도 없는 토스트 세 접시가 놓였다. “3초 늦었으니 내가 졌어.” 피피 앞으로 의자를 밀었다. “내일도 와. 하루도 빠지면 안 돼.”","Un cartero atrapado asomó su saca por la rendija. Brinna le tomó primero la mano. Siete minutos y tres segundos. Al día siguiente había una mesa en el taller con tres platos de tostadas sin pasas. «Me pasé tres segundos. Perdí». Empujó una silla hacia Pip. «Mañana vuelves. Y que no faltes ni un solo día»."],
+    ["牽到海上的鈴線","The Bell Line to the Sea","海まで続く鈴の糸","바다로 이어진 방울줄","El hilo que llega al mar"],
+    ["每天清晨，紗奈都會走過霧杉森，數一數迷路人的鈴鐺。今天第七顆竟然是濕的。她伸舌尖碰了一下。鹹的。從這裡到海邊，最快也得走三天。","At dawn Sana counted the bells that guided travellers out of Mistpine Forest. The seventh was wet. She touched it with her tongue. Salt. Even at a run, the sea was three days away.","夜明けにサナは霧杉の森で道しるべの鈴を数える。七つ目だけが濡れていた。なめると塩辛い。海までは急いでも三日だ。","새벽마다 사나는 숲에서 길을 알려 주는 방울을 셌다. 일곱째만 젖어 있었다. 혀끝에 소금기가 닿았다. 바다는 사흘이나 걸리는 거리였다.","Al alba Sana contaba los cascabeles que guiaban a los viajeros por el bosque. El séptimo estaba mojado. Lo probó con la lengua. Sal. El mar quedaba a tres días de camino."],
+    ["她把鹿角上的紅線拆下來，綁在鈴舌上。線往樹梢飄。伊里歐蹲在高枝上，指著腳下那道狹縫。「有人把船停在你家天花板了。」","She unwound the red thread from her antler and tied it to the clapper. It floated up. Elio crouched on a high branch and pointed into a slit in the air. “Someone’s moored a ship to your ceiling.”","角の赤い糸を鈴の舌に結ぶと、糸は梢へ昇った。枝の上でエリオが空の裂け目を指さした。「君んちの天井に船が停まってるよ」","뿔에 감은 붉은 실을 방울에 매자 실이 위로 떠올랐다. 나뭇가지에 앉은 엘리오가 하늘의 틈을 가리켰다. “네 집 천장에 누가 배를 댔어.”","Ató el hilo rojo de su cornamenta al badajo. El hilo subió hasta la copa. Desde una rama Elio señaló una grieta en el aire. «Alguien ha amarrado un barco a tu techo»."],
+    ["紗奈把山徑上的鈴一個個挪到樹頂。濃霧裡，白鷺號依著聲音轉舵。最後一個水手下船才問她怎麼回家。紗奈笑著說，「這棵樹就是我家。」","Sana moved the trail bells into the canopy. In the fog the Egret steered by ear. The last sailor ashore asked how she would get home. “I live in this tree,” she said.","道の鈴を梢へ移すと、白鷺号は霧の中を音で進んだ。最後の水夫が「君はどう帰るんだい」と尋ねた。サナは笑った。「この木がうちよ」","사나는 방울을 나무 위로 옮겼다. 백로호는 안개 속에서 소리를 따라갔다. 마지막 선원이 집에는 어떻게 가냐고 묻자 사나가 웃었다. “이 나무가 우리 집이에요.”","Sana llevó los cascabeles a las copas. Entre la niebla, la Garza siguió el sonido. El último marinero le preguntó cómo volvería a casa. «Vivo en este árbol», dijo sonriendo."],
+    ["別縫上那一道口子","Leave One Seam Open","一針だけ残して","한 땀만 남겨 둬","Una puntada menos"],
+    ["雲上王城最好的修帆師也有退貨。白鷺號送回的新帆只附一張紙條，「麻煩把上次的破洞補回去。」伊里歐把紙翻過來。背面畫著一隻歪歪的鳥。","Even the best sailmaker in the Sky Citadel got returns. The Egret sent back a new sail with a note. “Please put the hole back in.” Elio turned it over. A lopsided bird was drawn on the back.","雲上の王都随一の帆職人にも返品は来る。白鷺号から戻った新品の帆に「前の穴を戻してください」とあった。エリオが裏返すと、へたな鳥の絵があった。","구름 왕성 최고의 돛장이에게도 반품은 온다. 백로호가 새 돛에 쪽지를 붙여 보냈다. “지난번 구멍을 돌려주세요.” 엘리오가 뒤집어 보니 삐뚤어진 새가 그려져 있었다.","Hasta el mejor velero de la Ciudad Celeste recibía devoluciones. La Garza devolvió la vela nueva con una nota. «Por favor, vuelva a poner el agujero». Elio le dio la vuelta. Había un pájaro torcido."],
+    ["伊里歐飛下去找畫鳥的人。璃珞把耳朵貼在帆布上，「舊帆會唱。聽到最高的那聲，就知道船底離礁石還剩兩尺。」他帶了整盒針，卻忘了帶剪刀。","He flew down to find the artist. Lyra pressed an ear to the canvas. “The old sail sang. Its highest note meant two feet of water above the reef.” He had packed a box of needles and no scissors.","絵の主を探しに降りた。リラが帆に耳を当てた。「昔の帆は歌ったの。一番高い音で、岩礁まであと二尺」針は箱いっぱいある。はさみを忘れた。","그림 주인을 찾아 내려가니 리라가 돛에 귀를 댔다. “옛 돛은 노래했어요. 제일 높은 소리가 나면 암초까지 두 자였죠.” 바늘은 한 상자나 챙겼는데 가위가 없었다.","Bajó en busca del artista. Lyra pegó el oído a la lona. «La vela vieja cantaba. La nota más aguda avisaba de que el arrecife estaba a dos pies». Había traído agujas de sobra y ni unas tijeras."],
+    ["他用羽尖挑開一針，把紗奈的紅線穿了進去。試航那晚，風一響，全船同時低頭看海。伊里歐悄悄在帆角繡上那隻歪鳥。","With a wingtip he teased out a stitch and threaded Sana’s red cord through it. At the first whistle every sailor looked down. In a corner of the sail Elio stitched a lopsided bird.","翼の先で一針ほどき、サナの糸を通した。風が鳴った瞬間、船員全員が海を見た。帆の隅に、そっとあの鳥を刺繍した。","날개 끝으로 한 땀을 풀어 사나의 실을 끼웠다. 소리가 울리자 온 선원이 바다를 내려다봤다. 엘리오는 돛 귀퉁이에 그 삐뚤어진 새를 수놓았다.","Con la punta del ala deshizo una puntada y pasó el hilo de Sana. Al primer silbido todos miraron al mar. Elio bordó el pájaro torcido en una esquina."],
+    ["少譯了一個字","A Word Left Out","訳し忘れた一言","빠뜨린 한마디","La palabra olvidada"],
+    ["睡蓮水殿裡，璃珞替人聽貝殼。每只收一枚小錢，替船員傳話免費。今天一顆貝殼連說了七次「回來」，第八次，裡頭有人打了個噴嚏。","At the Lily Palace Lyra interpreted shells for a copper, free for sailors. One shell said “Come back” seven times. On the eighth, someone inside sneezed.","睡蓮の水殿でリラは銅貨一枚で貝の声を訳す。船乗りはただだ。今日の貝は七度「帰って」と言い、八度目にくしゃみをした。","수련 궁전에서 리라는 동전 하나에 조개 소리를 통역한다. 선원은 무료다. 오늘 한 조개가 일곱 번 돌아오라고 하더니 여덟 번째에는 재채기를 했다.","En el Palacio del Lago Lyra traducía conchas por una moneda. A los marineros no les cobraba. Una concha repitió «Vuelve» siete veces. A la octava estornudó."],
+    ["她認得那聲音。是札雷克的徒弟。她潛到鐵門前，隔著門問，「你是叫誰回來？」小孩抽了抽鼻子。「錘子。師父叫我別再弄丟了。」","She knew that sneeze. Zarek’s apprentice. She dived to the iron gate. “Who are you calling?” A sniff. “My hammer. Master said not to lose another one.”","ザレクの弟子の声だ。鉄の扉まで潜り「誰に帰ってほしいの？」と聞く。鼻をすする音。「金づち。もうなくすなって師匠に言われたんだ」","자레크의 제자였다. 철문까지 잠수해 물었다. “누굴 부르는 거야?” 훌쩍이는 소리가 났다. “망치요. 스승님이 또 잃어버리지 말랬어요.”","Era el aprendiz de Zarek. Se sumergió hasta la puerta de hierro. «¿A quién llamas?» Un sorbido. «A mi martillo. El maestro dijo que no perdiera otro»."],
+    ["潮水把句尾吞了。璃珞在門上敲了三下，等到另一側傳來布琳娜的回音，才對著貝殼慢慢說，「師父說，你先回來。」","The tide had swallowed the last word. Lyra tapped three times on the gate. When Brinna answered from the far side, she spoke slowly into the shell. “Your master says you come home first.”","潮が語尾をさらっていた。リラは扉を三度たたき、向こうからブリンナの返事が来ると、貝にささやいた。「先に君が帰っておいで、だって」","파도가 끝말을 삼켰다. 리라는 문을 세 번 두드렸다. 반대편에서 브린나의 답이 오자 조개에 천천히 말했다. “스승님이 너부터 돌아오래.”","La marea se había tragado la última palabra. Lyra dio tres golpes. Cuando Brinna respondió desde el otro lado, susurró en la concha. «Dice tu maestro que primero vuelvas tú»."],
+    ["第七顆鈴","The Seventh Bell","七つ目の鈴","일곱 번째 방울","El séptimo cascabel"],
+    ["札雷克的徒弟把錘子掉進潮井了。龍裔鍛星師看著空鉤子，才想起自己昨天說過的話。等他跑到井口，旁邊只剩兩隻整整齊齊的小靴子。","His apprentice had dropped a hammer down the tide well. Staring at the empty hook, Zarek remembered what he had said yesterday. At the well he found two little boots, neatly paired.","弟子が潮井戸に金づちを落とした。空の鉤を見て、ザレクは昨日の自分の言葉を思い出した。井戸端には小さな長靴がきちんとそろえてあった。","제자가 조수 우물에 망치를 빠뜨렸다. 빈 고리를 보던 자레크는 어제 한 말을 떠올렸다. 달려가 보니 작은 장화 두 짝만 가지런히 놓여 있었다.","Su aprendiz había dejado caer un martillo en el pozo de mareas. Al ver el gancho vacío Zarek recordó sus palabras de ayer. Junto al pozo solo quedaban dos botitas bien alineadas."],
+    ["他扯下圍裙，對貝殼喊了半天。璃珞只傳回四個字，「把湯煮熱。」他往湯裡放了三回鹽。布琳娜牽著徒弟進門時，兩人各自帶了一把湯匙。","He tore off his apron and shouted into a shell. Lyra sent four words back. “Heat up the soup.” He salted it three times. When Brinna led the boy in, each had a spoon.","前掛けを脱ぎ貝に叫んだ。リラの返事は「スープを温めて」。塩を三度入れた。ブリンナと弟子が手をつないで帰った時、二人とも匙を持っていた。","앞치마를 벗고 조개에 소리쳤다. 리라의 답은 짧았다. “수프를 데워 둬요.” 소금을 세 번이나 넣었다. 브린나가 제자를 데려왔을 때 둘 다 숟가락을 들고 있었다.","Se quitó el delantal y gritó en una concha. Lyra solo contestó «Calienta la sopa». Le echó sal tres veces. Brinna y el chico entraron de la mano, cada uno con una cuchara."],
+    ["隔天，失而復得的星鐵錘變成了一顆鈴。徒弟自己刻上「迷路就搖」。紗奈從井裡拉出鈴鐺，嚐了嚐上面的水。「哪個笨蛋把湯倒進來了？」","Next day they forged the recovered star iron into a bell. The boy engraved “Ring if lost.” Sana pulled it out of the well and tasted a drop. “Which fool poured soup down here?”","翌日、戻った星鉄の金づちは鈴に変わった。弟子が「迷ったら鳴らして」と刻んだ。井戸から鈴を引き上げたサナが一滴なめた。「ここにスープを流したの、誰？」","다음 날 되찾은 별철 망치를 녹여 방울을 만들었다. 제자가 ‘길을 잃으면 흔드세요’라고 새겼다. 방울을 건진 사나가 맛을 봤다. “누가 여기 수프를 버렸어?”","Al día siguiente forjaron un cascabel con el hierro recuperado. El niño grabó «Agita si te pierdes». Sana lo sacó del pozo y probó una gota. «¿Qué tonto tiró sopa aquí?»"],
     ["第十三聲鐘沒有再響。白鷺號靠岸時，十八個人從不同方向拉緊同一條纜繩。澪的弟弟跳下船，一眼就認出了她懷裡的藍瓶。「姊，今天早餐換我做吧。」這回花奈記下的香味，是奶油和兩面都沒焦的吐司。","There was no thirteenth chime. As the Egret docked, eighteen people took up the same rope. Mio’s brother spotted the blue bottle in her arms. “Let me make breakfast, Sis.” This time Hana wrote down butter and toast, perfectly golden on both sides.","十三度目の鐘は鳴らなかった。白鷺号が着き十八人が一本の綱を引いた。ミオの青い瓶を見た弟が言った。「姉ちゃん、朝は僕が作るよ」ハナが記した香りはバターと両面きつね色のパンだった。","열세 번째 종은 울리지 않았다. 백로호가 닿자 열여덟 사람이 한 밧줄을 당겼다. 미오가 안은 푸른 병을 본 동생이 말했다. “누나, 오늘 아침은 내가 할게.” 하나가 적은 향은 버터와 양면 다 노릇한 식빵이었다.","No hubo otra campanada. Al atracar la Garza, dieciocho personas tiraron del mismo cabo. El hermano de Mio vio la botella azul en sus brazos. «Hoy preparo yo el desayuno». Hana anotó mantequilla y tostadas, doradas por ambos lados."]
   ];
   const links=[[2,18],[5,0],[9,0],[13,6],[10,0],[11,1],[8,3],[12,15],
-    [6,17],[2,13],[4,14],[15,5],[7,16],[3,9],[10,15],[11,7],[12,17],[8,0],[10,19],[20,17],[18,21],[16,20]];
-  const goals=i=>i===21?[0,5,19,36]:i===20?[0,3,14,36]:i>=18?[0,i===18?2:4,i===18?12:16,36]:[0,i<16?i+1:i+17,i<16?i+17:35,36];
+    [6,17],[2,13],[4,14],[15,5],[7,16],[3,9],[10,15],[11,7],[12,17],[8,0],[10,19],[20,17],[18,21],[16,25],[4,23],[3,24],[11,25],[21,22]];
+  const goals=i=>i>=22?[0,6+i-22,20+i-22,36]:i===21?[0,5,19,36]:i===20?[0,3,14,36]:i>=18?[0,i===18?2:4,i===18?12:16,36]:[0,i<16?i+1:i+17,i<16?i+17:35,36];
   const unlocked=count=>links.reduce((sum,_,i)=>sum+goals(i).slice(0,3).filter(n=>n<=count).length,0)+Number(count>=36);
   if(typeof module!=="undefined"&&module.exports){
     module.exports={pages,links,goals,unlocked};return;
@@ -120,33 +136,92 @@
     {name:"零號渡口",ids:[0,2,9,13,3,6],titles:["左腳的靴子","海底的早安","最後一張票"]},
     {name:"留一拍給海",ids:[1,5,11,15,7,12],titles:["另一邊的夏天","隔水合奏","留一拍給海"]},
     {name:"等一聲回家",ids:[4,10,14,8,16,17],titles:["回音","燈影","歸途"]},
-    {name:"失址信箱",ids:[18,19,20,21],titles:["夜班","兩座燈塔","低潮郵路"]}
+    {name:"失址信箱",ids:[18,19,20,21],titles:["夜班","兩座燈塔","低潮郵路"]},
+    {name:"第七顆鈴",ids:[22,23,24,25],titles:["鹽味","井底","回信"]}
   ];
   const prequels=["南坡二十六戶燈塔","","魚肚白湯屋","長褲號的第一封信","借來的紅花","","","","","欠一場雨","把春天退回去","","","借工船","國王睡著了","","第七隻銅罐","有鉗茶室"];
   const panel=$("story-content"),tools=document.createElement("nav");
   tools.id="story-edition";tools.setAttribute("aria-label","閱讀模式");
   panel.before(tools);
-  let edition="personal",bookmark=null;
+  let edition="personal",bookmark=null,saveTimer,frame,shortEnding=false;
   const editions=["personal","ensemble","summary"];
   const modes=["個人篇","群像篇","提要"].map((title,i)=>{
     const b=document.createElement("button");
     b.type="button";b.textContent=title;
-    b.onclick=()=>{edition=editions[i];read(hero,part)};
+    b.onclick=()=>{
+      if(part===3)shortEnding=i===2;
+      else edition=editions[i];
+      read(hero,part);
+    };
     tools.append(b);return b;
   });
-  function savePage(){
-    if(!bookmark || !book.open)return;
-    try{localStorage.setItem(bookmark,String(panel.scrollTop))}catch{}
+  const plate=document.createElement("img"),sub=document.createElement("div");
+  plate.id="story-plate";plate.alt="";plate.hidden=true;plate.onerror=()=>{plate.hidden=true};
+  sub.id="story-section";sub.dataset.storyText="";
+  chapter.before(plate,sub);
+  const focus=document.createElement("button"),progress=document.createElement("span");
+  focus.id="story-focus";focus.type="button";focus.textContent="專心讀";
+  focus.setAttribute("aria-pressed","false");tools.append(focus);
+  progress.id="story-progress";tools.append(progress);
+  function position(){
+    const max=panel.scrollHeight-panel.clientHeight;
+    return max>0?Math.min(1,Math.max(0,panel.scrollTop/max)):1;
   }
-  let saveTimer;
+  function measure(){
+    const percent=Math.round(position()*100);
+    progress.textContent=percent+"%";
+    tools.style.setProperty("--read",percent+"%");
+  }
+  function immersive(value){
+    book.classList.toggle("reading",value);
+    focus.setAttribute("aria-pressed",String(value));
+    focus.textContent=value?"看立繪":"專心讀";
+  }
+  focus.onclick=()=>{
+    const t=position();
+    immersive(!book.classList.contains("reading"));
+    panel.scrollTop=t*(panel.scrollHeight-panel.clientHeight);
+    book.scrollTop=0;measure();panel.focus({preventScroll:true});
+  };
+  const lastKey=()=>"cq-last-chapter-"+wardrobe.reader;
+  const resume=document.createElement("button");
+  resume.id="story-resume";resume.type="button";resume.hidden=true;
+  $("story-roster").after(resume);
+  function showBookmark(){
+    resume.hidden=true;
+    if(document.documentElement.lang!=="zh-Hant")return;
+    try{
+      const {actor,section,mode}=JSON.parse(localStorage.getItem(lastKey()));
+      if(!Number.isInteger(actor)||!wardrobe.leads[actor]||![0,1,2,3].includes(section)||
+         !(section===3?mode==="finale":["ensemble","personal"].includes(mode))||goals(actor)[section]>wardrobe.count||
+         (section===3?part===3&&!shortEnding:actor===hero&&section===part&&edition===mode))return;
+      const mark=section===3?"終章 · 歸航":wardrobe.leads[actor].name+" · "+(mode==="ensemble"?"群像篇":"個人篇")+" "+["I","II","III"][section];
+      resume.textContent="接續閱讀　"+mark;
+      resume.hidden=false;
+      resume.onclick=()=>{if(section===3)shortEnding=false;else edition=mode;read(actor,section)};
+    }catch{}
+  }
+  function savePage(last=false){
+    if(!bookmark||!book.open)return;
+    try{
+      localStorage.setItem(bookmark,String(panel.scrollTop));
+      localStorage.setItem(bookmark+"-view",JSON.stringify([panel.scrollHeight-panel.clientHeight,position()]));
+      if(last&&panel.scrollTop>0){
+        const mode=bookmark.split("-").at(-3);
+        localStorage.setItem(lastKey(),JSON.stringify({actor:hero,section:part,mode}));
+      }
+    }catch{}
+  }
   panel.addEventListener("scroll",()=>{
-    clearTimeout(saveTimer);
-    saveTimer=setTimeout(savePage,150);
-  });
+    measure();clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>savePage(true),150);
+  },{passive:true});
+  new ResizeObserver(measure).observe(panel);
   function read(id,index){
     clearTimeout(saveTimer);
-    savePage();
+    savePage(true);
     bookmark=null;
+    if(part!==index)shortEnding=false;
     hero=id;part=index;
     const lead=wardrobe.leads[id],earned=wardrobe.count,required=goals(id);
     const lang=Math.max(0,["zh-Hant","en","ja","ko","es"].indexOf(document.documentElement.lang));
@@ -172,15 +247,27 @@
     chapter.dataset.storyText=body.dataset.storyText="";
     const t=window.CQLang.t;
     const arc=arcs.find(a=>a.ids.includes(id));
-    const long=lang===0 && id<18 && index!==3 && !locked;
+    const ending=index===3;
+    const long=lang===0&&!locked&&!!(ending?window.CQStories?.finale:window.CQStories?.personal?.[id]?.[index]);
+    if(!long)immersive(false);
+    plate.hidden=locked;
+    if(!plate.hidden){
+      const image=ending?"wharf":id>=18?lead.file:["wharf","tide","beacon"][arcs.indexOf(arc)];
+      plate.src=image+"-memory.webp?v=cw1";
+    }
+    showBookmark();
     tools.hidden=!long;
-    modes.forEach((b,i)=>b.setAttribute("aria-pressed",String(editions[i]===edition)));
-    const group=edition==="ensemble" && long;
+    modes[0].textContent=ending?"終章全文":"個人篇";
+    modes[1].hidden=ending;
+    modes.forEach((b,i)=>b.setAttribute("aria-pressed",String(ending?i===(shortEnding?2:0):editions[i]===edition)));
+    const group=!ending && edition==="ensemble" && long;
     chapter.textContent=locked?t("章節未解鎖"):index===3?t("歸航"):group?
       arc.name+" · "+arc.titles[index]:pages[id*4][lang];
-    const story=long && window.CQStories?.[edition]?.[id]?.[index];
+    const story=long && (ending?(!shortEnding&&window.CQStories.finale):window.CQStories?.[edition]?.[id]?.[index]);
     let prose=story;
-    if(story && edition==="personal"){
+    sub.hidden=!story;
+    sub.textContent=ending?"第十三聲鐘　·　終章":story?(group?arc.name+"　·　"+arc.titles[index]+"　/　"+lead.name:lead.name+"　·　個人篇　"+["I","II","III"][index]):"";
+    if(story && !ending && (edition==="personal"||story.startsWith("〈"))){
       const title=prequels[id];
       if(title)chapter.textContent=title;
       else{
@@ -192,13 +279,23 @@
     body.textContent=locked?t("再完成 "+(required[index]-earned)+" 場解鎖"):
       prose || pages[index===3?pages.length-1:id*4+index+1][lang];
     if(story){
-      bookmark=["cq-reader",wardrobe.reader,edition,id,index].join("-");
-      let offset=0;
-      try{offset=Number(localStorage.getItem(bookmark))||0}catch{}
+      bookmark=["cq-reader",wardrobe.reader,ending?"finale":edition,ending?0:id,index].join("-");
+      let offset=0,view;
+      try{
+        offset=Number(localStorage.getItem(bookmark))||0;
+        view=JSON.parse(localStorage.getItem(bookmark+"-view"));
+      }catch{}
       const key=bookmark;
-      requestAnimationFrame(()=>{if(bookmark===key)panel.scrollTop=offset});
+      cancelAnimationFrame(frame);
+      frame=requestAnimationFrame(()=>{
+        if(bookmark!==key)return;
+        const extent=panel.scrollHeight-panel.clientHeight;
+        panel.scrollTop=view?.[0]>0&&view[0]!==extent?view[1]*extent:offset;
+        measure();
+      });
     }
     panel.scrollTop=0;
+    measure();
     related.forEach((b,n)=>{
       const other=links[id][n];
       b.textContent=wardrobe.leads[other].name;
@@ -221,7 +318,9 @@
     btn.hidden=true;
     if(total<1||total>36)return;
     const epilogue=total===36;
-    const reader=epilogue?window.CQScenes.current:total>=33?(total===34?17:16):(total-1)%16;
+    const equipped=wardrobe.equipped;
+    const player=equipped==null?window.CQScenes.current:wardrobe.idOf(equipped);
+    const reader=goals(player).includes(total)?player:total>=33?(total===34?17:16):(total-1)%16;
     const part=goals(reader).indexOf(total);
     btn.querySelector("b").textContent=epilogue?"歸航":wardrobe.leads[reader].name;
     btn.onclick=()=>{read(reader,part);book.showModal();};
@@ -229,6 +328,7 @@
   }};
   $("home-stories").onclick=()=>open(window.CQScenes.current);
   $("outfit-story").onclick=()=>open(wardrobe.selected);
-  $("story-close").onclick=()=>{savePage();book.close();};
-  book.addEventListener("cancel",savePage);
+  $("story-close").onclick=()=>{savePage(true);book.close()};
+  book.addEventListener("cancel",()=>savePage(true));
+  book.addEventListener("close",()=>{clearTimeout(saveTimer);bookmark=null;immersive(false)});
 })();

@@ -27,7 +27,7 @@ async function check(){
     });
     for(const [w,h] of dimensions)assert.ok(w>0&&w===h,"icons must stay square");
     // Check computed styles inside the board, where grid variables are inherited.
-    assert.equal(W.goals.length,334);
+    assert.equal(W.goals.length,394);
     const actual=await page.locator(tile).first().evaluate(async(node,count)=>{
       const sample=node.cloneNode(false);
       node.parentElement.append(sample);
@@ -43,6 +43,8 @@ async function check(){
             const img=new Image();
             img.src=url;
             files.set(url,img.decode().then(()=>{
+              if(new URL(url).pathname==="/crosswind-faces.webp"&&
+                 (img.naturalWidth!==4*192||img.naturalHeight!==15*192))throw Error("Unexpected crosswind atlas dimensions");
               if(new URL(url).pathname==="/encore-faces.webp"&&
                  (img.naturalWidth!==11*192||img.naturalHeight!==6*192))throw Error("Unexpected encore atlas dimensions");
             }));
@@ -67,7 +69,9 @@ async function check(){
     const costumeIds=W.goals.map((_,i)=>i).filter(i=>i<231&&!voyage.has(i));
     for(const [id,style] of actual.entries()){
       const col=(id-268)%11,row=Math.floor((id-268)/11);
-      const expected=id>=268?["/encore-faces.webp","1100% 600%",col*10,row*20,col*10,row*20]:
+      const crossX=+(((id-334)%4)*100/3).toFixed(3),crossY=+(Math.floor((id-334)/4)*100/14).toFixed(3);
+      const expected=id>=334?["/crosswind-faces.webp","400% 1500%",crossX,crossY,crossX,crossY]:
+        id>=268?["/encore-faces.webp","1100% 600%",col*10,row*20,col*10,row*20]:
         voyage.has(id)?["/voyage-faces.webp","700% 300%"]:
         id>=256?["/brinna-faces.webp","400% 300%"]:
         id>=231?["/moonlit-faces.webp","500% 500%"]:

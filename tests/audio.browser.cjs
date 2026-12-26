@@ -70,13 +70,13 @@ async function check(){
     await silent();
     await page.selectOption("#audio-cue","wand");
     await page.click("#audio-preview");
-    await page.waitForFunction(()=>window.clips?.some(([s,loop,offset])=>!loop&&Math.abs(s-78.75)<.1&&offset===6.25));
+    await page.waitForFunction(()=>window.clips?.some(([s,loop,offset])=>!loop&&Math.abs(s-83.75)<.1&&offset===6.25));
     await audible();
     const offsets=await page.evaluate(()=>{
       const options=[...document.querySelectorAll("#audio-cue optgroup option")];
       return options.map(o=>{CQSound.play(o.value);return clips.at(-1)[2]});
     });
-    assert.deepEqual(offsets,Array.from({length:22},(_,i)=>(41+i)*1.25));
+    assert.deepEqual(offsets,Array.from({length:26},(_,i)=>(41+i)*1.25));
     await page.locator("#music-volume").press("End");
     await page.locator("#effects-volume").press("Home");
     assert.ok(await page.evaluate(()=>CQSound.voiceVolume>0));

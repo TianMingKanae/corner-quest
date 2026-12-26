@@ -27,7 +27,11 @@ const cast=[
   ["shion","jf_tebukuro","bf_lily",.35,.962,.96],
   ["kohaku","jf_gongitsune","af_bella",.38,1.105,1.025],
   ["pip","jf_nezumi","af_heart",.27,1.08,1.061],
-  ["brinna","jf_alpha","af_kore",.29,1.07,1.036]
+  ["brinna","jf_alpha","af_kore",.29,1.07,1.036],
+  ["sana","jf_tebukuro","af_river",.32,.965,1.03],
+  ["elio","jm_kumo","am_michael",.33,1.065,1.06],
+  ["lyra","jf_alpha","af_nicole",.47,.90,.95],
+  ["zarek","jm_kumo","bm_george",.53,.91,.86]
 ];
 const rate=24000,cache=path.join(dir,"voice-cache");
 fs.mkdirSync(cache,{recursive:true});

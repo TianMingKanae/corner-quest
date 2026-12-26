@@ -411,6 +411,19 @@
 砂海旅裝|Dune walker|砂海の旅装|사막 여행복|Viaje por las dunas
 紅寶石晚宴|Ruby ball|ルビーの夜会|루비 무도회|Baile de rubíes
 藤花浴衣|Wisteria yukata|藤の浴衣|등꽃 유카타|Yukata de glicinas
+霧杉森|Mistpine Forest|霧杉の森|안개삼나무 숲|Bosque de la Bruma
+紗奈|Sana|サナ|사나|Sana
+鹿靈引路人|Hart spirit guide|鹿霊の道案内|사슴 정령 길잡이|Guía de los ciervos
+伊里歐|Elio|エリオ|엘리오|Elio
+翼族修帆師|Wingfolk sailmaker|翼人の帆職人|날개족 돛장이|Velero alado
+璃珞|Lyra|リラ|리라|Lyra
+潮汐譯者|Tide interpreter|潮の通訳|조수 통역사|Intérprete de mareas
+札雷克|Zarek|ザレク|자레크|Zarek
+龍裔鍛星師|Dragonkin starsmith|竜人の星鍛冶|용족 별 대장장이|Forjaestrellas dracónico
+森鈴星軌|Forest chimes|森鈴の軌跡|숲의 별방울|Campanas del bosque
+銀翼裁月|Silverwings|銀翼の月裁ち|은빛 날개|Alas de plata
+潮音銀河|Tidal galaxy|潮騒の銀河|조수의 은하|Galaxia de mareas
+爐火流星|Meteor forge|炉の流れ星|화로의 유성|Forja de meteoros
 翠晶星幕|Emerald sky|翠晶の星空|비취 별하늘|Cielo esmeralda
 三百年的手藝。要計時嗎？|Three centuries of practice. Want to time me?|三百年の腕前よ。時計、持った？|삼백 년 경력이야. 시간 재 볼래?|Tres siglos de práctica. ¿Me tomas el tiempo?
 咔噠！比你快吧？|Click! Beat you again.|カチッ。ほら、わたしの勝ち！|딸깍! 또 내가 이겼지?|¡Clic! Te gané otra vez.

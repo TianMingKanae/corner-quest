@@ -196,7 +196,7 @@
     const [sx,sy,width,roll,bias,height=.69+.19*width]=mark.fit??fit[tier]?.[id]??fit.voyage[id];
     const [x,y,u,v,m,n]=mark,unit=Math.hypot(u-x,v-y);
     const response=mobility[id]||0,w=response?width:0;
-    return {id,tier,sx,sy,w,bias,height,mobility:w?response:0,roll:roll*rad,hair:mark.hair??hairLength[id],scout:id===20,soft:[1,3,4,10,11,16,18,20].includes(id),
+    return {id,tier,sx,sy,w,bias,height,mobility:w?response:0,roll:roll*rad,hair:mark.hair??hairLength[id],scout:id===20,soft:[1,3,4,10,11,16,18,20,22,24].includes(id),
       seam:id===20?seams[name]:null,source:[(x+u)/2,(y+v)/2,unit],
       angle:Math.atan2(v-y,u-x),mouth:[(m-(x+u)/2)/unit,(n-(y+v)/2)/unit],
       lipRadius:Math.max(.12,(mark[6]||0)/unit*.5),props:mark.fit&&tier!=="voyage"?[]:objects[tier]?.[id]||[],veiled:!mark[6],closed:!!mark[9]};
@@ -381,7 +381,13 @@
       if(!alpha.some(a=>a>.02))continue;
       layers.push({...spec,uv,alpha,xyz,indices,points,restArea:4*rx*ry*d*d/(cols*rows)});
     }
+    let live;
     function skin(v){
+      const livePose=v;
+      if(p.live&&!live)live=p.live.bind(layers,p,d);
+      if(live){
+        v={...v,ParamAngleX:0,ParamAngleY:0,ParamAngleZ:0,shift:v.shift*.15,lift:v.lift*.34};
+      }
       const {chest,shoulders,hair,breath}=v;
       const yaw=v.yaw*.61,roll=v.roll*.33,tip=-(v.ParamAngleZ||0)*rad*.69;
       const nod=(v.ParamAngleY||0)*.008,turn=(v.ParamAngleX||0)*.011+yaw*.45;
@@ -498,6 +504,7 @@
           xyz[3*i+2]=depth;
         }
       }
+      if(live)live(livePose);
       return layers;
     }
     return {skin,layers};

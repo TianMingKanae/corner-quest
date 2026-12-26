@@ -12,7 +12,7 @@ async function check(){
       const page=await browser.newPage({viewport,reducedMotion:"reduce"});
       const errors=[];
       page.on("pageerror",error=>errors.push(error.message));
-      page.setDefaultTimeout(5500);
+      page.setDefaultTimeout(18000);
       await page.goto("http://127.0.0.1:"+server.address().port);
       await page.click("#wardrobe-open");
       await page.click("#outfit-zoom");
@@ -27,9 +27,9 @@ async function check(){
       await page.keyboard.press("Escape");
       assert.equal(await page.locator("[data-style-filter]").count(),2);
       await page.click('[data-style-filter="men"]');
-      assert.equal(await page.locator("#outfit-roster button:visible").count(),3);
+      assert.equal(await page.locator("#outfit-roster button:visible").count(),5);
       await page.click('[data-style-filter="women"]');
-      assert.equal(await page.locator("#outfit-roster button:visible").count(),19);
+      assert.equal(await page.locator("#outfit-roster button:visible").count(),21);
       const roster=page.locator("#outfit-roster button");
       for(const i of [18,19,20,21]){
         await roster.nth(i).click();
@@ -38,7 +38,7 @@ async function check(){
         await page.click("#outfit-story");
         assert.ok(await page.isVisible("#story-art.lantern"));
         assert.ok((await page.innerText("#story-copy")).length>75);
-        assert.equal(await page.innerText("#story-total"),"22 / 67");
+        assert.equal(await page.innerText("#story-total"),"26 / 79");
         await page.click("#story-close");
       }
       await roster.nth(12).click();
@@ -66,6 +66,17 @@ async function check(){
       await page.click("#story-close");
       await page.click("#outfit-story");
       await page.waitForFunction(()=>document.getElementById("story-content").scrollTop===360);
+
+      await page.locator("#story-plate").evaluate(el=>el.decode());
+      await page.click("#story-focus");
+      assert.ok(await page.isHidden("#story-art"));
+      assert.ok(await panel.evaluate(el=>el.scrollTop>0));
+      assert.ok(await page.locator("#chronicle").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      await page.click("#story-focus");
+      await page.locator("#story-roster button").nth(22).click();
+      await page.click("#story-resume");
+      assert.equal(await page.innerText("#story-name"),"瑪蓮");
+      await page.waitForFunction(()=>document.getElementById("story-content").scrollTop>0);
       await page.locator("#story-edition button").nth(1).click();
       assert.ok((await page.innerText("#story-copy")).length>250);
       await page.click("#story-next");

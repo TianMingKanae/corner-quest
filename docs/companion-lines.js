@@ -24,7 +24,11 @@
       ["翻開那張沒寫日期的地圖吧。","Open the undated map.","Abre el mapa sin fecha.","日付のない地図を開いて。","날짜가 없는 지도를 펼쳐 봐."],
       ["飛行郵班，今天也準時！","Air mail, right on time!","¡Correo aéreo, puntual!","空の郵便、今日も定刻！","항공 우편, 오늘도 정시 도착!"],
       ["才、才不是特地為你畫的地圖！","D-don’t think I drew this map just for you!","¡N-no dibujé este mapa solo para ti!","べ、別にあんたのために描いたんじゃないからね！","따, 딱히 널 위해 그린 지도는 아니거든!"],
-      ["三百年的手藝。要計時嗎？","Three centuries of practice. Want to time me?","Tres siglos de práctica. ¿Me tomas el tiempo?","三百年の腕前よ。時計、持った？","삼백 년 경력이야. 시간 재 볼래?"]
+      ["三百年的手藝。要計時嗎？","Three centuries of practice. Want to time me?","Tres siglos de práctica. ¿Me tomas el tiempo?","三百年の腕前よ。時計、持った？","삼백 년 경력이야. 시간 재 볼래?"],
+      ["跟著鈴聲進森林吧。","Follow my bell into the forest.","Sigue mi cascabel al bosque.","鈴の音についてきて。","방울 소리를 따라 숲으로 와요."],
+      ["補好的帆，想試試嗎？","Try my patched sail?","¿Probamos la vela remendada?","繕った帆、試すかい？","수선한 돛을 시험할까?"],
+      ["我是璃珞，替海翻譯。","Lyra. I speak for the sea.","Soy Lyra. Traduzco al mar.","海の通訳、リラです。","바다의 통역사 리라예요."],
+      ["爐火交給徒弟了。","My apprentice has the forge.","Mi aprendiz cuida la fragua.","炉は弟子に任せた。","화로는 제자에게 맡겼다."]
     ],
     cues:[
     // mio
@@ -361,6 +365,66 @@
       draw:["平手？那就比開鎖吧。","A tie? Let's race to pick a lock.","¿Empate? Desempatemos abriendo cerraduras.","引き分け？じゃあ鍵開け勝負！","무승부? 그럼 자물쇠 열기로 겨루자!"],
       wait:["噓，聽鎖芯的聲音。","Shh. Listen to the tumblers.","Chist. Escucha el mecanismo.","しっ、錠の音を聞いて。","쉿, 자물쇠 소리를 들어 봐."],
       ready:["你數到三就好。","Just count to three.","Solo cuenta hasta tres.","三つ数えてて。","셋까지만 세 봐."]
+    },
+    {
+      turn:["那排蹄印是新的。","Those hoofprints are fresh.","Esas huellas son recientes.","新しいひづめの跡ね。","새 발굽 자국이에요."],
+      loot:["松鼠藏的吧？","A squirrel's stash?","¿Lo escondió una ardilla?","リスの隠し物かな？","다람쥐가 숨겼나 봐요."],
+      weapon:["借我守一次路。","I'll guard the trail with this.","Con esto vigilaré la senda.","これで道を守れるね。","이걸로 길을 지킬게요."],
+      heal:["是杉林泉水的味道。","Tastes like the cedar spring.","Sabe al manantial del cedral.","杉の森の湧き水だ。","삼나무 숲의 샘물 맛이에요."],
+      hurt:["啊，擦到耳朵了。","Ah, my ear!","¡Ay, mi oreja!","あっ、耳をかすめた。","앗, 귀를 스쳤어요."],
+      low:["借我靠一下。","Let me lean on you.","Déjame apoyarme en ti.","少し肩を貸して。","잠시 어깨를 빌려줘요."],
+      shield:["樹皮替我擋下了。","The bark took the hit.","La corteza me protegió.","樹皮が守ってくれた。","나무껍질이 막아 줬어요."],
+      fog:["霧裡別跟陌生的鈴聲走。","Don't follow strange bells in the mist.","En la niebla, no sigas otros cascabeles.","霧の中、知らない鈴に気をつけて。","안개 속 낯선 방울 소리를 조심해요."],
+      win:["跑贏整座森林了！","We outran the whole forest!","¡Superamos a todo el bosque!","森のみんなより速かったね！","숲에서 우리가 제일 빨랐어요!"],
+      loss:["對不起，我帶錯路了。","Sorry. I took a wrong turn.","Perdón, me equivoqué de camino.","ごめんね、道を間違えた。","미안해요. 길을 잘못 들었어요."],
+      draw:["蹄印疊在一起了。","The hoofprints overlap.","Las huellas se superponen.","足跡が重なったね。","발자국이 겹쳤네요."],
+      wait:["聽聽風穿過樹梢。","Hear the wind in the treetops.","Oye el viento en las copas.","梢の風を聞いて。","나무 끝 바람 소리를 들어 봐요."],
+      ready:["把鈴鐺綁在鞋帶上吧。","Tie a bell to your laces.","Ata un cascabel a tus cordones.","靴ひもに鈴を結ぼう。","신발 끈에 방울을 달아요."]
+    },
+    {
+      turn:["繫緊了，起風啦。","Hold tight. Wind's up.","Sujétate, hay viento.","つかまれ、風が来る。","꽉 잡아, 바람이 온다."],
+      loot:["正好少這個！","Just what was missing!","¡Justo lo que faltaba!","ちょうど足りなかった！","마침 이게 모자랐어!"],
+      weapon:["這可不能拿來剪布。","No cutting fabric with this.","Con esto no se corta tela.","布は切れそうにないな。","이걸로 천을 자르면 안 돼."],
+      heal:["補丁貼得真漂亮。","That's a fine patch.","Qué buen remiendo.","きれいに当てたな。","멋지게 기웠네."],
+      hurt:["嘶，縫線裂了！","Ow, split a seam!","¡Ay, se abrió la costura!","いてっ、縫い目が裂けた！","앗, 솔기가 터졌어!"],
+      low:["只剩一根線啦。","Down to one thread.","Me queda un hilo.","もう糸が一本しかない。","실 한 가닥 남았어."],
+      shield:["雙層縫法，管用吧？","Double stitched. See?","Doble costura. ¿Ves?","二重縫い、効くだろ？","두 겹으로 꿰매니 좋지?"],
+      fog:["連桅杆都看不見了。","Can't even see the mast.","Ni veo el mástil.","マストまで見えない。","돛대마저 안 보여."],
+      win:["這下招牌能掛起來了！","Time to hang my sign!","¡Ya puedo colgar mi letrero!","これで看板を出せるぞ！","이제 간판을 달 수 있어!"],
+      loss:["這風，是我看錯了。","I misread the wind.","Leí mal el viento.","風を読み違えたな。","바람을 잘못 읽었네."],
+      draw:["船頭排得真整齊。","Our bows line up perfectly.","Las proas van parejas.","船首がきれいに並んだな。","뱃머리가 나란하네."],
+      wait:["正好打個繩結。","Time to tie a knot.","Tiempo de hacer un nudo.","結び目を作っておくよ。","매듭을 지어 둘게."],
+      ready:["最後一針，好了。","Last stitch. Done.","Última puntada. Listo.","最後のひと針、よし。","마지막 한 땀, 됐다."]
+    },
+    {
+      turn:["輪到我回答了。","My turn to answer.","Me toca responder.","今度は私が答えます。","이번엔 제가 답할게요."],
+      loot:["珍珠也會嫉妒呢。","Even pearls would envy this.","Hasta las perlas sentirían envidia.","真珠も羨むでしょうね。","진주도 부러워하겠어요."],
+      weapon:["這聲音真銳利。","What a sharp sound.","Qué sonido tan agudo.","鋭い音がします。","날카로운 소리가 나네요."],
+      heal:["喉嚨舒服多了。","My throat feels better.","Ya no me duele la garganta.","喉が楽になりました。","목이 편해졌어요."],
+      hurt:["等一下，耳朵好痛。","Wait, my ears hurt.","Espera, me duelen los oídos.","待って、耳が痛いの。","잠깐, 귀가 아파요."],
+      low:["快沒聲音了。","I'm losing my voice.","Me quedo sin voz.","声が出なくなりそう。","목소리가 안 나올 것 같아요."],
+      shield:["貝殼閉起來了。","The shell snapped shut.","La concha se cerró.","貝が口を閉じました。","조개가 입을 닫았어요."],
+      fog:["霧把聲音折回來了。","The fog bends sound back.","La niebla devuelve el sonido.","霧で声が跳ね返ります。","안개가 소리를 되돌려요."],
+      win:["海說，做得好。","The sea says, well done.","El mar dice que muy bien.","海が褒めていますよ。","바다가 칭찬하고 있어요."],
+      loss:["最後一句沒聽見。","I missed the last words.","No oí el final.","最後の言葉が聞こえなかった。","마지막 말을 못 들었어요."],
+      draw:["兩種譯法都對。","Both readings work.","Ambas versiones son válidas.","どちらの訳も正解です。","두 번역 다 맞아요."],
+      wait:["再聽一遍吧。","Let's listen again.","Escuchemos de nuevo.","もう一度、聞きましょう。","한 번 더 들어 봐요."],
+      ready:["我找到合適的詞了。","I found the right word.","Encontré la palabra justa.","ぴったりの言葉が見つかりました。","딱 맞는 단어를 찾았어요."]
+    },
+    {
+      turn:["該落錘了。","Hammer down.","Hora de martillar.","槌を下ろすぞ。","망치를 내릴 때다."],
+      loot:["好料，別浪費。","Fine stock. Waste none.","Buen material. Aprovéchalo.","いい素材だ、無駄にするな。","좋은 재료다, 낭비 마라."],
+      weapon:["平衡做得好。","Finely balanced.","Buen equilibrio.","重心がいい。","무게중심이 좋군."],
+      heal:["像淬火一樣痛快。","Bracing as a quench.","Refresca como el temple.","焼き入れみたいに爽快だ。","담금질처럼 시원하군."],
+      hurt:["哼，真有勁。","Huh. Quite a blow.","Buen golpe.","ふん、重いな。","흥, 묵직하군."],
+      low:["火種還在。","One ember left.","Queda una brasa.","火種は残ってる。","불씨는 남았다."],
+      shield:["這面盾是我打的。","I forged that shield.","Yo forjé ese escudo.","その盾は俺が打った。","그 방패는 내가 만들었다."],
+      fog:["這霧不是爐煙。","That's no forge smoke.","No es humo de la fragua.","炉の煙じゃないぞ。","화로 연기가 아니야."],
+      win:["這一錘，漂亮！","Clean strike!","¡Qué martillazo!","見事なひと打ちだ！","멋진 한 방이다!"],
+      loss:["火熄了。收工。","Fire's out. Tools down.","Sin fuego. Cerramos.","火が消えた。今日は終わりだ。","불이 꺼졌다. 오늘은 끝이다."],
+      draw:["兩柄錘子一樣重。","Both hammers weigh the same.","Pesan igual los martillos.","槌の重さは同じか。","두 망치 무게가 같군."],
+      wait:["等鐵變成櫻桃紅。","Wait for cherry red.","Espera el rojo cereza.","桜色になるまで待て。","벚꽃빛이 될 때까지 기다려."],
+      ready:["風箱拉滿了。","Bellows at full blast.","Fuelle al máximo.","ふいごは全開だ。","풀무는 힘껏 당겼다."]
     }
     ]
   };

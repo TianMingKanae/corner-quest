@@ -5,11 +5,24 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const E = require("../docs/engine.js");
 const assets = new Map(Object.entries({"/":"index.html","/index.html":"index.html","/style.css":"style.css","/game.js":"game.js","/i18n.js":"i18n.js","/engine.js":"engine.js","/rooms.js":"rooms.js","/atlas.svg":"atlas.svg","/adventurers.webp":"adventurers.webp","/adventurers-party.webp":"adventurers-party.webp"}));
-const mime={json:"application/json",mp3:"audio/mpeg",html:"text/html",css:"text/css",js:"text/javascript",svg:"image/svg+xml",webp:"image/webp"};
+const mime={moc3:"application/octet-stream",json:"application/json",mp3:"audio/mpeg",html:"text/html",css:"text/css",js:"text/javascript",svg:"image/svg+xml",webp:"image/webp"};
 const rooms=new Map();
 assets.set("/online-api.js","online-api.js");
 assets.set("/profile.js","profile.js");
 assets.set("/sound.js","sound.js");
+const wardrobe=require("../docs/wardrobe.js");
+for(const stem of ["wharf","tide","beacon",...wardrobe.leads.slice(18).map(h=>h.file)]){
+  const name=stem+"-memory.webp";
+  assets.set("/"+name,name);
+}
+for(const name of ["live-actor.js","moc-runtime.js","crosswind-faces.webp"])assets.set("/"+name,name);
+for(const index of wardrobe.goals.keys()){
+  const file=wardrobe.artwork(index),base=file.slice(0,-5);
+  for(const name of [file,base+".model3.json",base+".moc3"])assets.set("/"+name,name);
+}
+for(const {file} of wardrobe.leads.slice(22)){
+  for(const name of [file+"-horizon.webp","cq-voice-"+file+".mp3"])assets.set("/"+name,name);
+}
 for(const name of ["companion.css","companion.js","portrait-clips.js","portrait-stage.js","companion-lines.js","voice-cues.js","portrait-rig.js","portrait-motion.js","idle.motion3.json","cheer.motion3.json","hit.motion3.json","bow.motion3.json",...require("../docs/wardrobe.js").leads.map(h=>"cq-voice-"+h.file+".mp3")])assets.set("/"+name,name);
 for(const name of ["tide","sail","orbit","ember","effects"])assets.set("/cq-"+name+".mp3","cq-"+name+".mp3");
 for(const name of ["encore-west.js","encore-east.js","encore-cues.js","voice-book.js","voice-book.css","encore-faces.webp"])assets.set("/"+name,name);

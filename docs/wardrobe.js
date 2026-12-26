@@ -25,7 +25,11 @@
     {file:"shion",name:"紫苑",role:"檔案魔導士",region:"星墨書庫",style:"women"},
     {file:"kohaku",name:"琥珀",role:"飛行信使",region:"赤帆驛站",style:"women"},
     {file:"pip",name:"皮皮",role:"游泳社製圖員",region:"蒲公英大學",style:"women"},
-    {file:"brinna",name:"布琳娜",role:"矮人鎖匠",region:"晶礦城",style:"women"}
+    {file:"brinna",name:"布琳娜",role:"矮人鎖匠",region:"晶礦城",style:"women"},
+    {"file":"sana","name":"紗奈","role":"鹿靈引路人","region":"霧杉森","style":"women"},
+    {"file":"elio","name":"伊里歐","role":"翼族修帆師","region":"雲上王城","style":"men"},
+    {"file":"lyra","name":"璃珞","role":"潮汐譯者","region":"睡蓮水殿","style":"women"},
+    {"file":"zarek","name":"札雷克","role":"龍裔鍛星師","region":"晶礦城","style":"men"}
   ];
   const tiers=[
     {file:"voyage",name:"冒險裝",goals:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
@@ -104,11 +108,26 @@
   register(21,22,0,11);  // 256..266
   registerVeils(21,22);  // 267
   register(0,22,12,15);  // 268..333, three 22-person collections
+  // Crosswind arrivals retain the original 334 IDs, including all variants.
+  tiers[10].titles.push("森鈴星軌","銀翼裁月","潮音銀河","爐火流星");
+  [0,3,6,12,15,19,23,26,31,34,42].forEach((goal,tier)=>{
+    for(let hero=22;hero<26;hero++)tiers[tier].goals[hero]=goal;
+  });
+  register(22,26,0,1);    // 334..337
+  register(22,26,12,15);  // 338..349
+  register(22,26,1,11);   // 350..389
+  registerVeils(22,26);   // 390..393
   const scout=["見習探險服","青蛙雨衣","泳隊訓練服","烘焙圍裙","兔耳連帽衫","雲朵睡衣","觀星斗篷","沙漠探險服","星空洋裝","向日葵浴衣"];
   const coveredLook=look=>looks[look]?.plain!=null;
   const unveiled=look=>looks[look]?.plain??look;
   function tierName(id,tier){
     if(tiers[tier].titles||tiers[tier].encore)return tiers[tier].name;
+    if(id>=22){
+      if(tier===4)return "兔耳魔術師";
+      if(tier===3&&leads[id].style==="men")return "管家裝";
+      if(tier===6&&leads[id].style==="men")return "晚宴禮服";
+      if(tier===1)return tiers[tier].name;
+    }
     if(id===21)return ["鎖匠旅裝","地圖尋路","競泳連身泳裝","晶礦工坊","雪兔信差","雲朵睡衣","霜晶斗篷","砂海旅裝","紅寶石晚宴","藤花浴衣"][tier];
     if(id===20)return scout[tier];
     if(id>=16 && tier===1)return ["黃銅巡禮","海風船長","百合行旅","白帆儀仗"][id-16];
@@ -141,7 +160,7 @@
     211,212,218,219,221,228,231,233,235,239,241,242,243,244,245,246,256,
     268,270,272,274,276,278,280,282,284,286,289,
     291,293,295,299,301,303,305,307,309,310,
-    313,314,315,316,317,320,323,324,325,328,330,333
+    313,314,315,316,317,320,323,324,325,328,330,333,334,337,339,340,341,346,348,351,352,354,357,359,360,362,365,367,368,370,373,375,376,378,381,387,388
   ]);
   const reflected=look=>leftFacing.has(unveiled(look));
   function artwork(index){
@@ -180,7 +199,7 @@
     if(!valid(look))return "portrait-0";
     // The animated preview supplies its own expression frames. While they
     // decode, keep the selected costume on the swatch and the board.
-    if(tiers[tierOf(look)].encore)return "portrait-"+look;
+    if(idOf(look)>=22||tiers[tierOf(look)].encore)return "portrait-"+look;
     if(coveredLook(look)&&idOf(look)>=16)return "portrait-"+look+" veiled";
     if(idOf(look)===21)return "portrait-"+({loot:260,hurt:262,win:264,loss:265}[type]??look);
     if(idOf(look)===20&&type!=="hurt")return "portrait-"+(type==="idle"?look:({loot:229,win:225,loss:226})[type]??look);
@@ -215,6 +234,11 @@
     lines[19]=["飛行郵班，今天也準時！","寄件人是誰呀？","哎呀，亂流！","最後一封也送到了！","抱歉，今天得迫降了。"];
     lines[20]=["才不是特地畫給你的。","才、才沒有很高興啦！","不用扶我……等我一下就好。","哼，這點程度當然難不倒我！","再比一次，這次不算！"];
     lines[21]=["三百年的手藝。要計時嗎？","咔噠！比你快吧？","痛！可別刮到我的鑰匙。","哼，說好輸的人請客喔。","再來！剛才只是暖身。"];
+    const actor=idOf(selected),book=window.CQCompanionLines;
+    if(actor>=22&&book){
+      const lang=Math.max(0,book.locale.indexOf(document.documentElement.lang));
+      lines[actor]=moods.map(m=>(m==="idle"?book.start[actor]:book.cues[actor][m])[lang]);
+    }
     line.hidden=!lines[idOf(selected)];
     line.textContent=lines[idOf(selected)]?.[moods.indexOf(mood)]||"";
     const zoom=$("expression-preview");
@@ -279,6 +303,7 @@
     const lead=leads[idOf(index)],tier=tierOf(index);
     const file=artwork(index);
     if(node.dataset.artwork===file)return;
+    node.dataset.look=String(index);
     node.dataset.artwork=file;
     const locksmith=idOf(index)===21&&!tiers[tier].encore;
     const portrait=!locksmith&&!tiers[tier].titles;
@@ -353,6 +378,7 @@
     $("veil-toggle").querySelector("span").textContent=(id===20 || id===21)?(covered?"放下圍巾":"拉起圍巾"):covered?"摘面紗":"戴面紗";
     preview(mood);
     filters.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.styleFilter===filter)));
+    rosterBox.dataset.group=filter;
     badges.forEach((b,i)=>{
       b.hidden=leads[i].style!==filter;
       b.setAttribute("aria-pressed",String(i===id));

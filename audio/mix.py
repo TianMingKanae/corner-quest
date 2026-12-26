@@ -16,7 +16,7 @@ N = round(SR * slot)
 original = {}
 blade = {"edge": (0,1.49), "thrust": (3,5.07), "whack": (7,9.2)}
 extra = "click equip turn pass hit tick last chat win loss draw".split()
-heroes = "mio luna rhea iris faye selene nora rin vera astra hana yuki claire kael lucien rajin tina marlene shion kohaku pip brinna".split()
+heroes = "mio luna rhea iris faye selene nora rin vera astra hana yuki claire kael lucien rajin tina marlene shion kohaku pip brinna sana elio lyra zarek".split()
 
 @lru_cache(None)
 def take(k):
@@ -134,6 +134,10 @@ def cues():
         "kohaku": ["kohaku", ("+jump",.14,.08,1.16)],
         "pip": ["pip", ("cork",.24,.11,1.21,.55)],
         "brinna": ["brinna", ("+weapon",.20,.16,1.46,.53)],
+        "sana": [("hana",.40,0,1.32,.6,-.28), ("+shield",.64,.08,2.08,.75,.24), ("+shield",.34,.29,2.14,.69,-.16)],
+        "elio": [("drawbow",.72,0,1.64,.59,-.28), ("+jump",.34,.04,.86,.75,.26), ("gear",.70,.26,1.53,.45,.19)],
+        "lyra": [("cork",.24,0,1.52,.29), ("+heal",.52,.03,.84,.85,-.30), ("magic",.65,.07,1.25,.81,.22), ("+heal",.18,.27,.91,.70,.36)],
+        "zarek": [("armor2",.95,0,.81,.56), ("edge",.55,.15,.66,.74,.20), ("flame",.63,.12,1.08,.87,-.18), ("+hammer",.25,.05,1.15,.83)],
     }
     assert list(cast) == heroes
     result.update({"hero-"+k:master(*v) for k,v in cast.items()})
