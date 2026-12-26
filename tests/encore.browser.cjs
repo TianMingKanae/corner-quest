@@ -21,7 +21,8 @@ async function check(){
       };
     });
     await page.goto(url||"http://127.0.0.1:"+server.address().port+"/",{waitUntil:"domcontentloaded"});
-    await page.waitForFunction(()=>window.CQVoiceBook);
+    // Let the initial account response land before seeding local fixture progress.
+    await page.waitForFunction(()=>window.CQVoiceBook&&CQWardrobe.reader!==undefined);
     await page.evaluate(()=>CQWardrobe.update("Test",[],48));
     await page.click("#wardrobe-open");
     await page.locator("#outfit-roster button").nth(0).click();
