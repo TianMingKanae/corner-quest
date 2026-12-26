@@ -466,6 +466,9 @@
 再比一次，這次不算！|Rematch! That didn't count!|もう一回！今のはなし！|다시 해! 이번 건 무효야!|¡Otra vez! ¡Esta no cuenta!
 月下薄紗|Moonlit Veils|月下の薄絹|달빛 비단|Velos de luna
 港灣夜宴|Harbor Soirée|港の夜会|항구의 야회|Gala del puerto
+雪境遠征|Frost Expedition|雪原遠征|설원 원정|Expedición polar
+港邊喫茶|Harbor Café|港の喫茶店|항구 카페|Café del puerto
+星辰守衛|Star Guard|星の守護者|별의 수호자|Guardia astral
 潮聲微光|Tidal Gleam|潮騒の光|물결의 빛|Brillo de marea
 霜華落肩|Falling Frost|肩に舞う霜|어깨 위의 서리|Escarcha al vuelo
 焰砂流金|Amber Dunes|琥珀の砂丘|호박빛 사구|Dunas de ámbar

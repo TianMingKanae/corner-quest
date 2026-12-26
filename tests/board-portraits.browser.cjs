@@ -2,6 +2,7 @@
 const {chromium,firefox}=require("playwright-core");
 const assert=require("node:assert/strict");
 const {startServer}=require("../server/server.cjs");
+const W=require("../docs/wardrobe.js");
 
 async function check(){
   const browser=await (process.argv[2]==="firefox"?firefox.launch():chromium.launch({channel:"chrome"}));
@@ -26,12 +27,13 @@ async function check(){
     });
     for(const [w,h] of dimensions)assert.ok(w>0&&w===h,"icons must stay square");
     // Check computed styles inside the board, where grid variables are inherited.
-    const actual=await page.locator(tile).first().evaluate(async node=>{
+    assert.equal(W.goals.length,334);
+    const actual=await page.locator(tile).first().evaluate(async(node,count)=>{
       const sample=node.cloneNode(false);
       node.parentElement.append(sample);
       const files=new Map(),styles=[];
       try{
-        for(let id=0;id<268;id++){
+        for(let id=0;id<count;id++){
           sample.className="portrait "+window.CQWardrobe.faceClass(id);
           const style=getComputedStyle(sample);
           if(style.scale.startsWith("-1")!==window.CQWardrobe.reflected(id))throw Error("Board direction "+id);
@@ -40,25 +42,39 @@ async function check(){
           if(!files.has(url)){
             const img=new Image();
             img.src=url;
-            files.set(url,img.decode());
+            files.set(url,img.decode().then(()=>{
+              if(new URL(url).pathname==="/encore-faces.webp"&&
+                 (img.naturalWidth!==11*192||img.naturalHeight!==6*192))throw Error("Unexpected encore atlas dimensions");
+            }));
           }
-          styles.push([new URL(url).pathname,style.backgroundSize]);
+          const item=[new URL(url).pathname,style.backgroundSize];
+          if(id>=268){
+            for(const axis of ["x","y"]){
+              const offset=style.getPropertyValue("--portrait-"+axis).trim();
+              if(!offset.endsWith("%"))throw Error("Missing portrait offset "+id+" "+axis);
+              item.push(parseFloat(offset));
+            }
+            item.push(parseFloat(style.backgroundPositionX),parseFloat(style.backgroundPositionY));
+          }
+          styles.push(item);
         }
         await Promise.all(files.values());
         return styles;
       }finally{sample.remove();}
-    });
-    const W=require("../docs/wardrobe.js");
+    },W.goals.length);
+    assert.equal(actual.length,W.goals.length);
     const voyage=new Set(W.atGoal(0).filter(i=>W.artwork(i)!=="brinna-voyage.webp"));
     const costumeIds=W.goals.map((_,i)=>i).filter(i=>i<231&&!voyage.has(i));
     for(const [id,style] of actual.entries()){
-      const expected=voyage.has(id)?["/voyage-faces.webp","700% 300%"]:
+      const col=(id-268)%11,row=Math.floor((id-268)/11);
+      const expected=id>=268?["/encore-faces.webp","1100% 600%",col*10,row*20,col*10,row*20]:
+        voyage.has(id)?["/voyage-faces.webp","700% 300%"]:
         id>=256?["/brinna-faces.webp","400% 300%"]:
         id>=231?["/moonlit-faces.webp","500% 500%"]:
         ["/costume-faces.webp","1000% "+Math.ceil(costumeIds.length/10)*100+"%"];
       assert.deepEqual(style,expected,"Board portrait "+id);
     }
-    console.log("Verified 268 board portraits");
+    console.log("Verified",actual.length,"board portraits");
   }finally{
     await browser.close();
     server.close();

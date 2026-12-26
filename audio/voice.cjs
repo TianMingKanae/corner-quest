@@ -39,11 +39,58 @@ function speaker(id,length){
   }
   return samples.get(id).subarray(length*256,(length+1)*256);
 }
+// Use the original actors for both banks. The base IDs and offsets are immutable
+// when adding dialogue. Invoke with --encore (optionally --actor=mio) to rebuild.
+function extraPhrases(i,extra){
+  const keys=["intro",...Object.keys(lines.cues[i])],rows=extra[i];
+  if(!rows||Object.keys(rows).length!==keys.length)throw Error("Incomplete dialogue for "+i);
+  return keys.flatMap(key=>{
+    const variants=rows[key];
+    if(!Array.isArray(variants)||variants.length!==2)throw Error("Missing line "+key+i);
+    return variants.map((row,j)=>{
+      if(!Array.isArray(row)||row.length!==lines.locale.length||!row.every(t=>typeof t==="string"&&t.trim()))
+        throw Error("Missing translation "+key+i+":"+(j+1));
+      return [key+i+":"+(j+1),i,row[ja]];
+    });
+  });
+}
+
+// Check each decoded time range against its intended input. Silence checks alone
+// would miss a valid sounding clip assigned to another line.
+function verify(pathname,pcm){
+  const decoded=execFileSync(process.env.FFMPEG||"ffmpeg",
+    ["-v","error","-i",pathname,"-ac","1","-ar",String(rate),"-f","f32le","pipe:1"],
+    {maxBuffer:pcm.reduce((n,p)=>n+p.length,rate*4)});
+  const samples=new Float32Array(new Uint8Array(decoded).buffer);
+  let position=0;
+  for(const part of pcm){
+    const clip=new Float32Array(part.buffer,part.byteOffset,part.length/4);
+    let power=0,energy=0,product=0;
+    for(const x of clip){
+      const y=samples[position++];
+      power+=x*x;energy+=y*y;product+=x*y;
+    }
+    if(power>0){
+      if(!(energy/clip.length>.0001&&product/Math.sqrt(energy*power)>.95))
+        throw Error("Silent, distorted or shifted line in "+pathname+" near "+position/rate);
+    }else if(!(energy/clip.length<.000001))throw Error("Audio leaking across cues in "+pathname);
+  }
+  // 24 kHz MP3s can retain part of the final 576-sample padding frame.
+  if(samples.length<position||samples.length-position>=576||
+    samples.subarray(position).some(x=>!(Math.abs(x)<.001)))throw Error("Invalid tail in "+pathname);
+}
+
 async function build(){
-  const selected=process.argv[2]?.startsWith("--actor=")?process.argv[2].slice(8):null;
+  const args=process.argv.slice(2),encore=args.includes("--encore");
+  if(args.some(v=>!/^(?:--encore|--cache-only|--actor=[a-z]+|[012])$/.test(v))||
+     args.filter(v=>v.startsWith("--actor=")||/^[012]$/.test(v)).length>1)throw Error("Invalid voice options");
+  const selected=args.find(v=>v.startsWith("--actor="))?.slice(8);
   if(selected&&!cast.some(c=>c[0]===selected))throw Error("Unknown actor");
-  const phrases=cast.flatMap(([name],i)=>selected&&selected!==name?[]:[["intro"+i,i,lines.start[i][ja]],
-    ...Object.entries(lines.cues[i]).map(([key,l])=>[key+i,i,l[ja]])]);
+  const partition=args.find(v=>/^[012]$/.test(v));
+  const include=(name,i)=>selected?name===selected:partition==null||i%3===Number(partition);
+  const extra=encore?{...require("../docs/encore-west.js"),...require("../docs/encore-east.js")}:null;
+  const phrases=cast.flatMap(([name],i)=>!include(name,i)?[]:encore?extraPhrases(i,extra):[
+    ["intro"+i,i,lines.start[i][ja]],...Object.entries(lines.cues[i]).map(([key,l])=>[key+i,i,l[ja]])]);
   // Avoid ambiguous kanji readings for interjections, counters and names.
   const reading=text=>text.replace("風に","かぜに").replace("痛っ","いたっ")
     .replace("一回","いっかい").replaceAll("私","わたし")
@@ -53,15 +100,25 @@ async function build(){
     .replace("一番乗り","いちばんのり").replace("一本","いっぽん").replaceAll("二人","ふたり")
     .replace("一歩","いっぽ").replace("一発","いっぱつ").replace("一秒","いちびょう")
     .replace("一緒","いっしょ").replace("大もうけ","おおもうけ");
+  // Encore pronunciation hints for counters and context-sensitive kanji.
+  const dialogue=text=>!encore?reading(text):reading(text)
+    .replaceAll("一等賞","イットーショー").replaceAll("一通","イッツウ").replaceAll("空になり","からになり")
+    .replaceAll("金勘定","かねかんじょう").replaceAll("盾の縁","盾のふち").replaceAll("角度なら弾ける","角度ならはじける")
+    .replaceAll("一拍","いっぱく").replaceAll("三拍","サンパク").replaceAll("一隻","いっせき")
+    .replaceAll("五分五分","ごぶごぶ").replaceAll("一行","いちぎょう").replaceAll("一滴","イッテキ")
+    .replaceAll("金のインク","きんのインク").replaceAll("風見鶏","かざみどり").replaceAll("何を","なにを")
+    .replaceAll("が深い","がふかい").replaceAll("ガラス玉","ガラスだま").replaceAll("鍵でも開く","鍵でもあく")
+    .replaceAll("郵便袋","ゆうびんぶくろ").replaceAll("花冠","はなかんむり").replaceAll("露が","つゆが")
+    .replaceAll("姉さん","ねえさん").replaceAll("二杯","にはい").replaceAll("とっくに開いてる","とっくにあいてる");
   const ipa=JSON.parse(execFileSync(process.env.CQ_PYTHON||"python",["-c",
     "import sys,json;from misaki.ja import JAG2P;g=JAG2P();print(json.dumps([g(t) for t in json.load(sys.stdin)]))"],
-    {input:JSON.stringify(phrases.map(p=>reading(p[2]))),env:{...process.env,PYTHONUTF8:"1"}})).map(p=>p.replaceAll("β","w"));
+    {input:JSON.stringify(phrases.map(p=>dialogue(p[2]))),env:{...process.env,PYTHONUTF8:"1"}})).map(p=>p.replaceAll("β","w"));
   let model;
   let cues={};
   for(const [voice,[name,a,b,mix,tempo,pitch]] of cast.entries()){
     const clips=[];
     let offset=0;
-    if(selected?name!==selected:process.argv[2]&&voice%3!==Number(process.argv[2]))continue;
+    if(!include(name,voice))continue;
     for(const [i,[key,owner,text]] of phrases.entries()){
       if(owner!==voice)continue;
       const signature=require("node:crypto").createHash("sha256").update(JSON.stringify([cast[voice],ipa[i]])).digest("hex");
@@ -100,13 +157,30 @@ async function build(){
       offset+=buffer.length+4320;
       console.log(key,text,ipa[i],cues[key][1]);
     }
-    execFileSync(process.env.FFMPEG||"ffmpeg",["-v","error","-y","-f","f32le","-ar",String(rate),"-ac","1","-i","pipe:0","-b:a","64k","docs/cq-voice-"+name+".mp3"],{input:Buffer.concat(clips)});
+    if(args.includes("--cache-only"))continue;
+    const bank=encore?"encore":"voice",target="docs/cq-"+bank+"-"+name+".mp3";
+    const pathOut=encore?path.join(cache,"encore-"+name+".mp3"):target;
+    execFileSync(process.env.FFMPEG||"ffmpeg",["-v","error","-y","-f","f32le","-ar",String(rate),
+      "-ac","1","-i","pipe:0","-b:a","64k",pathOut],{input:Buffer.concat(clips)});
+    if(encore){
+      verify(pathOut,clips);
+      fs.copyFileSync(pathOut,target);
+    }
   }
-  if(selected){
-    const window={};
-    require("node:vm").runInNewContext(fs.readFileSync("docs/voice-cues.js","utf8"),{window});
-    cues={...window.CQVoiceCues,...cues};
+  if(args.includes("--cache-only")||partition!=null)return;
+  if(encore){
+    const target="docs/encore-cues.js";
+    if(selected&&fs.existsSync(target))cues={...require("../"+target),...cues};
+    fs.writeFileSync(target,"(function(root){\n  const cues="+JSON.stringify(cues)+
+      ";\n  if(typeof module!==\"undefined\"&&module.exports)module.exports=cues;\n"+
+      "  else root.CQEncoreCues=cues;\n})(globalThis);\n");
+  }else{
+    if(selected){
+      const window={};
+      require("node:vm").runInNewContext(fs.readFileSync("docs/voice-cues.js","utf8"),{window});
+      cues={...window.CQVoiceCues,...cues};
+    }
+    fs.writeFileSync("docs/voice-cues.js","window.CQVoiceCues="+JSON.stringify(cues)+";\n");
   }
-  if(!process.argv[2]||selected)fs.writeFileSync("docs/voice-cues.js","window.CQVoiceCues="+JSON.stringify(cues)+";\n");
 }
 build().catch(e=>{console.error(e);process.exitCode=1});

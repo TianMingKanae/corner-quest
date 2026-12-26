@@ -12,6 +12,15 @@ assets.set("/profile.js","profile.js");
 assets.set("/sound.js","sound.js");
 for(const name of ["companion.css","companion.js","portrait-clips.js","portrait-stage.js","companion-lines.js","voice-cues.js","portrait-rig.js","portrait-motion.js","idle.motion3.json","cheer.motion3.json","hit.motion3.json","bow.motion3.json",...require("../docs/wardrobe.js").leads.map(h=>"cq-voice-"+h.file+".mp3")])assets.set("/"+name,name);
 for(const name of ["tide","sail","orbit","ember","effects"])assets.set("/cq-"+name+".mp3","cq-"+name+".mp3");
+for(const name of ["encore-west.js","encore-east.js","encore-cues.js","voice-book.js","voice-book.css","encore-faces.webp"])assets.set("/"+name,name);
+for(const {file} of require("../docs/wardrobe.js").leads){
+  for(const tier of ["frost","bistro","aegis"]){
+    const filename=file+"-"+tier+".webp";
+    assets.set("/"+filename,filename);
+  }
+  const voice="cq-encore-"+file+".mp3";
+  assets.set("/"+voice,voice);
+}
 assets.set("/battle.css","battle.css");
 const outfitFiles=["voyage","breeze","prestige","maid","bunny","lounge","lace","dance","veil"].flatMap(tier=>
   ["mio","luna","rhea","iris","faye","selene","nora","rin","vera","astra","hana","yuki","claire","kael","lucien","rajin"].map(hero=>hero+"-"+tier+".webp"));

@@ -45,6 +45,11 @@
       titles:["潮聲微光","霜華落肩","焰砂流金","晴空儀仗","楓影回眸","弦月幻舞","蜜金商路","夜櫻流影","紅薔薇之吻","日輪金環","花露初綻","月湖琴音","星圖圓舞曲","赤帆夜航","白夜銀潮","雷光紫電","琥珀時光","遠洋燈火","翡翠星簾","驕陽迴旋","星海航圖"]},
     {file:"regatta",name:"港灣夜宴",goals:{8:16,9:24,17:32,18:40},
       titles:{8:"緋紅海盜",9:"潮汐金冠",17:"午夜提督",18:"蝕月星紗"}});
+  tiers.push(
+    {file:"frost",name:"雪境遠征",encore:true,goals:leads.map((_,hero)=>1+hero%5)},
+    {file:"bistro",name:"港邊喫茶",encore:true,goals:leads.map((_,hero)=>6+hero%12)},
+    {file:"aegis",name:"星辰守衛",encore:true,goals:leads.map((_,hero)=>19+hero%22)}
+  );
   const looks=[],ids=tiers.map(()=>[]);
   function register(firstHero,lastHero,firstTier,lastTier){
     for(let tier=firstTier;tier<lastTier;tier++){
@@ -98,11 +103,12 @@
   tiers[10].titles[21]="翠晶星幕";
   register(21,22,0,11);  // 256..266
   registerVeils(21,22);  // 267
+  register(0,22,12,15);  // 268..333, three 22-person collections
   const scout=["見習探險服","青蛙雨衣","泳隊訓練服","烘焙圍裙","兔耳連帽衫","雲朵睡衣","觀星斗篷","沙漠探險服","星空洋裝","向日葵浴衣"];
   const coveredLook=look=>looks[look]?.plain!=null;
   const unveiled=look=>looks[look]?.plain??look;
   function tierName(id,tier){
-    if(tiers[tier].titles)return tiers[tier].name;
+    if(tiers[tier].titles||tiers[tier].encore)return tiers[tier].name;
     if(id===21)return ["鎖匠旅裝","地圖尋路","競泳連身泳裝","晶礦工坊","雪兔信差","雲朵睡衣","霜晶斗篷","砂海旅裝","紅寶石晚宴","藤花浴衣"][tier];
     if(id===20)return scout[tier];
     if(id>=16 && tier===1)return ["黃銅巡禮","海風船長","百合行旅","白帆儀仗"][id-16];
@@ -123,7 +129,7 @@
   const valid=n=>Number.isInteger(n) && n>=0 && n<looks.length;
   const eligible=(n,completed)=>valid(n) && completed>=goals[unveiled(n)];
   // Keep saved IDs and filenames stable while refreshing cached illustrations.
-  const artUrl=file=>file+(file==="brinna-silk.webp"?"?v=echo1":"?v=lens2");
+  const artUrl=file=>file+(/-(frost|bistro|aegis)\.webp$/.test(file)?"?v=enc1":file==="brinna-silk.webp"?"?v=echo1":"?v=lens2");
   // Direction belongs to the outfit. Reflect the finished figure, never the
   // head or eyes alone. The matching veil shares its base pose.
   // Preserve the original direction of kimono collars and printed cards.
@@ -132,11 +138,15 @@
     36,42,49,52,53,56,58,59,65,68,69,70,71,76,85,89,90,91,
     92,93,94,109,111,112,114,117,118,119,120,122,123,130,133,136,145,148,
     150,153,158,160,161,167,169,170,173,192,194,195,197,202,203,204,205,210,
-    211,212,218,219,221,228,231,233,235,239,241,242,243,244,245,246,256
+    211,212,218,219,221,228,231,233,235,239,241,242,243,244,245,246,256,
+    268,270,272,274,276,278,280,282,284,286,289,
+    291,293,295,299,301,303,305,307,309,310,
+    313,314,315,316,317,320,323,324,325,328,330,333
   ]);
   const reflected=look=>leftFacing.has(unveiled(look));
   function artwork(index){
     const tier=tiers[tierOf(index)];
+    if(tier.encore)return leads[idOf(index)].file+"-"+tier.file+".webp";
     if(idOf(index)===21)return "brinna-"+(coveredLook(index)?"scarf":["voyage","breeze","dive","smith","rabbit","sleep","winter","sand","gala","festival","silk"][tierOf(index)])+".webp";
     if(idOf(index)===20&&!tier.titles)return "pip-"+(coveredLook(index)?"scarf":["voyage","rain","camp","bakery","hoodie","cloud","stargazer","desert","stars","festival"][tierOf(index)])+".webp";
     return leads[idOf(index)].file+"-"+(coveredLook(index)?"veil":tier.file)+".webp";
@@ -168,6 +178,9 @@
   }
   function faceSprite(look,type){
     if(!valid(look))return "portrait-0";
+    // The animated preview supplies its own expression frames. While they
+    // decode, keep the selected costume on the swatch and the board.
+    if(tiers[tierOf(look)].encore)return "portrait-"+look;
     if(coveredLook(look)&&idOf(look)>=16)return "portrait-"+look+" veiled";
     if(idOf(look)===21)return "portrait-"+({loot:260,hurt:262,win:264,loss:265}[type]??look);
     if(idOf(look)===20&&type!=="hurt")return "portrait-"+(type==="idle"?look:({loot:229,win:225,loss:226})[type]??look);
@@ -267,11 +280,12 @@
     const file=artwork(index);
     if(node.dataset.artwork===file)return;
     node.dataset.artwork=file;
-    const portrait=idOf(index)!==21&&!tiers[tier].titles;
+    const locksmith=idOf(index)===21&&!tiers[tier].encore;
+    const portrait=!locksmith&&!tiers[tier].titles;
     node.classList.add("lantern");
     node.classList.toggle("reflected",reflected(index));
     node.classList.toggle("voyage",portrait);
-    node.classList.toggle("brinna",idOf(index)===21);
+    node.classList.toggle("brinna",locksmith);
     node.classList.toggle("moonlit",!!tiers[tier].titles);
     node.style.setProperty("--scene","url("+artUrl(file)+")");
     const landscape=lead.file==="brinna"?"skylands.webp":lead.file+"-horizon.webp";
@@ -343,7 +357,7 @@
       b.hidden=leads[i].style!==filter;
       b.setAttribute("aria-pressed",String(i===id));
       b.classList.toggle("is-equipped",look!==null && idOf(look)===i);
-      b.querySelector("i").className="crew-face "+faceClass(home.outfits[i]);
+      b.querySelector("i").className="crew-face "+faceClass(i===id?selected:home.outfits[i]);
       b.querySelector("small").textContent=tiers.filter(t=>count>=t.goals[i]).length+"/"+tiers.filter(t=>t.goals[i]!=null).length;
     });
     const progress=tiers.filter(t=>t.goals[id]!=null).sort((a,b)=>a.goals[id]-b.goals[id]);
@@ -353,6 +367,11 @@
       b.hidden=target==null;
       b.disabled=b.hidden||target>count;
       b.querySelector("span").textContent=tierName(id,i);
+      if(tiers[i].encore){
+        const icon=b.querySelector("i");
+        icon.hidden=b.disabled;
+        icon.className=b.disabled?"":"crew-face "+faceClass(indexOfLook(id,i));
+      }
       b.setAttribute("aria-pressed",String(tier===i));
       b.querySelector("small").textContent=b.disabled?target:i===tier?"✓":"";
       b.classList.toggle("is-next",next===tiers[i]);
@@ -401,6 +420,12 @@
   const choices=tiers.map((tier,i)=>{
     const b=$("outfit-template").content.firstElementChild.cloneNode(true);
     b.id="outfit-"+(i===0?"normal":i===2?"special":tier.file);
+    if(tier.encore){
+      const icon=document.createElement("i");
+      icon.setAttribute("aria-hidden","true");
+      b.classList.add("encore");
+      b.prepend(icon);
+    }
     b.querySelector("span").textContent=tier.name;
     b.onclick=()=>{if(!b.disabled){selected=indexOfLook(idOf(selected),i);mood="idle";draw();}};
     if(tier.file==="dance")$("outfit-lounge").before(b);

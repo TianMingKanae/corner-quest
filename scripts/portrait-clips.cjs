@@ -1,7 +1,7 @@
 // Run offline from the repository root. Only the paths are shipped.
 const fs=require("node:fs"),path=require("node:path");
 const dir=path.resolve("out/runtime"),load=name=>require(path.join(dir,"node_modules",name));
-const sharp=load("sharp"),ort=load("onnxruntime-node");
+const sharp=load("sharp");
 const W=require('../docs/wardrobe.js'),size=1024,area=size*size;
 const files=[...new Set([...W.leads.map((v,i)=>W.artwork(W.indexOfLook(i,0))),...W.goals.map((v,i)=>W.artwork(i))])];
 const db={};
@@ -49,11 +49,15 @@ function outline(mask,left,pad,scale){
   return [x0,x1,path];
 }
 (async()=>{
- const s=await ort.InferenceSession.create(path.join(dir,'geometry.onnx'),{intraOpNumThreads:3,interOpNumThreads:1});
+ let ort,s;
  for(let i=0;i<files.length;i++){
   const f=files[i];
   const source=sharp('docs/'+f),{width,height,hasAlpha}=await source.metadata();
-  if(hasAlpha&&width===height){db[f]=[0,width,"M0,0H"+width+"V"+height+"H0Z"];continue}
+  // Alpha already defines the silhouette, including gaps in the hair and props.
+  // Preserve the original coordinates even for full-length portrait art.
+  if(hasAlpha){db[f]=[0,width,"M0,0H"+width+"V"+height+"H0Z"];continue}
+  ort??=load("onnxruntime-node");
+  s??=await ort.InferenceSession.create(path.join(dir,'geometry.onnx'),{intraOpNumThreads:3,interOpNumThreads:1});
   const w=Math.min(width,Math.round(height*1.37)),left=width-w,h=Math.round(size*height/w),pad=Math.floor((size-h)/2);
   const raw=await source.extract({left,top:0,width:w,height}).removeAlpha().resize(size,h,{fit:'fill'}).raw().toBuffer();
   const data=new Float32Array(area*3);

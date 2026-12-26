@@ -3,6 +3,9 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
 const W=require("../docs/wardrobe.js");
+const encore=["frost","bistro","aegis"];
+const firstEncore=268;
+const totalLooks=334;
 
 test("saved looks retain character and tier through both roster expansions",()=>{
   for(let t=0;t<7;t++)for(let hero=0;hero<12;hero++){
@@ -42,8 +45,8 @@ test("dancers and face veils unlock together with matching expression rows",()=>
     assert.equal(fs.readFileSync(path.join(__dirname,"../docs",file)).toString("ascii",8,12),"WEBP");
     files.add(file);
   }
-  assert.equal(files.size,268);
-  for(const invalid of [-1,268,null,1.5,"99"])assert.equal(W.eligible(invalid,48),false);
+  assert.equal(files.size,totalLooks);
+  for(const invalid of [-1,totalLooks,null,1.5,"99"])assert.equal(W.eligible(invalid,48),false);
 });
 
 test("cover selection migrates old outfits and never mixes characters or keeps locked looks",()=>{
@@ -103,7 +106,7 @@ test("each of the original 18 heroes has a distinct 10000-Han route without summ
   }
 });
 
-test("each actor has all eleven shared collections plus an alternate face covering",()=>{
+test("each actor keeps the eleven original shared collections and alternate face covering",()=>{
   for(let id=0;id<W.leads.length;id++){
     const row=W.tiers.slice(0,11).map((_,t)=>W.indexOfLook(id,t));
     assert.equal(row.length,11);
@@ -114,6 +117,35 @@ test("each actor has all eleven shared collections plus an alternate face coveri
     assert.equal(W.idOf(W.veils[id]),id);
     assert.equal(W.goals[W.veils[id]],W.goals[row[7]]);
     assert.equal(new Set([...row,W.veils[id]].map(W.artwork)).size,12);
+  }
+});
+
+test("all 22 actors unlock three new collections without changing saved looks",()=>{
+  assert.equal(W.leads.length,22);
+  assert.equal(W.goals.length,totalLooks);
+  assert.deepEqual(W.tiers.slice(12).map(t=>t.file),encore);
+  assert.equal(W.veils.length,22);
+  assert.ok(W.veils.every(id=>id<firstEncore));
+  const base=W.leads.map((_,hero)=>W.indexOfLook(hero,0));
+  for(const [batch,name] of encore.entries()){
+    const tier=12+batch;
+    const outfits=W.leads.map(({file},hero)=>{
+      const id=firstEncore+22*batch+hero,goal=W.goals[id];
+      assert.equal(W.indexOfLook(hero,tier),id);
+      assert.equal(W.idOf(id),hero);
+      assert.equal(W.tierOf(id),tier);
+      assert.equal(W.artwork(id),file+"-"+name+".webp");
+      assert.equal(W.faceClass(id).split(" ")[0],"portrait-"+id);
+      assert.ok(Number.isInteger(goal)&&goal>0&&goal<=W.cap);
+      assert.equal(W.eligible(id,goal-1),false);
+      assert.equal(W.eligible(id,goal),true);
+      assert.ok(W.atGoal(goal).includes(id));
+      return id;
+    });
+    assert.deepEqual(W.readHome({outfits},null,W.cap).outfits,outfits);
+    assert.deepEqual(W.readHome({outfits},null,0).outfits,base);
+    const swapped=outfits.slice(1).concat(outfits[0]);
+    assert.deepEqual(W.readHome({outfits:swapped},null,W.cap).outfits,base);
   }
 });
 
@@ -151,6 +183,7 @@ test("each remastered skin keeps its own sharp, transparent portrait and matchin
   const scope={window:{}};
   const read=file=>fs.readFileSync(path.join(__dirname,"../docs",file));
   require("node:vm").runInNewContext(read("portrait-clips.js").toString(),scope);
+  const unique=new Set();
   for(const [id] of W.goals.entries()){
     const file=W.artwork(id),data=read(file);
     assert.equal(data.toString("ascii",12,16),"VP8X",file);
@@ -158,7 +191,9 @@ test("each remastered skin keeps its own sharp, transparent portrait and matchin
     assert.equal(data.readUIntLE(24,3)+1,1024,file);
     assert.equal(data.readUIntLE(27,3)+1,1536,file);
     assert.equal(scope.window.CQClips[file][2],"M0,0H1024V1536H0Z",file);
+    if(id>=firstEncore)unique.add(require("node:crypto").createHash("sha256").update(data).digest("hex"));
   }
+  assert.equal(unique.size,66,"each new look must use its own illustration");
 });
 
 test("each character has both tilt directions and keeps that direction across reactions",()=>{

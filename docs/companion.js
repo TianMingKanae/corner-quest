@@ -41,7 +41,31 @@
   let actor=null,match,lastLocal,cue="start",lastSound=-Infinity;
   let version=0,playing,sequence=0,previewHero=-1,previewIndex=0;
   const banks=new Map();
-  const dialog=()=>cue==="start"?lines.start[actor.hero]:lines.cues[actor.hero][cue];
+  const extra={...window.CQEncoreWest,...window.CQEncoreEast};
+  const events=["intro",...Object.keys(lines.cues[0])];
+  const eventFor=cue=>cue==="start"?"intro":cue;
+  let take=0;
+  const cursors=new Map();
+  function nextTake(hero,event){
+    if(!extra[hero]?.[event])return 0;
+    // Keep the same cycle through reloads and across matches, independently per actor.
+    const key="cq-take-"+hero+"-"+event;
+    let index=cursors.get(key);
+    if(index==null){
+      try{index=Number(localStorage.getItem(key))}catch{}
+      if(index!==1&&index!==2)index=0;
+    }
+    const next=(index+1)%3;
+    cursors.set(key,next);
+    try{localStorage.setItem(key,String(next))}catch{}
+    return index;
+  }
+  function line(hero,event,index){
+    if(index)return extra[hero]?.[event]?.[index-1];
+    return event==="intro"?lines.start[hero]:lines.cues[hero][event];
+  }
+  const dialog=()=>line(actor.hero,eventFor(cue),take);
+  const voiceState=()=>document.dispatchEvent(new Event("cq-voice-state"));
   const language=()=>Math.max(0,lines.locale.indexOf(document.documentElement.lang));
   const text=(...choices)=>choices[language()];
   const voiceAllowed=()=>audible&&enabled&&sound.voiceVolume>0&&!document.hidden;
@@ -78,43 +102,45 @@
   let speaker;
   function releaseVoice(){
     sound.speaking(false);speaker?.rest();speaker=null;
-    panel.classList.remove("speaking");preview.removeAttribute("aria-busy");
+    panel.classList.remove("speaking");preview.removeAttribute("aria-busy");voiceState();
   }
   function stop(){
     version++;
     if(playing){playing.stop();playing=null}
     sound.stopAccent();releaseVoice();
   }
-  function loadBank(ctx,hero){
-    if(!banks.has(hero)){
-      // Keep at most two decoded characters when passing the device around.
+  function loadBank(ctx,hero,index){
+    const id=(index?"encore-":"voice-")+wardrobe.leads[hero].file;
+    if(!banks.has(id)){
+      // A cast member's original takes and additional takes fit in two banks.
       if(banks.size>=2)banks.delete(banks.keys().next().value);
-      const request=fetch("cq-voice-"+wardrobe.leads[hero].file+".mp3"+(hero===20?"?v=campus":""))
+      const request=fetch("cq-"+id+".mp3"+(index?"?v=enc1":hero===20?"?v=campus":""))
         .then(r=>{if(!r.ok)throw Error("Voice audio unavailable");return r.arrayBuffer()})
         .then(bytes=>ctx.decodeAudioData(bytes));
-      banks.set(hero,request);
-      request.catch(()=>{if(banks.get(hero)===request)banks.delete(hero)});
+      banks.set(id,request);
+      request.catch(()=>{if(banks.get(id)===request)banks.delete(id)});
     }
-    return banks.get(hero);
+    return banks.get(id);
   }
-  async function talk(sample=false){
+  async function talk(sample=false,selectedEvent,selectedTake){
     stop();
     if(!sample&&actor&&enabled&&!document.hidden&&(!audible||!sound.voiceVolume)&&["start","win"].includes(cue))sound.signature(actor.hero);
-    if(document.hidden||!sound.voiceVolume||(!sample&&(!actor||!voiceAllowed())))return;
+    if(document.hidden||!sound.voiceVolume||(!sample&&(!actor||!voiceAllowed())))return false;
     const ticket=version,hero=sample?wardrobe.selected:actor.hero;
-    const bank=sample?["intro",...Object.keys(lines.cues[hero])]:null;
-    const key=(sample?bank[previewIndex++%bank.length]:cue==="start"?"intro":cue)+hero;
+    const event=sample?selectedEvent:eventFor(cue),index=sample?selectedTake:take;
+    const key=event+hero;
+    const segment=index?window.CQEncoreCues?.[key+":"+index]:window.CQVoiceCues?.[key];
     const bus=sound.voiceBus();
-    if(!bus||!window.CQVoiceCues?.[key])return;
+    if(!bus||!segment)return false;
     if(sample)preview.setAttribute("aria-busy","true");
     else lastSound=performance.now();
     const ctx=bus.context;
     try{
-      const buffer=await loadBank(ctx,hero);
-      if(ticket!==version)return;
+      const buffer=await loadBank(ctx,hero,index);
+      if(ticket!==version)return false;
       if(ctx.state!=="running"||document.hidden||!sound.voiceVolume||
-        (sample?(!$("wardrobe").open||wardrobe.selected!==hero):!voiceAllowed())){stop();return}
-      const [start,length]=window.CQVoiceCues[key];
+        (sample?(!$("wardrobe").open||wardrobe.selected!==hero):!voiceAllowed())){stop();return false}
+      const [start,length]=segment;
       const player=ctx.createBufferSource(),meter=ctx.createAnalyser(),data=new Uint8Array(512);
       meter.fftSize=data.length;
       const gain=ctx.createGain();gain.gain.value=lineGain(buffer,start,length);
@@ -127,19 +153,25 @@
       sound.speaking(true);
       if(key==="intro"+hero||key==="win"+hero)sound.signature(hero);
       speaker=sample?wardrobe.livePortrait():stage;
-      if(sample){const event=key.replace(/\d+$/,"");speaker?.react(event==="intro"?"start":event)}
+      if(sample)speaker?.react(event==="intro"?"start":event);
       else panel.classList.add("speaking");
       speaker?.talk(()=>{
         meter.getByteTimeDomainData(data);
         let power=0;for(const sample of data)power+=(sample-128)**2;
         return Math.sqrt(power/data.length)/18;
       });
+      voiceState();return true;
     }catch{
       if(ticket===version)stop();
+      return false;
     }
   }
-  function say(next,manual=false){
-    cue=next;panel.dataset.cue=cue;labels();
+  function caption(next,replay=false){
+    if(!replay||next!==cue)take=nextTake(actor.hero,eventFor(next));
+    cue=next;panel.dataset.cue=cue;panel.dataset.take=take;labels();
+  }
+  function say(next,manual=false,replay=false){
+    caption(next,replay);
     if(enabled&&!panel.hidden)stage.react(cue);
     if(!enabled||document.hidden||$("wardrobe").open)return;
     // Don't speak over another line for routine turn changes or rapid pickups.
@@ -185,7 +217,7 @@
     else if(!panel.hidden)stage.condition(condition);
     if(state.over){
       if(old?.over&&!swapped)return;
-      if(!old){cue=result;panel.dataset.cue=cue;labels()}else say(result);
+      if(!old)caption(result);else say(result);
       return;
     }
     if(!s.alive){if(swapped||old?.alive)say("loss");return}
@@ -206,7 +238,8 @@
   }
   preview.onclick=()=>{
     if(previewHero!==wardrobe.selected){previewHero=wardrobe.selected;previewIndex=0}
-    talk(true);
+    const index=previewIndex++%(events.length*3);
+    talk(true,events[index%events.length],Math.floor(index/events.length));
   };
   $("wardrobe").addEventListener("close",()=>{if(preview.hasAttribute("aria-busy"))stop()});
   new MutationObserver(()=>{
@@ -218,7 +251,7 @@
     stage.look((event.clientX-r.left)*2/r.width-1,(event.clientY-r.top)*2/r.height-1);
   });
   scene.addEventListener("pointerleave",()=>stage.look(0,0));
-  scene.onclick=()=>{if(actor)say(actor.condition==="idle"?"start":actor.condition,true)};
+  scene.onclick=()=>{if(actor)say(actor.condition==="idle"?"start":actor.condition,true,true)};
   toggle.onclick=voice.onclick=()=>{
     audible=!audible;store("cq-voice",audible);labels();
     if(audible&&actor)talk();else stop();
@@ -230,5 +263,11 @@
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
   window.addEventListener("pagehide",stop);
   labels();
+  window.CQVoiceBook={
+    hero:()=>wardrobe.selected,
+    line:(event,index)=>line(wardrobe.selected,event,index),
+    play:(event,index)=>talk(true,event,index),
+    stop,playing:()=>!!playing&&preview.hasAttribute("aria-busy")
+  };
   window.CQCompanion={update,hide};
 })();

@@ -128,7 +128,30 @@ test("outfit updates keep seat identity, turn, health and inventory unchanged",(
   for(const look of [231,251,252,255,256,267]){
     assert.equal(run(code,"look",{look},guest.token).game.players[1].look,look);
   }
-  assert.equal(run(code,"look",{look:268},guest.token).game.players[1].look,null);
+  for(let look=268;look<334;look++){
+    const update=run(code,"look",{look},guest.token);
+    assert.equal(update.game.players[1].look,look);
+    assert.equal(update.members[1].look,look);
+    assert.equal(update.game.players[0].look,55);
+    assert.equal(update.deadline,start.deadline);
+  }
+  for(const look of [334,-1,333.1,"333",null]){
+    assert.equal(run(code,"look",{look},guest.token).game.players[1].look,null);
+  }
+});
+
+test("new wardrobe choices persist across joining, starting and spectating",()=>{
+  const rooms=new Map();
+  const run=(code,op,data={},token)=>handle(rooms,{code,op,data,authorization:"Bearer "+token,now:1000000}).data;
+  const host=run(null,null,{name:"host",look:268}),code=host.code;
+  const guest=run(code,"join",{name:"guest",look:333});
+  assert.deepEqual(guest.members.map(p=>p.look),[268,333]);
+  const start=run(code,"start",{},host.token);
+  assert.deepEqual(start.game.players.map(p=>p.look),[268,333]);
+  run(code,"look",{look:290},host.token);
+  const spectator=run(code,"watch");
+  assert.deepEqual(spectator.game.players.map(p=>p.look),[290,333]);
+  assert.deepEqual(spectator.members.map(p=>p.look),[290,333]);
 });
 
 test("old live rooms finish in full fog, with the same outcome for both seats and spectators",()=>{
