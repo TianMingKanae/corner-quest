@@ -33,7 +33,35 @@
       values[Id]=(values[Id]||0)+v;
     }
   }
+  // Cycle rate, breath depth, speaking nod, lateral response and follow-through.
+  // The actor keeps the same performance when changing clothes.
+  const acting=[
+    [ .90,1.04, 2.4,1.00,.13], // Mio
+    [ .86, .86, 1.1, .74,.21], // Luna
+    [1.12,1.06, 2.7,1.10,.11], // Rhea
+    [1.06, .93, 1.7, .88,.14], // Iris
+    [ .92,1.10, 1.3, .83,.20], // Faye
+    [ .84, .90, 1.5, .78,.22], // Selene
+    [1.14,1.07, 2.9,1.18,.10], // Nora
+    [ .93, .84, 1.6,1.02,.15], // Rin
+    [ .98, .88, 1.9, .90,.18], // Vera
+    [1.00,1.02, 2.5,1.03,.16], // Astra
+    [ .91, .99, 1.5, .84,.20], // Hana
+    [ .88,1.05, 1.8, .73,.23], // Yuki
+    [1.09, .96, 2.8,1.06,.12], // Claire
+    [ .95,1.11, 1.7, .91,.21], // Kael
+    [ .83, .92, 1.4, .68,.25], // Lucien
+    [1.05,1.08, 2.1, .92,.14], // Rajin
+    [1.17, .87, 2.7,1.12,.09], // Tina
+    [ .89,1.07, 1.2, .96,.18], // Marlene
+    [ .96, .97, 1.8, .81,.16], // Shion
+    [1.10,1.01, 2.4,1.15,.12], // Kohaku
+    [1.15, .93, 2.6,1.14,.11], // Pip
+    [1.02, .96, 2.0, .87,.16]  // Brinna
+  ];
   function animation(){
+    let targetX=0,targetY=0,followX=0,followY=0,previous=0;
+    function look(x,y){targetX=Math.min(1,Math.max(-1,x));targetY=Math.min(1,Math.max(-1,y))}
     let cueName,event,started=0,phrase=-Infinity;
     const dynamics=root.CQPortraitRig.dynamics();
     const cues={hurt:"hit",low:"hit",shield:"hit",loss:"bow",loot:"cheer",weapon:"cheer",
@@ -48,16 +76,27 @@
     }
     function reset(){
       dynamics.reset();event=cueName=undefined;
-      phrase=-Infinity;
+      phrase=-Infinity;targetX=targetY=followX=followY=previous=0;
     }
     function pose(now,hero,blink,mouth,cloth,support,model,condition="idle",impact=0,still=false){
       const values={ParamMouthOpenY:mouth,ParamEyeLOpen:1-blink,ParamEyeROpen:1-blink};
-      if(!still)apply(values,track("idle"),now*.001*(.9+hero%6*.036)+hero*.41);
+      const [rate,depth,nod,response,settle]=acting[hero]||acting[0];
+      if(!still)apply(values,track("idle"),now*.001*rate+hero*.41);
       if(!still&&event)apply(values,track(event),Math.max(0,(now-started)*.001));
       // One small intake per phrase. Audio amplitude drives only the lips.
       const t=Math.max(0,(now-phrase)*.001);
       const intake=t<1.5?Math.sin(Math.PI*.5*Math.min(t/.26,(1.5-t)/1.24))**2:0;
-      const breath=(values.ParamBreath??.5)-.5+.32*intake;
+      const breath=((values.ParamBreath??.5)-.5)*depth+.32*intake;
+      if(!still&&condition!=="loss"){
+        // Keep the eyes on the player. The head leads a small turn, then the shoulders follow.
+        const dt=Math.max(0,Math.min(.10,(now-previous)*.001));previous=now;
+        const mix=1-Math.exp(-dt/settle);
+        followX+=(targetX-followX)*mix;followY+=(targetY-followY)*mix;
+        const accent=t*rate<.88?Math.sin(t*rate*7.14)*Math.exp(-t*rate*2.8):0;
+        values.ParamAngleX=(values.ParamAngleX||0)+followX*4.1*response;
+        values.ParamAngleY=(values.ParamAngleY||0)-followY*2.7*response-nod*accent;
+        values.ParamBodyAngleX=(values.ParamBodyAngleX||0)+followX*1.05*response;
+      }
       values.ParamBreath=breath+.5;
       const shift=(values.ParamBodyAngleX||0)*.013;
       const lift=(values.ParamBodyAngleY||0)*.019+.108*breath;
@@ -126,7 +165,7 @@
       if(still)dynamics.reset();
       return {...base,...dynamics.solve(now,base,model,cloth,support)};
     }
-    return {pose,react,reset,speak(){phrase=performance.now()}};
+    return {pose,react,reset,look,speak(){phrase=performance.now()}};
   }
 
   // Export just the centre row of the two *closed* lids in screen space.

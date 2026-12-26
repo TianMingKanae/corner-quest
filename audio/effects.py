@@ -1,5 +1,5 @@
 """Original stereo sound effects, spaced at 1.25 seconds for Web Audio."""
-from score import np, SR, TAU, freq, filt, write, oaconvolve
+from score import np, SR, TAU, freq, filt, oaconvolve
 
 names = ('sword bow spear axe crossbow wand dart ring hammer fire arbalest longbow '
          'flip flip2 flip3 move move2 weapon pickup shield heal scan rock jump teleport trap bomb fog drop start').split()
@@ -151,4 +151,6 @@ def render(key):
     return (y*min(.84/abs(y).max(),target/np.sqrt((y*y).mean()))).astype('<f4')
 
 if __name__=='__main__':
-    write('effects',np.concatenate([render(k) for k in names]))
+    # Build the complete bank, never replace it with the old 30-cue layer.
+    import runpy
+    runpy.run_module("mix",run_name="__main__")

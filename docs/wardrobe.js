@@ -123,7 +123,7 @@
   const valid=n=>Number.isInteger(n) && n>=0 && n<looks.length;
   const eligible=(n,completed)=>valid(n) && completed>=goals[unveiled(n)];
   // Keep saved IDs and filenames stable while refreshing cached illustrations.
-  const artUrl=file=>file+"?v=lens2";
+  const artUrl=file=>file+(file==="brinna-silk.webp"?"?v=echo1":"?v=lens2");
   // Direction belongs to the outfit. Reflect the finished figure, never the
   // head or eyes alone. The matching veil shares its base pose.
   // Preserve the original direction of kimono collars and printed cards.
@@ -208,6 +208,7 @@
     zoom.hidden=mood==="idle";
     zoom.className="crew-face "+faceClass(selected,mood);
     renderFaces(selected,type);
+    syncMotion();
     expressions.forEach((btn,i)=>{
       btn.setAttribute("aria-pressed",String(mood===moods[i]));
       btn.querySelector("i").className="crew-face "+faceClass(selected,moods[i]);
@@ -423,7 +424,7 @@
       const current=slides.findIndex(el=>el.classList.contains("current"));
       selected=fromResult && allowed(newUnlock)?newUnlock:fromResult && target>=0?indexOfLook(idOf(target),0):button.id==="wardrobe-open"?home.outfits[Math.max(current,0)]:look??home.outfits[Math.max(current,0)];
       filter=leads[idOf(selected)].style;
-      draw();dialog.showModal();
+      draw();dialog.showModal();syncMotion();
       badges[idOf(selected)].focus({preventScroll:true});
     };
   }
@@ -437,6 +438,39 @@
     return tierName(id,tier)+(title?" · "+title:"");
   }
   const viewer=$("outfit-view");
+  const motionSurface=$("outfit-motion"),pause=$("outfit-pause"),art=$("outfit-art");
+  const still=matchMedia("(prefers-reduced-motion: reduce)");
+  let moving=get("cq-wardrobe-motion",true),live,liveLook=-1;
+  function syncMotion(){
+    const active=dialog.open&&!viewer.open&&!$("chronicle").open&&mood==="idle"&&!document.hidden;
+    pause.hidden=still.matches||mood!=="idle"||!window.CQPortraitStage;
+    pause.setAttribute("aria-pressed",String(moving));
+    if(!active||!moving||pause.hidden||!allowed(selected)){
+      if(liveLook!==-1){live.hide();liveLook=-1}
+      return;
+    }
+    if(liveLook===selected)return;
+    live??=window.CQPortraitStage(motionSurface);
+    art.classList.remove("in-motion");
+    liveLook=selected;live.set(idOf(selected),selected);
+  }
+  function livePortrait(){
+    if(mood!=="idle")preview("idle");else syncMotion();
+    return liveLook===selected?live:null;
+  }
+  pause.onclick=()=>{moving=!moving;put("cq-wardrobe-motion",moving);syncMotion()};
+  still.addEventListener("change",syncMotion);
+  document.addEventListener("visibilitychange",syncMotion);
+  for(const modal of [dialog,viewer,$("chronicle")]){
+    new MutationObserver(syncMotion).observe(modal,{attributes:true,attributeFilter:["open"]});
+  }
+  const scene=art.parentElement;
+  scene.addEventListener("pointermove",e=>{
+    if(liveLook===-1||e.pointerType==="touch")return;
+    const r=motionSurface.getBoundingClientRect();
+    live.look(2*(e.clientX-r.left)/r.width-1,2*(e.clientY-r.top)/r.height-1);
+  });
+  scene.addEventListener("pointerleave",()=>live?.look(0,0));
   function setupViewer(){
     const image=viewer.querySelector("img"),close=viewer.querySelector("button");
     const header=document.createElement("div"),frame=document.createElement("div"),tools=document.createElement("div");
@@ -522,7 +556,7 @@
         return !allowed(i)?[]:tier===7?[i,veils[id]]:[i];
       }));
       show(gallery.indexOf(selected));
-      viewer.showModal();
+      viewer.showModal();syncMotion();
     };
     prev.onclick=()=>step(-1);next.onclick=()=>step(1);
     minus.onclick=()=>zoom(scale/1.25);plus.onclick=()=>zoom(scale*1.25);fit.onclick=()=>zoom(1);
@@ -646,7 +680,7 @@
     picker.close();
     if(dialog.open)draw();
   };
-  window.CQWardrobe={reflected,indexOfLook,update,roster,illustrate,faceClass,leads,get equipped(){return look;},
+  window.CQWardrobe={livePortrait,reflected,indexOfLook,update,roster,illustrate,faceClass,leads,get equipped(){return look;},
     get reader(){return owner;},get count(){return count;},get selected(){return idOf(selected);},
     costume:i=>home.outfits[i],artwork,artUrl,idOf};
   drawHome();

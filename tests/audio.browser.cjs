@@ -70,10 +70,18 @@ async function check(){
     await silent();
     await page.selectOption("#audio-cue","wand");
     await page.click("#audio-preview");
-    await page.waitForFunction(()=>window.clips?.some(([s,loop,offset])=>!loop&&Math.abs(s-37.5)<.1&&offset===6.25));
+    await page.waitForFunction(()=>window.clips?.some(([s,loop,offset])=>!loop&&Math.abs(s-78.75)<.1&&offset===6.25));
     await audible();
+    const offsets=await page.evaluate(()=>{
+      const options=[...document.querySelectorAll("#audio-cue optgroup option")];
+      return options.map(o=>{CQSound.play(o.value);return clips.at(-1)[2]});
+    });
+    assert.deepEqual(offsets,Array.from({length:22},(_,i)=>(41+i)*1.25));
     await page.locator("#music-volume").press("End");
     await page.locator("#effects-volume").press("Home");
+    assert.ok(await page.evaluate(()=>CQSound.voiceVolume>0));
+    await page.locator("#speech-volume").press("Home");
+    assert.equal(await page.evaluate(()=>CQSound.voiceVolume),0);
     await audible();
     await page.keyboard.press("Escape");
     await page.click("#home-local");
@@ -109,7 +117,7 @@ async function check(){
     await page.evaluate(()=>CQSound.scene({over:true}));
     await scene("對局結束");
     await silent();
-    await page.route("**/cq-*.mp3",route=>route.abort());
+    await page.route("**/cq-*.mp3*",route=>route.abort());
     await page.reload();
     await page.click("#sound-button");
     await scene("晨光港灣");

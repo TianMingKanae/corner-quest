@@ -62,23 +62,29 @@
   const recordings={tide:"潮汐來信",sail:"追風列車",orbit:"鏡海星軌",ember:"燼色終章"};
   const soundtrack={harbor:"tide",trail:"sail",prism:"orbit",mist:"ember"};
   const sprite=("sword bow spear axe crossbow wand dart ring hammer fire arbalest longbow "+
-    "flip flip2 flip3 move move2 weapon pickup shield heal scan rock jump teleport trap bomb fog drop start").split(" ");
-  const prefs={music:34,effects:55,muted:false,score:"auto"};
+    "flip flip2 flip3 move move2 weapon pickup shield heal scan rock jump teleport trap bomb fog drop start "+
+    "click equip turn pass hit tick last chat win loss draw").split(" ");
+  const cast="mio luna rhea iris faye selene nora rin vera astra hana yuki claire kael lucien rajin tina marlene shion kohaku pip brinna".split(" ");
+  sprite.push(...cast.map(file=>"hero-"+file));
+  const prefs={music:34,effects:55,speech:65,muted:false,score:"auto"};
   const catalogue={auto:"隨場景切換",classic:"經典配樂",...recordings,
     ...Object.fromEntries(Object.entries(scores).map(([id,r])=>[id,r.name]))};
   try{
     const saved=JSON.parse(localStorage.getItem(storage));
     if(saved){
-      for(const key of ["music","effects"])if(Number.isFinite(saved[key]))prefs[key]=Math.min(100,Math.max(0,saved[key]));
+      for(const key of ["music","effects","speech"])if(Number.isFinite(saved[key]))prefs[key]=Math.min(100,Math.max(0,saved[key]));
+      // Preserve previous installations that muted or lowered the shared bus.
+      if(!Number.isFinite(saved.speech)&&Number.isFinite(saved.effects))prefs.speech=prefs.effects;
       prefs.muted=saved.muted===true;
       if(typeof saved.score==="string"&&Object.hasOwn(catalogue,saved.score))prefs.score=saved.score;
     }
   }catch{}
+  let dialogue,speaking=false,accent,accentRequest=0,previewRequest=0;
   let ctx,music,room,effects,noise,voices,band,loop,nextNote,step=0,track="harbor";
   let sceneId="harbor",currentSource,request,cache,samples,loadingFX,flip=0,foot=0;
   const unavailable=new Set();
   async function readAudio(id,signal){
-    const res=await fetch("cq-"+id+".mp3",{signal});
+    const res=await fetch("cq-"+id+".mp3"+(id==="effects"?"?v=echo1":""),{signal});
     if(!res.ok)throw Error("Audio unavailable");
     const bytes=await res.arrayBuffer();
     return await new Promise((resolve,reject)=>ctx.decodeAudioData(bytes,resolve,reject));
@@ -114,7 +120,7 @@
     });
   }
   const hz=midi=>440*2**((midi-69)/12);
-  const enabled=()=>!prefs.muted&&(prefs.music>0||prefs.effects>0);
+  const enabled=()=>!prefs.muted&&(prefs.music>0||prefs.effects>0||prefs.speech>0);
   const gain=(out,level)=>{
     const g=ctx.createGain();g.gain.value=level;g.connect(out);return g;
   };
@@ -123,11 +129,18 @@
     const Context=window.AudioContext||window.webkitAudioContext;
     if(!Context){$("audio-unavailable").hidden=false;return;}
     ctx=new Context();
+    const leveler=ctx.createDynamicsCompressor();
+    leveler.threshold.value=-18;leveler.knee.value=10;leveler.ratio.value=2.1;
+    leveler.attack.value=.006;leveler.release.value=.135;
     const master=ctx.createDynamicsCompressor();
     master.threshold.value=-12;master.ratio.value=4;
     master.attack.value=.006;master.release.value=.2;
     master.connect(ctx.destination);
     music=gain(master,0);effects=gain(master,0);
+    const rumble=ctx.createBiquadFilter(),presence=ctx.createBiquadFilter();
+    rumble.type="highpass";rumble.frequency.value=74;rumble.Q.value=.65;
+    presence.type="peaking";presence.frequency.value=2700;presence.gain.value=1.4;presence.Q.value=.82;
+    dialogue=gain(rumble,0);rumble.connect(presence);presence.connect(leveler);leveler.connect(master);
     // Two short, filtered echoes give the plucked strings a sense of space.
     const delay=ctx.createDelay(),cut=ctx.createBiquadFilter();
     delay.delayTime.value=.24;cut.frequency.value=2300;
@@ -231,12 +244,19 @@
     setTimeout(()=>old.disconnect(),520);
     band=null;
   }
+  function levels(release=false){
+    if(!ctx)return;
+    const active=enabled()&&!document.hidden,t=ctx.currentTime;
+    const duck=speaking&&prefs.speech>0;
+    const fade=!active ? .012 : release ? .19 : duck ? .033 : .023;
+    music.gain.setTargetAtTime(active&&track!=="end"?prefs.music/100*(duck ? .42 : 1):0,t,fade);
+    effects.gain.setTargetAtTime(active?prefs.effects/100*(duck ? .64 : 1):0,t,fade);
+    dialogue.gain.setTargetAtTime(active?prefs.speech/100:0,t,.012);
+  }
   function sync(){
     if(!ctx)return;
-    const active=enabled()&&!document.hidden;
-    const t=ctx.currentTime;
-    music.gain.setTargetAtTime(active && track!=="end"?prefs.music/100:0,t,active && track==="end" ? .046:.023);
-    effects.gain.setTargetAtTime(active?prefs.effects/100:0,t,.012);
+    const active=enabled()&&!document.hidden,t=ctx.currentTime;
+    levels();
     if(active&&prefs.effects)preloadFX();
     if(!active||!prefs.music||track==="end"){fadeBand();return;}
     if(!band){
@@ -251,7 +271,23 @@
     }
   }
   // Short motifs share the same instrument palette as the score.
-  function play(kind,offset=0){
+  function stopAccent(){
+    accentRequest++;
+    if(accent){accent.stop();accent=null}
+  }
+  function signature(hero){
+    const file=window.CQWardrobe.leads[hero]?.file;
+    stopAccent();
+    if(!file||!ctx||prefs.muted||!prefs.effects||document.hidden)return;
+    const request=accentRequest,started=performance.now();
+    const sound=()=>{
+      if(request===accentRequest&&samples&&performance.now()-started<550){
+        accent=play("hero-"+file,0,.63);
+      }
+    };
+    if(samples)sound();else loadingFX?.then(sound);
+  }
+  function play(kind,offset=0,level=1){
     if(!ctx||ctx.state!=="running"||document.hidden||prefs.muted||!prefs.effects)return;
     const t=ctx.currentTime+.008+offset;
     // Variants use their own counters so audio never advances gameplay RNG.
@@ -260,9 +296,13 @@
     if(slot>=0&&samples){
       const source=ctx.createBufferSource();
       source.buffer=samples;
-      source.connect(gain(effects,kind==="start" ? .72 : .61));
+      const result=["win","loss","draw"].includes(kind);
+      const node=gain(effects,level*(result ? .44 : kind==="start" ? .73 : .68));
+      source.connect(node);
+      source.onended=()=>{source.disconnect();node.disconnect();if(accent===source)accent=null};
       source.start(t,slot*1.25,1.245);
-      return;
+      // Let the longer result motif finish after the physical sound.
+      if(!result)return source;
     }
     if(slot>=0&&slot<12)kind="hit";
     const hit=(f,end,d,v=.25,at=0,voice="sine")=>tone(effects,t+at,f,d,v,voice,end);
@@ -336,7 +376,7 @@
       $("audio-preview").disabled=prefs.muted||!prefs.effects;
       $("audio-mute").textContent=prefs.muted?"恢復聲音":"全部靜音";
       $("audio-mute").setAttribute("aria-pressed",String(prefs.muted));
-      for(const key of ["music","effects"]){
+      for(const key of ["music","effects","speech"]){
         $(key+"-volume").value=prefs[key];
         $(key+"-value").textContent=prefs[key]+"%";
       }
@@ -351,20 +391,27 @@
     songs.value=prefs.score;
     songs.onchange=()=>{prefs.score=songs.value;selectSong();save()};
     const names={pickup:"拾取道具",flip:"探路翻牌",move:"腳步",weapon:"拾取武器",fog:"迷霧逼近",
-      drop:"裝備掉落",start:"冒險啟程",heal:"生命藥水"};
+      drop:"裝備掉落",start:"冒險啟程",heal:"生命藥水",click:"按鍵",equip:"整備武器",turn:"輪到你了",
+      pass:"原地待機",hit:"受到攻擊",tick:"倒數計時",last:"最後一秒",chat:"收到訊息",win:"勝利",loss:"落敗",draw:"平手"};
     const {WEAPONS,ITEMS}=window.CornerQuest;
-    for(const id of ["pickup",...sprite.filter(k=>!["pickup","flip2","flip3","move2"].includes(k))]){
+    const group=document.createElement("optgroup");
+    const relabel=()=>{group.label=window.CQLang.t("角色專屬音效")};
+    relabel();
+    new MutationObserver(relabel).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+    for(const id of ["pickup",...sprite.filter(k=>!k.startsWith("hero-")&&!["pickup","flip2","flip3","move2"].includes(k))]){
       const label=names[id]||WEAPONS[id]?.name||ITEMS[id]?.name;
       cues.add(new Option(label||id,id));
     }
+    for(const {file,name} of window.CQWardrobe.leads)group.append(new Option(name,"hero-"+file));
+    cues.append(group);
     selectSong();
     draw();
     $("audio-mute").onclick=()=>{
       prefs.muted=!prefs.muted;
-      if(!enabled()&&!prefs.muted){prefs.music=34;prefs.effects=55;}
+      if(!enabled()&&!prefs.muted){prefs.music=34;prefs.effects=55;prefs.speech=65;}
       save();
     };
-    for(const key of ["music","effects"]){
+    for(const key of ["music","effects","speech"]){
       const slider=$(key+"-volume");
       slider.oninput=()=>{
         prefs[key]=slider.valueAsNumber;
@@ -373,7 +420,18 @@
       };
     }
     $("effects-volume").onchange=()=>play("pickup");
-    $("audio-preview").onclick=()=>play(cues.value);
+    let audition;
+    $("audio-preview").onclick=async()=>{
+      const request=++previewRequest,kind=cues.value;
+      activate();
+      if(!ctx)return;
+      if(audition)audition.stop();
+      if(!samples)await loadingFX;
+      if(request!==previewRequest||kind!==cues.value||!$("audio-panel").matches(":popover-open"))return;
+      if(!samples&&kind.startsWith("hero-")){$("audio-unavailable").hidden=false;return}
+      audition=play(kind);
+    };
+    $("audio-panel").addEventListener("beforetoggle",e=>{if(e.newState==="closed")previewRequest++});
     function unlock(e){
       if(!e.isTrusted||ctx?.state==="running")return;
       activate();
@@ -394,7 +452,9 @@
     window.addEventListener("pageshow",()=>{if(ctx)activate();});
   }
   window.CQSound={setup,scene,play,
-    get voiceVolume(){return prefs.muted?0:prefs.effects/100},
-    voiceBus(){activate();return effects}
+    signature,stopAccent,
+    speaking(value){if(speaking!==value){speaking=value;levels(!value)}},
+    get voiceVolume(){return prefs.muted?0:prefs.speech/100},
+    voiceBus(){activate();return dialogue}
   };
 })();

@@ -62,11 +62,28 @@
       quote.textContent=dialog()[language()];
     }
   }
+  // Match the active portions of short and long lines, excluding lead-in silence.
+  function lineGain(buffer,start,length){
+    const rate=buffer.sampleRate,chunk=Math.round(rate*.04),pcm=buffer.getChannelData(0);
+    const end=Math.min(pcm.length,Math.round(rate*(start+length))),energy=[];
+    for(let i=Math.round(start*rate);i+chunk<=end;i+=chunk){
+      let power=0;
+      for(let j=i;j<i+chunk;j+=2)power+=pcm[j]*pcm[j];
+      const rms=Math.sqrt(2*power/chunk);
+      if(rms>.014)energy.push(rms);
+    }
+    energy.sort((a,b)=>a-b);
+    return energy.length?Math.max(.66,Math.min(1.84,.205/energy[Math.floor(.80*energy.length)])):1;
+  }
+  let speaker;
+  function releaseVoice(){
+    sound.speaking(false);speaker?.rest();speaker=null;
+    panel.classList.remove("speaking");preview.removeAttribute("aria-busy");
+  }
   function stop(){
     version++;
     if(playing){playing.stop();playing=null}
-    preview.removeAttribute("aria-busy");
-    stage.rest();panel.classList.remove("speaking");
+    sound.stopAccent();releaseVoice();
   }
   function loadBank(ctx,hero){
     if(!banks.has(hero)){
@@ -82,6 +99,7 @@
   }
   async function talk(sample=false){
     stop();
+    if(!sample&&actor&&enabled&&!document.hidden&&(!audible||!sound.voiceVolume)&&["start","win"].includes(cue))sound.signature(actor.hero);
     if(document.hidden||!sound.voiceVolume||(!sample&&(!actor||!voiceAllowed())))return;
     const ticket=version,hero=sample?wardrobe.selected:actor.hero;
     const bank=sample?["intro",...Object.keys(lines.cues[hero])]:null;
@@ -99,15 +117,19 @@
       const [start,length]=window.CQVoiceCues[key];
       const player=ctx.createBufferSource(),meter=ctx.createAnalyser(),data=new Uint8Array(512);
       meter.fftSize=data.length;
-      player.buffer=buffer;player.connect(meter);meter.connect(bus);
+      const gain=ctx.createGain();gain.gain.value=lineGain(buffer,start,length);
+      player.buffer=buffer;player.connect(gain);gain.connect(meter);meter.connect(bus);
       player.onended=()=>{
-        player.disconnect();meter.disconnect();
-        if(ticket===version){playing=null;preview.removeAttribute("aria-busy");stage.rest();panel.classList.remove("speaking")}
+        player.disconnect();gain.disconnect();meter.disconnect();
+        if(ticket===version){playing=null;releaseVoice()}
       };
       player.start(0,start,length);playing=player;
-      if(sample)return;
-      panel.classList.add("speaking");
-      stage.talk(()=>{
+      sound.speaking(true);
+      if(key==="intro"+hero||key==="win"+hero)sound.signature(hero);
+      speaker=sample?wardrobe.livePortrait():stage;
+      if(sample){const event=key.replace(/\d+$/,"");speaker?.react(event==="intro"?"start":event)}
+      else panel.classList.add("speaking");
+      speaker?.talk(()=>{
         meter.getByteTimeDomainData(data);
         let power=0;for(const sample of data)power+=(sample-128)**2;
         return Math.sqrt(power/data.length)/18;
@@ -123,8 +145,7 @@
     // Don't speak over another line for routine turn changes or rapid pickups.
     const elapsed=performance.now()-lastSound;
     if(manual||cue==="start"||["win","loss","draw","low","hurt"].includes(cue))talk();
-    else if(elapsed>(["wait","ready"].includes(cue)?8000:900))talk();
-    else stop();
+    else if(!playing&&elapsed>(["wait","ready"].includes(cue)?8000:900))talk();
   }
   function show(){
     panel.hidden=!enabled||!actor;
@@ -189,8 +210,14 @@
   };
   $("wardrobe").addEventListener("close",()=>{if(preview.hasAttribute("aria-busy"))stop()});
   new MutationObserver(()=>{
-    if(preview.hasAttribute("aria-busy")&&previewHero!==wardrobe.selected)stop();
-  }).observe($("outfit-name"),{childList:true});
+    if(preview.hasAttribute("aria-busy"))stop();
+  }).observe($("outfit-art"),{attributes:true,attributeFilter:["data-artwork"]});
+  scene.addEventListener("pointermove",event=>{
+    if(event.pointerType==="touch")return;
+    const r=scene.getBoundingClientRect();
+    stage.look((event.clientX-r.left)*2/r.width-1,(event.clientY-r.top)*2/r.height-1);
+  });
+  scene.addEventListener("pointerleave",()=>stage.look(0,0));
   scene.onclick=()=>{if(actor)say(actor.condition==="idle"?"start":actor.condition,true)};
   toggle.onclick=voice.onclick=()=>{
     audible=!audible;store("cq-voice",audible);labels();
@@ -199,7 +226,7 @@
   display.onclick=()=>{enabled=!enabled;store("cq-portrait",enabled);labels();show()};
   new MutationObserver(()=>{stop();labels()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   $("audio-mute").addEventListener("click",()=>queueMicrotask(()=>{if(!voiceAllowed())stop()}));
-  $("effects-volume").addEventListener("input",()=>queueMicrotask(()=>{if(!voiceAllowed())stop()}));
+  $("speech-volume").addEventListener("input",()=>queueMicrotask(()=>{if(!voiceAllowed())stop()}));
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
   window.addEventListener("pagehide",stop);
   labels();

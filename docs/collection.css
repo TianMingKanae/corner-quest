@@ -1174,18 +1174,18 @@ html #loot-notice .hurt {border-color:#fa917c;background:linear-gradient(120deg,
   :root:is([lang=en],[lang=es]) #wardrobe #outfit-roster button{font-size:10px}
 }
 
-.portrait-256{--faces:url(brinna-faces.webp?v=lens2);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:0%;--frame:#ffdfa9}
-.portrait-257{--faces:url(brinna-faces.webp?v=lens2);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:0%;--frame:#ffdfa9}
-.portrait-258{--faces:url(brinna-faces.webp?v=lens2);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:0%;--frame:#ffdfa9}
-.portrait-259{--faces:url(brinna-faces.webp?v=lens2);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:0%;--frame:#ffdfa9}
-.portrait-260{--faces:url(brinna-faces.webp?v=lens2);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:50%;--frame:#ffdfa9}
-.portrait-261{--faces:url(brinna-faces.webp?v=lens2);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:50%;--frame:#ffdfa9}
-.portrait-262{--faces:url(brinna-faces.webp?v=lens2);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:50%;--frame:#ffdfa9}
-.portrait-263{--faces:url(brinna-faces.webp?v=lens2);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:50%;--frame:#ffdfa9}
-.portrait-264{--faces:url(brinna-faces.webp?v=lens2);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:100%;--frame:#ffdfa9}
-.portrait-265{--faces:url(brinna-faces.webp?v=lens2);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:100%;--frame:#ffdfa9}
-.portrait-266{--faces:url(brinna-faces.webp?v=lens2);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:100%;--frame:#ffdfa9}
-.portrait-267{--faces:url(brinna-faces.webp?v=lens2);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:100%;--frame:#ffdfa9}
+.portrait-256{--faces:url(brinna-faces.webp?v=echo1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:0%;--frame:#ffdfa9}
+.portrait-257{--faces:url(brinna-faces.webp?v=echo1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:0%;--frame:#ffdfa9}
+.portrait-258{--faces:url(brinna-faces.webp?v=echo1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:0%;--frame:#ffdfa9}
+.portrait-259{--faces:url(brinna-faces.webp?v=echo1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:0%;--frame:#ffdfa9}
+.portrait-260{--faces:url(brinna-faces.webp?v=echo1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:50%;--frame:#ffdfa9}
+.portrait-261{--faces:url(brinna-faces.webp?v=echo1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:50%;--frame:#ffdfa9}
+.portrait-262{--faces:url(brinna-faces.webp?v=echo1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:50%;--frame:#ffdfa9}
+.portrait-263{--faces:url(brinna-faces.webp?v=echo1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:50%;--frame:#ffdfa9}
+.portrait-264{--faces:url(brinna-faces.webp?v=echo1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:0%;--portrait-y:100%;--frame:#ffdfa9}
+.portrait-265{--faces:url(brinna-faces.webp?v=echo1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:33.33333%;--portrait-y:100%;--frame:#ffdfa9}
+.portrait-266{--faces:url(brinna-faces.webp?v=echo1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:66.66667%;--portrait-y:100%;--frame:#ffdfa9}
+.portrait-267{--faces:url(brinna-faces.webp?v=echo1);--portrait-cols:400%;--portrait-rows:300%;--portrait-x:100%;--portrait-y:100%;--frame:#ffdfa9}
 .panorama i.lantern.brinna{background-position:right 6% top,center;background-size:auto 123%,cover}
 #wardrobe #outfit-art.brinna,#chronicle #story-art.brinna{
   background-position:center top,center,center;
@@ -1514,4 +1514,23 @@ html #loot-notice .hurt {border-color:#fa917c;background:linear-gradient(120deg,
 }
 #wardrobe #outfit-actions button:enabled:not([aria-pressed=true]):not(#outfit-dance,#outfit-silk,#outfit-regatta) {
   border-color:#b5d5f030;background:#213554;color:#ffdfa3
+}
+
+/* Only switch from the still to the moving cutout after a complete frame. */
+#outfit-motion {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
+#wardrobe #outfit-art.in-motion {--base-pose:none}
+#wardrobe #outfit-art.in-motion::before {content:none}
+#outfit-art.in-motion #outfit-motion {visibility:visible}
+#wardrobe #outfit-pause:not([hidden]) {
+  display:grid;place-items:center;position:absolute;right:57px;bottom:112px;z-index:3;
+  width:35px;height:35px;padding:0;color:#ffe6ab;background:#081831d9;border:1px solid #ffe1a79c;border-radius:50%
+}
+#wardrobe #outfit-pause:hover {background:#253859}
+#outfit-pause[aria-pressed=true] path:last-child,#outfit-pause[aria-pressed=false] path:first-child {display:none}
+@media(max-width:760px){#wardrobe #outfit-pause:not([hidden]) {bottom:76px;right:51px}}
+/* Keep the shoes above the expression strip, including the moving cutout. */
+#wardrobe #outfit-art.moonlit {background-size:auto calc(100% - 100px),cover,cover}
+@media(max-width:760px){
+  #wardrobe #outfit-art.moonlit {background-position:75% top,center,center;background-size:auto min(calc(100% - 70px),72vw),cover,cover}
+  #wardrobe #outfit-art.moonlit.reflected::before {background-position:25% top}
 }

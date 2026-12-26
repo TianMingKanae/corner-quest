@@ -67,6 +67,17 @@
 回首頁|Home|ホームへ|홈으로|Inicio
 聲音設定|Sound settings|サウンド設定|소리 설정|Ajustes de sonido
 背景音樂|Music|BGM|배경 음악|Música
+角色語音|Character voice|キャラクターボイス|캐릭터 음성|Voces
+角色專屬音效|Character sounds|キャラクター効果音|캐릭터 효과음|Efectos de personaje
+按鍵|Button|ボタン|버튼|Botón
+整備武器|Equip weapon|武器装備|무기 장착|Equipar arma
+輪到你了|Your turn|あなたの番|내 차례|Tu turno
+受到攻擊|Take a hit|被弾|피격|Recibir daño
+倒數計時|Countdown|カウントダウン|카운트다운|Cuenta atrás
+最後一秒|Last second|最後の1秒|마지막 1초|Último segundo
+收到訊息|Message received|メッセージ受信|메시지 수신|Mensaje recibido
+動態立繪|Animate portrait|立ち絵アニメ|캐릭터 모션|Animar retrato
+靜態立繪|Still portrait|静止画|정지 화면|Retrato estático
 遊戲音效|Sound effects|効果音|효과음|Efectos de sonido
 全部靜音|Mute all|すべて消音|모두 음소거|Silenciar todo
 恢復聲音|Unmute|消音を解除|음소거 해제|Activar sonido

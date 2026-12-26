@@ -245,7 +245,7 @@
     "brinna-sand.webp":[[486,189,559,187,524,239,52,13,"#ffcfb6"],[0.03,3.25,0,0,0],[5.25,4.08]],
     "brinna-gala.webp":[[487,193,559,192,525,246,48,19,"#ffcfb6"],[0.03,3.14,0,0,0],[5.32,3.86]],
     "brinna-festival.webp":[[455,204,536,204,497,264,18,0,"#ffcfbd"],[0.2,3.13,0,1,0],[2.8,4.58]],
-    "brinna-silk.webp":[[518,210,590,210,557,258,39,0,"#ffd1ba"],[0.36,3.53,0,0,0],[4.5,2.57]],
+    "brinna-silk.webp":[[503,208,570,208,538,255,36,0,"#ffd1ba"],[0.13,3.52,0,0,0],[4.5,2.57]],
     "brinna-scarf.webp":[[486,189,559,187,524,239,0,0,"#ffcfb6"],[0.03,3.25,0,0,0],[5.25,4.08]],
     "mio-silk.webp":[[446,309,550,268,531,364,65,0,"#ffbb94"],[1.37,4.15,1.73,7,0.12,0.96],[5.5,1.75]],
     "luna-silk.webp":[[500,302,600,258,585,346,62,0,"#ffcdbf"],[1.85,3.9,1.81,-1,0.1,1.07],[5.7,2.4]],
@@ -478,7 +478,7 @@
   const drape={voyage:.58,breeze:.82,prestige:.76,maid:.71,bunny:.6,lounge:.91,lace:.86,dance:1,veil:1,gala:.57,festival:.67,silk:.9,regatta:.72};
   function create(canvas,preview=false){
     const layer=document.createElement("canvas"),ctx=layer.getContext("2d"),output=canvas.getContext("2d");
-    const motion=root.CQMotion.animation();
+    const motion=root.CQMotion.animation(),galleryView=canvas.id==="outfit-motion";
     const reduced=preview?{matches:true}:matchMedia("(prefers-reduced-motion: reduce)");
     let source,hero,rig,model,clip,lips,awake=false,blink=0,volume=0,timer,frame,mesh,pivot,meter,previous=0;
     let lidSkin;
@@ -614,7 +614,7 @@
       const mood=face();
       canvas.dataset.expression=mood;
       if(!w||!h)return;
-      const px=preview?1:Math.min(2,devicePixelRatio||1);
+      const px=preview?1:Math.min(2,Math.max(galleryView&&mesh!==null?1.45:1,devicePixelRatio||1));
       if(canvas.width!==Math.round(w*px))canvas.width=Math.round(w*px);
       if(canvas.height!==Math.round(h*px))canvas.height=Math.round(h*px);
       if(layer.width!==canvas.width)layer.width=canvas.width;
@@ -635,12 +635,21 @@
       const tall=fullHeight&&model?.mobility;
       const limit=tall?h*.94/(cy+model.source[2]*(model.sy+.66*model.height)):Infinity;
       const cropHeight=expedition?Math.max(760,cy*3.04,model.source[2]*7.26):locksmith?Math.max(cy*3.35,model.source[2]*8.6):cy*2.85;
-      const scale=preview?w/(model.source[2]*2.96):rig?Math.max(h/H,Math.min(w/framing,h/cropHeight,limit)):h/H;
+      let scale=preview?w/(model.source[2]*2.96):rig?Math.max(h/H,Math.min(w/framing,h/cropHeight,limit)):h/H;
       const offset=tall?Math.max(-.115*w,Math.min(.115*w,model.sx*model.source[2]*scale*.44)):0;
       const focus=reach?source.naturalWidth-reach*.5:
         (expedition||locksmith)?cx+Math.max(-framing*.12,Math.min(framing*.12,source.naturalWidth*.5-cx)):cx;
-      const x=preview?w*.5-cx*scale:w*(wide?(reflectOutput?.31:.69):.5)-focus*scale-offset;
-      const y=preview?h*.42-cy*scale:Math.min(0,Math.max(h-H*scale,h*.31-cy*scale));
+      let x=preview?w*.5-cx*scale:w*(wide?(reflectOutput?.31:.69):.5)-focus*scale-offset;
+      let y=preview?h*.42-cy*scale:Math.min(0,Math.max(h-H*scale,h*.31-cy*scale));
+      if(galleryView){
+        // Match the full-length wardrobe illustration, including its mobile offset.
+        const narrow=matchMedia("(max-width:760px)").matches;
+        const height=fullHeight?(narrow?Math.min(h-70,innerWidth*.72):h-100):
+          locksmith?(narrow?Math.min(h,innerWidth*.72):h-88):h*(narrow?1.08:.99);
+        scale=Math.max(1,height)/H;
+        const align=narrow?(fullHeight?.75:locksmith?.97:.98):.5;
+        x=(w-source.naturalWidth*scale)*(reflectOutput?1-align:align);y=0;
+      }
       pivot={model,x:(x+cx*scale)*px,y:(y+cy*scale)*px,
         d:rig?Math.hypot(rig[2]-rig[0],rig[3]-rig[1])*scale*px:h*.12*px};
       ctx.setTransform(1,0,0,1,0,0);
@@ -716,6 +725,7 @@
       output.save();
       if(reflectOutput)output.setTransform(-1,0,0,1,canvas.width,0);
       output.drawImage(image,0,0,canvas.width,canvas.height);
+      if(galleryView&&source.dataset.file===canvas.parentElement?.dataset.artwork)canvas.parentElement.classList.add("in-motion");
       if(pose?.lids&&!model.closed){
         output.save();output.globalAlpha=pose.lidCover;
         for(const points of pose.lids){
@@ -797,6 +807,7 @@
       clearReward();
       health=initial;hitAt=-Infinity;
       const wardrobe=root.CQWardrobe,file=wardrobe.artwork(look);
+      if(!preview)canvas.dataset.hero=String(index);
       expressionUntil=0;awake=true;hero=wardrobe.idOf(look)??index;rig=landmarks(hero,file);
       blink=0;volume=0;meter=null;settling=false;motion.reset();schedule();run();
       if(source?.dataset.file===file){paint();return}
@@ -836,7 +847,7 @@
     }
     reduced.addEventListener("change",reset);
     document.addEventListener("visibilitychange",reset);
-    return {set,condition,talk,rest,react(cue){
+    return {set,condition,talk,rest,look(x,y){motion.look?.(reflectOutput?-x:x,y)},react(cue){
       if(!awake)return;
       if((cue==="loot"||cue==="weapon")&&health==="idle"){
         clearReward();reward=true;
@@ -852,6 +863,7 @@
       }
     },hide(){
       clearReward();awake=false;rest();clearTimeout(timer);cancelAnimationFrame(frame);frame=0;
+      if(galleryView)canvas.parentElement?.classList.remove("in-motion");
     }};
   }
   // Reuse one static rig for all five swatches. Render from the worn outfit
