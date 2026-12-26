@@ -80,6 +80,28 @@ test("torso follows the gesture, independent of syllables, and settles on suspen
   assert.equal(next.chest[0].lower[1],0);
 });
 
+test("blinks cover the iris only at closure and static reactions stay in frame",()=>{
+  const window={};
+  vm.runInNewContext(read("portrait-rig.js").toString(),{window});
+  vm.runInNewContext(read("portrait-motion.js").toString(),{window});
+  const model=window.CQPortraitRig.profile(0,"mio-voyage.webp",[812,104,866,84,854,135,29,20]);
+  const actor=window.CQMotion.animation();
+  const pose=(blink,face="idle")=>actor.pose(0,0,blink,0,.85,.65,model,face,0,true);
+  for(const face of ["idle","loot","hurt","low"]){
+    assert.equal(pose(0,face).lidCover,0);
+    assert.equal(pose(1,face).lidCover,1);
+    assert.equal(pose(0,face).lidCover,0);
+  }
+  const halfway=pose(.66).lidCover;
+  assert.ok(halfway>0&&halfway<1);
+  for(const face of ["loss","win"]){
+    const closed=pose(0,face);
+    assert.equal(closed.lidCover,1);
+    assert.equal(closed.lift,0);
+    assert.equal(closed.ParamAngleZ||0,0);
+  }
+});
+
 test("every look has a continuous pose with local face controls and no flipped triangles",()=>{
   const window={};
   vm.runInNewContext(read("portrait-rig.js").toString(),{window,Math});

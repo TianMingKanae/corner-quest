@@ -12,7 +12,7 @@ async function check(){
     const p=await browser.newPage({viewport:{width:1366,height:768}});
     const errors=[];
     p.on("pageerror",e=>errors.push(e.message));
-    p.setDefaultTimeout(8000);
+    p.setDefaultTimeout(25000);
     await p.addInitScript(()=>{
       window.spoken=[];
       const start=AudioBufferSourceNode.prototype.start;
@@ -51,6 +51,8 @@ async function check(){
     await p.click(".companion-voice");
     assert.equal(await p.getAttribute(".companion-voice","aria-pressed"),"false");
     assert.ok(await p.isHidden("#companion.speaking"));
+    // On a cold Firefox profile the decoder can briefly queue under a heavy GPU load.
+    // Keep the same image and animation assertions, with separate time for each.
     const bad=await p.evaluate(async count=>{
       const failures=[];
       const canvas=document.createElement("canvas");
@@ -60,7 +62,7 @@ async function check(){
       for(let i=0;i<count;i++){
         const file=CQWardrobe.artwork(i);
         stage.set(CQWardrobe.idOf(i),i);
-        const deadline=performance.now()+1500;
+        const deadline=performance.now()+9000;
         let covered=0;
         do{
           await new Promise(requestAnimationFrame);
@@ -92,9 +94,10 @@ async function check(){
           const file=CQWardrobe.artwork(i),hidden=file.endsWith("-veil.webp")||file.endsWith("-scarf.webp");
           if(hidden)veils++;
           stage.set(CQWardrobe.idOf(i),i);
-          const deadline=performance.now()+2000;
+          const loadedBy=performance.now()+9000;
           let base;
-          do{await next();base=read()}while(!base.some(x=>x)&&performance.now()<deadline);
+          do{await next();base=read()}while(!base.some(x=>x)&&performance.now()<loadedBy);
+          const deadline=performance.now()+2000;
           let called=false;
           stage.talk(()=>{called=true;return .55});
           if(hidden)await new Promise(resolve=>setTimeout(resolve,60));

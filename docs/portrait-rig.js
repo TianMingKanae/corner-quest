@@ -412,8 +412,10 @@
           let dx=x0,dy=y0,depth=0;
           // Skull rotation is rigid. Small facial planes use the same
           // parent joint but their own local expression and parallax.
-          if(part.joint==="head"||kind==="head"||kind==="neck"||kind==="prop"){
-            const influence=kind==="hair"?1-.62*q.path:kind==="neck"||kind==="prop"?q.skull:kind==="head"?q.skull:1;
+          // Match the top edge of the torso to the moving jaw. Otherwise
+          // the underlying painting shows a second chin as the head nods.
+          if(part.joint==="head"||kind==="head"||kind==="neck"||kind==="prop"||kind==="body"){
+            const influence=kind==="hair"?1-.62*q.path:kind==="body"||kind==="neck"||kind==="prop"||kind==="head"?q.skull:1;
             dx+=(hx-x0+co*x-si*(y-1.3)+q.chin*sa)*influence;
             dy+=(hy-y0+si*x+co*(y-1.3)-q.chin*ca)*influence;
             depth=.53;
@@ -475,7 +477,7 @@
               // Bring the two painted lids together on a shallow arc. Do not
               // cover the pupil with a dark shape, even in the static pose.
               const line=v.joy?-.036+.24*u*u:v.fallen?.065-.21*u*u:.021;
-              const lid=p.closed?0:(1-open)*((v.fallen||v.joy)?.84:.73)*(line-q.fy);
+              const lid=p.closed?0:(1-open)*.73*(1-(v.lidCover||0))*(line-q.fy);
               // Keep the painted gaze relative to the face as the head moves.
               dx-=w*lid*sa;dy+=w*(lid*ca+(v.downcast||0));
               break;

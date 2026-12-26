@@ -123,16 +123,16 @@
   const valid=n=>Number.isInteger(n) && n>=0 && n<looks.length;
   const eligible=(n,completed)=>valid(n) && completed>=goals[unveiled(n)];
   // Keep saved IDs and filenames stable while refreshing cached illustrations.
-  const artUrl=file=>file+"?v=look1";
+  const artUrl=file=>file+"?v=lens2";
   // Direction belongs to the outfit. Reflect the finished figure, never the
   // head or eyes alone. The matching veil shares its base pose.
+  // Preserve the original direction of kimono collars and printed cards.
   const leftFacing=new Set([
-    0,2,4,6,9,11,13,15,16,18,22,23,24,25,27,29,31,36,42,49,52,
-    56,58,59,65,68,69,70,71,85,90,91,92,93,94,109,112,114,117,
-    119,120,122,130,133,136,145,148,150,151,153,156,158,160,161,
-    169,173,174,176,178,179,180,183,186,187,188,189,192,194,195,
-    197,202,203,204,205,210,211,212,219,221,228,235,239,241,242,
-    244,245,246,256
+    0,2,4,6,9,11,13,15,16,18,21,22,23,24,25,27,29,31,
+    36,42,49,52,53,56,58,59,65,68,69,70,71,76,85,89,90,91,
+    92,93,94,109,111,112,114,117,118,119,120,122,123,130,133,136,145,148,
+    150,153,158,160,161,167,169,170,173,192,194,195,197,202,203,204,205,210,
+    211,212,218,219,221,228,231,233,235,239,241,242,243,244,245,246,256
   ]);
   const reflected=look=>leftFacing.has(unveiled(look));
   function artwork(index){
@@ -315,6 +315,7 @@
       newUnlock=-1;
     }
     if(!allowed(look))look=null;
+    if(count<previous&&viewer.open)viewer.close();
     if(count<previous)home=readHome(home,look,count);
     drawHome();
     if(dialog.open)draw();
@@ -330,8 +331,7 @@
     $("outfit-region").textContent=lead.region;
     $("outfit-name").textContent=lead.name;
     $("outfit-role").textContent=lead.role;
-    const title=tiers[tier].titles?.[id];
-    $("outfit-label").textContent=tierName(id,tier)+(title?" · "+title:"");
+    $("outfit-label").textContent=outfitLabel(selected);
     const covered=coveredLook(selected);
     $("veil-toggle").hidden=tiers[tier].file!=="dance";
     $("veil-toggle").setAttribute("aria-pressed",String(covered));
@@ -432,17 +432,176 @@
     selected=coveredLook(selected)?unveiled(selected):veils[idOf(selected)];
     draw();
   };
-  const viewer=$("outfit-view"),image=viewer.querySelector("img");
-  $("outfit-zoom").onclick=()=>{
-    if(mood!=="idle"){preview("idle");return;}
-    if(!allowed(selected))return;
-    image.classList.toggle("reflected",reflected(selected));
-    image.src=artUrl($("outfit-art").dataset.artwork);
-    image.alt=$("outfit-name").textContent+" · "+$("outfit-label").textContent;
-    viewer.showModal();
-  };
-  viewer.onclick=()=>viewer.close();
-  viewer.onclose=()=>image.removeAttribute("src");
+  function outfitLabel(index){
+    const id=idOf(index),tier=tierOf(index),title=tiers[tier].titles?.[id];
+    return tierName(id,tier)+(title?" · "+title:"");
+  }
+  const viewer=$("outfit-view");
+  function setupViewer(){
+    const image=viewer.querySelector("img"),close=viewer.querySelector("button");
+    const header=document.createElement("div"),frame=document.createElement("div"),tools=document.createElement("div");
+    header.className="viewer-title";
+    header.innerHTML='<span aria-live="polite"></span><small></small>';
+    const title=header.querySelector("span"),position=header.querySelector("small");
+    close.id="viewer-close";
+    header.append(close);
+    frame.className="viewer-frame";
+    image.draggable=false;
+    frame.append(image);
+    tools.className="viewer-tools";
+    const labels={
+      "zh-Hant":["上一套造型","縮小","顯示全圖","放大","下一套造型","重新載入插畫"],
+      en:["Previous outfit","Zoom out","Fit to view","Zoom in","Next outfit","Reload artwork"],
+      ja:["前の衣装","縮小","全体表示","拡大","次の衣装","イラストを再読み込み"],
+      ko:["이전 의상","축소","전체 보기","확대","다음 의상","일러스트 새로고침"],
+      es:["Atuendo anterior","Alejar","Ajustar a la ventana","Acercar","Próximo atuendo","Recargar ilustración"]
+    };
+    const buttons=["prev","minus","fit","plus","next","retry"].map((name,i)=>{
+      const b=document.createElement("button");
+      b.id="viewer-"+name;b.type="button";
+      const path=["m15 5-7 7 7 7","M5 12h14",null,"M5 12h14M12 5v14","m9 5 7 7-7 7"][i];
+      if(path)b.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+      (name==="retry"?frame:tools).append(b);
+      return b;
+    });
+    const [prev,minus,fit,plus,next,retry]=buttons;
+    viewer.append(header,frame,tools);
+
+    // Keep the pan coordinates in screen pixels. Mirroring the image must
+    // never reverse the direction of a drag or the zoom anchor.
+    const contacts=new Map(),maxScale=5;
+    let gallery=[],galleryOwner,at=0,scale=1,x=0,y=0,gesture=null;
+    function render(){
+      const maxX=Math.max(0,(image.offsetWidth*scale-frame.clientWidth)/2);
+      const maxY=Math.max(0,(image.offsetHeight*scale-frame.clientHeight)/2);
+      x=Math.max(-maxX,Math.min(maxX,x));y=Math.max(-maxY,Math.min(maxY,y));
+      image.style.translate=x+"px "+y+"px";
+      image.style.transform="scale("+scale+")";
+      frame.classList.toggle("zoomed",scale>1);
+      const value=Math.round(scale*100)+"%";
+      if(fit.textContent!==value)fit.textContent=value;
+      minus.disabled=scale<=1;plus.disabled=scale>=maxScale;
+    }
+    function zoom(target,anchor={x:0,y:0},destination=anchor){
+      const size=Math.max(1,Math.min(maxScale,target));
+      x=destination.x-(anchor.x-x)*size/scale;
+      y=destination.y-(anchor.y-y)*size/scale;
+      scale=size;render();
+    }
+    new ResizeObserver(()=>{if(viewer.open)render();}).observe(frame);
+    function show(index){
+      const i=gallery[index];
+      if(!allowed(i))return;
+      at=index;
+      contacts.clear();gesture=null;
+      const label=leads[idOf(i)].name+" · "+outfitLabel(i);
+      title.textContent=label;
+      position.textContent=(at+1)+" / "+gallery.length;
+      image.alt=window.CQLang?.t(label)??label;
+      image.classList.toggle("reflected",reflected(i));
+      retry.hidden=true;
+      frame.setAttribute("aria-busy","true");
+      image.src=artUrl(artwork(i));
+      zoom(1);
+    }
+    image.onload=()=>{frame.removeAttribute("aria-busy");render();};
+    image.onerror=()=>{if(viewer.open){frame.removeAttribute("aria-busy");retry.hidden=false;}};
+    retry.onclick=()=>show(at);
+    const step=delta=>show((at+delta+gallery.length)%gallery.length);
+    $("outfit-zoom").onclick=()=>{
+      if(mood!=="idle"){preview("idle");return;}
+      if(!allowed(selected))return;
+      const words=labels[document.documentElement.lang]||labels.en;
+      buttons.forEach((b,i)=>{b.title=words[i];b.setAttribute("aria-label",words[i]);});
+      retry.textContent=words[5];
+      // Respect both the active roster filter and the account's unlocks.
+      // Keep alternate veils beside the matching base outfit.
+      galleryOwner=owner;
+      gallery=leads.flatMap((lead,id)=>lead.style!==filter?[]:tiers.flatMap((_,tier)=>{
+        const i=indexOfLook(id,tier);
+        return !allowed(i)?[]:tier===7?[i,veils[id]]:[i];
+      }));
+      show(gallery.indexOf(selected));
+      viewer.showModal();
+    };
+    prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+    minus.onclick=()=>zoom(scale/1.25);plus.onclick=()=>zoom(scale*1.25);fit.onclick=()=>zoom(1);
+    close.onclick=()=>viewer.close();
+    viewer.onclick=e=>{if(e.target===viewer)viewer.close();};
+    viewer.onclose=()=>{
+      if(viewer.open)return;
+      contacts.clear();gesture=null;
+      image.removeAttribute("src");
+      const last=gallery[at];
+      // Return to the inspected outfit without changing any saved choice.
+      if(dialog.open&&owner===galleryOwner&&last!==selected&&allowed(last)&&leads[idOf(last)].style===filter){
+        selected=last;draw();
+      }
+      gallery=[];
+    };
+    viewer.onkeydown=e=>{
+      if(e.ctrlKey||e.metaKey||e.altKey)return;
+      switch(e.key){
+        case "+":case "=":plus.click();break;
+        case "-":minus.click();break;
+        case "0":fit.click();break;
+        case "PageDown":next.click();break;
+        case "PageUp":prev.click();break;
+        case "ArrowLeft":case "ArrowRight":{
+          const dir=e.key==="ArrowRight"?1:-1;
+          if(scale===1)step(dir);
+          else {x-=dir*52;render();}
+          break;
+        }
+        case "ArrowUp":case "ArrowDown":y+=e.key==="ArrowUp"?52:-52;render();break;
+        default:return;
+      }
+      e.stopPropagation();e.preventDefault();
+    };
+    function point(e){
+      const r=frame.getBoundingClientRect();
+      return {x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2};
+    }
+    frame.addEventListener("wheel",e=>{
+      e.preventDefault();
+      const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?frame.clientHeight:1);
+      zoom(scale*Math.exp(-delta*.002),point(e));
+    },{passive:false});
+    const distance=(a,b)=>Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
+    const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+    frame.onpointerdown=e=>{
+      if(e.button!==0||contacts.size>=2||!retry.hidden)return;
+      const p=point(e);
+      if(contacts.size)gesture=null;
+      else gesture={start:p,scale,moved:false};
+      contacts.set(e.pointerId,p);
+      frame.setPointerCapture(e.pointerId);
+    };
+    frame.onpointermove=e=>{
+      const before=contacts.get(e.pointerId);
+      if(!before)return;
+      const p=point(e);
+      contacts.set(e.pointerId,p);
+      if(contacts.size===2){
+        const other=[...contacts.values()].find(a=>a!==p);
+        zoom(scale*distance(p,other)/distance(before,other),mid(before,other),mid(p,other));
+      }else{
+        if(gesture&&distance(gesture.start,p)>6)gesture.moved=true;
+        if(scale>1){x+=p.x-before.x;y+=p.y-before.y;render();}
+      }
+    };
+    frame.onpointerup=e=>{
+      if(!contacts.delete(e.pointerId)||!gesture)return;
+      const p=point(e),dx=p.x-gesture.start.x,dy=p.y-gesture.start.y;
+      if(gesture.scale===1&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);
+      else if(!gesture.moved&&distance(p,gesture.start)<=6)zoom(scale===1?2:1,p);
+      gesture=null;
+    };
+    frame.onlostpointercapture=frame.onpointercancel=e=>{
+      if(contacts.delete(e.pointerId))gesture=null;
+    };
+  }
+  setupViewer();
   $("wardrobe-close").onclick=()=>dialog.close();
   apply.onclick=()=>equip(selected);
   $("outfit-reset").onclick=()=>equip(null);

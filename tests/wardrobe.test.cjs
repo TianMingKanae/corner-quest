@@ -170,6 +170,7 @@ test("each character has both tilt directions and keeps that direction across re
     const hero=W.idOf(i),file=W.artwork(i);
     const [x,y,u,v]=scope.window.readPose(hero,file);
     const angle=Math.atan2(v-y,u-x)*180/Math.PI*(W.reflected(i)?-1:1);
+    if(file.endsWith("-festival.webp")||file==="nora-bunny.webp")assert.equal(W.reflected(i),false,file);
     if(Math.abs(Math.round(angle))>6)slopes[hero].add(Math.sign(angle));
     for(const mood of ["idle","loot","win","hurt","loss"]){
       assert.equal(W.faceClass(i,mood).split(" ").includes("reflected"),W.reflected(i),file);

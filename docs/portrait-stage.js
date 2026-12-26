@@ -6,14 +6,14 @@
   const atelier={
     "mio-veil.webp":[[497,303,611,252,584,363,0,0,"#ffb997"],[-0.25,3.28,1.48,-1,-0.04],[3.6,1.61]],
     "luna-veil.webp":[[536,312,653,279,614,378,0,0,"#f8cdc7"],[-0.5,3.27,1.42,-3,-0.09],[5.8,2.01]],
-    "rhea-veil.webp":[[527,306,629,267,605,363,0,0,"#df8d5b"],[-0.45,3.29,1.43,-2,-0.08],[4.2,5.42]],
+    "rhea-veil.webp":[[530,321,638,285,614,381,0,0,"#df8d5b"],[0.27,3.57,1.25,-6,0.04],[4.2,5.42]],
     "iris-veil.webp":[[536,306,656,297,614,393,0,0,"#fad0ae"],[-0.5,3.28,1.49,-1,-0.03],[5.5,5.3]],
     "faye-veil.webp":[[476,285,590,240,554,342,0,0,"#e9a679"],[-0.13,3.3,1.5,-1,-0.02],[2,1.8]],
     "selene-veil.webp":[[455,285,581,285,518,375,0,0,"#f5c0b4"],[-0.04,3.3,1.52,0,-0.01],[4.6,5]],
     "nora-veil.webp":[[476,297,587,258,560,360,0,0,"#f7bd90"],[-0.12,3.29,1.5,-1,-0.02],[3.6,1.8]],
     "rin-veil.webp":[[443,348,557,312,518,417,0,0,"#f5b39b"],[0.07,3.24,1.51,0,0.01],[2.5,4.6]],
     "vera-veil.webp":[[482,327,593,285,563,399,0,0,"#f1ad92"],[-0.16,3.26,1.5,-1,-0.03],[4.7,2]],
-    "astra-veil.webp":[[467,345,578,300,545,402,0,0,"#c37c55"],[-0.06,3.24,1.52,0,-0.01],[2,1.9]],
+    "astra-veil.webp":[[485,306,611,273,572,378,0,0,"#c37c55"],[0.09,3.39,1.52,8,0.01],[2,1.9]],
     "hana-veil.webp":[[485,288,599,252,563,357,0,0,"#ffccb4"],[-0.19,3.3,1.49,-1,-0.03],[3.5,1.7]],
     "yuki-veil.webp":[[434,297,551,282,497,381,0,0,"#f7cbbc"],[0.12,3.3,1.51,0,-0.02],[5.1,4.7]],
     "claire-veil.webp":[[479,336,605,288,566,399,0,0,"#ffc49c"],[-0.16,3.24,0,-1,-0.03],[3.7,5]],
@@ -28,40 +28,40 @@
     "selene-lounge.webp":[[446,288,569,243,533,354,48,15,"#f5c0b4"],[0.03,3.29,0,0,0],[4.6,5]],
     "nora-lounge.webp":[[452,321,575,321,512,417,57,30,"#f7bd90"],[-0.01,3.32,0,0,0],[3.6,1.8]],
     "rin-lounge.webp":[[452,369,584,369,518,456,42,0,"#f5b39b"],[-0.03,3.2,0,0,-0.01],[2.5,4.6]],
-    "mio-lace.webp":[[500,327,626,324,566,426,63,30,"#ffb997"],[-0.3,3.25,1.46,-1,-0.05],[3.6,1.61]],
+    "mio-lace.webp":[[612,318,714,286,684,382,60,33,"#ffb997"],[0.38,4.01,1.18,5,0.05],[3.6,1.61]],
     "luna-lace.webp":[[503,321,629,282,593,384,42,12,"#f8cdc7"],[-0.3,3.25,1.46,-2,-0.05],[5.8,2.01]],
-    "rhea-lace.webp":[[476,282,584,282,530,372,54,15,"#df8d5b"],[-0.12,3.36,1.3,0,0],[4.2,5.42]],
-    "iris-lace.webp":[[449,291,584,291,521,390,45,0,"#fad0ae"],[-0.02,3.28,1.52,0,0],[5.5,5.3]],
-    "faye-lace.webp":[[464,312,587,264,551,375,51,0,"#e9a679"],[-0.08,3.26,1.51,0,-0.01],[2,1.8]],
-    "selene-lace.webp":[[467,273,587,273,527,360,54,15,"#f5c0b4"],[-0.09,3.35,1.38,0,0],[4.6,5]],
+    "rhea-lace.webp":[[476,282,590,282,530,369,63,21,"#df8d5b"],[0.23,3.81,1.3,0,0.03],[4.2,5.42]],
+    "iris-lace.webp":[[446,282,584,279,521,375,54,0,"#fad0ae"],[0.08,3.26,1.52,0,0.01],[5.5,5.3]],
+    "faye-lace.webp":[[461,312,584,267,551,375,54,0,"#e9a679"],[0.55,3.16,1.51,1,0.07],[2,1.8]],
+    "selene-lace.webp":[[497,279,611,261,575,357,45,9,"#f5c0b4"],[0.52,3.93,1.38,0,0.07],[4.6,5]],
     "nora-lace.webp":[[461,285,584,285,524,375,54,30,"#f7bd90"],[-0.06,3.3,1.52,0,-0.01],[3.6,1.8]],
-    "rin-lace.webp":[[440,366,551,327,521,432,42,0,"#f5b39b"],[0.1,3.22,1.51,1,0.02],[2.5,4.6]],
+    "rin-lace.webp":[[440,366,554,327,518,429,45,0,"#f5b39b"],[0.58,3.41,1.51,5,0.08],[2.5,4.6]],
     "vera-lounge.webp":[[458,306,569,267,539,372,48,12,"#f1ad92"],[-0.01,3.28,0,0,0],[4.7,2]],
     "astra-lounge.webp":[[476,294,590,294,533,387,54,0,"#c37c55"],[-0.13,3.33,0,0,0],[2,1.9]],
     "hana-lounge.webp":[[455,294,587,294,524,384,51,0,"#ffccb4"],[-0.05,3.28,0,0,-0.01],[3.5,1.7]],
     "yuki-lounge.webp":[[449,291,566,249,533,360,42,0,"#f7cbbc"],[0.03,3.29,0,0,0],[5.1,4.7]],
     "vera-lace.webp":[[464,294,584,294,524,390,51,15,"#f1ad92"],[-0.07,3.33,1.38,0,0],[4.7,2]],
     "astra-lace.webp":[[452,285,578,282,518,372,51,0,"#c37c55"],[-0.02,3.29,1.53,0,0],[2,1.9]],
-    "hana-lace.webp":[[503,291,617,249,587,357,42,12,"#ffccb4"],[-0.29,3.29,1.47,-1,-0.05],[3.5,1.7]],
-    "yuki-lace.webp":[[470,297,593,297,533,390,48,0,"#f7cbbc"],[-0.11,3.33,1.33,0,0],[5.1,4.7]],
+    "hana-lace.webp":[[500,291,617,249,584,357,45,18,"#ffccb4"],[0.56,3.59,1.47,1,0.07],[3.5,1.7]],
+    "yuki-lace.webp":[[470,300,596,300,533,390,54,12,"#f7cbbc"],[0,3.52,1.33,0,0],[5.1,4.7]],
     "claire-lounge.webp":[[470,366,590,366,533,456,45,0,"#ffc49c"],[-0.11,3.24,0,0,0],[3.7,5]],
     "kael-lounge.webp":[[458,270,575,264,521,366,72,9,"#d98c62"],[-0.03,3.32,0,0,-0.01],[1.5,1.5]],
     "lucien-lounge.webp":[[434,249,530,210,518,315,54,0,"#efd1b9"],[0.21,3.35,0,1,0.04],[2.6,1.5]],
     "rajin-lounge.webp":[[473,246,575,246,524,336,69,15,"#b57250"],[-0.08,3.39,0,0,0],[1.5,1.4]],
-    "claire-lace.webp":[[431,303,563,300,500,399,48,0,"#ffc49c"],[0.08,3.27,0,0,0.02],[3.7,5]],
+    "claire-lace.webp":[[431,303,566,303,503,396,51,0,"#ffc49c"],[0.3,3.32,0,0,0],[3.7,5]],
     "kael-lace.webp":[[425,273,524,228,515,333,66,12,"#d98c62"],[0.26,3.32,0,1,0.05],[1.5,1.5]],
     "lucien-lace.webp":[[473,249,578,249,524,348,66,0,"#efd1b9"],[-0.09,3.36,0,0,0],[2.6,1.5]],
     "rajin-lace.webp":[[461,276,581,270,524,372,78,15,"#b57250"],[-0.06,3.31,0,0,-0.01],[1.5,1.4]],
     "mio-dance.webp":[[497,303,611,252,584,363,63,45,"#ffb997"],[-0.25,3.28,1.48,-1,-0.04],[3.6,1.61]],
     "luna-dance.webp":[[536,312,653,279,614,378,42,18,"#f8cdc7"],[-0.5,3.27,1.42,-3,-0.09],[5.8,2.01]],
-    "rhea-dance.webp":[[527,306,629,267,605,363,60,18,"#df8d5b"],[-0.45,3.29,1.43,-2,-0.08],[4.2,5.42]],
+    "rhea-dance.webp":[[530,321,638,285,614,381,66,21,"#df8d5b"],[0.27,3.57,1.25,-6,0.04],[4.2,5.42]],
     "iris-dance.webp":[[536,306,656,297,614,393,51,0,"#fad0ae"],[-0.5,3.28,1.49,-1,-0.03],[5.5,5.3]],
     "faye-dance.webp":[[476,285,590,240,554,342,57,12,"#e9a679"],[-0.13,3.3,1.5,-1,-0.02],[2,1.8]],
     "selene-dance.webp":[[455,285,581,285,518,375,51,0,"#f5c0b4"],[-0.04,3.3,1.52,0,-0.01],[4.6,5]],
     "nora-dance.webp":[[476,297,587,258,560,360,60,48,"#f7bd90"],[-0.12,3.29,1.5,-1,-0.02],[3.6,1.8]],
     "rin-dance.webp":[[443,348,557,312,518,417,48,0,"#f5b39b"],[0.07,3.24,1.51,0,0.01],[2.5,4.6]],
     "vera-dance.webp":[[482,327,593,285,563,399,54,12,"#f1ad92"],[-0.16,3.26,1.5,-1,-0.03],[4.7,2]],
-    "astra-dance.webp":[[467,345,578,300,545,402,57,6,"#c37c55"],[-0.06,3.24,1.52,0,-0.01],[2,1.9]],
+    "astra-dance.webp":[[485,309,611,276,572,378,60,3,"#c37c55"],[0.09,3.36,1.52,8,0.01],[2,1.9]],
     "hana-dance.webp":[[485,288,599,252,563,357,45,18,"#ffccb4"],[-0.19,3.3,1.49,-1,-0.03],[3.5,1.7]],
     "yuki-dance.webp":[[434,297,551,282,497,381,42,0,"#f7cbbc"],[0.12,3.3,1.51,0,-0.02],[5.1,4.7]],
     "claire-dance.webp":[[479,336,605,288,566,399,51,0,"#ffc49c"],[-0.16,3.24,0,-1,-0.03],[3.7,5]],
@@ -76,21 +76,21 @@
     "selene-maid.webp":[[446,330,569,288,536,399,48,9,"#f5c0b4"],[0.03,3.25,0,0,0],[4.6,5]],
     "nora-maid.webp":[[458,354,590,354,530,456,69,42,"#f7bd90"],[-0.07,3.21,0,0,0],[3.6,1.8]],
     "rin-maid.webp":[[431,351,551,321,506,423,42,0,"#f5b39b"],[0.13,3.23,0,1,0.02],[2.5,4.6]],
-    "mio-bunny.webp":[[542,411,665,369,629,477,60,45,"#ffb997"],[-0.52,3.17,1.42,-3,-0.09],[3.6,1.61]],
-    "luna-bunny.webp":[[497,423,629,387,587,492,45,21,"#f8cdc7"],[-0.28,3.15,1.47,-1,-0.05],[5.8,2.01]],
-    "rhea-bunny.webp":[[464,384,584,381,530,471,81,21,"#df8d5b"],[-0.07,3.19,1.51,0,0],[4.2,5.42]],
-    "iris-bunny.webp":[[452,405,569,363,533,471,45,0,"#fad0ae"],[0.01,3.18,1.53,0,0],[5.5,5.3]],
-    "faye-bunny.webp":[[476,405,590,366,560,471,51,18,"#e9a679"],[-0.13,3.18,1.5,-1,-0.02],[2,1.8]],
+    "mio-bunny.webp":[[545,408,668,369,635,477,63,48,"#ffb997"],[0.33,3.28,1.42,1,0.04],[3.6,1.61]],
+    "luna-bunny.webp":[[527,417,650,387,611,492,45,18,"#f8cdc7"],[0.1,3.3,1.47,1,0.01],[5.8,2.01]],
+    "rhea-bunny.webp":[[464,381,587,378,530,474,81,21,"#df8d5b"],[0.11,3.52,1.51,0,0.01],[4.2,5.42]],
+    "iris-bunny.webp":[[449,402,569,363,530,471,51,0,"#fad0ae"],[0.56,3.68,1.53,1,0.07],[5.5,5.3]],
+    "faye-bunny.webp":[[476,408,602,360,572,468,60,18,"#e9a679"],[0.36,3.63,1.5,-3,0.05],[2,1.8]],
     "selene-bunny.webp":[[461,438,584,438,524,528,51,18,"#f5c0b4"],[-0.06,3.14,1.48,0,0],[4.6,5]],
-    "nora-bunny.webp":[[452,417,575,372,542,483,57,42,"#f7bd90"],[-0.01,3.16,1.53,0,0],[3.6,1.8]],
-    "rin-bunny.webp":[[434,447,554,414,506,510,39,0,"#f5b39b"],[0.11,3.13,1.51,1,0.02],[2.5,4.6]],
+    "nora-bunny.webp":[[449,420,569,381,536,486,63,42,"#f7bd90"],[0.78,3.75,1.53,-6,0.1],[3.6,1.8]],
+    "rin-bunny.webp":[[434,444,548,414,509,510,51,0,"#f5b39b"],[-0.29,3.54,1.51,-2,-0.04],[2.5,4.6]],
     "vera-maid.webp":[[461,318,566,276,542,384,57,15,"#f1ad92"],[-0.01,3.27,0,0,0],[4.7,2]],
     "astra-maid.webp":[[518,330,638,294,596,396,45,18,"#c37c55"],[-0.39,3.25,0,-2,-0.07],[2,1.9]],
     "hana-maid.webp":[[455,315,578,273,545,384,45,12,"#ffccb4"],[-0.03,3.26,0,0,0],[3.5,1.7]],
     "yuki-maid.webp":[[476,342,596,306,560,414,48,9,"#f7cbbc"],[-0.14,3.24,0,-1,-0.03],[5.1,4.7]],
-    "vera-bunny.webp":[[497,411,620,408,560,498,60,15,"#f1ad92"],[-0.27,3.17,1.49,0,0],[4.7,2]],
-    "astra-bunny.webp":[[470,405,590,369,557,471,51,18,"#c37c55"],[-0.11,3.18,1.51,-1,-0.02],[2,1.9]],
-    "hana-bunny.webp":[[506,465,617,423,587,522,48,18,"#ffccb4"],[-0.31,3.12,1.46,-2,-0.06],[3.5,1.7]],
+    "vera-bunny.webp":[[500,414,614,399,566,498,54,12,"#f1ad92"],[0.68,3.65,1.49,1,0.09],[4.7,2]],
+    "astra-bunny.webp":[[476,405,596,372,554,474,51,18,"#c37c55"],[0.3,3.24,1.51,1,0.04],[2,1.9]],
+    "hana-bunny.webp":[[500,456,614,426,578,522,51,24,"#ffccb4"],[0.08,3.03,1.46,0,0.01],[3.5,1.7]],
     "yuki-bunny.webp":[[566,399,680,420,608,495,51,0,"#f7cbbc"],[-0.69,3.25,1.29,-5,-0.2],[5.1,4.7]],
     "claire-maid.webp":[[464,321,581,279,542,381,39,15,"#ffc49c"],[-0.06,3.26,0,0,-0.01],[3.7,5]],
     "kael-maid.webp":[[485,273,593,270,542,369,87,18,"#d98c62"],[-0.18,3.31,0,0,0],[1.5,1.5]],
@@ -107,37 +107,37 @@
     "mio-breeze.webp":[[605,327,719,321,674,408,57,33,"#ffb997"],[-0.95,3.28,1.36,-4,-0.14],[3.6,1.61]],
     "luna-breeze.webp":[[551,243,671,207,638,309,60,21,"#f8cdc7"],[-0.58,3.34,1.4,-3,-0.11],[5.8,2.01]],
     "rhea-breeze.webp":[[533,288,644,249,617,339,75,24,"#df8d5b"],[-0.48,3.3,1.42,-2,-0.09],[4.2,5.42]],
-    "iris-breeze.webp":[[476,276,599,231,566,339,60,15,"#fad0ae"],[-0.14,3.3,1.5,-1,-0.03],[5.5,5.3]],
+    "iris-breeze.webp":[[479,285,602,261,557,366,72,18,"#fad0ae"],[0.43,3.38,1.5,1,0.06],[5.5,5.3]],
     "selene-breeze.webp":[[485,381,593,345,560,441,48,15,"#f5c0b4"],[-0.18,3.21,1.49,-1,-0.03],[4.6,5]],
     "nora-breeze.webp":[[464,270,581,225,554,342,84,51,"#f7bd90"],[-0.06,3.31,1.52,0,-0.01],[3.6,1.8]],
     "rin-breeze.webp":[[479,282,590,237,554,342,54,15,"#f5b39b"],[-0.14,3.3,1.5,-1,-0.03],[2.5,4.6]],
-    "mio-prestige.webp":[[614,333,716,297,689,387,54,33,"#ffb997"],[-1.05,3.26,1.3,-5,-0.19],[3.6,1.61]],
+    "mio-prestige.webp":[[599,345,701,327,662,423,60,30,"#ffb997"],[-0.01,3.74,1.3,2,0],[3.6,1.61]],
     "rhea-prestige.webp":[[518,288,629,255,602,351,72,21,"#df8d5b"],[-0.39,3.3,1.44,-2,-0.07],[4.2,5.42]],
     "iris-prestige.webp":[[476,234,590,192,557,294,63,24,"#fad0ae"],[-0.13,3.35,1.5,-1,-0.02],[5.5,5.3]],
     "faye-prestige.webp":[[464,279,590,276,533,369,78,21,"#e9a679"],[-0.09,3.29,1.48,0,0],[2,1.8]],
-    "selene-prestige.webp":[[494,357,605,315,572,417,51,12,"#f5c0b4"],[-0.23,3.23,1.48,-1,-0.04],[4.6,5]],
+    "selene-prestige.webp":[[497,357,605,318,569,417,48,21,"#f5c0b4"],[-0.34,3.6,1.48,-3,-0.04],[4.6,5]],
     "nora-prestige.webp":[[458,270,584,231,554,342,84,51,"#f7bd90"],[-0.05,3.3,1.52,0,-0.01],[3.6,1.8]],
     "vera-breeze.webp":[[464,225,569,225,521,315,57,15,"#f1ad92"],[-0.03,3.4,1.49,0,0],[4.7,2]],
-    "astra-breeze.webp":[[518,264,620,228,584,330,51,12,"#c37c55"],[-0.39,3.33,1.44,-2,-0.07],[2,1.9]],
-    "hana-breeze.webp":[[611,249,725,249,671,336,51,21,"#ffccb4"],[-0.99,3.36,1.35,-4,-0.14],[3.5,1.7]],
+    "astra-breeze.webp":[[469,260,575,247,526,337,66,0,"#c37c55"],[-0.09,4.27,1.44,0,-0.01],[2,1.9]],
+    "hana-breeze.webp":[[344,264,452,237,413,333,48,18,"#ffccb4"],[-0.02,3.94,1.16,4,0],[3.5,1.7]],
     "yuki-breeze.webp":[[527,249,629,240,587,330,48,3,"#f7cbbc"],[-0.46,3.35,1.43,-2,-0.08],[5.1,4.7]],
-    "vera-prestige.webp":[[479,219,581,177,551,279,54,15,"#f1ad92"],[-0.12,3.38,1.5,-1,-0.02],[4.7,2]],
-    "astra-prestige.webp":[[557,336,668,294,635,405,66,18,"#c37c55"],[-0.63,3.25,1.39,-3,-0.11],[2,1.9]],
-    "hana-prestige.webp":[[554,255,668,216,635,318,57,27,"#ffccb4"],[-0.61,3.33,1.4,-3,-0.11],[3.5,1.7]],
+    "vera-prestige.webp":[[485,222,581,183,557,285,54,18,"#f1ad92"],[1.44,4.24,1.31,5,0.18],[4.7,2]],
+    "astra-prestige.webp":[[524,315,629,282,599,378,63,21,"#c37c55"],[-0.46,3.74,1.39,-7,-0.06],[2,1.9]],
+    "hana-prestige.webp":[[557,252,665,216,635,318,57,33,"#ffccb4"],[0.69,3.76,1.29,4,0.09],[3.5,1.7]],
     "claire-breeze.webp":[[419,270,545,237,497,342,66,24,"#ffc49c"],[0.17,3.31,0,1,0.03],[3.7,5]],
-    "kael-breeze.webp":[[398,237,491,207,476,300,66,15,"#d98c62"],[0.51,3.37,0,3,0.09],[1.5,1.5]],
+    "kael-breeze.webp":[[404,246,497,201,485,303,69,9,"#d98c62"],[0.99,3.85,0,-2,0],[1.5,1.5]],
     "lucien-breeze.webp":[[416,228,527,198,500,306,66,0,"#efd1b9"],[0.26,3.36,0,1,0.05],[2.6,1.5]],
     "rajin-breeze.webp":[[452,228,554,210,527,294,81,18,"#b57250"],[0.06,3.37,0,0,0.01],[1.5,1.4]],
-    "claire-prestige.webp":[[416,294,545,258,500,366,66,24,"#ffc49c"],[0.17,3.28,0,1,0.03],[3.7,5]],
+    "claire-prestige.webp":[[428,297,542,264,503,375,63,21,"#ffc49c"],[0.63,3.96,0,8,0],[3.7,5]],
     "kael-prestige.webp":[[464,222,557,198,530,288,66,9,"#d98c62"],[0.01,3.39,0,0,0],[1.5,1.5]],
     "lucien-prestige.webp":[[482,207,581,177,557,270,66,9,"#efd1b9"],[-0.14,3.4,0,-1,-0.03],[2.6,1.5]],
     "rajin-prestige.webp":[[470,225,569,198,545,285,81,18,"#b57250"],[-0.05,3.38,0,0,-0.01],[1.5,1.4]],
     "tina-veil.webp":[[419,279,521,243,485,339,0,0,"#f3ab79"],[0.29,3.32,0,1,0.05],[2.8,2.6]],
     "marlene-veil.webp":[[464,243,578,225,536,324,0,0,"#ec9b77"],[-0.06,3.35,1.52,0,-0.01],[3.2,1.7]],
-    "shion-veil.webp":[[464,246,557,210,527,303,0,0,"#f4b998"],[0.01,3.36,1.53,0,0],[1.7,1.9]],
+    "shion-veil.webp":[[464,249,560,210,530,303,0,0,"#f4b998"],[0.4,4.31,1.53,4,0.05],[1.7,1.9]],
     "kohaku-veil.webp":[[524,246,638,285,572,348,0,0,"#c17849"],[-0.42,3.34,1.44,-2,-0.08],[5.6,2.2]],
     "tina-breeze.webp":[[458,324,581,294,536,399,60,33,"#f3ab79"],[-0.04,3.26,0,0,-0.01],[2.8,2.6]],
-    "marlene-breeze.webp":[[497,282,611,264,563,360,60,12,"#ec9b77"],[-0.27,3.31,1.47,-1,-0.05],[3.2,1.7]],
+    "marlene-breeze.webp":[[500,282,617,267,566,360,66,24,"#ec9b77"],[0.07,3.23,1.47,2,0.01],[3.2,1.7]],
     "shion-breeze.webp":[[410,282,518,243,491,345,54,18,"#f4b998"],[0.31,3.31,1.46,2,0.06],[1.7,1.9]],
     "kohaku-breeze.webp":[[569,246,686,285,623,354,69,12,"#c17849"],[-0.69,3.34,1.38,-3,-0.12],[5.6,2.2]],
     "tina-gala.webp":[[443,303,560,273,524,375,60,27,"#f3ab79"],[0.06,3.28,0,0,0.01],[2.8,2.6]],
@@ -147,7 +147,7 @@
     "shion-festival.webp":[[431,291,539,261,506,369,54,12,"#f4b998"],[0.18,3.3,0,1,0.03],[1.7,1.9]],
     "kohaku-festival.webp":[[599,276,716,321,638,393,81,45,"#c17849"],[-0.86,3.3,0,-4,-0.15],[5.6,2.2]],
     "tina-prestige.webp":[[458,276,566,243,530,339,66,15,"#f3ab79"],[0,3.32,0,0,0],[2.8,2.6]],
-    "marlene-prestige.webp":[[476,243,584,231,539,324,63,9,"#ec9b77"],[-0.12,3.35,1.5,-1,-0.02],[3.2,1.7]],
+    "marlene-prestige.webp":[[479,252,590,237,548,327,54,6,"#ec9b77"],[0.9,3.55,1.3,3,0.12],[3.2,1.7]],
     "shion-prestige.webp":[[446,258,545,228,509,321,51,12,"#f4b998"],[0.12,3.34,1.5,1,0.02],[1.7,1.9]],
     "kohaku-prestige.webp":[[533,288,641,297,587,384,60,12,"#c17849"],[-0.5,3.34,1.43,-2,-0.08],[5.6,2.2]],
     "tina-maid.webp":[[467,312,581,282,539,387,69,15,"#f3ab79"],[-0.08,3.28,0,0,-0.01],[2.8,2.6]],
@@ -168,11 +168,11 @@
     "kohaku-lace.webp":[[518,255,629,291,566,363,60,12,"#c17849"],[-0.39,3.33,1.44,-2,-0.07],[5.6,2.2]],
     "tina-dance.webp":[[419,276,518,243,485,339,51,12,"#f3ab79"],[0.31,3.33,0,2,0.06],[2.8,2.6]],
     "marlene-dance.webp":[[464,243,575,225,536,321,60,9,"#ec9b77"],[-0.05,3.35,1.52,0,-0.01],[3.2,1.7]],
-    "shion-dance.webp":[[464,249,560,210,527,303,48,9,"#f4b998"],[0,3.35,1.53,0,0],[1.7,1.9]],
+    "shion-dance.webp":[[464,249,560,210,530,303,45,6,"#f4b998"],[0.4,4.31,1.53,4,0.05],[1.7,1.9]],
     "kohaku-dance.webp":[[524,246,638,285,569,351,57,9,"#c17849"],[-0.42,3.34,1.44,-2,-0.08],[5.6,2.2]],
-    "shion-gala.webp":[[455,267,563,237,527,339,57,12,"#f4b998"],[0.02,3.33,1.53,0,0],[1.7,1.9]],
+    "shion-gala.webp":[[455,267,563,237,527,342,51,9,"#f4b998"],[0.64,3.84,1.53,6,0.08],[1.7,1.9]],
     "kohaku-gala.webp":[[533,273,659,309,590,378,60,12,"#c17849"],[-0.47,3.3,1.43,-2,-0.09],[5.6,2.2]],
-    "mio-gala.webp":[[527,333,644,309,602,402,63,0,"#ffb997"],[-0.46,3.25,1.43,-2,-0.08],[3.6,1.61]],
+    "mio-gala.webp":[[527,333,641,309,602,402,63,9,"#ffb997"],[0.44,3.69,1.43,4,0.06],[3.6,1.61]],
     "luna-gala.webp":[[470,255,587,234,548,324,63,12,"#f8cdc7"],[-0.1,3.33,1.51,-1,-0.02],[5.8,2.01]],
     "rhea-gala.webp":[[473,315,590,291,548,390,63,12,"#df8d5b"],[-0.12,3.27,1.5,-1,-0.02],[4.2,5.42]],
     "iris-gala.webp":[[425,321,542,285,503,384,57,0,"#fad0ae"],[0.17,3.26,1.49,1,0.03],[5.5,5.3]],
@@ -184,7 +184,7 @@
     "astra-gala.webp":[[455,294,575,258,536,369,63,0,"#c37c55"],[-0.02,3.29,1.53,0,0],[2,1.9]],
     "hana-gala.webp":[[446,267,551,255,512,345,48,12,"#ffccb4"],[0.09,3.33,1.49,1,0.03],[3.5,1.7]],
     "yuki-gala.webp":[[458,267,569,243,530,339,57,15,"#f7cbbc"],[-0.01,3.33,1.53,0,0],[5.1,4.7]],
-    "claire-gala.webp":[[407,306,527,279,485,375,66,15,"#ffc49c"],[0.27,3.28,0,1,0.05],[3.7,5]],
+    "claire-gala.webp":[[407,306,524,279,482,378,63,15,"#ffc49c"],[0.44,3.65,0,6,0],[3.7,5]],
     "kael-gala.webp":[[449,258,551,228,530,324,81,15,"#d98c62"],[0.08,3.34,0,0,0.02],[1.5,1.5]],
     "lucien-gala.webp":[[446,243,563,225,524,327,75,12,"#efd1b9"],[0.05,3.34,0,0,0.01],[2.6,1.5]],
     "rajin-gala.webp":[[446,264,551,240,521,330,87,18,"#b57250"],[0.09,3.33,0,0,0.02],[1.5,1.4]],
@@ -204,15 +204,15 @@
     "kael-festival.webp":[[467,246,575,216,542,321,78,15,"#d98c62"],[-0.06,3.35,0,0,-0.01],[1.5,1.5]],
     "lucien-festival.webp":[[437,210,542,192,506,288,69,0,"#efd1b9"],[0.16,3.39,0,1,0.03],[2.6,1.5]],
     "rajin-festival.webp":[[455,258,560,240,524,333,93,18,"#b57250"],[0.03,3.34,0,0,0.01],[1.5,1.4]],
-    "pip-rain.webp":[[449,324,560,280,523,376,58,0,"#fac69a"],[0.05,3.26,0,0,0.01],[5.35,5.25]],
+    "pip-rain.webp":[[446,327,557,279,521,381,57,0,"#fac69a"],[0.26,3.48,0,-5,0],[5.35,5.25]],
     "pip-camp.webp":[[458,339,587,339,524,420,27,0,"#fac69a"],[-0.06,3.32,0,0,0],[5.35,5.25]],
-    "pip-bakery.webp":[[455,342,575,342,518,429,27,0,"#fac69a"],[-0.02,3.26,0,0,0],[5.35,5.25]],
+    "pip-bakery.webp":[[476,345,599,351,539,426,48,0,"#fac69a"],[0.4,3.16,0,1,0],[5.35,5.25]],
     "pip-hoodie.webp":[[455,342,575,342,518,426,30,0,"#fac69a"],[-0.02,3.25,0,0,0],[5.35,5.25]],
     "pip-cloud.webp":[[452,366,590,366,524,453,66,0,"#fac69a"],[-0.05,3.21,0,0,0],[5.35,5.25]],
-    "pip-stargazer.webp":[[476,318,599,318,545,399,24,0,"#fac69a"],[-0.15,3.31,0,0,0],[5.35,5.25]],
+    "pip-stargazer.webp":[[398,365,514,328,479,426,57,41,"#fac69a"],[-0.21,3.49,0,-5,0],[5.35,5.25]],
     "pip-desert.webp":[[465,341,568,292,548,390,69,21,"#fac69a"],[-0.03,3.25,0,0,-0.01],[5.35,5.25]],
     "pip-stars.webp":[[470,316,571,267,542,362,58,0,"#fac69a"],[-0.06,3.28,0,0,-0.01],[5.35,5.25]],
-    "pip-festival.webp":[[452,342,575,342,515,432,30,0,"#fac69a"],[-0.01,3.25,0,0,0],[5.35,5.25]],
+    "pip-festival.webp":[[467,357,602,387,524,441,39,3,"#fac69a"],[0.28,3.04,0,6,0],[5.35,5.25]],
     "pip-scarf.webp":[[498,368,626,338,585,441,0,0,"#fac69a"],[-0.28,3.21,0,-1,-0.05],[5.35,5.25]],
     "mio-voyage.webp":[[614,305,718,280,686,374,57,35,"#ffb997"],[-0.08,3.7,1.68,-4,0.14],[3.6,1.61]],
     "luna-voyage.webp":[[506,294,623,294,563,378,48,0,"#f8cdc7"],[-0.32,4.31,1.85,0,0],[5.8,2.01]],
@@ -225,7 +225,7 @@
     "vera-voyage.webp":[[500,240,596,197,566,300,72,0,"#f1ad92"],[-0.26,3.76,1.71,-8,-0.21],[3.43,3.12]],
     "astra-voyage.webp":[[491,258,605,255,551,339,57,0,"#c37c55"],[-0.23,3.51,1.48,0,0],[1.63,1.48]],
     "hana-voyage.webp":[[604,259,704,224,675,321,49,0,"#ffccb4"],[-0.41,3.81,1.36,-7,-0.19],[5.87,3.65]],
-    "yuki-voyage.webp":[[522,296,613,260,605,355,44,0,"#f7cbbc"],[-0.06,3.8,1.46,2,0.12],[5.85,5.21]],
+    "yuki-voyage.webp":[[522,285,623,246,602,348,40,20,"#f7cbbc"],[0.39,3.85,1.1,1,0.05],[5.85,5.21]],
     "claire-voyage.webp":[[418,338,548,297,512,402,85,35,"#ffc49c"],[0.14,3.44,0,6,0],[2.6,5.6]],
     "kael-voyage.webp":[[463,235,553,208,533,299,75,11,"#d98c62"],[-0.18,3.38,0,-3,0],[1.42,1.56]],
     "lucien-voyage.webp":[[469,206,561,185,536,273,66,0,"#efd1b9"],[-0.21,3.47,0,-1,0],[1.89,4.44]],
@@ -244,8 +244,8 @@
     "brinna-winter.webp":[[581,219,656,219,620,273,27,0,"#ffcfba"],[-0.31,3.6,0,2,0],[3.32,4.61]],
     "brinna-sand.webp":[[486,189,559,187,524,239,52,13,"#ffcfb6"],[0.03,3.25,0,0,0],[5.25,4.08]],
     "brinna-gala.webp":[[487,193,559,192,525,246,48,19,"#ffcfb6"],[0.03,3.14,0,0,0],[5.32,3.86]],
-    "brinna-festival.webp":[[455,201,539,201,497,261,18,0,"#ffcfbd"],[0.45,3.53,0,-4,0],[2.8,4.58]],
-    "brinna-silk.webp":[[524,231,593,231,560,285,36,0,"#ffd1ba"],[0.49,3.83,0,-8,0],[4.5,2.57]],
+    "brinna-festival.webp":[[455,204,536,204,497,264,18,0,"#ffcfbd"],[0.2,3.13,0,1,0],[2.8,4.58]],
+    "brinna-silk.webp":[[518,210,590,210,557,258,39,0,"#ffd1ba"],[0.36,3.53,0,0,0],[4.5,2.57]],
     "brinna-scarf.webp":[[486,189,559,187,524,239,0,0,"#ffcfb6"],[0.03,3.25,0,0,0],[5.25,4.08]],
     "mio-silk.webp":[[446,309,550,268,531,364,65,0,"#ffbb94"],[1.37,4.15,1.73,7,0.12,0.96],[5.5,1.75]],
     "luna-silk.webp":[[500,302,600,258,585,346,62,0,"#ffcdbf"],[1.85,3.9,1.81,-1,0.1,1.07],[5.7,2.4]],
@@ -393,7 +393,7 @@
       const sheet=document.createElement("canvas");
       sheet.width=sheet.height=N;
       const g=sheet.getContext("2d"),out=g.createImageData(N,N);
-      const halfWidth=w*.58+1.5,halfHeight=Math.max(w*.22,h*.58+2,4.5);
+      const halfWidth=w*.63+1.5,halfHeight=Math.max(w*.259,h*.65+2,5.5);
       // Median sampling avoids dragging the nose, chin or outlines into the lip.
       const tones=[[],[],[]];
       for(let j=0;j<64;j++){
@@ -409,9 +409,9 @@
         const i=(row*N+col)*4;
         const a=Math.abs((col+.5-N/2)/S/halfWidth),b=Math.abs((row+.5-N/2)/S/halfHeight);
         const r=(a**3+b**3)**(1/3);
-        if(r>=1.27)continue;
+        if(r>=1.25)continue;
         for(let k=0;k<3;k++)out.data[i+k]=skin[k];
-        out.data[i+3]=255*Math.min(1,(1.27-r)/.32);
+        out.data[i+3]=255*Math.min(1,(1.25-r)/.24);
       }
       g.putImageData(out,0,0);
       return sheet;
@@ -521,9 +521,10 @@
       for(const side of [-1,1]){
         const f=pose.sorrow*(side<0?.92:.76);
         ctx.save();ctx.translate(side*.694,.113);
+        ctx.globalAlpha=f*.79;
+        ctx.beginPath();ctx.ellipse(0,0,.077,.024,-side*.18,0,Math.PI*2);
+        ctx.fillStyle="#c4e9f8";ctx.fill();
         ctx.globalAlpha=f;
-        ctx.beginPath();ctx.ellipse(0,0,.082,.034,-side*.18,0,Math.PI*2);
-        ctx.fillStyle="#d7f6ff";ctx.fill();
         ctx.fillStyle="#fff";
         ctx.beginPath();ctx.arc(side*.073,.014,.024,0,Math.PI*2);ctx.fill();
         if(!model.veiled&&side===1){
@@ -535,55 +536,76 @@
       }
       ctx.restore();
     }
-    // A closed eye replaces the painted lash and iris as well as the whites.
-    // Sample each cheek from the unlit texture. Fading out at the temple
-    // preserves side locks and the small shadow under the fringe.
-    function shutEyes(ctx){
-      if(model.closed)return;
-      const [x,y,u,v]=rig,unit=model.source[2];
-      const angle=Math.atan2(v-y,u-x),cos=Math.cos(angle),sin=Math.sin(angle);
-      if(!lidSkin){
-        const probe=document.createElement("canvas");
-        probe.width=160;probe.height=64;
-        const g=probe.getContext("2d",{willReadFrequently:true});
-        const k=80/unit;
-        g.setTransform(k*cos,-k*sin,k*sin,k*cos,80-k*(cos*(x+u)+sin*(y+v))/2,32+k*(sin*(x+u)-cos*(y+v))/2);
-        g.drawImage(source,0,0);
-        lidSkin=[40,120].map(col=>{
-          const cheek=model.veiled?80:col;
-          const data=g.getImageData(cheek-10,model.veiled?28:49,20,10).data,colors=[];
-          for(let i=0;i<data.length;i+=4){
-            if(data[i+3]>240&&data[i]>data[i+2]+8&&data[i]>104&&data[i+1]>60)
-              colors.push([data[i],data[i+1],data[i+2]]);
-          }
-          colors.sort((a,b)=>a[1]-b[1]);
-          const fallback=rig[8].slice(1).match(/../g).map(c=>parseInt(c,16));
-          const tone=colors[Math.floor(colors.length*.58)];
-          return tone&&Math.abs(tone[0]-fallback[0])<74?tone:fallback;
-        });
-      }
-      ctx.save();ctx.translate((x+u)/2,(y+v)/2);ctx.rotate(angle);ctx.scale(unit,unit);
-      ctx.globalCompositeOperation="source-atop";
-      // Project onto the line through the eyes so roll isn't mistaken for yaw.
-      const yaw=model.mouth[0]*cos+model.mouth[1]*sin;
-      const angleBias=Math.max(-.21,Math.min(.21,yaw*.64));
+    // Fit the lid mask to each face in eye-local space. Taper at the nose
+    // and temples so the bangs and brow line remain above the closed eye.
+    function eyeMatte(){
+      const [x,y,u,v]=rig,unit=model.source[2],c=Math.cos(model.angle),s=Math.sin(model.angle);
+      const P=144,W=2*P,H=P,C=H/2;
+      const image=document.createElement("canvas");
+      image.width=W;image.height=H;
+      const g=image.getContext("2d",{willReadFrequently:true});
+      const k=P/unit;
+      g.setTransform(k*c,-k*s,k*s,k*c,P-k*(c*(x+u)+s*(y+v))/2,C+k*(s*(x+u)-c*(y+v))/2);
+      g.drawImage(source,0,0);
+      const data=g.getImageData(0,0,W,H).data,out=g.createImageData(W,H);
+      const fallback=rig[8].slice(1).match(/../g).map(c=>parseInt(c,16));
+      const yaw=Math.max(-.16,Math.min(.16,(model.mouth[0]*c+model.mouth[1]*s)*.54));
+      const clamp=a=>Math.max(0,Math.min(1,a));
       for(const side of [-1,1]){
-        ctx.save();ctx.translate(side*.5,0);ctx.scale(side,1);
-        const rgb=lidSkin[side<0?0:1];
-        ctx.rotate(-.145);
-        // Widen the near eyelid on a three-quarter face. The nose and
-        // the far temple must remain outside the color transition.
-        ctx.save();ctx.scale(.456*(1-side*angleBias),.266);
-        const fill=ctx.createRadialGradient(.044,-.1,0,.045,-.07,1.08);
-        fill.addColorStop(0,"rgb("+rgb+")");fill.addColorStop(.795,"rgb("+rgb+")");
-        fill.addColorStop(1,"rgba("+rgb+",0)");
-        ctx.fillStyle=fill;ctx.fillRect(-1.12,-1.25,2.3,2.5);
-        ctx.restore();
-        const g=ctx.createLinearGradient(0,-.19,0,.15);
-        g.addColorStop(0,"#7d333900");g.addColorStop(.47,"#903d453f");g.addColorStop(1,"#af565300");
-        ctx.beginPath();ctx.ellipse(0,-.04,.28,.16,0,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
-        ctx.restore();
+        const center=P+side*P/2,colors=[];
+        const cheek=model.veiled?P:center;
+        for(let i=-17;i<=17;i++)for(let j=0;j<13;j++){
+          const offset=4*((model.veiled?C-7+j:C+31+j)*W+cheek+i);
+          const [r,g,b,a]=data.subarray(offset,offset+4);
+          if(a>240&&r>b+8&&r>104&&g>60&&Math.abs(r-fallback[0])<74)colors.push([r,g,b]);
+        }
+        colors.sort((a,b)=>a[1]-b[1]);
+        const rgb=colors[Math.floor(colors.length*.58)]||fallback;
+        // Narrow lashes on the adult men and the upper rim of Lucien's
+        // glasses leave less room between brow and eye than on large eyes.
+        const narrow=hero>=13&&hero<=15;
+        const span=(hero===14?.378:.443)*(1-side*yaw);
+        const half=Math.ceil(P*span);
+        const tall=hero===14?.139:narrow?.155:.229;
+        for(let i=-half;i<=half;i++){
+          const t=i/half,col=center+i*side;
+          const curve=Math.sqrt(Math.max(0,1-Math.abs(t)**3));
+          const top=-tall*curve-.052*t;
+          const bottom=(hero===14?.147:.204)*curve-.041*t;
+          const width=clamp((1-Math.abs(t))/.166);
+          for(let row=-46;row<37;row++){
+            const offset=4*((C+row)*W+col),dy=row/P;
+            const a=width*clamp((dy-top+.034)/.053)*clamp((bottom-dy+.04)/.062);
+            if(!a)continue;
+            const shade=clamp(-dy*4+.2)*.085;
+            out.data[offset]=rgb[0]*(1-shade*.58);
+            out.data[offset+1]=rgb[1]*(1-shade);
+            out.data[offset+2]=rgb[2]*(1-shade);
+            out.data[offset+3]=255*a;
+          }
+        }
       }
+      g.putImageData(out,0,0);
+      if(hero===14){
+        // The upper rim crosses the painted lash line. Rejoin the two
+        // visible ends along each fitted lens, above the new closed eyelid.
+        g.setTransform(P,0,0,P,P,C);
+        g.lineWidth=.012;g.strokeStyle="#665e6b";
+        for(const side of [-1,1]){
+          g.save();g.scale(side,1);g.beginPath();
+          g.moveTo(.146,-.03);g.quadraticCurveTo(.37,-.222,.856,-.14);
+          g.stroke();g.restore();
+        }
+      }
+      return image;
+    }
+    function shutEyes(opacity){
+      if(model.closed)return;
+      lidSkin??=eyeMatte();
+      const [x,y,u,v]=rig,unit=model.source[2];
+      ctx.save();ctx.translate((x+u)/2,(y+v)/2);ctx.rotate(model.angle);ctx.scale(unit,unit);
+      ctx.globalCompositeOperation="source-atop";ctx.globalAlpha=opacity;
+      ctx.drawImage(lidSkin,-1,-.5,2,1);
       ctx.restore();
     }
     function paint(){
@@ -631,7 +653,7 @@
       // Reduced motion keeps a single static facial pose, even on mute.
       const pose=rig&&(!reduced.matches||mood!=="idle")?
         motion.pose(reduced.matches?0:now,hero,blink,volume,cloth,support,model,mood,impactAt(now),reduced.matches):null;
-      if(pose?.fallen||pose?.joy)shutEyes(ctx);
+      if(pose?.lidCover)shutEyes(pose.lidCover);
       if(pose?.blush){
         const [a,b,c,e]=rig,r=Math.hypot(c-a,e-b);
         ctx.save();ctx.translate((a+c)/2,(b+e)/2);ctx.rotate(model.angle);ctx.scale(r,r*.48);
@@ -695,21 +717,29 @@
       if(reflectOutput)output.setTransform(-1,0,0,1,canvas.width,0);
       output.drawImage(image,0,0,canvas.width,canvas.height);
       if(pose?.lids&&!model.closed){
-        output.save();
+        output.save();output.globalAlpha=pose.lidCover;
         for(const points of pose.lids){
           const [x,y]=points[0],end=points[points.length-1];
           const x0=x*canvas.width,y0=y*canvas.height;
           const dx=end[0]*canvas.width-x0,dy=end[1]*canvas.height-y0;
           const side=points===pose.lids[0]?-1:1;
           output.save();output.translate(x0+dx*.44,y0+dy*.44);
-          output.rotate(Math.atan2(dy,dx));output.scale(pivot.d*side,pivot.d);
-          const arch=pose.joy?-.157:.129,edge=pose.joy?.067:-.01;
+          const yaw=model.mouth[0]*Math.cos(model.angle)+model.mouth[1]*Math.sin(model.angle);
+          const width=1-side*Math.max(-.14,Math.min(.14,yaw*.51));
+          const fine=hero>=13&&hero<=15;
+          output.rotate(Math.atan2(dy,dx));output.scale(pivot.d*side*width,pivot.d*(fine?.82:1));
+          const arch=pose.joy?(model.soft?-.146:-.173):pose.fallen?.132:.071;
+          const edge=pose.joy?.067:pose.fallen?-.01:.025;
           output.fillStyle="#382232";
           output.beginPath();output.moveTo(-.245,edge);
           output.quadraticCurveTo(-.023,arch-.05,.229,edge-.045);
-          output.quadraticCurveTo(.277,edge-.035,.331,edge-.123);
-          output.quadraticCurveTo(.309,edge-.027,.258,edge-.014);
-          output.lineTo(.316,edge-.017);output.lineTo(.241,edge+.011);
+          if(fine){
+            output.lineTo(.287,edge-.069);output.lineTo(.236,edge+.002);
+          }else{
+            output.quadraticCurveTo(.277,edge-.035,.331,edge-.123);
+            output.quadraticCurveTo(.309,edge-.027,.258,edge-.014);
+            output.lineTo(.316,edge-.017);output.lineTo(.241,edge+.011);
+          }
           output.quadraticCurveTo(.009,arch+.01,-.245,edge);
           output.fill();
           output.restore();
@@ -723,14 +753,14 @@
       frame=0;
       if(!awake||!canvas.isConnected||document.hidden||reduced.matches)return;
       if(now-previous>=32){
-        const ms=now-blinkStart;
+        const ms=now-blinkStart,lastBlink=blink;
         blink=ms<0||ms>214?0:Math.min(1,ms/72,(214-ms)/112);
         if(meter||settling){
           const target=meter?Math.min(1,Math.max(0,meter())):lips.neutral;
           volume+=(target-volume)*(meter ? .65 : .46);
           if(settling&&Math.abs(target-volume)<.04){settling=false;volume=0}
           paint();
-        }else if(expressionUntil){
+        }else if(expressionUntil||blink>.45||lastBlink>.45){
           if(now>=expressionUntil)expressionUntil=0;
           paint();
         }else present(now,false);
@@ -841,7 +871,11 @@
       const hero=root.CQWardrobe.idOf(look);
       const image=new Image();
       image.src=root.CQWardrobe.artUrl(file);
-      await image.decode();
+      // A failed load must be retryable when the connection returns.
+      try{await image.decode()}catch(error){
+        if(gallery===request)gallery=undefined;
+        throw error;
+      }
       if(gallery!==request)return;
       portrait.set(hero,look,"idle",image);
       const frames={};

@@ -94,9 +94,13 @@
         base.fallen=fallen;
         base.ParamEyeLOpen=Math.min(values.ParamEyeLOpen,open);
         base.ParamEyeROpen=Math.min(values.ParamEyeROpen,open*(1-.11*strain));
-        base.ParamAngleY=(values.ParamAngleY||0)-(fallen?10:3*strain);
-        base.ParamAngleZ=(values.ParamAngleZ||0)+(fallen?4:1.3*strain);
-        base.lift-=fallen?.25:.06*strain;
+        // The still frame is cropped around the eyes. A full bow here would
+        // rotate the top edge of the crop into the visible portrait.
+        if(!still){
+          base.ParamAngleY=(values.ParamAngleY||0)-(fallen?10:3*strain);
+          base.ParamAngleZ=(values.ParamAngleZ||0)+(fallen?4:1.3*strain);
+          base.lift-=fallen?.25:.06*strain;
+        }
         base.downcast=.024*strain;
         base.raise=.039*strain;
         base.slope=.08*strain;
@@ -115,6 +119,10 @@
         base.raise=.049;base.slope=.024;base.blush=.88;
         base.smile=.012;base.sorrow=0;
       }
+      // The mesh contracts the open eyes first. Paint the actual shut lids
+      // at the crest of a blink so the resting portrait never leaks through.
+      const close=Math.max(0,Math.min(1,(blink-.45)/.44));
+      base.lidCover=fallen||base.joy?1:close*close*(3-2*close);
       if(still)dynamics.reset();
       return {...base,...dynamics.solve(now,base,model,cloth,support)};
     }
@@ -218,7 +226,7 @@
       if(dirty||rebuild)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
       gl.clear(gl.COLOR_BUFFER_BIT);
       const layers=mesh.skin(v);
-      if(v.fallen||v.joy)v.lids=lids(layers,view.width,view.height);
+      if(v.lidCover)v.lids=lids(layers,view.width,view.height);
       for(let i=0;i<batch.length;i++)if(!v.solo||v.solo.has(layers[i].name))batch[i].draw();
       return view;
     };
@@ -246,7 +254,7 @@
       const out=frame.data;
       out.fill(0);
       const layers=mesh.skin(v);
-      if(v.fallen||v.joy)v.lids=lids(layers,w,h);
+      if(v.lidCover)v.lids=lids(layers,w,h);
       for(const {uv,indices,xyz:pos,alpha,name} of layers){
         if(v.solo&&!v.solo.has(name))continue;
         for(let j=0;j<indices.length;j+=3){
